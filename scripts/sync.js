@@ -7,6 +7,7 @@ import { parse } from 'yaml';
 import { iconSources } from '../src/lib/data/icons.js';
 import { dataPath, readEnrich } from '../src/lib/data/load.js';
 import { repoPath } from '../src/lib/data/model.js';
+import { blank } from './lib/icons.js';
 import { log, summary } from './lib/log.js';
 
 const RAW = 'https://raw.githubusercontent.com/lissy93/awesome-privacy/main';
@@ -171,10 +172,12 @@ async function icons(list) {
         throw new Error(`${type}, ${bytes.length} bytes`);
       }
       const file = `${createHash('sha1').update(url).digest('hex').slice(0, 12)}.webp`;
-      await sharp(bytes, { density: 300 })
-        .resize(ICON_SIZE, ICON_SIZE, { fit: 'contain', background: '#0000' })
-        .webp({ quality: 82 })
-        .toFile(resolve(ICON_DIR, file));
+      const icon = sharp(bytes, { density: 300 })
+        .resize(ICON_SIZE, ICON_SIZE, { fit: 'contain', background: '#0000' });
+      if (blank(await icon.clone().ensureAlpha().raw().toBuffer())) {
+        return log.debug(`Icon ${url}: blank on a white plate`);
+      }
+      await icon.webp({ quality: 82 }).toFile(resolve(ICON_DIR, file));
       found[url] = `/icons/${file}`;
     } catch (error) {
       if (error.status === 429 && attempt < 4) {
