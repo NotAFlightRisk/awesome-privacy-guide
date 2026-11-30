@@ -1,0 +1,105 @@
+---
+title: "Impostazioni privacy di Android: quali cambiare e perché"
+description: "Le impostazioni Android che limitano la pubblicità mirata, tolgono alle app gli accessi inutili e bloccano un telefono rubato, e a cosa rinunci con ognuna."
+source: "ab1fbe337a875349"
+sha: "150fe7dc4d96e0e9c42d1dbbc87b607b8a966cfe"
+---
+
+<Short>
+[Elimina il tuo ID pubblicità](#advertising-id), togli alle app le [autorizzazioni](#permissions) e l'[accesso alla posizione](#location) che non servono e controlla che la [protezione dai furti](#theft-protection) sia attiva. Se temi che qualcuno possa prendere di mira proprio te, la [protezione avanzata](#advanced-protection) attiva in un colpo solo le impostazioni più sicure di Android, ma ti impedisce di installare app da origini sconosciute.
+</Short>
+
+I percorsi indicati qui vengono dalla guida di Android di Google, che si basa sui telefoni Pixel. Sui telefoni di altri produttori possono cambiare, quindi se un percorso non corrisponde a quello che vedi, cerca il nome dell'impostazione nell'app Impostazioni, come suggerisce anche Google.[^dns]
+
+## App e pubblicità
+
+<Tip id="advertising-id" priority="essential" effort={2} title="Elimina il tuo ID pubblicità">
+Google Play services assegna al tuo telefono un ID pubblicità univoco, che le app possono usare per personalizzare gli annunci che ti mostrano. Una volta eliminato, un'app che lo chiede riceve una stringa di zeri, e non vedrai più annunci basati su quell'ID. Gli annunci li vedrai comunque, ma potrebbero essere meno pertinenti.[^adid][^ad-center]
+
+Questo però non mette fine al tracciamento pubblicitario. Le app possono avere impostazioni proprie che usano altri tipi di identificatori,[^ad-center] e Google permette a un'app che non riesce a ottenere l'ID pubblicità di ripiegare su un proprio identificatore, purché abbia un'informativa sulla privacy e rispetti le leggi sulla privacy.[^adid]
+
+Apri <Path>Impostazioni --> Google --> Tutti i servizi</Path> e, nella sezione «Privacy e sicurezza», tocca «Annunci».[^ads-safety] Tocca «Elimina ID pubblicità» e conferma. Su alcuni telefoni si trova invece in <Path>Impostazioni --> Privacy --> Annunci</Path>.[^adid]
+
+Nella stessa schermata, «Privacy per gli annunci» porta ad altre tre impostazioni, ognuna con il suo interruttore. Con gli argomenti degli annunci attivi, Android deduce cosa ti interessa dalle app che usi e può condividere fino a tre di queste ipotesi con le app che lo chiedono. «Annunci suggeriti dalle app» permette alle app di memorizzare su Android suggerimenti di annunci che ti riguardano, perché li usino altre app, e «Misurazione degli annunci» permette alle app di condividere un po' di dati sul rendimento dei loro annunci. Disattiva quelle che non vuoi.[^ads-privacy] Che Google personalizzi o no gli annunci che ti mostra quando hai fatto l'accesso al tuo Account Google dipende da un'impostazione a parte, in «Il mio centro per gli annunci»,[^ad-center] di cui si occupa la [guida per fare a meno di Google](/it/guide/degoogle/#keep-it-tidy).
+</Tip>
+
+<Tip id="permissions" priority="essential" effort={10} title="Togli alle app gli accessi di cui non hanno bisogno">
+Android divide quello a cui un'app può accedere in autorizzazioni, come la fotocamera, il microfono, i contatti, i registri chiamate e gli SMS, e puoi revocarne una qualsiasi quando vuoi.[^permissions] Il modo più facile per trovare quelle che hai dimenticato è guardare un'autorizzazione alla volta. Apri <Path>Impostazioni --> Sicurezza e privacy --> Privacy --> Gestione autorizzazioni</Path> e toccane una, per esempio «Microfono», per vedere tutte le app a cui l'hai concessa. Tocca ogni app che non ha motivo di ascoltarti e scegli «Non consentire», oppure «Chiedi ogni volta», così l'app può usarla finché non hai finito con l'app, e la volta dopo te la chiede di nuovo.[^permissions] Se un'app smette di fare qualcosa che ti serve, puoi ridarle l'autorizzazione dalla stessa schermata.
+
+Anche le app che non apri più possono tenersi i loro accessi. Nella pagina di ogni app in <Path>Impostazioni --> App</Path>, se attivi «Sospendi attività app se inutilizzata», nella sezione «Impostazioni app inutilizzata», Android rimuove le autorizzazioni dell'app quando smetti di usarla.[^permissions]
+
+In <Path>Impostazioni --> Sicurezza e privacy --> Privacy --> Controlli per la privacy</Path> ci sono anche due interruttori separati per la fotocamera e il microfono, che li bloccano per tutte le app in una volta sola.[^permissions] Le videochiamate e tutto quello che ne ha bisogno non funzioneranno finché non consenti di nuovo l'accesso alla fotocamera e al microfono da quegli interruttori.
+</Tip>
+
+<Tip id="location" priority="essential" effort={5} title="Limita le app che possono sapere sempre dove sei">
+I dati sulla posizione raccolti dalle app possono essere rivenduti. Nel 2024 la FTC, l'autorità statunitense per la tutela dei consumatori, ha vietato a un data broker di vendere i dati di localizzazione che aveva raccolto tramite codice integrato nelle app di altre aziende, dati che potevano rivelare le visite delle persone a strutture sanitarie, luoghi di culto e case rifugio per chi subisce violenza domestica.[^ftc]
+
+Apri <Path>Impostazioni --> Posizione --> Autorizzazioni posizione app</Path>. Comincia dalle app in «Sempre autorizzate», perché possono usare la tua posizione anche quando non le stai usando. Tocca ognuna e scegli «Consenti solo mentre l'app è in uso», oppure «Non consentire» se non ha motivo di saperlo. Per le app a cui la posizione serve davvero, se disattivi «Usa posizione esatta» nella stessa schermata ricevono solo la zona in cui ti trovi, un'area di circa 3 chilometri quadrati.[^location] Le app di mappe, taxi e consegne, e tutte quelle che hanno bisogno di trovarti, funzioneranno peggio senza.
+
+Molte guide sulla privacy dicono ancora di disattivare la Cronologia delle posizioni. Oggi l'impostazione di Google che conserva la cronologia dei posti in cui vai si chiama Spostamenti, e resta disattivata finché non la attivi tu. Salva le tue visite sul telefono e conserva una copia cifrata sui server di Google solo se ne fai il backup.[^location-settings][^timeline]
+</Tip>
+
+<Tip id="private-dns" priority="optional" effort={5} title="Scegli chi risponde alle richieste DNS del telefono">
+Quasi ogni connessione del telefono comincia con una richiesta <Term slug="dns">DNS</Term>, che trasforma un nome come google.com in un indirizzo. Di solito il telefono la rivolge a un server DNS gestito dalla rete Wi-Fi o dall'operatore mobile. Il DNS privato fa passare queste richieste attraverso una connessione <Term slug="encrypted-dns">cifrata</Term>, così chi osserva la rete non può leggerle né modificarle.[^dot] È già attivo sulle reti il cui server DNS lo supporta.[^dns]
+
+Se invece inserisci il nome host di un provider, Android manda le sue richieste a quel provider, cifrate, qualunque sia la rete a cui sei connesso, anche se un'app che fa le richieste per conto suo può aggirare il DNS privato.[^dot] Alcuni provider bloccano anche pubblicità e tracker, come il server predefinito di AdGuard.[^adguard]
+
+<Picks section="DNS Providers" level={4} />
+
+Apri <Path>Impostazioni --> Rete e internet --> DNS privato</Path>, scegli «Nome host del provider DNS privato», inserisci il nome host che il provider indica per Android e tocca «Salva».[^dns] Per il server predefinito di AdGuard, che blocca pubblicità e tracker, è `dns.adguard-dns.com`.[^adguard] A quel punto il provider può vedere i nomi che il telefono cerca, quindi scegline uno di cui ti fidi.[^dot] Se il telefono non riesce a raggiungere il provider, mostra la rete come se non avesse accesso a internet,[^dot] e per risolvere basta rimettere il DNS privato su «Automatico». Lo stesso vale se un sito o un'app smette di funzionare con un provider che blocca annunci e tracker: torna su «Automatico», e se riprende a funzionare, il motivo era quello. Il DNS privato protegge solo le richieste DNS, e nient'altro di quello che fai online.[^dns]
+</Tip>
+
+<Tip id="diagnostics" priority="optional" effort={1} title="Smetti di inviare a Google i dati di utilizzo e diagnostica">
+Con «Utilizzo e diagnostica» attivo, il telefono invia a Google informazioni come il livello della batteria, quanto spesso usi le app e la qualità delle connessioni. Per disattivarlo, apri <Path>Impostazioni --> Google</Path>, tocca il menu con i tre puntini e poi «Utilizzo e diagnostica». Google precisa che disattivarlo non cambia quello che le app potrebbero raccogliere.[^diagnostics] La pagina su <Swap product="android">Android</Swap> dice di più su quello che Android invia comunque a Google, e la [guida per fare a meno di Google](/it/guide/degoogle/#phone) spiega come sostituire l'intero sistema.
+</Tip>
+
+## Se ti rubano il telefono
+
+<Tip id="theft-protection" priority="essential" effort={5} title="Attiva la protezione dai furti">
+La protezione dai furti di Android è un insieme di blocchi pensati per un telefono che ti hanno portato via, e li trovi tutti in <Path>Impostazioni --> Google --> Tutti i servizi --> Protezione dai furti</Path>. Attiva ognuno di quelli disponibili sul tuo telefono. Alcuni potrebbero essere già attivi, altri richiedono Android 15 o versioni successive, e nessuno funziona senza un blocco schermo.[^theft]
+
+- Il Blocco per furto blocca lo schermo se rileva che qualcuno ti ha strappato il telefono di mano ed è scappato a piedi, in bici o in auto. Ogni tanto potrebbe scattare mentre stai usando il telefono, e in quel caso basta sbloccarlo di nuovo.[^theft]
+- Il Blocco dispositivo offline blocca lo schermo quando un telefono sbloccato resta offline per un breve periodo, perché un ladro potrebbe scollegarlo da internet proprio per impedirti di trovarlo.[^theft]
+- Il Blocco remoto ti permette di bloccare il telefono da qualsiasi browser su android.com/lock, inserendo il tuo numero di telefono. Servono la tua SIM nel telefono, un numero verificato, Find Hub attivo e una connessione a internet, e funziona al massimo due volte in 24 ore. Se aggiungi la domanda di sicurezza facoltativa, solo tu puoi usarlo.[^theft]
+- La Verifica dell'identità, sui telefoni che ce l'hanno, chiede di verificare il volto o l'impronta, senza la possibilità di ripiegare su un PIN, prima che chiunque possa aprire le password salvate nel Gestore delle password di Google, cambiare il blocco schermo, ripristinare i dati di fabbrica o disattivare Find Hub. Lo fa solo lontano dai posti che hai indicato come attendibili, come casa tua.[^theft]
+
+Già che ci sei, controlla che Find Hub sia attivo. Serve al Blocco remoto, ed è quello che useresti per trovare il telefono, contrassegnarlo come smarrito o cancellarne i dati.[^theft]
+</Tip>
+
+<Tip id="lock-screen" priority="optional" effort={5} title="Impedisci a un ladro di leggere i tuoi codici senza sbloccare il telefono">
+Chi ha in mano il tuo telefono bloccato può comunque ricavarne parecchio. Le notifiche sulla schermata di blocco possono mostrargli cosa dicono i tuoi messaggi, come un codice di verifica appena arrivato via SMS per accedere a un tuo account, e la tua SIM può finire in un altro telefono, consegnandogli il tuo numero.[^theft]
+
+Per scegliere quanto mostra la schermata di blocco, apri <Path>Impostazioni --> Sicurezza e privacy --> Altre impostazioni di sicurezza --> Notifiche su schermata di blocco</Path>.[^theft]
+
+Per bloccare la SIM, nella stessa schermata «Altre impostazioni di sicurezza» tocca «Blocco SIM» e poi «Blocca SIM». Da quel momento il telefono ti chiede il PIN della SIM a ogni accensione, e lo stesso fa qualsiasi altro telefono in cui venga inserita la SIM. Alcuni operatori usano un PIN predefinito che chiunque può trovare, quindi cambialo con uno tuo.[^theft] Prima di cominciare, però, verifica con il tuo operatore qual è il PIN attuale. Con l'operatore britannico EE, per esempio, dopo tre tentativi sbagliati la SIM smette di funzionare finché non inserisci il codice PUK.[^ee]
+</Tip>
+
+## Solo se rischi un attacco mirato
+
+<Tip id="advanced-protection" priority="advanced" effort={10} title="La protezione avanzata, se c'è chi potrebbe prenderti di mira">
+Google ha creato la protezione avanzata per le persone a rischio, come giornalisti e politici esposti ad attacchi mirati, e per chiunque tenga molto alla sicurezza. È arrivata con Android 16 e attiva le protezioni più forti di Android con un solo interruttore.[^ap-blog] Una volta attiva, non puoi disattivare quelle protezioni una per una.[^ap]
+
+Qualche fastidio lo dà. Blocca l'installazione di app da origini sconosciute, e anche gli aggiornamenti di quelle che avevi già installato in quel modo. Sui telefoni compatibili, impedisce di usare le reti 2G, quindi dove c'è solo il 2G potresti restare senza segnale. Permette di usare i servizi di accessibilità solo agli strumenti di accessibilità verificati e riavvia il telefono quando resta bloccato per 72 ore, dopodiché niente di quello che contiene si può leggere finché non lo sblocchi. Anche alcune app potrebbero diventare un po' più lente.[^ap]
+
+Per attivarla, apri <Path>Impostazioni --> Sicurezza e privacy --> Protezione avanzata</Path>, attiva «Protezione del dispositivo» e riavvia il telefono se te lo chiede. Se un giorno ti serve fare qualcosa che è bloccato, come installare un'app che non viene dal Play Store, puoi mettere in pausa la protezione avanzata per tre ore, e poi si riattiva da sola.[^ap]
+</Tip>
+
+Impostazioni verificate sulla guida di Android di Google a novembre 2026.
+
+[^dns]: [Guida di Android: Gestire le impostazioni di rete avanzate sul telefono Android](https://support.google.com/android/answer/9654714?hl=it)
+[^adid]: [Guida di Play Console: ID pubblicità](https://support.google.com/googleplay/android-developer/answer/6048248?hl=it)
+[^ad-center]: [Guida di Il mio centro per gli annunci: Come funzionano gli annunci personalizzati su smartphone e tablet Android](https://support.google.com/My-Ad-Center-Help/answer/12155656?hl=it)
+[^ads-safety]: [Guida di Android: Google Play Services per la sicurezza degli annunci](https://support.google.com/android/answer/12461628?hl=it)
+[^ads-privacy]: [Guida di Android: Gestire le impostazioni della privacy per gli annunci su Android](https://support.google.com/android/answer/13720755?hl=it)
+[^permissions]: [Guida di Android: Modificare le autorizzazioni app sul telefono Android](https://support.google.com/android/answer/9431959?hl=it)
+[^ftc]: [FTC: un'ordinanza della FTC vieta al data broker X-Mode Social e Outlogic di vendere dati di localizzazione sensibili](https://www.ftc.gov/news-events/news/press-releases/2024/01/ftc-order-prohibits-data-broker-x-mode-social-outlogic-selling-sensitive-location-data)
+[^location]: [Guida di Android: Gestire le autorizzazioni di accesso alla posizione per le app](https://support.google.com/android/answer/6179507?hl=it)
+[^location-settings]: [Guida di Android: Gestisci le impostazioni di localizzazione del dispositivo Android](https://support.google.com/android/answer/3467281?hl=it)
+[^timeline]: [Guida di Maps: Gestisci gli Spostamenti di Google Maps](https://support.google.com/maps/answer/6258979?hl=it)
+[^dot]: [Android Developers Blog: il supporto per il DNS over TLS nella Developer Preview di Android P](https://android-developers.googleblog.com/2018/04/dns-over-tls-support-in-android-p.html)
+[^adguard]: [AdGuard DNS: server DNS pubblici](https://adguard-dns.io/en/public-dns.html)
+[^diagnostics]: [Guida di Account Google: Condividere informazioni su utilizzo e diagnostica con Google](https://support.google.com/accounts/answer/6078260?hl=it)
+[^theft]: [Guida di Android: Proteggi i dati personali dai furti](https://support.google.com/android/answer/15146908?hl=it)
+[^ee]: [Assistenza EE: informazioni sul PIN della SIM](https://ee.co.uk/help/mobile/getting-started/sim/what-is-a-sim-pin)
+[^ap]: [Guida di Android: Migliora la sicurezza del dispositivo con la protezione avanzata per Android](https://support.google.com/android/answer/16339980?hl=it)
+[^ap-blog]: [Google: 6 nuove funzioni di sicurezza per la protezione avanzata di Android](https://blog.google/security/android-advanced-protection-updates/)
