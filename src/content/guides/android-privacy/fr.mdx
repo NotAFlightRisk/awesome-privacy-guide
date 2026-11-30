@@ -1,0 +1,105 @@
+---
+title: "Paramètres de confidentialité Android à changer, et pourquoi"
+description: "Les paramètres Android qui limitent le pistage publicitaire, retirent aux applis les accès inutiles et bloquent un téléphone volé, et leurs contreparties."
+source: "1524d0ba1e622733"
+sha: "e5eecad53284a79bebb3d65e71b9cb8416eab1cd"
+---
+
+<Short>
+[Supprimez votre identifiant publicitaire](#advertising-id), retirez aux applications les [autorisations](#permissions) et l’[accès à votre position](#location) dont elles n’ont pas besoin, et vérifiez que la [protection contre le vol](#theft-protection) est activée. Si des pirates risquent de vous viser en particulier, comme ils le font avec certains journalistes et responsables politiques, la [Protection Avancée](#advanced-protection) active d’un coup les paramètres les plus stricts d’Android, mais elle vous empêche d’installer des applications provenant de sources inconnues.
+</Short>
+
+Les chemins indiqués ici viennent de l’aide Android, qui suit les téléphones Pixel de Google. Ils peuvent varier sur les téléphones d’autres fabricants : si un chemin ne correspond pas à ce que vous voyez, cherchez le nom du paramètre dans l’application Paramètres, comme le conseille aussi Google.[^dns]
+
+## Applications et publicités
+
+<Tip id="advertising-id" priority="essential" effort={2} title="Supprimez votre identifiant publicitaire">
+Les services Google Play attribuent à votre téléphone un identifiant publicitaire unique, dont les applications peuvent se servir pour personnaliser les annonces qu’elles vous montrent. Une fois que vous l’avez supprimé, une application qui le demande reçoit une suite de zéros, et vous ne verrez plus d’annonces basées sur cet identifiant. Vous verrez toujours des annonces, mais elles seront peut-être moins pertinentes.[^adid][^ad-center]
+
+Cela ne met pas fin au pistage publicitaire pour autant. Les applications peuvent avoir leurs propres paramètres, qui utilisent d’autres types d’identifiants,[^ad-center] et Google permet à une application qui n’obtient pas l’identifiant publicitaire de se rabattre sur un identifiant à elle, du moment qu’elle a une politique de confidentialité et qu’elle respecte les lois sur la protection des données.[^adid]
+
+Ouvrez <Path>Paramètres --> Google --> Tous les services</Path> et, sous « Confidentialité et sécurité », appuyez sur « Annonces ».[^ads-safety] Appuyez sur « Supprimer l’identifiant publicitaire » et confirmez. Sur certains téléphones, cette option se trouve plutôt dans <Path>Paramètres --> Confidentialité --> Annonces</Path>.[^adid]
+
+Sur ce même écran, « Confidentialité des annonces » mène à trois autres options, chacune avec son propre bouton. Quand les thèmes d’annonces sont activés, Android devine ce qui vous intéresse d’après les applications que vous utilisez, et peut communiquer jusqu’à trois de ces suppositions aux applications qui les demandent. « Annonces suggérées par les applis » permet aux applications de stocker auprès d’Android des suggestions d’annonces vous concernant, que d’autres applications pourront utiliser, et « Mesure des annonces » leur permet de partager quelques données sur les résultats de leurs annonces. Désactivez celles dont vous ne voulez pas.[^ads-privacy] La personnalisation des annonces que Google vous montre quand vous êtes connecté à votre compte Google se règle à part, dans Mes préférences publicitaires,[^ad-center] et le [guide pour se passer de Google](/fr/guides/degoogle/#keep-it-tidy) explique comment faire.
+</Tip>
+
+<Tip id="permissions" priority="essential" effort={10} title="Retirez aux applications les accès dont elles n’ont pas besoin">
+Sous Android, ce à quoi une application peut accéder est réparti en autorisations, comme votre appareil photo, votre micro, vos contacts, vos journaux d’appels et vos SMS, et vous pouvez retirer n’importe laquelle quand vous le voulez.[^permissions] Le plus simple, pour retrouver celles que vous avez oubliées, c’est de les passer en revue une par une. Ouvrez <Path>Paramètres --> Sécurité et confidentialité --> Confidentialité --> Gestionnaire d’autorisations</Path> et appuyez sur l’une d’elles, comme « Micro », pour voir toutes les applications qui y ont droit. Appuyez sur chaque application qui n’a aucune raison de vous entendre, puis choisissez « Ne pas autoriser », ou bien « Toujours demander », qui laisse l’application s’en servir jusqu’à ce que vous la fermiez, puis vous repose la question la prochaine fois.[^permissions] Si une application ne fait plus quelque chose dont vous avez besoin, vous pouvez lui rendre l’autorisation sur ce même écran.
+
+Les applications que vous n’ouvrez plus peuvent elles aussi garder leurs accès. Sur la page de chaque application, dans <Path>Paramètres --> Applications</Path>, activez « Suspendre activité appli si inutilisée », sous « Paramètres de l’appli si inutilisée », et Android retirera ses autorisations à l’application si vous cessez de vous en servir.[^permissions]
+
+Il existe aussi des boutons distincts pour l’appareil photo et le micro dans <Path>Paramètres --> Sécurité et confidentialité --> Confidentialité --> Paramètres de confidentialité</Path>, qui coupent l’accès à l’un et à l’autre pour toutes les applications à la fois.[^permissions] Les appels vidéo, et tout ce qui a besoin de l’un ou de l’autre, ne fonctionneront plus jusqu’à ce que vous autorisiez de nouveau l’accès à l’appareil photo et au micro avec ces mêmes boutons.
+</Tip>
+
+<Tip id="location" priority="essential" effort={5} title="Limitez les applications qui peuvent savoir où vous êtes à tout moment">
+Les données de localisation collectées par les applications peuvent être revendues. En 2024, la FTC, l’autorité américaine de protection des consommateurs, a interdit à un courtier en données de vendre les données de localisation qu’il avait recueillies au moyen d’un code intégré aux applications d’autres entreprises, des données qui pouvaient révéler les visites de certaines personnes dans des cliniques, des lieux de culte et des foyers pour victimes de violences conjugales.[^ftc]
+
+Ouvrez <Path>Paramètres --> Position --> Accès des applis à la position</Path>. Commencez par les applications classées sous « Toujours autorisé », puisqu’elles peuvent utiliser votre position même quand vous ne les utilisez pas. Appuyez sur chacune d’elles et choisissez « Autoriser seulement lorsque l’appli est utilisée », ou « Ne pas autoriser » si elle n’a aucune raison de savoir où vous êtes. Pour les applications qui ont vraiment besoin de votre position, désactiver « Position exacte » sur ce même écran ne leur donne plus que la zone où vous vous trouvez, soit environ 3 km².[^location] Les applications de cartes, de taxi ou de livraison, et toutes celles qui doivent vous trouver, fonctionneront moins bien sans la position exacte.
+
+Beaucoup de listes de conseils sur la vie privée vous disent encore de désactiver l’option « Historique des positions ». Le paramètre de Google qui garde l’historique de vos déplacements s’appelle désormais « Vos trajets », et il reste désactivé tant que vous ne l’activez pas. Il enregistre vos visites sur votre téléphone, et ne conserve une copie chiffrée sur les serveurs de Google que si vous activez la sauvegarde.[^location-settings][^timeline]
+</Tip>
+
+<Tip id="private-dns" priority="optional" effort={5} title="Choisissez qui répond aux requêtes DNS de votre téléphone">
+Presque toutes les connexions de votre téléphone commencent par une requête <Term slug="dns">DNS</Term>, qui transforme un nom comme google.com en adresse. En temps normal, votre téléphone interroge un serveur DNS géré par votre réseau Wi-Fi ou mobile. Le DNS privé fait passer ces requêtes par une connexion <Term slug="encrypted-dns">chiffrée</Term>, si bien que quelqu’un qui surveille le réseau ne peut ni les lire ni les modifier.[^dot] Il est déjà activé sur les réseaux dont le serveur DNS le prend en charge.[^dns]
+
+Si vous saisissez plutôt le nom d’hôte d’un fournisseur, Android envoie ses requêtes à ce fournisseur, chiffrées, quel que soit le réseau auquel vous êtes connecté, même si une application qui fait ses propres requêtes peut contourner ce réglage.[^dot] Certains fournisseurs bloquent aussi les publicités et les traceurs, comme le serveur par défaut d’AdGuard.[^adguard]
+
+<Picks section="DNS Providers" level={4} />
+
+Ouvrez <Path>Paramètres --> Réseau et Internet --> DNS privé</Path>, choisissez « Nom d’hôte du fournisseur DNS privé », saisissez le nom d’hôte que le fournisseur indique pour Android, puis appuyez sur « Enregistrer ».[^dns] Pour le serveur par défaut d’AdGuard, qui bloque les publicités et les traceurs, c’est `dns.adguard-dns.com`.[^adguard] Le fournisseur voit alors les noms des sites dont votre téléphone demande l’adresse, donc ne choisissez qu’un fournisseur à qui vous les confieriez.[^dot] Si votre téléphone n’arrive pas à le joindre, il indique que le réseau n’a pas accès à Internet,[^dot] et il suffit de remettre le DNS privé sur « Automatique » pour régler le problème. C’est pareil si un site ou une application cesse de fonctionner avec un fournisseur qui bloque des contenus : repassez sur « Automatique », et si tout fonctionne de nouveau, c’était bien ça. Le DNS privé ne protège que les requêtes DNS, et rien d’autre de ce que vous faites en ligne.[^dns]
+</Tip>
+
+<Tip id="diagnostics" priority="optional" effort={1} title="Arrêtez d’envoyer à Google vos données d’utilisation et de diagnostic">
+Quand « Utilisation et diagnostics » est activé, votre téléphone envoie à Google des informations comme le niveau de votre batterie, la fréquence à laquelle vous utilisez vos applications et la qualité de vos connexions. Pour le désactiver, ouvrez <Path>Paramètres --> Google</Path>, appuyez sur le menu à trois points, puis sur « Utilisation et diagnostics ». Google précise que le désactiver ne change rien à ce que les applications peuvent collecter.[^diagnostics] La page <Swap product="android">Android</Swap> en dit plus sur ce qu’Android envoie à Google de toute façon, et le [guide pour se passer de Google](/fr/guides/degoogle/#phone) explique comment remplacer tout le système.
+</Tip>
+
+## Si votre téléphone est volé
+
+<Tip id="theft-protection" priority="essential" effort={5} title="Activez la protection contre le vol">
+La protection contre le vol d’Android regroupe plusieurs verrouillages prévus pour un téléphone qu’on vous a pris, et ils se trouvent tous dans <Path>Paramètres --> Google --> Tous les services --> Protection contre le vol</Path>. Activez chacun de ceux que votre téléphone propose. Certains sont peut-être déjà activés, d’autres nécessitent Android 15 ou une version ultérieure, et aucun ne fonctionne sans verrouillage de l’écran.[^theft]
+
+- Avec l’option « Verrouillage en cas de détection de vol », l’écran se verrouille si le téléphone détecte que quelqu’un vous l’arrache des mains et s’enfuit à pied, à vélo ou en voiture. Il peut arriver qu’il se verrouille pendant que vous vous en servez, et il suffit alors de le déverrouiller.[^theft]
+- Avec l’option « Verrouillage de l’appareil hors connexion », l’écran se verrouille quand un téléphone déverrouillé reste hors connexion pendant un petit moment, car un voleur peut le déconnecter pour vous empêcher de le retrouver.[^theft]
+- L’option « Verrouillage à distance » vous permet de verrouiller le téléphone depuis n’importe quel navigateur, sur android.com/lock, en saisissant votre numéro de téléphone. Il faut que votre carte SIM soit dans le téléphone, que votre numéro soit validé, que l’application Localiser soit activée et que le téléphone soit connecté à Internet, et elle ne fonctionne que deux fois par période de 24 heures. Si vous ajoutez la question secrète facultative, vous serez la seule personne à pouvoir l’utiliser.[^theft]
+- L’option « Vérification de l’identité », sur les téléphones qui la proposent, exige votre visage ou votre empreinte digitale, sans possibilité de passer par le code, avant que quiconque puisse accéder aux mots de passe enregistrés dans le Gestionnaire de mots de passe de Google, changer le verrouillage de l’écran, réinitialiser le téléphone ou désactiver Localiser. Elle ne le fait qu’en dehors de vos lieux vérifiés, comme votre domicile.[^theft]
+
+Tant que vous y êtes, vérifiez que Localiser est activé. Le verrouillage à distance en a besoin, et c’est aussi avec Localiser que vous pourriez retrouver le téléphone, le signaler comme égaré ou l’effacer.[^theft]
+</Tip>
+
+<Tip id="lock-screen" priority="optional" effort={5} title="Empêchez un voleur de lire vos codes sans déverrouiller le téléphone">
+Quelqu’un qui a votre téléphone verrouillé entre les mains peut quand même en tirer beaucoup. Les notifications sur l’écran de verrouillage peuvent lui montrer le contenu de vos messages, comme un code de connexion que vous venez de recevoir par SMS, et cette personne peut mettre votre carte SIM dans un autre téléphone pour s’emparer de votre numéro.[^theft]
+
+Pour choisir ce que l’écran de verrouillage affiche, ouvrez <Path>Paramètres --> Sécurité et confidentialité --> Autres paramètres de sécurité --> Notifications sur l’écran de verrouillage</Path>.[^theft]
+
+Pour verrouiller votre carte SIM, appuyez sur « Verrouillage de carte SIM », puis sur « Verrouiller la carte SIM », sur ce même écran « Autres paramètres de sécurité ». Votre téléphone vous demandera alors le code PIN de la carte SIM à chaque démarrage, tout comme n’importe quel autre téléphone dans lequel elle sera insérée. Certains opérateurs utilisent un code PIN par défaut que n’importe qui peut trouver, alors remplacez-le par un code à vous.[^theft] Avant de commencer, demandez quand même à votre opérateur quel est le code actuel. Chez l’opérateur britannique EE, par exemple, trois codes erronés bloquent la carte SIM, et il faut alors un code PUK pour la débloquer.[^ee]
+</Tip>
+
+## Seulement si vous risquez d’être une cible
+
+<Tip id="advanced-protection" priority="advanced" effort={10} title="La Protection Avancée, si des pirates risquent de vous viser en particulier">
+Google a conçu la Protection Avancée pour les personnes à risque, comme les journalistes et les élus exposés à des attaques ciblées, et pour tous ceux qui se soucient de leur sécurité. Elle est arrivée avec Android 16, et active d’un seul bouton les protections les plus solides d’Android.[^ap-blog] Une fois qu’elle est activée, vous ne pouvez plus désactiver ces protections une par une.[^ap]
+
+Elle est un peu contraignante, cela dit. Elle bloque l’installation d’applications provenant de sources inconnues, ainsi que les mises à jour de celles que vous aviez déjà installées de cette façon. Sur les téléphones compatibles, elle empêche le téléphone d’utiliser les réseaux 2G, si bien que vous risquez de ne pas avoir de réseau là où seule la 2G passe. Elle réserve les paramètres d’accessibilité aux outils d’accessibilité validés, et elle redémarre le téléphone quand il est resté verrouillé pendant 72 heures, après quoi rien de ce qu’il contient ne peut être lu tant que vous ne l’avez pas déverrouillé. Certaines applications peuvent aussi tourner un peu plus lentement.[^ap]
+
+Pour l’activer, ouvrez <Path>Paramètres --> Sécurité et confidentialité --> Protection Avancée</Path>, activez « Protection de l’appareil », et redémarrez si le téléphone vous le demande. Si un jour vous devez faire quelque chose qu’elle bloque, comme installer une application en dehors du Play Store, vous pouvez suspendre la Protection Avancée pendant trois heures, après quoi elle se réactive d’elle-même.[^ap]
+</Tip>
+
+Paramètres vérifiés en novembre 2026 d’après l’aide Android de Google.
+
+[^dns]: [Aide Android : Gérer les paramètres réseau avancés sur votre téléphone Android](https://support.google.com/android/answer/9654714?hl=fr)
+[^adid]: [Aide Console Play : Identifiant publicitaire](https://support.google.com/googleplay/android-developer/answer/6048248?hl=fr)
+[^ad-center]: [Aide Mes préférences publicitaires : Annonces personnalisées : comment ça marche ? (téléphone et tablette Android)](https://support.google.com/My-Ad-Center-Help/answer/12155656?hl=fr)
+[^ads-safety]: [Aide Android : À propos des services Google Play pour la sécurité des annonces](https://support.google.com/android/answer/12461628?hl=fr)
+[^ads-privacy]: [Aide Android : Gérer les paramètres de confidentialité des annonces sous Android](https://support.google.com/android/answer/13720755?hl=fr)
+[^permissions]: [Aide Android : Modifier les autorisations des applications sur votre téléphone Android](https://support.google.com/android/answer/9431959?hl=fr)
+[^ftc]: [FTC : Une décision de la FTC interdit au courtier en données X-Mode Social et à Outlogic de vendre des données de localisation sensibles](https://www.ftc.gov/news-events/news/press-releases/2024/01/ftc-order-prohibits-data-broker-x-mode-social-outlogic-selling-sensitive-location-data) (en anglais)
+[^location]: [Aide Android : Gérer les autorisations d’accéder à la position pour les applications](https://support.google.com/android/answer/6179507?hl=fr)
+[^location-settings]: [Aide Android : Gérer les paramètres de localisation de votre appareil Android](https://support.google.com/android/answer/3467281?hl=fr)
+[^timeline]: [Aide Google Maps : Gérer Vos trajets Google Maps](https://support.google.com/maps/answer/6258979?hl=fr)
+[^dot]: [Android Developers Blog : La prise en charge de DNS over TLS dans la préversion développeurs d’Android P](https://android-developers.googleblog.com/2018/04/dns-over-tls-support-in-android-p.html) (en anglais)
+[^adguard]: [AdGuard DNS : Serveurs DNS publics](https://adguard-dns.io/en/public-dns.html) (en anglais)
+[^diagnostics]: [Aide Compte Google : Partager les informations d’utilisation et de diagnostics avec Google](https://support.google.com/accounts/answer/6078260?hl=fr)
+[^theft]: [Aide Android : Protéger vos données personnelles contre le vol](https://support.google.com/android/answer/15146908?hl=fr)
+[^ee]: [Aide EE : À propos du code PIN de votre carte SIM](https://ee.co.uk/help/mobile/getting-started/sim/what-is-a-sim-pin) (en anglais)
+[^ap]: [Aide Android : Renforcer la sécurité de votre appareil avec la Protection Avancée pour Android](https://support.google.com/android/answer/16339980?hl=fr)
+[^ap-blog]: [Google : 6 nouvelles fonctionnalités de sécurité pour la Protection Avancée d’Android](https://blog.google/security/android-advanced-protection-updates/) (en anglais)
