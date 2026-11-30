@@ -135,6 +135,16 @@ Pick one from the list, move your browser's saved passwords in without leaving a
 <table>
 <tr>
 <td width="260" valign="top">
+<a href="https://awesomeprivacy.peng.ly/guides/android-privacy/"><img src="https://awesomeprivacy.peng.ly/og/d/android-privacy.jpg" width="260" alt="Android privacy settings worth changing, and why"></a>
+</td>
+<td valign="top">
+<a href="https://awesomeprivacy.peng.ly/guides/android-privacy/"><b>Android privacy settings worth changing, and why</b></a><br>
+The Android settings that cut down ad tracking, take back access apps don't need and lock a stolen phone, and what each one costs you.<br>
+<sub>8 min read · 8 tips · devices · checked 30 Nov 2026</sub><br>
+</td>
+</tr>
+<tr>
+<td width="260" valign="top">
 <a href="https://awesomeprivacy.peng.ly/guides/iphone-privacy/"><img src="https://awesomeprivacy.peng.ly/og/d/iphone-privacy.jpg" width="260" alt="iPhone privacy settings worth changing, and why"></a>
 </td>
 <td valign="top">
