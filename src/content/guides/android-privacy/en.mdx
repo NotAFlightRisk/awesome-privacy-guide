@@ -1,0 +1,115 @@
+---
+title: Android privacy settings worth changing, and why
+description: The Android settings that cut down ad tracking, take back access apps don't need and lock a stolen phone, and what each one costs you.
+type: tips
+topic: devices
+sections: [DNS Providers]
+terms: [tracker, encrypted-dns]
+related: [start-here, iphone-privacy, degoogle]
+further:
+  - url: https://digital-defense.io/checklist/mobile-devices
+    label: The full mobile devices checklist
+  - url: https://android-rom-compat.peng.ly
+    label: Check which custom Android systems your phone can run
+published: 2026-12-01
+checked: 2026-11-30
+---
+
+<Short>
+[Delete your advertising ID](#advertising-id), take back the [permissions](#permissions) and [location access](#location) that apps don't need, and check that [theft protection](#theft-protection) is on. If someone might target you in particular, [Advanced Protection](#advanced-protection) turns on Android's strongest settings all at once, but it stops you installing apps from unknown sources.
+</Short>
+
+The paths here come from Google's Android help, which follows Google's own Pixel phones. Other makers' phones can differ, so if a path doesn't match yours, search for the setting's name in Settings, which is what Google suggests too.[^dns]
+
+## Apps and ads
+
+<Tip id="advertising-id" priority="essential" effort={2} title="Delete your advertising ID">
+Google Play services gives your phone a unique advertising ID, and apps can use it to personalise the ads they show you. Once you delete it, an app that asks for it gets a string of zeros, and you won't see ads based on that ID any more. You'll still see ads, but they may not be as relevant.[^adid][^ad-center]
+
+That isn't the end of ad tracking, though. Apps can have their own settings that use other kinds of identifiers,[^ad-center] and Google lets an app that can't get the advertising ID fall back on one of its own, as long as it has a privacy policy and follows privacy law.[^adid]
+
+Go to <Path>Settings --> Google --> All services</Path> and tap Ads, under Privacy & security.[^ads-safety] Tap Delete advertising ID and confirm. On some phones it's at <Path>Settings --> Privacy --> Ads</Path> instead.[^adid]
+
+On the same screen, Ads privacy has three more switches. With ad topics on, Android guesses what you're into from the apps you use and can share up to three of those guesses with apps that ask. App suggested ads lets apps store ad suggestions about you with Android for other apps to use, and Ad measurement lets apps share a little data about how their ads did. Turn off any you don't want.[^ads-privacy] Whether Google personalises the ads it shows you while you're signed in to your Google account is a separate setting, in My Ad Center,[^ad-center] and the [de-Googling guide](/guides/degoogle/#keep-it-tidy) covers that one.
+</Tip>
+
+<Tip id="permissions" priority="essential" effort={10} title="Take back access that apps don't need">
+Android splits what an app can get at into permissions, like your camera, microphone, contacts, call logs and texts, and you can take any of them back whenever you like.[^permissions] The easiest way to find the ones you've forgotten about is to look at one permission at a time. Go to <Path>Settings --> Security & privacy --> Privacy --> Permission manager</Path> and tap one, like Microphone, to see every app that's allowed it. Tap any app that has no reason to hear you, and choose Don't allow, or Ask every time, which lets the app use it until you've finished with the app and then asks again next time.[^permissions] If an app stops doing something you need, you can give the permission back on the same screen.
+
+Apps you've stopped opening can keep their access too. On each app's page in <Path>Settings --> Apps</Path>, turning on Pause app activity if unused, under Unused app settings, has Android remove the app's permissions if you stop using it.[^permissions]
+
+There are also separate switches for the camera and the microphone in <Path>Settings --> Security & privacy --> Privacy --> Privacy controls</Path>, which cut them off for every app at once.[^permissions] Video calls and anything else that needs them won't work until you turn them back on.
+</Tip>
+
+<Tip id="location" priority="essential" effort={5} title="Cut back the apps that can see where you are at any time">
+Location data from apps can be sold on. In 2024 the FTC banned a data broker from selling location data it had gathered through code built into other companies' apps, data that could show people's visits to clinics, places of worship and domestic abuse shelters.[^ftc]
+
+Go to <Path>Settings --> Location --> App location permissions</Path>. Start with the apps under Allowed all the time, since those can use your location even when you're not using them. Tap each one and choose Allow only while using the app, or Don't allow if it has no reason to know. For the apps that do need your location, turning off Use precise location on the same screen gives them only the area you're in, which is about 3 square kilometres.[^location] Maps, taxis, deliveries and anything else that needs to find you won't work as well without it.
+
+Plenty of privacy lists still tell you to turn off Location History. Google's setting for keeping a history of where you go is now Timeline, which stays off unless you turn it on. It saves your visits on your phone, and only keeps an encrypted copy on Google's servers if you back it up.[^location-settings][^timeline]
+</Tip>
+
+<Tip id="private-dns" priority="optional" effort={5} title="Choose who answers your phone's DNS lookups">
+Almost every connection your phone makes starts with a <Term slug="dns">DNS</Term> lookup, which turns a name like google.com into an address. Usually your phone asks a DNS server run by your Wi-Fi or mobile network. Private DNS sends those lookups through an <Term slug="encrypted-dns">encrypted</Term> connection, so anyone watching the network can't read or change them.[^dot] It's already on for networks whose DNS server supports it.[^dns]
+
+If you type in a provider's hostname instead, Android sends its lookups to that provider, encrypted, whichever network you're on, though an app that does its own lookups can go around it.[^dot] Some providers block ads and trackers too, like AdGuard's default server.[^adguard]
+
+<Picks section="DNS Providers" level={4} />
+
+Go to <Path>Settings --> Network & internet --> Private DNS</Path>, choose Private DNS provider hostname, type in the hostname the provider gives for Android, and tap Save.[^dns] For AdGuard's default server, which blocks ads and trackers, that's `dns.adguard-dns.com`.[^adguard] The provider can then see the names your phone looks up, so only pick one you'd trust with them.[^dot] If your phone can't reach the provider, it shows the network as having no internet,[^dot] and setting Private DNS back to Automatic fixes that. The same goes if a site or app stops working with a blocking provider: switch back to Automatic, and if it works again, that was why. It only protects the lookups, and nothing else you do online.[^dns]
+</Tip>
+
+<Tip id="diagnostics" priority="optional" effort={1} title="Stop sending Google usage and diagnostics">
+With usage and diagnostics on, your phone sends Google things like your battery level, how often you use your apps and how good your connections are. To turn it off, go to <Path>Settings --> Google</Path>, tap More, then Usage & diagnostics. Google says that turning it off doesn't change what apps might collect.[^diagnostics] The <Swap product="android">Android</Swap> page has more on what Android sends Google anyway, and the [de-Googling guide](/guides/degoogle/#phone) covers swapping the whole system.
+</Tip>
+
+## If your phone gets stolen
+
+<Tip id="theft-protection" priority="essential" effort={5} title="Turn on theft protection">
+Android's theft protection is a set of locks for a phone that's been taken, and they're all in <Path>Settings --> Google --> All services --> Theft protection</Path>. Turn on each one your phone offers. Some may be on already, some need Android 15 or later, and none of them work without a screen lock.[^theft]
+
+- Theft Detection Lock locks the screen if it senses someone grab the phone out of your hand and run, cycle or drive off. Now and then it may lock while you're using the phone, and then you just unlock it again.[^theft]
+- Offline Device Lock locks the screen after an unlocked phone has been offline for a short while, since a thief may cut it off so that you can't find it.[^theft]
+- Remote Lock lets you lock the phone from any browser at android.com/lock, by typing in your phone number. It needs your SIM in the phone, a verified number, Find Hub turned on and an internet connection, and it works twice a day at most. Adding the optional security question means only you can use it.[^theft]
+- Identity Check, on phones that have it, asks for your face or fingerprint, with no PIN to fall back on, before anyone can open the passwords saved in Google Password Manager, change the screen lock, reset the phone or turn off Find Hub. It only does this away from the places you've marked as trusted, like home.[^theft]
+
+While you're in there, check that Find Hub is on. Remote Lock needs it, and it's how you'd find the phone, mark it as lost or erase it.[^theft]
+</Tip>
+
+<Tip id="lock-screen" priority="optional" effort={5} title="Stop a thief reading your codes without unlocking the phone">
+Someone holding your locked phone can still get a lot from it. The notifications on the lock screen can show them what your messages say, like a login code that's just come in by text, and your SIM can go into another phone, which hands them your number.[^theft]
+
+To choose how much the lock screen shows, go to <Path>Settings --> Security & privacy --> More security settings --> Notifications on lock screen</Path>.[^theft]
+
+To lock your SIM, tap SIM lock, then Lock SIM, on that same More security settings screen. Your phone then asks for the SIM's PIN every time it starts, and so does any other phone the SIM goes into. Some networks use a default PIN that anyone can look up, so change it to one of your own.[^theft] Find out what the current PIN is from your network before you start, though. On EE, for example, three wrong tries block the SIM, and then you need a PUK code to unblock it.[^ee]
+</Tip>
+
+## Only if you might be targeted
+
+<Tip id="advanced-protection" priority="advanced" effort={10} title="Advanced Protection, if someone might come after you">
+Google built Advanced Protection for people who are at risk, like journalists and elected officials facing targeted attacks, and for anyone who's security-conscious. It arrived in Android 16, and it turns on Android's strongest protections with one switch.[^ap-blog] Once it's on, you can't turn those protections off one by one.[^ap]
+
+It does get in the way a bit. It blocks installing apps from unknown sources, and updates to any you installed that way before. On phones that support it, it stops the phone using 2G networks, so you may get no signal where 2G is all there is. It only lets verified accessibility tools use the accessibility settings, and it restarts the phone once it's been locked for 72 hours, after which nothing on it can be read until you unlock it. Some apps may run a bit slower too.[^ap]
+
+To turn it on, go to <Path>Settings --> Security & privacy --> Advanced Protection</Path>, turn on Device protection, and restart if it asks. If you ever need to do something it blocks, like installing an app from outside the Play Store, you can pause it for three hours, after which it turns itself back on.[^ap]
+</Tip>
+
+Settings checked against Google's Android help in November 2026.
+
+[^dns]: [Android Help: Manage advanced network settings on your Android phone](https://support.google.com/android/answer/9654714)
+[^adid]: [Play Console Help: Advertising ID](https://support.google.com/googleplay/android-developer/answer/6048248)
+[^ad-center]: [My Ad Center Help: How personalized ads work on Android phones and tablets](https://support.google.com/My-Ad-Center-Help/answer/12155656)
+[^ads-safety]: [Android Help: About Google Play services for ads safety](https://support.google.com/android/answer/12461628)
+[^ads-privacy]: [Android Help: Manage your ad privacy settings on Android](https://support.google.com/android/answer/13720755)
+[^permissions]: [Android Help: Change app permissions on your Android phone](https://support.google.com/android/answer/9431959)
+[^ftc]: [FTC: FTC order prohibits data broker X-Mode Social and Outlogic from selling sensitive location data](https://www.ftc.gov/news-events/news/press-releases/2024/01/ftc-order-prohibits-data-broker-x-mode-social-outlogic-selling-sensitive-location-data)
+[^location]: [Android Help: Manage location permissions for apps](https://support.google.com/android/answer/6179507)
+[^location-settings]: [Android Help: Manage your Android device's location settings](https://support.google.com/android/answer/3467281)
+[^timeline]: [Google Maps Help: Manage your Google Maps Timeline](https://support.google.com/maps/answer/6258979)
+[^dot]: [Android Developers Blog: DNS over TLS support in Android P Developer Preview](https://android-developers.googleblog.com/2018/04/dns-over-tls-support-in-android-p.html)
+[^adguard]: [AdGuard DNS: Public DNS servers](https://adguard-dns.io/en/public-dns.html)
+[^diagnostics]: [Google Account Help: Share usage & diagnostics information with Google](https://support.google.com/accounts/answer/6078260)
+[^theft]: [Android Help: Protect your personal data against theft](https://support.google.com/android/answer/15146908)
+[^ee]: [EE Help: About your SIM PIN](https://ee.co.uk/help/mobile/getting-started/sim/what-is-a-sim-pin)
+[^ap]: [Android Help: Improve device security with Advanced Protection for Android](https://support.google.com/android/answer/16339980)
+[^ap-blog]: [Google: 6 new Android Advanced Protection security features](https://blog.google/security/android-advanced-protection-updates/)
