@@ -1,0 +1,105 @@
+---
+title: "Android-Datenschutz: Welche Einstellungen du ändern solltest"
+description: "Android-Einstellungen, die Werbe-Tracking eindämmen, Apps unnötige Zugriffe entziehen und ein gestohlenes Handy sperren, und wo jeweils der Haken liegt."
+source: "1524d0ba1e622733"
+sha: "e5eecad53284a79bebb3d65e71b9cb8416eab1cd"
+---
+
+<Short>
+[Lösch deine Werbe-ID](#advertising-id), nimm Apps die [Berechtigungen](#permissions) und den [Standortzugriff](#location) weg, die sie nicht brauchen, und prüf, ob der [Diebstahlschutz](#theft-protection) eingeschaltet ist. Falls Angreifer dich gezielt ins Visier nehmen könnten, wie es manchen Leuten aus Journalismus und Politik passiert, schalte das [erweiterte Sicherheitsprogramm](#advanced-protection) ein. Es aktiviert die stärksten Einstellungen von Android auf einmal, verhindert aber, dass du Apps aus unbekannten Quellen installierst.
+</Short>
+
+Die Menüpfade hier stammen aus der Android-Hilfe von Google, die sich nach Googles eigenen Pixel-Handys richtet. Bei Handys anderer Hersteller kann es anders aussehen. Wenn ein Pfad bei dir nicht passt, such in den Einstellungen nach dem Namen der Einstellung, so wie es auch Google vorschlägt.[^dns]
+
+## Apps und Werbung
+
+<Tip id="advertising-id" priority="essential" effort={2} title="Lösch deine Werbe-ID">
+Die Google Play-Dienste geben deinem Handy eine eindeutige Werbe-ID, über die Apps die Werbung personalisieren können, die sie dir zeigen. Wenn du sie löschst, bekommt eine App, die danach fragt, nur noch eine Reihe von Nullen, und du siehst keine Werbung mehr, die auf dieser ID beruht. Werbung siehst du trotzdem, sie passt nur vielleicht nicht mehr so gut zu dir.[^adid][^ad-center]
+
+Damit ist das Werbe-Tracking allerdings nicht vorbei. Apps können eigene Einstellungen haben, die mit anderen Arten von Kennungen arbeiten,[^ad-center] und eine App, die keine Werbe-ID bekommt, darf laut Google auf eine eigene ausweichen, solange sie eine Datenschutzerklärung hat und sich an die Datenschutzgesetze hält.[^adid]
+
+Öffne <Path>Einstellungen --> Google --> Alle Dienste</Path> und tippe unter „Datenschutz & Sicherheit“ auf „Werbung“.[^ads-safety] Tippe auf „Werbe-ID löschen“ und bestätige. Auf manchen Handys findest du das stattdessen unter <Path>Einstellungen --> Datenschutz --> Werbung</Path>.[^adid]
+
+Auf demselben Bildschirm führt „Datenschutz bei Werbung“ zu drei weiteren Einstellungen, jede mit einem eigenen Schalter. Wenn die Werbethemen eingeschaltet sind, schätzt Android anhand der Apps, die du nutzt, was dich interessiert, und kann bis zu drei dieser Vermutungen an Apps weitergeben, die danach fragen. Mit „Von Apps vorgeschlagene Werbung“ können Apps Werbevorschläge für dich bei Android speichern, die andere Apps dann nutzen können, und mit „Erfolgsmessung bei Anzeigen“ dürfen Apps ein paar Daten darüber teilen, wie gut ihre Werbung gelaufen ist. Schalte aus, was du nicht willst.[^ads-privacy] Ob Google die Werbung personalisiert, die es dir zeigt, während du in deinem Google-Konto angemeldet bist, ist eine eigene Einstellung in „Mein Anzeigen-Center“,[^ad-center] und um die geht es im [Ratgeber zum Leben ohne Google](/de/ratgeber/degoogle/#keep-it-tidy).
+</Tip>
+
+<Tip id="permissions" priority="essential" effort={10} title="Nimm Apps die Zugriffe weg, die sie nicht brauchen">
+Android teilt das, worauf eine App zugreifen kann, in Berechtigungen auf, etwa für Kamera, Mikrofon, Kontakte, Anruflisten und SMS, und du kannst jede davon jederzeit wieder entziehen.[^permissions] Berechtigungen, die du vergessen hast, findest du am einfachsten, wenn du sie dir einzeln ansiehst. Öffne <Path>Einstellungen --> Datenschutz & Sicherheit --> Datenschutz --> Berechtigungsmanager</Path> und tippe auf eine, zum Beispiel „Mikrofon“, um alle Apps zu sehen, die sie haben. Tippe auf jede App, die keinen Grund hat mitzuhören, und wähl „Nicht zulassen“ oder „Jedes Mal fragen“. Bei „Jedes Mal fragen“ darf die App die Berechtigung nutzen, bis du mit der App fertig bist, und fragt beim nächsten Mal wieder.[^permissions] Wenn eine App danach etwas nicht mehr kann, das du brauchst, gibst du ihr die Berechtigung auf demselben Bildschirm zurück.
+
+Auch Apps, die du gar nicht mehr öffnest, können ihre Zugriffe behalten. Wenn du auf der Seite einer App unter <Path>Einstellungen --> Apps</Path> bei „Nicht verwendete App-Einstellungen“ die Option „App-Aktivität bei Nichtnutzung stoppen“ einschaltest, entzieht Android der App ihre Berechtigungen, wenn du sie eine Weile nicht mehr nutzt.[^permissions]
+
+Für Kamera und Mikrofon gibt es außerdem die Schalter „Kamerazugriff“ und „Mikrofonzugriff“ unter <Path>Einstellungen --> Datenschutz & Sicherheit --> Datenschutz --> Datenschutzeinstellungen</Path>, die beides für alle Apps auf einmal abschalten.[^permissions] Videoanrufe und alles andere, was Kamera oder Mikrofon braucht, funktionieren dann erst, wenn du den Zugriff wieder freigibst.
+</Tip>
+
+<Tip id="location" priority="essential" effort={5} title="Schränk die Apps ein, die jederzeit sehen können, wo du bist">
+Standortdaten aus Apps können weiterverkauft werden. 2024 hat die US-Verbraucherschutzbehörde FTC einem Datenhändler verboten, Standortdaten zu verkaufen, die er über Code in den Apps anderer Firmen gesammelt hatte. Aus diesen Daten ließ sich ablesen, wer Kliniken, Gotteshäuser und Schutzunterkünfte für Opfer häuslicher Gewalt aufsuchte.[^ftc]
+
+Öffne <Path>Einstellungen --> Standort --> Berechtigungen zur Standortermittlung</Path>. Fang mit den Apps unter „Immer zugelassen“ an, denn die können deinen Standort auch dann nutzen, wenn du sie gerade nicht verwendest. Tippe auf jede davon und wähl „Zugriff nur während der Nutzung der App zulassen“ oder „Nicht zulassen“, wenn sie keinen Grund hat, es zu wissen. Bei den Apps, die deinen Standort wirklich brauchen, kannst du auf demselben Bildschirm „Genauen Standort verwenden“ ausschalten. Dann bekommen sie nur das Gebiet, in dem du gerade bist, und das ist etwa 3 Quadratkilometer groß.[^location] Karten-Apps, Taxi- und Liefer-Apps und alles andere, was dich finden muss, funktionieren ohne genauen Standort aber schlechter.
+
+Viele Datenschutz-Checklisten empfehlen noch immer, den Standortverlauf auszuschalten. Die Einstellung, mit der Google festhält, wo du überall warst, heißt inzwischen „Zeitachse“, und die bleibt aus, solange du sie nicht selbst einschaltest. Sie speichert deine Besuche auf deinem Handy und legt nur dann eine verschlüsselte Kopie auf Googles Servern ab, wenn du sie sicherst.[^location-settings][^timeline]
+</Tip>
+
+<Tip id="private-dns" priority="optional" effort={5} title="Such dir aus, wer die DNS-Anfragen deines Handys beantwortet">
+Fast jede Verbindung, die dein Handy aufbaut, beginnt mit einer <Term slug="dns">DNS</Term>-Anfrage, die einen Namen wie google.com in eine Adresse übersetzt. Normalerweise fragt dein Handy dafür einen DNS-Server deines WLANs oder deines Mobilfunkanbieters. Privates DNS schickt diese Anfragen über eine <Term slug="encrypted-dns">verschlüsselte</Term> Verbindung, sodass niemand, der das Netzwerk beobachtet, sie lesen oder verändern kann.[^dot] Bei Netzwerken, deren DNS-Server das unterstützt, ist es schon eingeschaltet.[^dns]
+
+Wenn du stattdessen den Hostnamen eines Anbieters eingibst, schickt Android deine DNS-Anfragen verschlüsselt an diesen Anbieter, egal in welchem Netzwerk du gerade bist. Eine App, die ihre Anfragen selbst stellt, kann das allerdings umgehen.[^dot] Manche Anbieter blockieren auch Werbung und Tracker, zum Beispiel der Standardserver von AdGuard.[^adguard]
+
+<Picks section="DNS Providers" level={4} />
+
+Öffne <Path>Einstellungen --> Netzwerk & Internet --> Privates DNS</Path>, wähl „Hostname des Anbieters des privaten DNS“, gib den Hostnamen ein, den der Anbieter für Android angibt, und tippe auf „Speichern“.[^dns] Für den Standardserver von AdGuard, der Werbung und Tracker blockiert, ist das `dns.adguard-dns.com`.[^adguard] Der Anbieter sieht dann die Namen, die dein Handy nachschlägt, also nimm nur einen, dem du sie anvertrauen würdest.[^dot] Wenn dein Handy den Anbieter nicht erreicht, zeigt es das Netzwerk so an, als gäbe es dort kein Internet,[^dot] und das behebst du, indem du „Privates DNS“ wieder auf „Automatisch“ stellst. Dasselbe gilt, wenn eine Website oder App mit einem blockierenden Anbieter nicht mehr funktioniert: Stell wieder auf „Automatisch“, und wenn es dann wieder geht, lag es daran. Privates DNS schützt nur die DNS-Anfragen und sonst nichts, was du online tust.[^dns]
+</Tip>
+
+<Tip id="diagnostics" priority="optional" effort={1} title="Schick Google keine Nutzungs- und Diagnosedaten mehr">
+Wenn „Nutzung & Diagnose“ eingeschaltet ist, schickt dein Handy Google zum Beispiel deinen Akkustand, wie oft du deine Apps nutzt und wie gut deine Verbindungen sind. Zum Ausschalten öffne <Path>Einstellungen --> Google</Path>, tippe auf das Dreipunkt-Menü und dann auf „Nutzung & Diagnose“. Laut Google ändert das Ausschalten nichts daran, was Apps vielleicht selbst erfassen.[^diagnostics] Auf der Seite zu <Swap product="android">Android</Swap> steht mehr darüber, was Android sowieso an Google schickt, und im [Ratgeber zum Leben ohne Google](/de/ratgeber/degoogle/#phone) geht es darum, gleich das ganze System zu ersetzen.
+</Tip>
+
+## Wenn dein Handy gestohlen wird
+
+<Tip id="theft-protection" priority="essential" effort={5} title="Schalte den Diebstahlschutz ein">
+Der Diebstahlschutz von Android ist eine Reihe von Sperren für ein Handy, das dir jemand abgenommen hat, und du findest sie alle unter <Path>Einstellungen --> Google --> Alle Dienste --> Diebstahlschutz</Path>. Schalte jede ein, die dein Handy anbietet. Manche sind vielleicht schon an, manche brauchen Android 15 oder neuer, und ohne Displaysperre funktioniert keine davon.[^theft]
+
+- Die Diebstahl-Displaysperre sperrt den Bildschirm, wenn sie merkt, dass dir jemand das Handy aus der Hand reißt und damit wegläuft, wegradelt oder wegfährt. Ab und zu sperrt sie vielleicht auch, während du das Handy gerade benutzt, und dann entsperrst du es einfach wieder.[^theft]
+- Die Offline-Gerätesperre sperrt den Bildschirm, wenn ein entsperrtes Handy kurze Zeit offline war, denn ein Dieb trennt es vielleicht vom Netz, damit du es nicht finden kannst.[^theft]
+- Mit „Sperren per Fernzugriff“ kannst du das Handy in jedem Browser unter android.com/lock sperren, indem du deine Telefonnummer eingibst. Dafür muss deine SIM-Karte im Handy stecken, die Nummer bestätigt, „Mein Gerät finden“ eingeschaltet und das Handy mit dem Internet verbunden sein, und es klappt höchstens zweimal innerhalb von 24 Stunden. Wenn du die optionale Sicherheitsfrage hinzufügst, kannst nur du dein Handy so sperren.[^theft]
+- Die Identitätsüberprüfung verlangt auf Handys, die sie haben, dein Gesicht oder deinen Fingerabdruck, bevor jemand die im Google Passwortmanager gespeicherten Passwörter öffnen, die Displaysperre ändern, das Handy zurücksetzen oder „Mein Gerät finden“ ausschalten kann, und eine PIN reicht dann nicht. Das gilt nur außerhalb der Orte, die du als vertrauenswürdig festgelegt hast, etwa zu Hause.[^theft]
+
+Wenn du schon dabei bist, prüf auch, ob „Mein Gerät finden“ eingeschaltet ist. Ohne die Funktion geht „Sperren per Fernzugriff“ nicht, und über sie würdest du das Handy orten, als verloren markieren oder löschen.[^theft]
+</Tip>
+
+<Tip id="lock-screen" priority="optional" effort={5} title="Verhindere, dass ein Dieb deine Codes liest, ohne das Handy zu entsperren">
+Wer dein gesperrtes Handy in der Hand hat, kann trotzdem einiges herausholen. Die Benachrichtigungen auf dem Sperrbildschirm können zeigen, was in deinen Nachrichten steht, etwa einen Anmeldecode, der gerade per SMS gekommen ist. Außerdem lässt sich deine SIM-Karte in ein anderes Handy stecken, und damit übernimmt die Person deine Nummer.[^theft]
+
+Wie viel der Sperrbildschirm zeigt, legst du unter <Path>Einstellungen --> Datenschutz & Sicherheit --> Weitere Sicherheitseinstellungen --> Sperrbildschirm-Benachrichtigungen</Path> fest.[^theft]
+
+Um deine SIM-Karte zu sperren, tippe auf demselben Bildschirm „Weitere Sicherheitseinstellungen“ auf „SIM-Lock“ und dann auf „SIM sperren“. Dein Handy fragt dann bei jedem Start nach der SIM-PIN, und jedes andere Handy, in das die SIM-Karte kommt, genauso. Manche Mobilfunkanbieter nutzen eine Standard-PIN, die jeder nachschlagen kann, also stell eine eigene ein.[^theft] Finde aber vorher bei deinem Mobilfunkanbieter heraus, wie die aktuelle PIN lautet. Beim britischen Anbieter EE zum Beispiel funktioniert die SIM-Karte nach drei falschen Eingaben nicht mehr, bis du die PUK eingibst.[^ee]
+</Tip>
+
+## Nur wenn Angreifer dich ins Visier nehmen könnten
+
+<Tip id="advanced-protection" priority="advanced" effort={10} title="Das erweiterte Sicherheitsprogramm, falls Angreifer dich gezielt ins Visier nehmen könnten">
+Google hat das erweiterte Sicherheitsprogramm für Menschen entwickelt, die gefährdet sind, etwa Journalistinnen und Journalisten oder Abgeordnete, die gezielt angegriffen werden, und für alle, die besonders auf ihre Sicherheit achten. Es kam mit Android 16 und schaltet die stärksten Schutzfunktionen von Android mit einem einzigen Schalter ein.[^ap-blog] Sobald es an ist, kannst du diese Schutzfunktionen nicht mehr einzeln abschalten.[^ap]
+
+Im Alltag schränkt es dich aber ein bisschen ein. Es blockiert die Installation von Apps aus unbekannten Quellen und auch Updates für Apps, die du früher auf diesem Weg installiert hast. Auf Handys, die das unterstützen, verhindert es Verbindungen zu 2G-Netzen, sodass du dort, wo es nur 2G gibt, vielleicht keinen Empfang hast. Nur noch geprüfte Apps dürfen die Bedienungshilfen nutzen, und das Handy startet neu, wenn es 72 Stunden lang gesperrt war. Danach lässt sich nichts darauf lesen, bis du es entsperrst. Manche Apps laufen vielleicht auch etwas langsamer.[^ap]
+
+Zum Einschalten öffne <Path>Einstellungen --> Datenschutz & Sicherheit --> Erweiterte Sicherheit</Path> (so heißt das Programm im Menü), schalte „Geräteschutz“ ein und starte neu, wenn du dazu aufgefordert wirst. Falls du mal etwas tun musst, was es blockiert, zum Beispiel eine App von außerhalb des Play Stores installieren, kannst du es für drei Stunden pausieren. Danach schaltet es sich von selbst wieder ein.[^ap]
+</Tip>
+
+Die Einstellungen wurden im November 2026 mit der Android-Hilfe von Google abgeglichen.
+
+[^dns]: [Android-Hilfe: Erweiterte Netzwerkeinstellungen auf Ihrem Android-Smartphone verwalten](https://support.google.com/android/answer/9654714?hl=de)
+[^adid]: [Play Console-Hilfe: Werbe-ID](https://support.google.com/googleplay/android-developer/answer/6048248?hl=de)
+[^ad-center]: [Mein Anzeigen-Center-Hilfe: Funktionsweise von personalisierter Werbung (Android-Smartphone und -Tablet)](https://support.google.com/My-Ad-Center-Help/answer/12155656?hl=de)
+[^ads-safety]: [Android-Hilfe: Google Play-Dienste für Anzeigensicherheit](https://support.google.com/android/answer/12461628?hl=de)
+[^ads-privacy]: [Android-Hilfe: Datenschutzeinstellungen für Werbung auf Android-Geräten verwalten](https://support.google.com/android/answer/13720755?hl=de)
+[^permissions]: [Android-Hilfe: App-Berechtigungen auf einem Android-Smartphone ändern](https://support.google.com/android/answer/9431959?hl=de)
+[^ftc]: [FTC: Anordnung der FTC verbietet den Datenhändlern X-Mode Social und Outlogic den Verkauf sensibler Standortdaten](https://www.ftc.gov/news-events/news/press-releases/2024/01/ftc-order-prohibits-data-broker-x-mode-social-outlogic-selling-sensitive-location-data)
+[^location]: [Android-Hilfe: Berechtigungen zur Standortermittlung für Apps verwalten](https://support.google.com/android/answer/6179507?hl=de)
+[^location-settings]: [Android-Hilfe: Standorteinstellungen von Android-Geräten verwalten](https://support.google.com/android/answer/3467281?hl=de)
+[^timeline]: [Google Maps-Hilfe: Google Maps-Zeitachse verwalten](https://support.google.com/maps/answer/6258979?hl=de)
+[^dot]: [Android Developers Blog: Unterstützung für DNS over TLS in der Developer Preview von Android P](https://android-developers.googleblog.com/2018/04/dns-over-tls-support-in-android-p.html)
+[^adguard]: [AdGuard DNS: Öffentliche DNS-Server](https://adguard-dns.io/en/public-dns.html)
+[^diagnostics]: [Google-Konto-Hilfe: Nutzungs- und Diagnosedaten an Google senden](https://support.google.com/accounts/answer/6078260?hl=de)
+[^theft]: [Android-Hilfe: Ihre privaten Daten vor Diebstahl schützen](https://support.google.com/android/answer/15146908?hl=de)
+[^ee]: [EE-Hilfe: Alles zu deiner SIM-PIN](https://ee.co.uk/help/mobile/getting-started/sim/what-is-a-sim-pin)
+[^ap]: [Android-Hilfe: Gerätesicherheit mit dem erweiterten Sicherheitsprogramm für Android verbessern](https://support.google.com/android/answer/16339980?hl=de)
+[^ap-blog]: [Google: 6 neue Sicherheitsfunktionen für das erweiterte Sicherheitsprogramm von Android](https://blog.google/security/android-advanced-protection-updates/)
