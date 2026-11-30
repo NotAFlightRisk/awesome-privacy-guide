@@ -141,6 +141,13 @@ Pick one from the list, move your browser's saved passwords in without leaving a
 <a href="https://awesomeprivacy.peng.ly/guides/android-privacy/"><b>Android privacy settings worth changing, and why</b></a><br>
 The Android settings that cut down ad tracking, take back access apps don't need and lock a stolen phone, and what each one costs you.<br>
 <sub>8 min read · 8 tips · devices · checked 30 Nov 2026</sub><br>
+<a href="https://awesomeprivacy.peng.ly/de/ratgeber/android-privacy/" title="Deutsch: Android-Datenschutz: Welche Einstellungen du ändern solltest"><img src="https://flagcdn.com/40x30/de.png" width="20" alt="Deutsch"></a>
+<a href="https://awesomeprivacy.peng.ly/es/guias/android-privacy/" title="Español: Privacidad en Android: ajustes que vale la pena cambiar"><img src="https://flagcdn.com/40x30/es.png" width="20" alt="Español"></a>
+<a href="https://awesomeprivacy.peng.ly/fr/guides/android-privacy/" title="Français: Paramètres de confidentialité Android à changer, et pourquoi"><img src="https://flagcdn.com/40x30/fr.png" width="20" alt="Français"></a>
+<a href="https://awesomeprivacy.peng.ly/pt/guias/android-privacy/" title="Português: Privacidade no Android: quais configurações mudar e por quê"><img src="https://flagcdn.com/40x30/br.png" width="20" alt="Português"></a>
+<a href="https://awesomeprivacy.peng.ly/it/guide/android-privacy/" title="Italiano: Impostazioni privacy di Android: quali cambiare e perché"><img src="https://flagcdn.com/40x30/it.png" width="20" alt="Italiano"></a>
+<a href="https://awesomeprivacy.peng.ly/ru/guides/android-privacy/" title="Русский: Настройки конфиденциальности Android: что изменить и зачем"><img src="https://flagcdn.com/40x30/ru.png" width="20" alt="Русский"></a>
+<a href="https://awesomeprivacy.peng.ly/ja/guides/android-privacy/" title="日本語: 見直したいAndroidのプライバシー設定"><img src="https://flagcdn.com/40x30/jp.png" width="20" alt="日本語"></a>
 </td>
 </tr>
 <tr>
