@@ -1,0 +1,91 @@
+---
+title: "Phishing : reconnaître une arnaque plus vraie que nature"
+description: "Les fautes ne sont plus un indice fiable d’hameçonnage. Ce qui le trahit encore, les réflexes qui protègent quand même, et que faire si vous avez cliqué."
+source: "80b9797a22c8e287"
+sha: "249421c85810621a07869bb3e76db86e42f2b72e"
+---
+
+<Short>
+Bien souvent, le message lui-même ne permet plus de faire la différence. Dans une étude de 2024, des e-mails d’hameçonnage entièrement rédigés par une IA ont obtenu autant de clics que ceux écrits par des experts humains.[^heiding] Alors quand un message vous demande de vous connecter, de payer ou d’installer quelque chose, n’utilisez rien de ce qu’il contient : [ouvrez vous-même l’application ou le site](#go-in-your-own-way). La pression pour agir vite reste un signe qui ne trompe pas, tout comme [une demande de virer votre argent sur un compte « sécurisé »](#pressure-and-safe-accounts). [Votre gestionnaire de mots de passe](#password-manager-alarm) et [les clés d’accès](#passkeys) peuvent vérifier le site à votre place. Si vous avez déjà cliqué, [commencez par ici](#if-you-clicked).
+</Short>
+
+## Pourquoi les anciens conseils ne suffisent plus
+
+L’<Term slug="phishing">hameçonnage</Term>, ou phishing, désigne un message, un appel ou un site web conçu pour vous soutirer vos mots de passe, vos coordonnées bancaires ou votre argent. Jusqu’ici, on conseillait de guetter les fautes d’orthographe, une adresse d’expéditeur bizarre ou une présentation qui cloche. Le NCSC, l’agence britannique de cybersécurité, explique que ces indices aidaient autrefois à repérer les arnaques, mais que celles-ci sont de plus en plus sophistiquées et que certaines trompent même les experts.[^ncsc-spot] Les escrocs se servent aussi de ce qu’ils trouvent sur vous en ligne, sur vos réseaux sociaux par exemple, pour qu’un message ait l’air de vous être personnellement destiné.[^ncsc]
+
+En 2024, des chercheurs ont envoyé des e-mails d’hameçonnage à 101 participants d’une étude. Avec des e-mails génériques, 12 % des destinataires ont cliqué. Avec ceux rédigés par des experts humains, ils étaient 54 %, tout comme avec ceux où l’IA avait tout fait, de la recherche d’informations sur chaque personne jusqu’à la rédaction de l’e-mail.[^heiding] D’après les calculs des chercheurs, l’IA peut rendre ce type d’hameçonnage ciblé jusqu’à 50 fois plus rentable quand il vise un grand nombre de personnes,[^heiding] si bien qu’il faut s’attendre à en voir beaucoup plus.
+
+## Des réflexes qui marchent même quand vous ne voyez pas la différence
+
+<Tip id="go-in-your-own-way" priority="essential" effort={1} title="N’agissez jamais depuis le message lui-même">
+Quand un e-mail, un SMS ou un appel vous demande de vous connecter, de payer, de mettre à jour votre carte ou de confirmer vos informations, n’utilisez ni ses liens, ni ses boutons, ni ses numéros de téléphone. Fermez-le, puis ouvrez vous-même l’application ou le site de l’entreprise, depuis vos favoris ou en tapant l’adresse que vous connaissez déjà. Si le message était authentique, vérifier ne vous aura rien coûté. Les vraies entreprises ne vous envoient pas de lien par e-mail ou par SMS pour mettre à jour vos informations de paiement.[^ftc]
+
+Pour un appel, raccrochez et rappelez à un numéro que vous avez déjà, comme celui qui figure au dos de votre carte.[^ncsc-spot] Le [guide sur les fuites de données](/fr/guides/after-a-data-breach/#ring-back) explique pourquoi le numéro qui s’affiche sur votre écran ne prouve rien.
+</Tip>
+
+<Tip id="password-manager-alarm" priority="essential" effort={1} title="Si votre gestionnaire de mots de passe ne remplit rien, arrêtez-vous">
+Un gestionnaire de mots de passe ne propose un identifiant que sur le site pour lequel il a été enregistré. Bitwarden, par exemple, vérifie par défaut le domaine du site : un identifiant enregistré pour google.com vous sera proposé sur accounts.google.com, mais pas sur google.net.[^bw-uri]
+
+Donc si votre gestionnaire ne vous propose pas votre identifiant, fermez la page et ouvrez le site vous-même. Bitwarden permet bien de remplir un identifiant sur un site qui ne correspond pas,[^bw-autofill] mais ne vous servez jamais de cette option sur une page où vous êtes arrivé depuis un message. Si vous n’avez pas encore de gestionnaire, le [guide sur les gestionnaires de mots de passe](/fr/guides/password-manager/) vous aidera à vous lancer.
+</Tip>
+
+<Tip id="passkeys" priority="optional" effort={10} title="Passez aux clés d’accès quand c’est possible : un faux site ne peut rien en faire">
+Une fausse page de connexion peut récupérer votre mot de passe, et aussi le code à six chiffres de votre application d’authentification, au moment où vous le tapez.[^cisa] Avec une <Term slug="passkeys">clé d’accès</Term>, c’est différent. Votre navigateur ou votre téléphone ne la laisse fonctionner que sur le site ou l’application qui l’a créée, si bien qu’un site qui imite le vrai n’obtient rien, aussi convaincant soit-il.[^google-passkeys] La CISA, l’agence américaine de cybersécurité, estime que FIDO/WebAuthn, la norme sur laquelle reposent les clés d’accès et les clés de sécurité, est la seule méthode de connexion largement disponible qui soit à l’épreuve de l’hameçonnage.[^cisa]
+
+Si le compte a toujours un mot de passe en plus, ce mot de passe-là peut encore être volé par hameçonnage, donc les réflexes ci-dessus restent de mise. Le [guide sur la double authentification](/fr/guides/two-factor/) indique à quels comptes ajouter une clé d’accès en premier.
+</Tip>
+
+## Les signes qui trahissent encore une arnaque
+
+<Tip id="pressure-and-safe-accounts" priority="essential" effort={1} title="Méfiez-vous de l’urgence, du secret et des « comptes sécurisés »">
+Les escrocs cherchent à vous faire agir dans la précipitation, avant que vous ayez eu le temps d’y réfléchir.[^ncsc-spot] Méfiez-vous d’un délai du type « sous 24 heures », ou d’une menace d’amende ou d’autres ennuis si vous ne faites rien.[^ncsc-spot] Si votre téléphone vous demande de valider une connexion à l’un de vos comptes alors que vous n’essayez pas de vous connecter, ne la validez jamais, même si les demandes se répètent, car bombarder quelqu’un de demandes jusqu’à ce qu’il finisse par en accepter une est une ruse connue.[^cisa]
+
+Certaines arnaques vous font passer d’un interlocuteur à l’autre. Dans celle que le FBI, la police fédérale américaine, appelle « phantom hacker » (le pirate fantôme), un faux agent du support technique vous prévient que le service antifraude de votre banque va vous appeler. La fausse banque vous explique que des pirates ont infiltré vos comptes et que vous devez transférer votre argent sur un compte « sécurisé », puis un troisième escroc peut entrer en scène en se faisant passer pour un représentant du gouvernement, avec un courrier à l’allure officielle. On vous demande de ne révéler à personne la vraie raison de ces transferts.[^ic3] Ne virez jamais d’argent sur un compte que vous indique quelqu’un qui vous appelle, même s’il insiste sur l’urgence. Votre banque ne vous enverra jamais d’e-mail pour vous demander des informations personnelles, et ne vous appellera jamais pour vous faire confirmer vos coordonnées bancaires.[^ncsc-spot] Et d’après le FBI, le gouvernement américain ne demande jamais à être payé par virement vers un compte à l’étranger, en cryptomonnaie ou en cartes cadeaux.[^ic3]
+</Tip>
+
+<Tip id="qr-codes" priority="optional" effort={1} title="Ne scannez pas les QR codes reçus par e-mail ou par SMS">
+D’après le NCSC, les escrocs glissent de plus en plus de QR codes dans leurs e-mails d’hameçonnage.[^ncsc-spot] Un QR code piégé peut vous envoyer sur un faux site qui vole ce que vous y tapez, ou installer quelque chose qui dérobe vos informations.[^ftc-qr] Des escrocs ont aussi collé leurs propres QR codes par-dessus les vrais sur des horodateurs.[^ftc-qr] Si un e-mail ou un SMS que vous n’attendiez pas vous demande de scanner un code, contactez plutôt l’entreprise vous-même.[^ftc-qr]
+</Tip>
+
+<Tip id="never-paste-commands" priority="essential" effort={1} title="Ne collez jamais dans « Exécuter » ou le Terminal ce qu’un site vous donne">
+Certaines fausses pages se font passer pour une vérification du type « prouvez que vous êtes humain » ou pour une erreur du navigateur, et la solution qu’elles proposent tient en quelques manipulations au clavier. En coulisses, la page a déjà copié une commande, et ces manipulations vous amènent à la coller dans la boîte de dialogue « Exécuter » de Windows, dans Windows Terminal ou dans PowerShell, puis à l’exécuter.[^ms-clickfix] La technique a aussi servi contre des Mac.[^ms-clickfix] Comme c’est vous qui la lancez, la commande peut échapper aux logiciels de sécurité.[^ms-clickfix] Si une vérification « prouvez que vous êtes humain » ou une page d’erreur vous demande de coller quelque chose puis de l’exécuter, c’est cette arnaque : fermez l’onglet.
+</Tip>
+
+<Tip id="check-a-link" priority="optional" effort={2} title="Vérifiez un lien sans l’ouvrir">
+Sur un ordinateur, survolez un lien avec la souris pour voir où il mène vraiment avant de cliquer.[^gmail] Si vous avez encore un doute, <App name="Redirect Detective" /> suit le lien à votre place et vous montre où il aboutit, sans que votre propre navigateur s’y rende. <App name="Is Legit?" /> vérifie si un site ou une boutique est une arnaque connue, et <App name="Site Report" /> indique qui héberge un site, et où. Vous pouvez aussi transférer un e-mail suspect à <App name="Phish.ly" /> pour qu’il en analyse les liens et les pièces jointes, mais il reçoit alors une copie de tout l’e-mail : retirez-en tout ce qui est sensible et transférez-le depuis un [alias](/fr/guides/email-aliases/) plutôt que depuis votre adresse principale. Aucun de ces outils ne peut prouver qu’un message est authentique, alors ouvrir le site vous-même reste le plus sûr.
+</Tip>
+
+## Si vous avez déjà cliqué
+
+<Tip id="if-you-clicked" priority="essential" effort={15} title="Si vous avez cliqué, saisi quelque chose ou payé">
+Suivez les étapes qui vous concernent, et si de l’argent est en jeu, commencez par l’étape consacrée à l’argent.[^ncsc-what-to-do]
+
+- Si vous avez donné les données de votre carte ou vos coordonnées bancaires, ou si vous avez envoyé de l’argent, appelez tout de suite votre banque au numéro indiqué sur votre carte.
+- Si vous avez tapé un mot de passe, changez-le en allant vous-même sur le vrai site, et non en passant par le message, puis changez-le aussi partout ailleurs où vous l’avez utilisé. Si le site indique les appareils et les endroits où vous êtes connecté, déconnectez tout ce que vous ne reconnaissez pas, et ajoutez une clé d’accès s’il en propose.
+- Si vous avez ouvert le lien sur un ordinateur, ou si vous avez installé ou lancé ce que le message ou la page vous demandait, mettez à jour votre logiciel de sécurité, puis lancez une analyse complète et laissez-le supprimer ce qu’il trouve.[^ncsc-what-to-do][^ftc] Certaines des commandes que distribuent les fausses pages « prouvez que vous êtes humain » installent des logiciels conçus pour voler des informations,[^ms-clickfix] donc si vous en avez exécuté une, changez aussi vos mots de passe importants, en utilisant un autre appareil.
+- Si vous n’arrivez plus à accéder au compte, ou s’il envoie des messages que vous n’avez pas écrits, passez par la procédure de récupération du site lui-même.
+
+<Region place="uk">
+Transférez les e-mails frauduleux à report@phishing.gov.uk et les SMS frauduleux au 7726, un service gratuit.[^ncsc-report-email][^ncsc-report-text] Si vous avez perdu de l’argent ou si vous avez été piraté, signalez-le. Pour l’Angleterre, le pays de Galles et l’Irlande du Nord, c’est auprès de Report Fraud, sur reportfraud.police.uk ou au 0300 123 2040, et pour l’Écosse, auprès de Police Scotland au 101.[^ncsc-report-email]
+</Region>
+
+<Region place="us">
+Transférez les e-mails d’hameçonnage à reportphishing@apwg.org et les SMS au 7726 (SPAM), et signalez l’arnaque à la FTC, l’autorité américaine de protection des consommateurs, sur ReportFraud.ftc.gov. Si un escroc a obtenu votre numéro de sécurité sociale (Social Security number), de carte ou de compte bancaire, IdentityTheft.gov vous indique les démarches à suivre selon ce qui a été perdu.[^ftc]
+</Region>
+</Tip>
+
+[^ncsc]: [NCSC : Repérer et signaler les arnaques par hameçonnage](https://www.ncsc.gov.uk/collection/phishing-scams) (en anglais)
+[^ncsc-spot]: [NCSC : Comment repérer un e-mail, un SMS ou un appel frauduleux](https://www.ncsc.gov.uk/collection/phishing-scams/spot-scams) (en anglais)
+[^ncsc-report-email]: [NCSC : Signaler un e-mail frauduleux](https://www.ncsc.gov.uk/collection/phishing-scams/report-scam-email) (en anglais)
+[^ncsc-report-text]: [NCSC : Signaler un SMS frauduleux](https://www.ncsc.gov.uk/collection/phishing-scams/report-scam-text-message) (en anglais)
+[^ncsc-what-to-do]: [NCSC : Si vous avez communiqué des informations sensibles](https://www.ncsc.gov.uk/collection/phishing-scams/what-to-do) (en anglais)
+[^heiding]: [Heiding et al. : Évaluer la capacité des grands modèles de langage à mener des campagnes d’hameçonnage ciblé entièrement automatisées](https://arxiv.org/abs/2412.00586) (en anglais)
+[^ftc]: [FTC : Comment reconnaître et éviter les arnaques par hameçonnage](https://consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams) (en anglais)
+[^ftc-qr]: [FTC : Des escrocs cachent des liens malveillants dans des QR codes pour voler vos informations](https://consumer.ftc.gov/consumer-alerts/2023/12/scammers-hide-harmful-links-qr-codes-steal-your-information) (en anglais)
+[^bw-uri]: [Aide Bitwarden : Créer des URI pour le remplissage automatique](https://bitwarden.com/help/uri-match-detection/) (en anglais)
+[^bw-autofill]: [Aide Bitwarden : Remplissage automatique depuis les extensions de navigateur](https://bitwarden.com/help/auto-fill-browser/) (en anglais)
+[^cisa]: [CISA : Mettre en place une MFA résistante à l’hameçonnage](https://www.cisa.gov/sites/default/files/publications/fact-sheet-implementing-phishing-resistant-mfa-508c.pdf) (en anglais)
+[^google-passkeys]: [Google for Developers : Clés d’accès](https://developers.google.com/identity/passkeys?hl=fr)
+[^ic3]: [FBI IC3 : Les arnaques au « phantom hacker » visent les personnes âgées](https://www.ic3.gov/PSA/2023/PSA230929) (en anglais)
+[^ms-clickfix]: [Microsoft Security Blog : Analyse de ClickFix, une technique d’ingénierie sociale](https://www.microsoft.com/en-us/security/blog/2025/08/21/think-before-you-clickfix-analyzing-the-clickfix-social-engineering-technique/) (en anglais)
+[^gmail]: [Aide Gmail : Éviter et signaler les e-mails d’hameçonnage](https://support.google.com/mail/answer/8253?hl=fr)

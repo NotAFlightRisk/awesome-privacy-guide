@@ -1,0 +1,91 @@
+---
+title: "Phishing: como identificar golpes que parecem verdadeiros"
+description: "Erros de português já não são um sinal confiável de phishing. Veja o que ainda entrega o golpe, hábitos que protegem mesmo assim e o que fazer se clicou."
+source: "80b9797a22c8e287"
+sha: "249421c85810621a07869bb3e76db86e42f2b72e"
+---
+
+<Short>
+Muitas vezes, já não dá para perceber o golpe só pela mensagem. Num estudo de 2024, e-mails de phishing escritos inteiramente por IA tiveram tantos cliques quanto os escritos por especialistas humanos.[^heiding] Por isso, quando uma mensagem pedir para você fazer login, pagar ou instalar alguma coisa, não use nada do que vem nela: [abra você mesmo o app ou o site](#go-in-your-own-way). A pressão para agir rápido continua sendo um sinal de golpe, assim como [alguém mandar você transferir o seu dinheiro para um lugar “seguro”](#pressure-and-safe-accounts). [O seu gerenciador de senhas](#password-manager-alarm) e as [chaves de acesso](#passkeys) podem conferir o site por você. Se você já clicou, [comece por aqui](#if-you-clicked).
+</Short>
+
+## Por que os conselhos antigos pararam de funcionar
+
+O <Term slug="phishing">phishing</Term> é uma mensagem, uma ligação ou um site feito para roubar as suas senhas, os seus dados bancários ou o seu dinheiro. O conselho de sempre era procurar erros de português, um endereço de remetente esquisito ou um visual meio estranho. O NCSC, o centro nacional de cibersegurança do Reino Unido, diz que esses sinais ajudavam a identificar golpes, mas que os golpes estão ficando mais sofisticados e alguns enganam até especialistas.[^ncsc-spot] Os criminosos também usam o que encontram sobre você na internet, como as suas redes sociais, para que a mensagem pareça ter sido escrita para você.[^ncsc]
+
+Em 2024, pesquisadores mandaram e-mails de phishing para 101 participantes de um estudo. Entre quem recebeu um e-mail de phishing genérico, 12% clicaram. Com os e-mails escritos por especialistas humanos, foram 54%, e a taxa foi a mesma com os e-mails em que a IA fez tudo, de pesquisar cada pessoa a escrever o texto.[^heiding] Os pesquisadores calcularam que a IA pode deixar esse tipo de phishing direcionado até 50 vezes mais lucrativo quando ele é disparado para muita gente,[^heiding] então a tendência é que ele fique bem mais comum.
+
+## Hábitos que funcionam mesmo quando não dá para ver a diferença
+
+<Tip id="go-in-your-own-way" priority="essential" effort={1} title="Nunca resolva nada pela mensagem">
+Quando um e-mail, um SMS ou uma ligação pedir para você fazer login, pagar, atualizar o cartão ou confirmar os seus dados, não use os links, os botões nem os números de telefone que vêm nele. Feche a mensagem e abra você mesmo o app ou o site da empresa, pelos seus favoritos ou pelo endereço que você já conhece. Se a mensagem era verdadeira, conferir não custou nada. Empresas legítimas não mandam por e-mail nem por SMS um link para você atualizar os dados de pagamento.[^ftc]
+
+Se for uma ligação, desligue e ligue de volta usando um número que você já tem, como o que está no verso do cartão.[^ncsc-spot] O [guia sobre vazamentos de dados](/pt/guias/after-a-data-breach/#ring-back) explica por que o número que aparece na tela não prova nada.
+</Tip>
+
+<Tip id="password-manager-alarm" priority="essential" effort={1} title="Se o gerenciador de senhas não preencher, pare">
+Os gerenciadores de senhas só oferecem cada login no site para o qual ele foi salvo. O Bitwarden, por exemplo, confere o domínio do site por padrão, então um login salvo para google.com aparece em accounts.google.com, mas não em google.net.[^bw-uri]
+
+Por isso, quando o gerenciador não oferecer o seu login, feche a página e abra o site você mesmo. O Bitwarden tem uma opção para preencher o login mesmo assim num site que não bate com o endereço salvo nesse login,[^bw-autofill] mas nunca use essa opção numa página que você abriu a partir de uma mensagem. Se você ainda não tem um gerenciador, o [guia de gerenciadores de senhas](/pt/guias/password-manager/) ajuda.
+</Tip>
+
+<Tip id="passkeys" priority="optional" effort={10} title="Use chaves de acesso onde der, porque um site falso não consegue usá-las">
+Uma página de login falsa consegue capturar a sua senha e também o código de seis dígitos do seu app autenticador, na hora em que você digita.[^cisa] Com uma <Term slug="passkeys">chave de acesso</Term> é diferente. O navegador ou o celular só deixa a chave funcionar no site ou no app que a criou, então um site que imita o verdadeiro não recebe nada, por mais convincente que seja.[^google-passkeys] A CISA, a agência de cibersegurança do governo dos EUA, diz que o FIDO/WebAuthn, o padrão usado pelas chaves de acesso e pelas chaves de segurança, é o único tipo de login amplamente disponível que é imune a phishing.[^cisa]
+
+Se a conta ainda tiver uma senha além da chave de acesso, essa senha continua podendo ser roubada por phishing, e os hábitos acima continuam valendo. O [guia de verificação em duas etapas](/pt/guias/two-factor/) mostra em quais contas vale adicionar uma chave de acesso primeiro.
+</Tip>
+
+## Os sinais que ainda entregam o golpe
+
+<Tip id="pressure-and-safe-accounts" priority="essential" effort={1} title="Desconfie de pressão, sigilo e conversa de “conta segura”">
+Os golpistas tentam apressar você para que aja antes de pensar direito.[^ncsc-spot] Fique de olho em prazos como “em até 24 horas” ou em ameaças de multa ou de outro problema se você não fizer nada.[^ncsc-spot] Nunca aprove no celular uma notificação de login que você não pediu, por mais que elas continuem chegando, já que mandar notificações até alguém aceitar uma é um truque conhecido.[^cisa]
+
+Alguns golpes passam você de uma pessoa para outra. No golpe que o FBI, a polícia federal americana, chama de “phantom hacker” (“hacker fantasma”), um falso atendente de suporte técnico avisa que o setor de fraudes do seu banco vai ligar para você. O falso banco diz que há hackers nas suas contas e que você precisa transferir o seu dinheiro para uma conta “segura”, e depois um terceiro golpista pode entrar na história, fingindo ser do governo, com uma carta que parece oficial. Os golpistas pedem que você não conte a ninguém o verdadeiro motivo da transferência.[^ic3] Nunca transfira dinheiro para uma conta que alguém passou numa ligação, por mais que a pessoa insista que é urgente. O seu banco nunca vai mandar e-mail pedindo dados pessoais, nem ligar pedindo para você confirmar os dados da sua conta,[^ncsc-spot] e o FBI diz que o governo dos EUA nunca pede pagamento por transferência para uma conta no exterior, em criptomoedas ou em cartões-presente.[^ic3]
+</Tip>
+
+<Tip id="qr-codes" priority="optional" effort={1} title="Não escaneie QR codes que chegam por e-mail ou SMS">
+O NCSC diz que os criminosos estão colocando cada vez mais QR codes em e-mails de phishing.[^ncsc-spot] O QR code de um golpista pode levar você a um site falso que captura o que você digita, ou instalar um programa que rouba as suas informações.[^ftc-qr] Golpistas também já colaram os próprios QR codes por cima dos verdadeiros em parquímetros.[^ftc-qr] Se um e-mail ou SMS que você não esperava pedir para você escanear alguma coisa, entre em contato com a empresa por conta própria.[^ftc-qr]
+</Tip>
+
+<Tip id="never-paste-commands" priority="essential" effort={1} title="Nunca cole no “Executar” ou no Terminal o que um site pedir para você colar">
+Algumas páginas falsas imitam uma verificação do tipo “prove que você é humano” ou um erro do navegador e, para resolver, pedem que você aperte algumas teclas. Sem você ver, a página já copiou um comando, e, ao apertar essas teclas, você mesmo cola esse comando na caixa “Executar” do Windows, no Windows Terminal ou no PowerShell e o executa.[^ms-clickfix] O golpe também já foi usado contra Macs.[^ms-clickfix] Como é você quem roda o comando, ele pode passar batido pelo antivírus.[^ms-clickfix] Se uma verificação do tipo “prove que você é humano” ou uma página de erro pedir para você colar alguma coisa e rodar, é esse golpe: feche a aba.
+</Tip>
+
+<Tip id="check-a-link" priority="optional" effort={2} title="Confira um link sem abri-lo">
+No computador, passe o mouse por cima de um link para ver para onde ele leva de verdade antes de clicar.[^gmail] Se o link ainda deixar você na dúvida, o <App name="Redirect Detective" /> segue o link e mostra onde ele vai parar, sem que o seu navegador chegue a abrir a página. O <App name="Is Legit?" /> verifica se um site ou uma loja é um golpe conhecido, e o <App name="Site Report" /> mostra quem hospeda um site e onde. Você também pode encaminhar um e-mail suspeito para o <App name="Phish.ly" />, que confere os links e os anexos, mas ele recebe uma cópia do e-mail inteiro, então deixe de fora qualquer informação sensível e encaminhe a partir de um [alias](/pt/guias/email-aliases/), e não do seu endereço principal. Nenhuma dessas ferramentas consegue provar que uma mensagem é verdadeira, e por isso abrir o site você mesmo continua sendo o caminho mais seguro.
+</Tip>
+
+## Se você já clicou
+
+<Tip id="if-you-clicked" priority="essential" effort={15} title="Se você clicou, digitou alguma coisa ou pagou">
+Faça o que se aplicar ao seu caso e, se houver dinheiro envolvido, comece por isso.[^ncsc-what-to-do]
+
+- Se você passou os dados do cartão ou da conta bancária, ou mandou dinheiro, ligue na hora para o seu banco, no número que está no cartão.
+- Se você digitou uma senha, troque-a abrindo você mesmo o site verdadeiro, e não pela mensagem, e troque também em qualquer outro lugar onde você usou a mesma senha. Se o site mostrar em quais aparelhos a sua conta está conectada, desconecte os que você não reconhecer, e adicione uma chave de acesso se ele oferecer.
+- Se você abriu o link num computador, ou se instalou ou rodou alguma coisa seguindo as instruções da mensagem ou da página, atualize o antivírus, faça uma verificação completa e deixe que ele remova o que encontrar.[^ncsc-what-to-do][^ftc] Alguns dos comandos que as páginas falsas de “prove que você é humano” distribuem instalam programas feitos para roubar informações,[^ms-clickfix] então, se você rodou um deles, troque também as suas senhas importantes usando outro aparelho.
+- Se você não consegue mais entrar na conta, ou se ela está mandando mensagens que você não escreveu, use a recuperação de conta do próprio site.
+
+<Region place="uk">
+Encaminhe e-mails de golpe para report@phishing.gov.uk e SMS de golpe para o 7726, que é gratuito.[^ncsc-report-email][^ncsc-report-text] Se você perdeu dinheiro ou foi hackeado e está na Inglaterra, no País de Gales ou na Irlanda do Norte, denuncie ao Report Fraud, em reportfraud.police.uk ou pelo 0300 123 2040. Na Escócia, ligue para a Police Scotland, a polícia escocesa, no 101.[^ncsc-report-email]
+</Region>
+
+<Region place="us">
+Encaminhe e-mails de phishing para reportphishing@apwg.org e SMS para o 7726 (SPAM), e denuncie à FTC, a agência americana de defesa do consumidor, em ReportFraud.ftc.gov. Se um golpista estiver com o número do seu Seguro Social (Social Security number), do seu cartão ou da sua conta bancária, o IdentityTheft.gov mostra o que fazer de acordo com o que ele conseguiu.[^ftc]
+</Region>
+</Tip>
+
+[^ncsc]: [NCSC: Golpes de phishing: como identificar e denunciar](https://www.ncsc.gov.uk/collection/phishing-scams)
+[^ncsc-spot]: [NCSC: Como identificar um e-mail, SMS ou ligação de golpe](https://www.ncsc.gov.uk/collection/phishing-scams/spot-scams)
+[^ncsc-report-email]: [NCSC: Denuncie um e-mail de golpe](https://www.ncsc.gov.uk/collection/phishing-scams/report-scam-email)
+[^ncsc-report-text]: [NCSC: Denuncie um SMS de golpe](https://www.ncsc.gov.uk/collection/phishing-scams/report-scam-text-message)
+[^ncsc-what-to-do]: [NCSC: Se você compartilhou informações sensíveis](https://www.ncsc.gov.uk/collection/phishing-scams/what-to-do)
+[^heiding]: [Heiding et al.: Avaliação da capacidade de grandes modelos de linguagem de lançar campanhas de spear phishing totalmente automatizadas](https://arxiv.org/abs/2412.00586)
+[^ftc]: [FTC: Como reconhecer e evitar golpes de phishing](https://consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams)
+[^ftc-qr]: [FTC: Golpistas escondem links perigosos em QR codes para roubar as suas informações](https://consumer.ftc.gov/consumer-alerts/2023/12/scammers-hide-harmful-links-qr-codes-steal-your-information)
+[^bw-uri]: [Ajuda do Bitwarden: Como montar URIs para o preenchimento automático](https://bitwarden.com/help/uri-match-detection/)
+[^bw-autofill]: [Ajuda do Bitwarden: Preenchimento automático pelas extensões de navegador](https://bitwarden.com/help/auto-fill-browser/)
+[^cisa]: [CISA: Como implementar MFA resistente a phishing](https://www.cisa.gov/sites/default/files/publications/fact-sheet-implementing-phishing-resistant-mfa-508c.pdf)
+[^google-passkeys]: [Google for Developers: Chaves de acesso](https://developers.google.com/identity/passkeys?hl=pt-BR)
+[^ic3]: [FBI IC3: Golpes de “phantom hacker” têm idosos como alvo](https://www.ic3.gov/PSA/2023/PSA230929)
+[^ms-clickfix]: [Microsoft Security Blog: Uma análise da técnica de engenharia social ClickFix](https://www.microsoft.com/en-us/security/blog/2025/08/21/think-before-you-clickfix-analyzing-the-clickfix-social-engineering-technique/)
+[^gmail]: [Ajuda do Gmail: Evitar e denunciar e-mails de phishing](https://support.google.com/mail/answer/8253?hl=pt-BR)
