@@ -16,16 +16,16 @@ checked: 2026-12-01
 ---
 
 <Short>
-An email alias is an address that forwards to your real inbox, and the idea is to give every site its own. Use them for shops, newsletters, forums and apps you're trying out, so you can [switch spam off one site at a time](#switch-off-dont-delete) and a breach doesn't give away the address you use everywhere. For [the few accounts you can't afford to lose](#accounts-you-cant-lose), like your bank, use your real address or an alias on [a domain you own](#own-domain), since an alias only works for as long as the service behind it does.
+An email alias is an address that forwards to your real inbox, and the idea is to give every site its own. Use them for shops, newsletters, forums and apps you're trying out, so you can [switch spam off one site at a time](#switch-off-dont-delete), and a breach at one site doesn't give away the address you use everywhere. For [your bank and the other accounts you can't be locked out of](#accounts-you-cant-lose), use your real address or an alias on [a domain you own](#own-domain), because an alias stops working if the alias service shuts down or you delete it.
 </Short>
 
 ## What an alias gets you
 
-An <Term slug="email-alias">alias</Term> looks like any other email address, and whatever's sent to it lands in your normal inbox. When spam starts arriving at an alias you only gave to one site, you know that site leaked or sold it, and you can switch that alias off without touching the others.[^ec-tips] A breach then gives away one site's alias rather than the address you use everywhere, which makes it much harder to match your accounts up.[^addy-faq]
+An <Term slug="email-alias">alias</Term> looks like any other email address, and whatever's sent to it lands in your normal inbox. When spam starts arriving at an alias you only gave to one site, you know that site leaked or sold it, and you can switch that alias off without affecting the others.[^ec-tips] A breach then gives away one site's alias rather than the address you use everywhere, which makes it harder to match your accounts up.[^addy-faq]
 
-It also makes some phishing easy to spot. If an email claiming to be from your bank turns up at the alias you gave a knitting forum, it didn't come from your bank.
+It helps with phishing too. If an email claiming to be from your bank turns up at the alias you only gave a knitting forum, your bank never had that address, so treat it as a scam.
 
-Adding a plus sign to your Gmail address, like `you+shop@gmail.com`, isn't the same thing. The mail still reaches you,[^gmail-plus] but anyone can delete the bit after the plus to get your real address, your replies come from your real address, and some sites won't take a plus sign at all.[^sl-faq] It's handy for sorting mail, not for hiding your address.
+Adding a plus sign to your Gmail address, like `you+shop@gmail.com`, isn't the same thing. The mail still reaches you,[^gmail-plus] but anyone can delete the bit after the plus to get your real address, your replies come from your real address, and some sites won't take a plus sign at all.[^sl-faq] Plus addresses are handy for sorting mail, but they don't hide your address.
 
 ## Picking a service
 
@@ -33,59 +33,61 @@ These are the list's picks:
 
 <Picks section="Mail Forwarding" />
 
-All four have a free plan, but they're free in different ways, and the differences tend to show up months later:
+All four have a free plan, but the free plans have different limits, and you might not hit them until you've got aliases on dozens of sites:
 
-- SimpleLogin's free plan has 10 aliases, and you can reply from them.[^sl-pricing] It's run by Proton, and Proton Pass's aliases are SimpleLogin aliases, so if you use Proton Pass you've already got it.[^sl-faq][^proton-pass]
-- Addy's free plan has unlimited "standard" aliases, but they all sit under your username, like `shop@yourname.anonaddy.com`, so anyone who sees two of them can tell they're yours. Only 10 of the random kind, which can't be linked, are free, and replying from an alias needs a paid plan.[^addy-pricing][^addy-faq]
-- Firefox Relay gives you 5 aliases for free (it calls them masks) and strips common email trackers out of what it forwards. Replying is paid only.[^relay-premium]
-- Forward Email's free plan only works with a domain you already own, and it only forwards.[^fe-pricing]
+- SimpleLogin's free plan has 10 aliases, and you can reply from them, but writing a new email from an alias needs the paid plan.[^sl-pricing] It's run by Proton, and Proton Pass's aliases run on SimpleLogin, so if you use Proton Pass, you can manage them in SimpleLogin too.[^sl-faq][^proton-pass]
+- Addy's free plan has unlimited "standard" aliases, but they all sit under your username, like `shop@yourname.anonaddy.com`, so anyone who sees two of them can tell they belong to the same person. Only 10 of its random aliases, which nobody can link to you, are free. Replying needs a paid plan, and the free plan forwards 10 MB of mail a month, after which mail to your aliases bounces until the next month.[^addy-pricing][^addy-faq]
+- Firefox Relay gives you 5 aliases for free (it calls them masks), and it can remove common email trackers from what it forwards. You need the paid plan to reply, and it won't forward any email over 10 MB.[^relay-premium][^relay-faq]
+- Forward Email's free plan only works with a domain you already own, and it can't send email, only forward it.[^fe-pricing]
 
 If you pay for iCloud+, you've already got Apple's Hide My Email. It makes as many random addresses as you want, from Safari, Mail and Settings, and replies go out from the alias.[^apple-hme] Sign in with Apple can give a new account one of these addresses too, and only that app or site can send mail to it.[^apple-siwa]
 
-Whichever you pick sees every email it forwards to you, so pick one you'd trust with your inbox.
+The alias service handles every email that comes through your aliases, so pick one you'd trust with that mail.
 
 ## Where to use one
 
-<Tip id="accounts-you-cant-lose" priority="essential" effort={5} title="Keep your real address for the accounts you can't lose">
-Mozilla tells Relay users to give their real address to their bank, their doctor and their lawyer, and to anything that checks who you are or sends boarding passes.[^relay-faq] SimpleLogin says it runs its own banking and taxes through aliases, and that it tells you if it can't deliver something.[^sl-faq] What decides it is what happens if the alias stops working. For a shop, you'd miss some offers. For your bank, your tax account or your mobile network, you'd miss the password resets and security warnings for something that really matters.
+<Tip id="accounts-you-cant-lose" priority="essential" effort={5} title="Keep your real address for the accounts you can't be locked out of">
+Mozilla tells Relay users to give their real address to their bank, their doctor and their lawyer, and to anything that checks who you are, sends attachments you must get, or sends tickets like boarding passes.[^relay-faq] SimpleLogin says it runs its own banking and taxes through aliases, and that it tells you if it can't deliver something.[^sl-faq]
 
-So we'd keep those on your real address, or on an alias at [your own domain](#own-domain), which you can move. The same goes for your email account's own recovery address, and an alias that forwards back into the inbox you're locked out of is no use there at all. Everything else can have an alias. You don't need to move old accounts in one go: give new sign-ups an alias, and change the email on an old account next time you log in to it.
+We'd go with Mozilla on this. The question is what you'd lose if the alias stopped working. With a shop, it's receipts and delivery emails. With your bank, your tax account or your mobile network, it's the password resets and security warnings for accounts where a lock-out really hurts. Keep those on your real address (the one your inbox actually has), or on an alias at [your own domain](#own-domain), which you can take to another service. The recovery address for your main inbox should never be an alias either, since an alias forwards straight back into the inbox you're locked out of.
 </Tip>
 
 <Tip id="password-manager-alias" priority="essential" effort={5} title="If your password manager has an alias, turn on two-step login">
-Bitwarden emails a code to your account address when you sign in on a new device, unless you've turned on two-step login.[^bw-ndv] If that address is an alias and the alias stops working, you can't get into your passwords on a new phone, which is exactly when you'd need them. An authenticator app or a security key on the password manager means that email never gets sent.[^bw-ndv] The [two-step login guide](/guides/two-factor/) covers which to use.
+Bitwarden emails a code to your account address when you sign in on a device you haven't used before, unless you've turned on two-step login.[^bw-ndv] If that address is an alias and the alias has stopped working, you can't sign in on a replacement phone, which is when you'd need your passwords most. Two-step login on the password manager account, with an authenticator app or a security key, turns that emailed code off. Save its recovery code somewhere safe too, since that's your way back in if you lose the phone or the key.[^bw-ndv] The [two-step login guide](/guides/two-factor/) covers which kind to use.
 </Tip>
 
 ## Set it up so it lasts
 
 <Tip id="own-domain" priority="optional" effort={30} title="Use your own domain if aliases are going on everything">
-An alias on a domain you own, like `shop@yourname.com`, is yours rather than the service's. If the service shuts or you want to leave, you point the domain at another service and every alias keeps working.[^ec-tips] SimpleLogin can also always bring back a deleted alias on your own domain, which it can't do for its own domains after 30 days.[^sl-faq]
+With aliases on a domain you own, like `shop@yourname.com`, the addresses stay the same if the alias service shuts or you want to leave. You move the domain's email to another service, set it up there, and the sites never need to know.[^ec-tips] SimpleLogin can also restore a deleted alias on your own domain at any time, which it can't do for its own domains after 30 days at most.[^sl-faq]
 
-The cost is that SimpleLogin and Addy only do it on paid plans,[^sl-pricing][^addy-pricing] and the domain needs renewing. If it lapses, someone else can buy it and get your password resets, so read [how to look after a domain](/guides/leave-gmail/#keep-the-domain) first. Check what happens when you stop paying too: SimpleLogin keeps your aliases working, while Addy switches off custom domains when an account drops back to free.[^sl-faq][^addy-faq]
+There are costs. SimpleLogin and Addy only do it on paid plans, so check what happens if you stop paying: SimpleLogin keeps your aliases working, while Addy stops handling custom domains when an account drops back to free.[^sl-pricing][^addy-pricing][^sl-faq][^addy-faq] If the domain lapses, someone else can buy it and get your password resets, so read [how to look after a domain](/guides/leave-gmail/#keep-the-domain) first. And every alias shows the same domain, so anyone who sees two of them can tell they're both yours. That's fine for stopping spam, but not for keeping accounts apart.
 </Tip>
 
 <Tip id="lock-the-alias-account" priority="essential" effort={10} title="Lock the alias account like you'd lock your email">
-Your alias account now sits between you and every site you've given an alias to, so give it a long password of its own and [two-step login](/guides/two-factor/), and keep its backup codes somewhere other than your password manager. Then make sure it's forwarding to an inbox you'll still have in a few years.
+Anyone who gets into your alias account can see every alias you've made and switch them off, so it needs the same care as your email. Give it a long password of its own and [two-step login](/guides/two-factor/).
 </Tip>
 
 <Tip id="save-each-alias" priority="optional" effort={2} title="Save each alias in your password manager">
-Put the alias in the username field of that site's login. Then you can always find out which alias a site has, and before you switch one off, a search tells you whether any account still uses it. Relay keeps a record of which site each mask was made on unless you've turned that off, and Hide My Email lets you add a label, but neither helps much if you leave.[^relay-faq][^apple-hme]
+Put the alias in the username field of that site's login. Then you can find out which alias a site has without guessing, and before you switch one off, a search shows whether any account still uses it. Relay keeps its own list of which site each mask was made on, unless you've turned that off, and Hide My Email lets you add a label, but those stay with the service.[^relay-faq][^apple-hme]
 </Tip>
 
 ## Day to day
 
-<Tip id="reply-through-the-alias" priority="optional" effort={2} title="Reply through the alias, not around it">
-With SimpleLogin and Hide My Email, you just hit reply in your normal mail app, and the reply goes out from the alias.[^sl-faq][^apple-hme] On Relay's paid plan you've got three months to reply, and adding anyone in CC or BCC puts your real address on the email.[^relay-faq] Addy's paid plans hide your address when you reply, but not your name if you sign off with it.[^addy-faq] On the free plans of Addy and Relay you can't reply from an alias at all, so give a site you'll need to write back to an alias from SimpleLogin or Hide My Email.
+<Tip id="reply-from-the-alias" priority="optional" effort={2} title="Reply from the alias, not from your real address">
+With SimpleLogin and Hide My Email, you just hit reply in your normal mail app, and the reply goes out from the alias.[^sl-faq][^apple-hme] On Relay's paid plan, you can reply for three months after an email arrives, but adding anyone in CC or BCC puts your real address on the email.[^relay-faq] Addy's paid plans hide your address when you reply, but they can't hide what you write, like your full name at the bottom.[^addy-faq]
+
+The free plans of Addy, Relay and Forward Email can't send from an alias at all.[^addy-faq][^relay-premium][^fe-pricing] If you'll need to write back to a site, give it an alias you can reply from, so you don't end up answering from your real address.
 </Tip>
 
-<Tip id="switch-off-dont-delete" priority="essential" effort={2} title="Switch a spammed alias off rather than deleting it">
-First search your password manager for the alias. If an account still uses it, change that account's email to a new alias before anything else.
+<Tip id="switch-off-dont-delete" priority="essential" effort={5} title="Switch a spammed alias off rather than deleting it">
+Before you switch an alias off, search your password manager for it. If an account still uses it, change that account's email to a new alias, and check the site's confirmation email arrives at the new one.
 
-Then switch the old one off. Addy and Apple call this deactivating, and Relay lets you block what a mask forwards.[^addy-faq][^apple-hme][^relay-faq] On Addy, mail to a deactivated alias is quietly thrown away, and you can turn the alias back on if you ever need a password reset from that site.[^addy-faq] Deleting is harder to undo. A deleted alias on SimpleLogin's own domains can be restored for 30 days by default, and after that nobody can use it again, you included.[^sl-faq] On Addy, mail to a deleted alias bounces, and some senders stop emailing an address that's bounced, even after it's working again.[^addy-faq]
+Then turn the old alias off without deleting it. Addy and Apple call this deactivating, and Relay lets you block what a mask forwards.[^addy-faq][^apple-hme][^relay-faq] On Addy, mail to a deactivated alias is quietly thrown away, and you can turn the alias back on if you ever need a password reset from that site.[^addy-faq] Deleting is harder to undo, on SimpleLogin and Addy at least. A deleted alias on SimpleLogin's own domains can be restored for 30 days by default, and after that nobody can use that address again, including you.[^sl-faq] On Addy, mail to a deleted alias bounces, and some senders stop emailing an address that's bounced, even after it's working again.[^addy-faq]
 </Tip>
 
 <Tip id="refused-aliases" priority="optional" effort={5} title="When a site won't take an alias">
-Some sites refuse addresses with a subdomain in them, like `shop@yourname.mozmail.com`, and a few only take Gmail, Hotmail and Yahoo addresses.[^relay-faq] Try one of the random aliases on the service's shared domain first. If the site still won't take it, give it your real address and move on.
+Some sites refuse addresses like `shop@yourname.mozmail.com`, where your own name comes before the service's domain, and a few only take Gmail, Hotmail and Yahoo addresses.[^relay-faq] If yours looks like that, a random alias without your name in it may get through. A site that only takes the big providers won't take any alias, so use your real address there.
 </Tip>
 
 [^ec-tips]: [Email Comparison: Email security tips](https://email-comparison.as93.net/email-security-tips)
