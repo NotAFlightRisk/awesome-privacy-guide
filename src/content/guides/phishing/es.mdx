@@ -1,0 +1,91 @@
+---
+title: "Cómo detectar phishing ahora que las estafas parecen reales"
+description: "Las faltas de ortografía ya no son una señal fiable de phishing. Qué lo sigue delatando, qué hábitos te protegen de todos modos y qué hacer si has hecho clic."
+source: "80b9797a22c8e287"
+sha: "249421c85810621a07869bb3e76db86e42f2b72e"
+---
+
+<Short>
+Muchas veces ya no hay forma de saber si es phishing solo con mirar el mensaje. En un estudio de 2024, los correos de phishing escritos por completo por una IA consiguieron tantos clics como los que habían redactado expertos humanos[^heiding]. Así que, cuando un mensaje quiera que inicies sesión, pagues o instales algo, no uses nada de lo que traiga: [abre tú directamente la app o el sitio web](#go-in-your-own-way). Que te metan prisa para que actúes sigue siendo una señal clara de estafa, y también lo es que te pidan [que pases tu dinero a un lugar «seguro»](#pressure-and-safe-accounts). [Tu gestor de contraseñas](#password-manager-alarm) y [las llaves de acceso](#passkeys) pueden comprobar el sitio web por ti. Si ya has hecho clic, [empieza por aquí](#if-you-clicked).
+</Short>
+
+## Por qué ya no sirven los consejos de siempre
+
+El <Term slug="phishing">phishing</Term> es un mensaje, una llamada o un sitio web creados para sacarte las contraseñas, los datos bancarios o el dinero. El consejo de siempre era fijarse en las faltas de ortografía, en una dirección de remitente rara o en un diseño que no acaba de cuadrar. El NCSC, la agencia británica de ciberseguridad, dice que antes eso hacía más fácil detectar las estafas, pero que cada vez son más elaboradas y algunas engañan hasta a los expertos[^ncsc-spot]. Los delincuentes también usan lo que encuentran sobre ti en internet, como tus redes sociales, para que un mensaje parezca escrito para ti[^ncsc].
+
+En 2024, unos investigadores enviaron correos de phishing a 101 personas que participaban en un estudio. En los correos de phishing genéricos hizo clic el 12 % de quienes los recibieron. Los que habían escrito expertos humanos llegaron al 54 %, y lo mismo consiguieron aquellos en los que una IA lo hizo todo, desde buscar información sobre cada persona hasta redactar el correo[^heiding]. Los investigadores calcularon que la IA puede hacer que este tipo de phishing dirigido sea hasta 50 veces más rentable cuando se envía a mucha gente[^heiding], así que es probable que aumente mucho.
+
+## Hábitos que sirven aunque no sepas si es una estafa
+
+<Tip id="go-in-your-own-way" priority="essential" effort={1} title="Nunca hagas nada desde el propio mensaje">
+Cuando un correo, un SMS o una llamada quiera que inicies sesión, pagues, actualices tu tarjeta o confirmes tus datos, no uses los enlaces, los botones ni los números de teléfono que traiga. Cierra el mensaje o cuelga, y abre tú directamente la app o el sitio web de la empresa, desde tus marcadores o escribiendo la dirección que ya conoces. Si el mensaje era auténtico, no has perdido nada por comprobarlo. Las empresas de verdad no te mandan por correo ni por SMS un enlace para actualizar tus datos de pago[^ftc].
+
+Si es una llamada, cuelga y llama tú a un número que ya tengas, como el que aparece en el reverso de tu tarjeta[^ncsc-spot]. La [guía sobre filtraciones de datos](/es/guias/after-a-data-breach/#ring-back) explica por qué el número que ves en la pantalla no demuestra nada.
+</Tip>
+
+<Tip id="password-manager-alarm" priority="essential" effort={1} title="Si tu gestor de contraseñas no te ofrece rellenar la contraseña, detente">
+Un gestor de contraseñas solo te ofrece tus datos de acceso en el sitio web para el que los guardaste. Bitwarden, por ejemplo, comprueba por defecto el dominio del sitio, así que te ofrece en accounts.google.com los datos de acceso guardados para google.com, pero no en google.net[^bw-uri].
+
+Por eso, si no te ofrece tus datos de acceso, cierra la página y abre tú directamente el sitio. Bitwarden sí te deja rellenar tus datos de acceso en un sitio que no coincide con el guardado[^bw-autofill], pero no lo hagas nunca en una página a la que hayas llegado desde un mensaje. Si todavía no tienes un gestor, la [guía del gestor de contraseñas](/es/guias/password-manager/) te ayuda a empezar.
+</Tip>
+
+<Tip id="passkeys" priority="optional" effort={10} title="Usa llaves de acceso donde puedas, porque un sitio falso no puede usarlas">
+Una página de inicio de sesión falsa puede hacerse con tu contraseña, y también con el código de seis cifras de tu app de autenticación mientras lo escribes[^cisa]. Con una <Term slug="passkeys">llave de acceso</Term> es distinto. Tu navegador o tu teléfono solo dejan que funcione en el sitio web o la app que la creó, así que una copia del sitio no se lleva nada, por muy convincente que sea[^google-passkeys]. La CISA, la agencia de ciberseguridad de Estados Unidos, dice que FIDO/WebAuthn, el estándar que usan las llaves de acceso y las llaves de seguridad, es el único tipo de inicio de sesión ampliamente disponible que no se puede robar con phishing[^cisa].
+
+Si la cuenta conserva además una contraseña, esa sí se puede robar con phishing, así que sigues necesitando los hábitos anteriores. La [guía de autenticación de dos factores](/es/guias/two-factor/) explica en qué cuentas te conviene añadir primero una llave de acceso.
+</Tip>
+
+## Las señales que siguen delatando una estafa
+
+<Tip id="pressure-and-safe-accounts" priority="essential" effort={1} title="Desconfía de las prisas, el secretismo y la «cuenta segura»">
+Los estafadores intentan meterte prisa para que actúes antes de pensarlo[^ncsc-spot]. Ojo con los plazos del tipo «en las próximas 24 horas» y con las amenazas de multa u otros problemas si no haces lo que te piden[^ncsc-spot]. No apruebes nunca en el teléfono una notificación de inicio de sesión que no hayas pedido tú, por muchas que te lleguen, porque mandar notificaciones hasta que alguien toque «Aceptar» es un truco conocido[^cisa].
+
+Algunas estafas te van pasando de una persona a otra. El FBI, la policía federal de Estados Unidos, llama a una de ellas «phantom hacker» («hacker fantasma»). En ella, un falso empleado de soporte técnico te avisa de que te va a llamar el departamento de fraudes de tu banco. El falso banco te dice que unos hackers han entrado en tus cuentas y que tienes que pasar tu dinero a una cuenta «segura», y luego puede sumarse un tercer estafador que dice ser del Gobierno, con una carta de aspecto oficial. Los estafadores te piden que no le cuentes a nadie el verdadero motivo por el que mueves el dinero[^ic3]. No pases nunca dinero a una cuenta que te dé quien te ha llamado, por mucha prisa que te meta. Tu banco nunca te enviará un correo para pedirte información personal ni te llamará para que confirmes los datos de tu cuenta bancaria[^ncsc-spot], y el FBI dice que el Gobierno de Estados Unidos nunca pide que le paguen por transferencia a una cuenta en el extranjero, con criptomonedas ni con tarjetas de regalo[^ic3].
+</Tip>
+
+<Tip id="qr-codes" priority="optional" effort={1} title="No escanees códigos QR que te lleguen por correo o SMS">
+El NCSC dice que los delincuentes meten cada vez más códigos QR en los correos de phishing[^ncsc-spot]. El código de un estafador puede llevarte a un sitio falso que se queda con lo que escribes, o instalar algo que te roba información[^ftc-qr]. También ha habido estafadores que han pegado sus propios códigos encima de los de verdad en los parquímetros[^ftc-qr]. Si un correo o un SMS que no esperabas te pide que escanees algo, no lo hagas y ponte tú en contacto con la empresa[^ftc-qr].
+</Tip>
+
+<Tip id="never-paste-commands" priority="essential" effort={1} title="No pegues nunca en «Ejecutar» ni en Terminal lo que te dé un sitio web">
+Algunas páginas falsas parecen una comprobación de «demuestra que eres humano» o un error del navegador, y lo que te proponen para arreglarlo son unos pocos pasos con el teclado. Sin que lo veas, la página ya ha copiado un comando, y esos pasos hacen que lo pegues en el cuadro «Ejecutar» de Windows, en Windows Terminal o en PowerShell, y que lo ejecutes[^ms-clickfix]. El truco también se ha usado contra usuarios de Mac[^ms-clickfix]. Como eres tú quien ejecuta el comando, el software de seguridad puede dejarlo pasar[^ms-clickfix]. Si una comprobación de «demuestra que eres humano» o una página de error te pide que pegues algo y lo ejecutes, se trata de esta estafa, así que cierra la pestaña.
+</Tip>
+
+<Tip id="check-a-link" priority="optional" effort={2} title="Comprueba un enlace sin abrirlo">
+En un equipo, pasa el puntero por encima de un enlace para ver adónde lleva en realidad antes de hacer clic[^gmail]. Si sigues sin fiarte de un enlace, <App name="Redirect Detective" /> lo sigue por ti y te muestra dónde termina, sin que tu navegador llegue a entrar ahí. <App name="Is Legit?" /> comprueba si un sitio web o una tienda es una estafa conocida, y <App name="Site Report" /> te dice quién aloja un sitio y dónde. También puedes reenviar un correo sospechoso a <App name="Phish.ly" /> para que revise sus enlaces y archivos adjuntos, pero ese servicio recibe una copia del correo entero, así que quita antes cualquier dato delicado y reenvíalo desde un [alias](/es/guias/email-aliases/) en lugar de tu dirección principal. Ninguna de estas herramientas puede demostrar que un mensaje sea auténtico, así que abrir tú directamente el sitio sigue siendo lo más seguro.
+</Tip>
+
+## Si ya has hecho clic
+
+<Tip id="if-you-clicked" priority="essential" effort={15} title="Si has hecho clic, has introducido algún dato o has pagado">
+Haz lo que corresponda de esta lista y, si hay dinero de por medio, empieza por eso[^ncsc-what-to-do].
+
+- Si has dado los datos de tu tarjeta o de tu banco, o has enviado dinero, llama a tu banco ahora mismo al número que aparece en la tarjeta.
+- Si has escrito una contraseña, cámbiala abriendo tú directamente el sitio real, no a través del mensaje, y cámbiala también en todos los sitios donde hayas usado la misma. Si el sitio te muestra dónde tienes la sesión iniciada, cierra las sesiones que no reconozcas, y añade una llave de acceso si el sitio la ofrece.
+- Si has abierto el enlace en un equipo, o has instalado o ejecutado algo porque te lo pedía el mensaje o la página, actualiza tu software de seguridad, haz después un análisis completo y deja que elimine lo que encuentre[^ncsc-what-to-do][^ftc]. Algunos de los comandos que reparten las páginas falsas de «demuestra que eres humano» instalan programas creados para robar información[^ms-clickfix], así que, si has ejecutado uno, cambia también tus contraseñas importantes, y hazlo desde otro dispositivo.
+- Si ya no puedes entrar en la cuenta, o está enviando mensajes que no has escrito tú, usa el proceso de recuperación de cuentas del propio sitio.
+
+<Region place="uk">
+Reenvía los correos fraudulentos a report@phishing.gov.uk y los SMS fraudulentos al 7726, que es gratis[^ncsc-report-email][^ncsc-report-text]. Si has perdido dinero o te han hackeado, denúncialo en Report Fraud, el servicio de denuncias de fraude de Inglaterra, Gales e Irlanda del Norte, a través de reportfraud.police.uk o llamando al 0300 123 2040. Si estás en Escocia, llama a Police Scotland al 101[^ncsc-report-email].
+</Region>
+
+<Region place="us">
+Reenvía los correos de phishing a reportphishing@apwg.org y los SMS al 7726 (SPAM), y denuncia la estafa ante la FTC, la Comisión Federal de Comercio de Estados Unidos, en ReportFraud.ftc.gov. Si un estafador tiene tu número de Seguro Social, de tarjeta o de cuenta bancaria, IdentityTheft.gov te indica los pasos que tienes que seguir según lo que hayas perdido[^ftc].
+</Region>
+</Tip>
+
+[^ncsc]: [NCSC: Cómo detectar y denunciar las estafas de phishing](https://www.ncsc.gov.uk/collection/phishing-scams)
+[^ncsc-spot]: [NCSC: Cómo detectar una estafa por correo, SMS o teléfono](https://www.ncsc.gov.uk/collection/phishing-scams/spot-scams)
+[^ncsc-report-email]: [NCSC: Cómo denunciar un correo fraudulento](https://www.ncsc.gov.uk/collection/phishing-scams/report-scam-email)
+[^ncsc-report-text]: [NCSC: Cómo denunciar un SMS fraudulento](https://www.ncsc.gov.uk/collection/phishing-scams/report-scam-text-message)
+[^ncsc-what-to-do]: [NCSC: Si has compartido información delicada](https://www.ncsc.gov.uk/collection/phishing-scams/what-to-do)
+[^heiding]: [Heiding et al.: Evaluación de la capacidad de los grandes modelos de lenguaje para lanzar campañas de spear phishing totalmente automatizadas](https://arxiv.org/abs/2412.00586)
+[^ftc]: [FTC: Cómo reconocer y evitar las estafas de phishing](https://consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams)
+[^ftc-qr]: [FTC: Los estafadores esconden enlaces dañinos en códigos QR para robar tu información](https://consumer.ftc.gov/consumer-alerts/2023/12/scammers-hide-harmful-links-qr-codes-steal-your-information)
+[^bw-uri]: [Ayuda de Bitwarden: Cómo formar URI para el autocompletado](https://bitwarden.com/help/uri-match-detection/)
+[^bw-autofill]: [Ayuda de Bitwarden: Autocompletar desde las extensiones del navegador](https://bitwarden.com/help/auto-fill-browser/)
+[^cisa]: [CISA: Cómo implementar una MFA resistente al phishing](https://www.cisa.gov/sites/default/files/publications/fact-sheet-implementing-phishing-resistant-mfa-508c.pdf)
+[^google-passkeys]: [Google for Developers: Llaves de acceso](https://developers.google.com/identity/passkeys?hl=es)
+[^ic3]: [FBI IC3: Las estafas de «phantom hacker» van dirigidas a las personas mayores](https://www.ic3.gov/PSA/2023/PSA230929)
+[^ms-clickfix]: [Blog de seguridad de Microsoft: Análisis de ClickFix, una técnica de ingeniería social](https://www.microsoft.com/en-us/security/blog/2025/08/21/think-before-you-clickfix-analyzing-the-clickfix-social-engineering-technique/)
+[^gmail]: [Ayuda de Gmail: Evitar y denunciar los correos de phishing](https://support.google.com/mail/answer/8253?hl=es)
