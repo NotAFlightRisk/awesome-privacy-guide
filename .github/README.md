@@ -214,6 +214,13 @@ Start with three changes. What each browser setting actually blocks, where to fi
 <a href="https://awesomeprivacy.peng.ly/guides/email-aliases/"><b>How to use email aliases without locking yourself out</b></a><br>
 Give each site its own address, so you can switch spam off and see who leaked it, and set it up so a lost alias never cuts you off from an account.<br>
 <sub>7 min read · 8 tips · email · checked 1 Dec 2026</sub><br>
+<a href="https://awesomeprivacy.peng.ly/de/ratgeber/email-aliases/" title="Deutsch: E-Mail-Aliasse nutzen, ohne dich selbst auszusperren"><img src="https://flagcdn.com/40x30/de.png" width="20" alt="Deutsch"></a>
+<a href="https://awesomeprivacy.peng.ly/es/guias/email-aliases/" title="Español: Cómo usar alias de correo sin quedarte fuera de tus cuentas"><img src="https://flagcdn.com/40x30/es.png" width="20" alt="Español"></a>
+<a href="https://awesomeprivacy.peng.ly/fr/guides/email-aliases/" title="Français: Alias e-mail : comment les utiliser sans perdre vos comptes"><img src="https://flagcdn.com/40x30/fr.png" width="20" alt="Français"></a>
+<a href="https://awesomeprivacy.peng.ly/pt/guias/email-aliases/" title="Português: Alias de e-mail: como usar sem perder o acesso às contas"><img src="https://flagcdn.com/40x30/br.png" width="20" alt="Português"></a>
+<a href="https://awesomeprivacy.peng.ly/it/guide/email-aliases/" title="Italiano: Alias email: come usarli senza perdere i tuoi account"><img src="https://flagcdn.com/40x30/it.png" width="20" alt="Italiano"></a>
+<a href="https://awesomeprivacy.peng.ly/ru/guides/email-aliases/" title="Русский: Почтовые псевдонимы: как пользоваться и не потерять доступ"><img src="https://flagcdn.com/40x30/ru.png" width="20" alt="Русский"></a>
+<a href="https://awesomeprivacy.peng.ly/ja/guides/email-aliases/" title="日本語: メールエイリアスの使い方と締め出し対策"><img src="https://flagcdn.com/40x30/jp.png" width="20" alt="日本語"></a>
 </td>
 </tr>
 <tr>
