@@ -1,0 +1,91 @@
+---
+title: "フィッシング詐欺の見分け方"
+description: "誤字や不自然な日本語は、もうフィッシング詐欺の確かな目印ではありません。今でも見抜ける兆候と、見抜けなくても身を守れる習慣、クリックしてしまったときにやることを説明します。"
+source: "80b9797a22c8e287"
+sha: "249421c85810621a07869bb3e76db86e42f2b72e"
+---
+
+<Short>
+今では、メッセージを見ただけでは見分けがつかないことも少なくありません。2024年の研究では、すべてをAIが書いたフィッシングメールが、人間の専門家が書いたものと同じくらいクリックされました[^heiding]。ですから、ログインや支払い、何かのインストールを求めるメッセージが届いたら、その中にあるものは何も使わずに、[アプリやサイトを自分で開いてください](#go-in-your-own-way)。今でも詐欺だと見抜く目印になるのは、急いで行動するよう迫ってくることと、[お金を「安全な」場所に移すよう言われること](#pressure-and-safe-accounts)です。[パスワードマネージャー](#password-manager-alarm)と[パスキー](#passkeys)は、サイトが本物かどうかを代わりに確かめてくれます。もうクリックしてしまったなら、[ここから始めてください](#if-you-clicked)。
+</Short>
+
+## 昔の見分け方が通じない理由
+
+<Term slug="phishing">フィッシング</Term>とは、パスワードや口座情報、お金をだまし取るために作られたメッセージや電話、サイトのことです。これまでは、誤字や不自然な文章、見慣れない送信元アドレス、どこか違和感のあるデザインに気をつけるよう言われてきました。英国のNCSC（国家サイバーセキュリティセンター）は、以前はそうした点から詐欺を見抜きやすかったものの、詐欺はどんどん巧妙になっていて、専門家でもだまされるものがあるとしています[^ncsc-spot]。また、犯罪者は、SNSなどネットで見つけたあなたの情報を使って、いかにもあなた宛てらしいメッセージに仕立てることもあります[^ncsc]。
+
+2024年のある研究では、参加者101人にフィッシングメールが送られました。相手に合わせて作り込んでいない、ありふれたフィッシングメールをクリックしたのは、受け取った人の12%でした。人間の専門家が書いたメールでは54%で、一人ひとりの下調べからメールの作成まで、すべてをAIに任せたメールも同じく54%でした[^heiding]。研究者たちは、大勢に送る場合、AIを使えばこうした標的型のフィッシングの利益は最大50倍になると試算しているので[^heiding]、これからかなり増えそうです。
+
+## 見抜けなくても身を守れる習慣
+
+<Tip id="go-in-your-own-way" priority="essential" effort={1} title="届いたリンクや番号は使わない">
+メールやSMS、電話で、ログインや支払い、カード情報の更新、個人情報の確認を求められても、そこにあるリンクやボタン、電話番号は使わないでください。いったん閉じてから、ブックマークや、もともと知っているURLから、その会社のアプリやサイトを自分で開きます。本物の連絡だったとしても、確かめて損をすることはありません。本物の会社が、支払い情報を更新するためのリンクをメールやSMSで送ってくることはありません[^ftc]。
+
+電話の場合は、いったん切って、カードの裏にある番号など、もともと手元にある番号にかけ直してください[^ncsc-spot]。画面に表示された番号が何の証拠にもならない理由は、[情報漏洩のガイド](/ja/guides/after-a-data-breach/#ring-back)で説明しています。
+</Tip>
+
+<Tip id="password-manager-alarm" priority="essential" effort={1} title="自動入力されないなら、手を止める">
+パスワードマネージャーは、ログイン情報を保存したサイトでしか自動入力しません。たとえばBitwardenは、初期設定ではサイトのドメインを照合するので、google.com用に保存したログイン情報は、accounts.google.comでは自動入力されますが、google.netではされません[^bw-uri]。
+
+ですから、ログイン情報が自動入力されないときは、そのページを閉じて、サイトを自分で開いてください。Bitwardenでは、一致しないサイトでもログイン情報を入力できるようになっていますが[^bw-autofill]、メッセージからたどり着いたページでは、その方法を絶対に使わないでください。まだパスワードマネージャーを使っていないなら、[パスワードマネージャーのガイド](/ja/guides/password-manager/)を参考にしてください。
+</Tip>
+
+<Tip id="passkeys" priority="optional" effort={10} title="偽サイトでは機能しないパスキーを使う">
+偽のログインページは、入力したパスワードを盗めますし、認証アプリの6桁のコードも、入力したそばから盗めます[^cisa]。<Term slug="passkeys">パスキー</Term>はそうはいきません。パスキーは、それを作ったサイトやアプリでしか使えないよう、ブラウザやスマホが制限しているので、そっくりな偽サイトは、どれほど本物らしく見えても何も手に入れられません[^google-passkeys]。米国政府のサイバーセキュリティ機関であるCISAは、パスキーやセキュリティキーが使っている規格のFIDO/WebAuthnを、広く利用できるログイン方法のなかでフィッシングに耐えられる唯一のものとしています[^cisa]。
+
+アカウントにパスワードも残っているなら、そのパスワードは今までどおりフィッシングで盗まれるおそれがあるので、ここまでの習慣も続けてください。どのアカウントから先にパスキーを追加すればいいかは、[2段階認証のガイド](/ja/guides/two-factor/)で説明しています。
+</Tip>
+
+## 今でも通じる見分け方
+
+<Tip id="pressure-and-safe-accounts" priority="essential" effort={1} title="急かし・口止め・「安全な口座」に注意">
+詐欺師は、あなたがよく考える前に行動させようと急かしてきます[^ncsc-spot]。「24時間以内に」のような期限や、対応しないと罰金がかかる、困ったことになるといった脅しに注意してください[^ncsc-spot]。自分でサインインしようとしていないのに、スマホにサインインの確認が届いたら、何回届いても承認しないでください。誰かが承認をタップするまで確認を送り続けるのは、よく知られた手口です[^cisa]。
+
+相手が次々と入れ替わる詐欺もあります。米連邦捜査局（FBI）が「phantom hacker」（架空のハッカー）と呼ぶ手口では、まずテクニカルサポートを装った詐欺師が、銀行の不正対策チームから電話がかかってくると伝えます。次に銀行を装った詐欺師が、ハッカーが口座に入り込んでいるので、お金を「安全な」口座に移さなければならないと言います。さらに、政府の職員を名乗る3人目の詐欺師が、公式に見える書面まで用意して加わることもあります。お金を移す本当の理由は、誰にも話さないよう言われます[^ic3]。電話の相手がどれほど急を要するように言っても、相手に指定された口座にお金を移してはいけません。銀行が、メールで個人情報を尋ねたり、電話をかけてきて口座情報の確認を求めたりすることはありません[^ncsc-spot]。また、FBIによれば、米国政府が海外の口座への送金や暗号資産、ギフトカードでの支払いを求めることもありません[^ic3]。
+</Tip>
+
+<Tip id="qr-codes" priority="optional" effort={1} title="届いたQRコードは読み取らない">
+NCSCによれば、フィッシングメールにQRコードを入れる犯罪者が増えています[^ncsc-spot]。詐欺師のQRコードを読み取ると、入力した内容を盗む偽サイトに誘導されたり、情報を盗むものがインストールされたりすることがあります[^ftc-qr]。パーキングメーターの本物のQRコードの上に、自分たちのコードを貼り付けた詐欺師もいます[^ftc-qr]。心当たりのないメールやSMSで何かを読み取るよう求められたら、読み取らずに、その会社に自分で連絡してください[^ftc-qr]。
+</Tip>
+
+<Tip id="never-paste-commands" priority="essential" effort={1} title="サイトの指示で貼り付けて実行しない">
+偽のページのなかには、「人間であることを確認してください」といった画面やブラウザのエラーに見せかけて、解決方法として、いくつかのキー操作を案内してくるものがあります。実はその裏で、ページはすでにコマンドをコピーしていて、案内どおりに操作すると、Windowsの「ファイル名を指定して実行」やWindows Terminal、PowerShellにそのコマンドを貼り付けて実行してしまいます[^ms-clickfix]。Macを狙った例もあります[^ms-clickfix]。実行するのはあなた自身なので、セキュリティソフトをすり抜けることがあります[^ms-clickfix]。人間かどうかを確認する画面やエラーページで、何かを貼り付けて実行するよう求められたら、それはこの詐欺です。タブを閉じてください。
+</Tip>
+
+<Tip id="check-a-link" priority="optional" effort={2} title="開かずにリンク先を確かめる">
+パソコンでは、クリックする前にリンクにマウスカーソルを合わせると、本当のリンク先を確かめられます[^gmail]。それでも不安なリンクは、<App name="Redirect Detective" />がたどって最終的な行き先を表示してくれるので、自分のブラウザでそこを開かずに済みます。<App name="Is Legit?" />はサイトやネットショップが詐欺として知られているかどうかを調べ、<App name="Site Report" />はサイトを誰がどこでホストしているかを表示します。怪しいメールを<App name="Phish.ly" />に転送して、リンクや添付ファイルを調べてもらうこともできますが、メール全体のコピーが渡るので、見られて困る内容は消してから、メインのアドレスではなく[エイリアス](/ja/guides/email-aliases/)から転送してください。どれもメッセージが本物だと証明することはできないので、やはりサイトを自分で開くほうが安全です。
+</Tip>
+
+## クリックしてしまったら
+
+<Tip id="if-you-clicked" priority="essential" effort={15} title="クリックや入力、支払いをしたら">
+次のうち当てはまるものをすべて行ってください。お金が関係しているなら、銀行やカード会社への連絡を最初に済ませてください[^ncsc-what-to-do]。
+
+- カード情報や口座情報を教えてしまった、またはお金を送ってしまったなら、カードの裏にある電話番号にかけて、すぐに銀行やカード会社に連絡してください。
+- パスワードを入力してしまったなら、メッセージからではなく本物のサイトを自分で開いてパスワードを変え、同じパスワードを使っているほかの場所でも変えてください。サインイン中の場所やデバイスを確認できるサイトなら、見覚えのないものをサインアウトさせ、パスキーに対応していれば追加しておきましょう。
+- パソコンでリンクを開いてしまった、またはメッセージやページの指示どおりに何かをインストールしたり実行したりしてしまったなら、セキュリティソフトを最新の状態にしてからフルスキャンを実行し、見つかったものを削除させてください[^ncsc-what-to-do][^ftc]。「人間であることを確認してください」といった偽のページが渡してくるコマンドのなかには、情報を盗むためのソフトをインストールするものがあるので[^ms-clickfix]、そうしたコマンドを実行してしまったなら、大事なパスワードも、別のデバイスを使って変えてください。
+- アカウントに入れなくなった、または書いた覚えのないメッセージがアカウントから送られているなら、そのサイトの公式のアカウント復元手続きを使ってください。
+
+<Region place="uk">
+詐欺メールはreport@phishing.gov.ukに、詐欺SMSは7726に転送してください。7726への転送は無料です[^ncsc-report-email][^ncsc-report-text]。お金をだまし取られたり、ハッキングされたりした場合は、イングランド、ウェールズ、北アイルランドなら、詐欺とサイバー犯罪の通報窓口であるReport Fraudに、reportfraud.police.ukか0300 123 2040で届け出てください。スコットランドなら、Police Scotland（スコットランド警察）に101番で届け出てください[^ncsc-report-email]。
+</Region>
+
+<Region place="us">
+フィッシングメールはreportphishing@apwg.orgに、SMSは7726（SPAM）に転送し、米連邦取引委員会（FTC）のReportFraud.ftc.govにも報告してください。詐欺師に社会保障番号やカード番号、銀行の口座番号を知られてしまった場合は、IdentityTheft.govで、何が漏れたかに応じた手順を確認できます[^ftc]。
+</Region>
+</Tip>
+
+[^ncsc]: [NCSC：フィッシング詐欺の見分け方と報告のしかた](https://www.ncsc.gov.uk/collection/phishing-scams)
+[^ncsc-spot]: [NCSC：詐欺のメール、SMS、電話の見分け方](https://www.ncsc.gov.uk/collection/phishing-scams/spot-scams)
+[^ncsc-report-email]: [NCSC：詐欺メールを報告する](https://www.ncsc.gov.uk/collection/phishing-scams/report-scam-email)
+[^ncsc-report-text]: [NCSC：詐欺SMSを報告する](https://www.ncsc.gov.uk/collection/phishing-scams/report-scam-text-message)
+[^ncsc-what-to-do]: [NCSC：大切な情報を教えてしまったら](https://www.ncsc.gov.uk/collection/phishing-scams/what-to-do)
+[^heiding]: [Heidingら：完全に自動化されたスピアフィッシング攻撃を仕掛ける大規模言語モデルの能力の評価](https://arxiv.org/abs/2412.00586)
+[^ftc]: [FTC：フィッシング詐欺の見分け方と避け方](https://consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams)
+[^ftc-qr]: [FTC：QRコードに有害なリンクを隠して情報を盗む詐欺](https://consumer.ftc.gov/consumer-alerts/2023/12/scammers-hide-harmful-links-qr-codes-steal-your-information)
+[^bw-uri]: [Bitwarden：自動入力用のURIの指定方法](https://bitwarden.com/help/uri-match-detection/)
+[^bw-autofill]: [Bitwarden：ブラウザ拡張機能で自動入力する](https://bitwarden.com/help/auto-fill-browser/)
+[^cisa]: [CISA：フィッシング耐性のあるMFAの導入](https://www.cisa.gov/sites/default/files/publications/fact-sheet-implementing-phishing-resistant-mfa-508c.pdf)
+[^google-passkeys]: [Google for Developers：パスキー](https://developers.google.com/identity/passkeys?hl=ja)
+[^ic3]: [FBI IC3：「phantom hacker」詐欺が高齢者を狙う](https://www.ic3.gov/PSA/2023/PSA230929)
+[^ms-clickfix]: [Microsoft セキュリティ ブログ：Click(Fix)する前に考えよう](https://www.microsoft.com/en-us/security/blog/2025/08/21/think-before-you-clickfix-analyzing-the-clickfix-social-engineering-technique/)
+[^gmail]: [Gmail ヘルプ：フィッシング メールを報告する、回避する](https://support.google.com/mail/answer/8253?hl=ja)
