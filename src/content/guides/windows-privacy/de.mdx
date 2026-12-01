@@ -1,0 +1,81 @@
+---
+title: "Windows 11: Datenschutzeinstellungen, die sich lohnen"
+description: "Welche Windows-11-Einstellungen Werbung und Datensammelei von Microsoft bremsen, wie du deinen BitLocker-Schlüssel selbst sicherst und wo der Haken liegt."
+source: "6cc569ba2cb5ee01"
+sha: "6a449b76fcec1b806de9a07c86f5cbbc9e79a752"
+---
+
+<Short>
+Schalte [personalisierte Angebote](#personalized-offers) und die [Werbe-ID](#advertising-id) aus, schick keine [optionalen Diagnosedaten](#diagnostics) mehr und [sichere deinen BitLocker-Wiederherstellungsschlüssel auch selbst](#recovery-key), denn standardmäßig hat Microsoft ebenfalls eine Kopie davon. Falls dein PC [Recall](#recall) hat, ist es aus, solange du es nicht selbst eingeschaltet hast, und so lässt du es am besten, außer du willst es wirklich haben. Einige Daten schickt Windows trotzdem an Microsoft, egal was du tust, und auf der Seite zu <Swap product="windows">Windows</Swap> steht mehr dazu.
+</Short>
+
+Die Pfade hier stammen aus Microsofts eigener Hilfe zu Windows 11. Zwei dieser Einstellungen sind mit neueren Updates umgezogen oder haben einen neuen Namen bekommen. Wo das so ist, steht der alte Name mit dabei.
+
+## Werbung und Vorschläge
+
+<Tip id="personalized-offers" priority="essential" effort={2} title="Schalte personalisierte Angebote aus">
+Wenn „Personalisierte Angebote“ eingeschaltet ist, verwendet Microsoft Informationen über deinen PC und darüber, wie du ihn nutzt, darunter auch Windows-Diagnosedaten, um auszuwählen, welche Tipps, Werbung und Empfehlungen Windows dir zeigt. Microsoft kann das mit deinen Kontoinformationen kombinieren, mit deiner Nutzung von Bing, Microsoft 365, Xbox und MSN, mit deinem Kaufverlauf und mit Daten von Websites anderer Firmen. Die Werbung kann für Microsofts eigene Produkte sein oder für die anderer Firmen.[^offers]
+
+Öffne <Path>Einstellungen --> Datenschutz und Sicherheit --> Personalisierte Angebote</Path> und schalte dort den Schalter aus, mit dem Windows dir anhand deiner Aktivitäten personalisierte Tipps, Anzeigen und Empfehlungen zeigt.[^offers] Wenn dein PC die neuesten Updates noch nicht hat, heißt die Einstellung „Maßgeschneiderte Erfahrungen“ (auf manchen PCs „Angepasste Erfahrungen“) und steht unter <Path>Datenschutz und Sicherheit --> Diagnose und Feedback</Path>.[^diagnostics] Wie die anderen Produkte von Microsoft deine Daten dafür nutzen, legst du getrennt davon fest, und zwar auf der Seite „Personalisierte Anzeigen und Angebote“ deines Microsoft-Kontos.[^offers]
+</Tip>
+
+<Tip id="advertising-id" priority="essential" effort={2} title="Schalte die Werbe-ID aus">
+Windows gibt jeder Person, die den PC nutzt, eine eindeutige Werbe-ID, die Apps und ihre Werbenetzwerke auslesen können, ähnlich wie eine Website ein Cookie ausliest. Was sie über dich gesammelt haben, können sie dann mit dieser ID verknüpfen und app-übergreifend für Werbung nutzen. Wenn du sie ausschaltest, siehst du nicht weniger Werbung, sie passt nur vielleicht nicht mehr so gut zu dir. Außerdem gilt das nur für Apps, die die Werbe-ID von Windows selbst nutzen, und nicht für die Cookies von Websites.[^offers]
+
+Öffne <Path>Einstellungen --> Datenschutz und Sicherheit --> Empfehlungen und Angebote</Path> und schalte den Schalter aus, der Apps erlaubt, dir mit deiner Werbe-ID personalisierte Werbung zu zeigen. Auf PCs mit älteren Updates findest du denselben Schalter unter <Path>Datenschutz und Sicherheit --> Allgemein</Path>.[^offers][^general]
+</Tip>
+
+## Was Windows an Microsoft schickt
+
+<Tip id="diagnostics" priority="essential" effort={2} title="Schick Microsoft keine optionalen Diagnosedaten mehr">
+Windows schickt Microsoft Diagnosedaten in zwei Stufen. Die erforderlichen Diagnosedaten sind das Minimum und umfassen Angaben zu deinem PC, seinen Einstellungen und dazu, ob er richtig funktioniert. Die optionalen Diagnosedaten kommen noch dazu und können auch die Websites, die du besuchst, deine Nutzung des PCs und ausführlichere Fehlerberichte enthalten. Laut Microsoft ist dein PC so oder so genauso sicher und funktioniert ganz normal.[^diagnostics]
+
+Öffne <Path>Einstellungen --> Datenschutz und Sicherheit --> Diagnose und Feedback</Path> und schalte „Optionale Diagnosedaten senden“ aus. Schalte auf derselben Seite auch „Freihand und Eingabe verbessern“ aus, denn damit bekommt Microsoft Beispiele von dem, was du tippst und schreibst.[^diagnostics] Wenn diese Schalter ausgegraut sind und darüber ein Hinweis steht, dass einige Einstellungen von deiner Organisation verwaltet werden, wird dein PC wahrscheinlich von deinem Arbeitgeber oder deiner Schule verwaltet, und nur die IT-Abteilung dort kann sie ändern.[^diagnostics]
+</Tip>
+
+## Dein BitLocker-Schlüssel
+
+<Tip id="recovery-key" priority="essential" effort={10} title="Sichere deinen BitLocker-Wiederherstellungsschlüssel auch selbst">
+Wenn du einen PC mit einem Microsoft-Konto einrichtest, schaltet Windows die <Term slug="encryption-at-rest">Geräteverschlüsselung</Term> ein, sofern dein PC sie unterstützt, und speichert den Wiederherstellungsschlüssel in diesem Konto.[^device-encryption] Damit kommst du wieder an deine Dateien, falls du mal ausgesperrt bist, aber das bedeutet auch, dass Microsoft eine Kopie des Schlüssels hat, der dein Laufwerk entsperrt. Im Januar 2026 berichtete Forbes, dass Microsoft der US-Bundespolizei FBI die Wiederherstellungsschlüssel für drei beschlagnahmte Laptops herausgegeben hatte, und Microsoft sagte gegenüber Forbes, dass das Unternehmen im Schnitt 20 solcher Anfragen pro Jahr bekommt.[^techcrunch]
+
+Mach zusätzlich eine eigene Sicherung des Schlüssels. Microsofts Kopie verschwindet dadurch nicht, aber du bist nicht mehr auf sie angewiesen. Öffne das Startmenü, gib BitLocker ein und wähl „BitLocker verwalten“. Wähl dann „Wiederherstellungsschlüssel sichern“ und anschließend „Auf einem USB-Flash-Laufwerk speichern“, „In Datei speichern“ oder „Drucken des Wiederherstellungsschlüssels“. Bewahr die Sicherung an einem sicheren Ort und nicht beim PC auf, denn ein Dieb, der den PC und diesen Schlüssel hat, kann die Verschlüsselung umgehen. Der Microsoft-Support kann einen verlorenen Schlüssel nicht neu erstellen, also lohnt es sich, mehr als eine Kopie zu haben.[^backup-key] Welche Schlüssel in deinem Microsoft-Konto gespeichert sind, siehst du unter aka.ms/myrecoverykey.[^find-key]
+</Tip>
+
+<Tip id="local-account" priority="advanced" effort={10} title="Wechsle zu einem lokalen Konto, wenn du dich lieber nicht bei Microsoft anmeldest">
+Windows 11 Home und Windows 11 Pro für den privaten Gebrauch lassen sich nur mit einem Microsoft-Konto und einer Internetverbindung einrichten,[^specs] aber danach kannst du zu einem lokalen Konto wechseln. Ein lokales Konto gibt es nur auf diesem PC, und es ist nicht mit der Cloud von Microsoft verbunden, also bleiben deine Einstellungen und Dateien auf diesem einen PC.[^local-account]
+
+Öffne <Path>Einstellungen --> Konten --> Ihre Informationen</Path>, wähl „Stattdessen mit einem lokalen Konto anmelden“ und folge den Schritten. Erstell nach dem Wechsel sofort einen Datenträger für die Kennwortzurücksetzung, denn wenn du das Passwort eines lokalen Kontos vergisst und keinen hast, kommst du nicht mehr rein.[^local-account] Die Geräteverschlüsselung schaltet sich nur mit einem Microsoft-Konto von selbst ein. Falls sie also mal aus ist, schalte sie unter <Path>Einstellungen --> Datenschutz und Sicherheit --> Geräteverschlüsselung</Path> ein. Wenn es den Punkt dort nicht gibt, unterstützt dein PC sie nicht, oder du bist nicht als Administrator angemeldet.[^device-encryption] Wenn du sie einschaltest, sichere den neuen Wiederherstellungsschlüssel sofort, so wie im [Tipp oben](#recovery-key).
+</Tip>
+
+## Recall
+
+<Tip id="recall" priority="optional" effort={2} title="Lass Recall aus, außer du willst es wirklich">
+Recall gibt es nur auf Copilot+-PCs. Es speichert in regelmäßigen Abständen Momentaufnahmen deines Bildschirms, damit du später durchsuchen kannst, was du gesehen hast. Es bleibt aus, bis du es einschaltest, und jede Person, die den PC nutzt, entscheidet das für ihr eigenes Konto.[^recall] Die Momentaufnahmen bleiben auf dem PC, und zum Öffnen brauchst du Windows Hello. Trotzdem können sie das meiste von dem enthalten, was auf deinem Bildschirm zu sehen war. Einzelne Websites herausfiltern klappt nur in unterstützten Browsern, und Teile einer gefilterten Website können trotzdem auftauchen, etwa eingebettete Inhalte oder ein Tab, der gerade nicht im Vordergrund ist. Sicherer ist es deshalb, gleich den ganzen Browser herauszufiltern.[^recall]
+
+Ob Recall bei dir läuft, siehst du unter <Path>Einstellungen --> Datenschutz und Sicherheit --> Recall und Momentaufnahmen</Path>. Dort kannst du „Momentaufnahmen speichern“ ausschalten und deine Momentaufnahmen löschen. Ganz vom PC entfernen kannst du Recall unter „Windows-Features aktivieren oder deaktivieren“.[^recall]
+</Tip>
+
+## Alles auf einmal ändern
+
+<Tip id="privacy-tools" priority="advanced" effort={15} title="Ändere Dutzende Einstellungen auf einmal mit einem Datenschutz-Tool">
+Mit den Tools aus der Liste kannst du in einem Rutsch viel mehr Einstellungen ändern, auch solche, die die App „Einstellungen“ gar nicht anzeigt.
+
+<Picks section="Windows Defences" skip={['windows-spy-blocker', 'hardentools', 'ghostpress', 'keyscrambler', 'safekeys-v3-0', 'rkill', 'iis-crypto', 'netlimiter', 'sigcheck', 'bleachbit', 'usbfix', 'gmer', 'screenwings', 'camwings']} level={4} />
+
+Lies dir jede Option durch, bevor du sie aktivierst. ShutUp10 markiert, welche Einstellungen es zum Ausschalten empfiehlt,[^shutup10] und das ist ein guter Ausgangspunkt. Laut der Anleitung von Win11Debloat benutzt du es auf eigene Gefahr, und eine seiner Optionen schaltet die automatische Geräteverschlüsselung ab. Diese Option wählst du besser nicht aus.[^win11debloat]
+</Tip>
+
+Die Einstellungen wurden im Dezember 2026 anhand von Microsofts Windows-11-Hilfe geprüft.
+
+[^offers]: [Microsoft Support: Datenschutzeinstellungen für Empfehlungen & Angebote in Windows 11](https://support.microsoft.com/de-de/windows/privacy-settings-for-recommendations-offers-in-windows-11-807608ee-3de2-4498-8e7c-eb10d655567f)
+[^general]: [Microsoft Support: Allgemeine Datenschutzeinstellungen in Windows](https://support.microsoft.com/de-de/windows/privacy/general-privacy-settings-in-windows)
+[^diagnostics]: [Microsoft Support: Diagnose, Feedback und Datenschutz in Windows](https://support.microsoft.com/de-de/windows/diagnostics-feedback-and-privacy-in-windows-28808a2b-a31b-dd73-dcd3-4559a5199319)
+[^device-encryption]: [Microsoft Support: Geräteverschlüsselung in Windows](https://support.microsoft.com/de-de/windows/device-encryption-in-windows-cf7e2b6f-3e70-4882-9532-18633605b7df)
+[^techcrunch]: [TechCrunch: Microsoft hat dem FBI BitLocker-Schlüssel gegeben, mit denen sich die Laptops von Verdächtigen entsperren ließen](https://techcrunch.com/2026/01/23/microsoft-gave-fbi-a-set-of-bitlocker-encryption-keys-to-unlock-suspects-laptops-reports/)
+[^backup-key]: [Microsoft Support: Sichern Ihres BitLocker-Wiederherstellungsschlüssels](https://support.microsoft.com/de-de/windows/security/encryption/back-up-your-bitlocker-recovery-key)
+[^find-key]: [Microsoft Support: Ihren BitLocker-Wiederherstellungsschlüssel suchen](https://support.microsoft.com/de-de/windows/security/encryption/find-your-bitlocker-recovery-key)
+[^specs]: [Microsoft: Windows-11-Spezifikationen und Systemanforderungen](https://www.microsoft.com/en-us/windows/windows-11-specifications)
+[^local-account]: [Microsoft Support: Von einem lokalen Konto zu einem Microsoft-Konto in Windows wechseln](https://support.microsoft.com/de-de/accounts-billing/manage/change-from-a-local-account-to-a-microsoft-account-in-windows)
+[^recall]: [Microsoft Support: Datenschutz und Kontrolle über Ihre Recall-Erfahrung](https://support.microsoft.com/de-de/windows/privacy/privacy-and-control-over-your-recall-experience)
+[^shutup10]: [O&O Software: O&O ShutUp10++](https://www.oo-software.com/en/shutup10)
+[^win11debloat]: [Win11Debloat auf GitHub](https://github.com/Raphire/Win11Debloat)
