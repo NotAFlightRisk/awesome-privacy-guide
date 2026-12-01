@@ -1,0 +1,81 @@
+---
+title: "Privacidade no Windows 11: que configurações mudar e por quê"
+description: "Configurações do Windows 11 que reduzem anúncios e dados enviados à Microsoft e deixam uma cópia da chave de criptografia com você, e o que cada uma custa."
+source: "6cc569ba2cb5ee01"
+sha: "6a449b76fcec1b806de9a07c86f5cbbc9e79a752"
+---
+
+<Short>
+Desative as [ofertas personalizadas](#personalized-offers) e a [ID de publicidade](#advertising-id), pare de enviar [dados de diagnóstico opcionais](#diagnostics) e guarde [a sua própria cópia da chave de recuperação do BitLocker](#recovery-key), já que, por padrão, a Microsoft também guarda uma. Se o seu PC tem a [Busca rápida (Recall)](#recall), ela vem desativada e só liga se você ativar, então deixe assim, a não ser que queira mesmo usá-la. O Windows continua mandando alguns dados para a Microsoft de qualquer jeito, e a página do <Swap product="windows">Windows</Swap> fala mais sobre isso.
+</Short>
+
+Os caminhos desta página vêm das páginas de ajuda da própria Microsoft sobre o Windows 11. Duas destas configurações mudaram de lugar ou de nome em atualizações recentes, então, nesses casos, o nome antigo também aparece.
+
+## Anúncios e sugestões
+
+<Tip id="personalized-offers" priority="essential" effort={2} title="Desative as ofertas personalizadas">
+Com as Ofertas personalizadas ativadas, a Microsoft usa informações sobre o seu PC e sobre como você o usa, incluindo os dados de diagnóstico do Windows, para escolher as dicas, os anúncios e as recomendações que o Windows mostra para você. Ela pode juntar tudo isso com as informações da sua conta, com o seu uso do Bing, do Microsoft 365, do Xbox e do MSN, com o seu histórico de compras e com dados de sites de outras empresas. Os anúncios podem ser de produtos da Microsoft ou de qualquer outra empresa.[^offers]
+
+Abra <Path>Configurações --> Privacidade e segurança --> Ofertas personalizadas</Path> e desative “Obter dicas, anúncios e recomendações personalizadas com base em minha atividade do Windows”.[^offers] Se o seu PC não recebeu as atualizações mais recentes, a configuração se chama “Experiências personalizadas” e fica em <Path>Privacidade e segurança --> Diagnóstico e comentários</Path>.[^diagnostics] Já a forma como os outros produtos da Microsoft usam os seus dados para isso é outra configuração, que fica na página “Anúncios e ofertas personalizados” da sua conta Microsoft.[^offers]
+</Tip>
+
+<Tip id="advertising-id" priority="essential" effort={2} title="Desative a ID de publicidade">
+O Windows dá a cada pessoa que usa o PC uma ID de publicidade única, que os apps e as redes de anúncios com que eles trabalham conseguem ler, mais ou menos como um site lê um cookie. Com isso, eles podem associar o que coletaram sobre você a essa ID e usá-la para mostrar anúncios nos apps deles. Desativá-la não diminui a quantidade de anúncios, só pode deixá-los menos relevantes, e a configuração só vale para os apps que usam a ID de publicidade do próprio Windows, não para os cookies que os sites usam.[^offers]
+
+Abra <Path>Configurações --> Privacidade e segurança --> Recomendações e ofertas</Path> e desative “Permitir que os aplicativos mostrem meus anúncios personalizados usando minha ID de publicidade”. Nas atualizações mais antigas, o mesmo botão fica em <Path>Privacidade e segurança --> Geral</Path>.[^offers][^general]
+</Tip>
+
+## O que o Windows manda para a Microsoft
+
+<Tip id="diagnostics" priority="essential" effort={2} title="Pare de enviar dados de diagnóstico opcionais">
+O Windows envia dados de diagnóstico para a Microsoft em dois níveis. Os dados de diagnóstico obrigatórios são o mínimo e cobrem o seu PC, as configurações dele e se ele está funcionando direito. Os dados de diagnóstico opcionais vão além e podem incluir os sites que você visita, como você usa o PC e relatórios de erros mais completos. A Microsoft diz que o seu PC fica igualmente seguro e funciona normalmente nos dois casos.[^diagnostics]
+
+Abra <Path>Configurações --> Privacidade e segurança --> Diagnóstico e comentários</Path> e desative “Enviar dados de diagnóstico opcionais”. Na mesma página, desative “Melhorar escrita à tinta e digitação”, que manda para a Microsoft amostras do que você digita e escreve à mão.[^diagnostics] Se esses botões estiverem acinzentados, com o aviso “Algumas configurações são ocultas ou gerenciadas por sua organização”, o seu PC provavelmente é gerenciado por uma empresa ou escola, e só o departamento de TI de lá pode mudá-los.[^diagnostics]
+</Tip>
+
+## A sua chave de criptografia
+
+<Tip id="recovery-key" priority="essential" effort={10} title="Guarde a sua própria cópia da chave de recuperação do BitLocker">
+Quando você configura um PC com uma conta Microsoft, o Windows ativa a <Term slug="encryption-at-rest">criptografia do dispositivo</Term>, se o seu PC tiver suporte a ela, e salva a chave de recuperação nessa conta.[^device-encryption] Isso pode devolver o acesso aos seus arquivos se um dia você ficar bloqueado, mas também quer dizer que a Microsoft tem uma cópia da chave que desbloqueia o seu disco. Em janeiro de 2026, a Forbes noticiou que a Microsoft tinha entregado ao FBI as chaves de recuperação de três notebooks apreendidos, e a Microsoft disse à Forbes que recebe em média 20 pedidos desse tipo por ano.[^techcrunch]
+
+Faça também o seu próprio backup. Isso não tira a cópia da Microsoft, mas faz com que você não dependa dela. Abra o menu Iniciar, digite BitLocker e escolha “Gerenciar BitLocker”, depois selecione “Fazer backup da chave de recuperação” e escolha “Salvar em uma unidade USB”, “Salvar em um arquivo” ou “Imprimir a chave de recuperação”. Guarde a chave num lugar seguro e longe do PC, já que um ladrão com o PC e essa chave nas mãos consegue passar pela criptografia. O Suporte da Microsoft não consegue recriar uma chave perdida, então vale a pena ter mais de uma cópia.[^backup-key] Dá para ver as chaves salvas na sua conta Microsoft em aka.ms/myrecoverykey.[^find-key]
+</Tip>
+
+<Tip id="local-account" priority="advanced" effort={10} title="Mude para uma conta local, se preferir não entrar com a conta Microsoft">
+O Windows 11 Home e o Pro para uso pessoal exigem uma conta Microsoft e uma conexão com a internet na configuração inicial,[^specs] mas você pode mudar para uma conta local depois. Uma conta local só existe naquele PC e não está ligada à nuvem da Microsoft, então as suas configurações e os seus arquivos ficam só nele.[^local-account]
+
+Abra <Path>Configurações --> Contas --> Suas informações</Path>, selecione “Entrar com uma conta local” e siga os passos. Assim que tiver mudado, crie um disco de redefinição de senha, porque, se você esquecer a senha de uma conta local e não tiver esse disco, não vai conseguir entrar de novo.[^local-account] A criptografia do dispositivo só é ativada sozinha com uma conta Microsoft, então, se ela estiver desativada, ative-a em <Path>Configurações --> Privacidade e segurança --> Criptografia do dispositivo</Path>. Se a opção não aparecer, o seu PC não tem suporte a ela ou você não entrou como administrador.[^device-encryption] Se você ativá-la, faça logo o backup da nova chave de recuperação, como na [dica acima](#recovery-key).
+</Tip>
+
+## Busca rápida (Recall)
+
+<Tip id="recall" priority="optional" effort={2} title="Deixe a Busca rápida desativada, a menos que queira mesmo usá-la">
+A Busca rápida só existe nos PCs Copilot+. Ela salva instantâneos da sua tela de tempos em tempos, para você poder pesquisar o que já viu. Vem desativada até você ativar, e cada pessoa que usa o PC decide isso para a própria conta.[^recall] Os instantâneos ficam no PC e você precisa do Windows Hello para abri-los, mas eles podem guardar boa parte do que passou pela sua tela. Filtrar um site só funciona nos navegadores compatíveis, e partes de um site filtrado ainda podem aparecer, como o conteúdo incorporado nele ou uma guia que não está em primeiro plano, então filtrar o navegador inteiro é a opção mais segura.[^recall]
+
+Para conferir, abra <Path>Configurações --> Privacidade e segurança --> Busca rápida e instantâneos</Path>, onde você pode desativar “Salvar instantâneos” e excluir os seus instantâneos. Para tirar a Busca rápida do PC de vez, use “Ativar ou desativar recursos do Windows”.[^recall]
+</Tip>
+
+## Tudo de uma vez
+
+<Tip id="privacy-tools" priority="advanced" effort={15} title="Use uma ferramenta de privacidade para mudar dezenas de configurações de uma vez">
+As ferramentas da lista conseguem mudar muito mais configurações de uma vez só, inclusive algumas que o app Configurações não mostra.
+
+<Picks section="Windows Defences" skip={['windows-spy-blocker', 'hardentools', 'ghostpress', 'keyscrambler', 'safekeys-v3-0', 'rkill', 'iis-crypto', 'netlimiter', 'sigcheck', 'bleachbit', 'usbfix', 'gmer', 'screenwings', 'camwings']} level={4} />
+
+Leia cada opção antes de marcá-la. O ShutUp10 indica quais configurações ele recomenda desativar,[^shutup10] e esse é um bom ponto de partida. As próprias instruções do Win11Debloat dizem para usá-lo por sua conta e risco. Uma das opções dele desativa a criptografia automática do dispositivo, e é melhor deixar essa desmarcada.[^win11debloat]
+</Tip>
+
+Configurações conferidas em dezembro de 2026 nas páginas de ajuda do Windows 11 da Microsoft.
+
+[^offers]: [Suporte da Microsoft: Configurações de privacidade para Recomendações & ofertas no Windows 11](https://support.microsoft.com/pt-br/windows/privacy-settings-for-recommendations-offers-in-windows-11-807608ee-3de2-4498-8e7c-eb10d655567f)
+[^general]: [Suporte da Microsoft: Configurações gerais de privacidade no Windows](https://support.microsoft.com/pt-br/windows/privacy/general-privacy-settings-in-windows)
+[^diagnostics]: [Suporte da Microsoft: Diagnóstico, comentários e privacidade no Windows](https://support.microsoft.com/pt-br/windows/diagnostics-feedback-and-privacy-in-windows-28808a2b-a31b-dd73-dcd3-4559a5199319)
+[^device-encryption]: [Suporte da Microsoft: Criptografia do dispositivo no Windows](https://support.microsoft.com/pt-br/windows/device-encryption-in-windows-cf7e2b6f-3e70-4882-9532-18633605b7df)
+[^techcrunch]: [TechCrunch: Microsoft entregou ao FBI chaves de criptografia do BitLocker para desbloquear notebooks de suspeitos](https://techcrunch.com/2026/01/23/microsoft-gave-fbi-a-set-of-bitlocker-encryption-keys-to-unlock-suspects-laptops-reports/)
+[^backup-key]: [Suporte da Microsoft: Fazer backup da chave de recuperação do BitLocker](https://support.microsoft.com/pt-br/windows/security/encryption/back-up-your-bitlocker-recovery-key)
+[^find-key]: [Suporte da Microsoft: Localizar sua chave de recuperação do BitLocker](https://support.microsoft.com/pt-br/windows/security/encryption/find-your-bitlocker-recovery-key)
+[^specs]: [Microsoft: Requisitos de sistema e especificações do Windows 11](https://www.microsoft.com/pt-br/windows/windows-11-specifications)
+[^local-account]: [Suporte da Microsoft: Alterar de uma conta local para uma conta Microsoft no Windows](https://support.microsoft.com/pt-br/accounts-billing/manage/change-from-a-local-account-to-a-microsoft-account-in-windows)
+[^recall]: [Suporte da Microsoft: Privacidade e controle sobre sua experiência de Busca rápida](https://support.microsoft.com/pt-br/windows/privacy/privacy-and-control-over-your-recall-experience)
+[^shutup10]: [O&O Software: O&O ShutUp10++](https://www.oo-software.com/en/shutup10)
+[^win11debloat]: [Win11Debloat no GitHub](https://github.com/Raphire/Win11Debloat)
