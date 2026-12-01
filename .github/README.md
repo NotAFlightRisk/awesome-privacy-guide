@@ -225,6 +225,16 @@ Give each site its own address, so you can switch spam off and see who leaked it
 </tr>
 <tr>
 <td width="260" valign="top">
+<a href="https://awesomeprivacy.peng.ly/guides/phishing/"><img src="https://awesomeprivacy.peng.ly/og/d/phishing.jpg" width="260" alt="How to spot phishing now that scams look real"></a>
+</td>
+<td valign="top">
+<a href="https://awesomeprivacy.peng.ly/guides/phishing/"><b>How to spot phishing now that scams look real</b></a><br>
+Typos aren't a reliable sign of phishing any more. The signs that still give it away, habits that protect you anyway, and what to do if you clicked.<br>
+<sub>6 min read · 8 tips · accounts · checked 1 Dec 2026</sub><br>
+</td>
+</tr>
+<tr>
+<td width="260" valign="top">
 <a href="https://awesomeprivacy.peng.ly/guides/do-i-need-a-vpn/"><img src="https://awesomeprivacy.peng.ly/og/d/do-i-need-a-vpn.jpg" width="260" alt="Do you need a VPN? What it hides, and what it doesn't"></a>
 </td>
 <td valign="top">
