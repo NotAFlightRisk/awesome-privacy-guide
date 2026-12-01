@@ -1,0 +1,96 @@
+---
+title: "E-Mail-Aliasse nutzen, ohne dich selbst auszusperren"
+description: "Eine eigene Adresse für jede Website: So stellst du Spam ab, siehst, wer deine Adresse weitergibt, und verlierst kein Konto, wenn ein Alias wegfällt."
+source: "6b2dc657aee68a44"
+sha: "4b9098328f002507ebf9f5deacfafc71d17a572e"
+---
+
+<Short>
+Ein E-Mail-Alias ist eine Adresse, die an dein echtes Postfach weiterleitet, und der Gedanke dahinter ist, dass jede Website ihre eigene bekommt. Nimm Aliasse für Shops, Newsletter und Foren und für Apps, die du gerade ausprobierst. Dann kannst du [Spam für jede Website einzeln abstellen](#switch-off-dont-delete), und ein Datenleck bei einer Website verrät nicht die Adresse, die du überall benutzt. Für [deine Bank und die anderen Konten, aus denen du nicht ausgesperrt werden darfst](#accounts-you-cant-lose), nimm deine echte Adresse oder einen Alias unter [deiner eigenen Domain](#own-domain), denn ein Alias funktioniert nicht mehr, wenn der Alias-Dienst dichtmacht oder du den Alias löschst.
+</Short>
+
+## Was dir ein Alias bringt
+
+Ein <Term slug="email-alias">Alias</Term> sieht aus wie jede andere E-Mail-Adresse, und was an ihn geschickt wird, landet in deinem normalen Postfach. Kommt Spam bei einem Alias an, den du nur einer einzigen Website gegeben hast, weißt du, dass diese Website ihn geleakt oder verkauft hat, und kannst genau diesen Alias abschalten, ohne die anderen anzufassen.[^ec-tips] Ein Datenleck verrät dann nur den Alias dieser einen Website und nicht die Adresse, die du überall benutzt, wodurch sich deine Konten schwerer miteinander in Verbindung bringen lassen.[^addy-faq]
+
+Auch gegen Phishing hilft das. Wenn eine E-Mail, die angeblich von deiner Bank kommt, bei dem Alias auftaucht, den du nur einem Strickforum gegeben hast, hatte deine Bank diese Adresse nie. Behandle sie also als Betrugsversuch.
+
+Wenn du in deine Gmail-Adresse ein Pluszeichen einfügst, etwa `du+shop@gmail.com`, ist das nicht dasselbe. Die E-Mails kommen zwar bei dir an,[^gmail-plus] aber jeder kann den Teil nach dem Plus löschen und hat dann deine echte Adresse, deine Antworten gehen von deiner echten Adresse raus, und manche Websites nehmen gar kein Pluszeichen an.[^sl-faq] Plus-Adressen sind praktisch, um E-Mails zu sortieren, aber deine Adresse verstecken sie nicht.
+
+## Such dir einen Dienst aus
+
+Das sind die Empfehlungen aus der Liste:
+
+<Picks section="Mail Forwarding" />
+
+Alle vier haben einen kostenlosen Tarif, aber mit unterschiedlichen Grenzen, und an die stößt du vielleicht erst, wenn du schon auf Dutzenden Websites Aliasse benutzt:
+
+- Der kostenlose Tarif von SimpleLogin hat 10 Aliasse, und du kannst von ihnen aus antworten, aber um von einem Alias aus eine neue E-Mail zu schreiben, brauchst du den kostenpflichtigen Tarif.[^sl-pricing] SimpleLogin wird von Proton betrieben, und die Aliasse von Proton Pass laufen über SimpleLogin. Wenn du Proton Pass nutzt, kannst du sie also auch in SimpleLogin verwalten.[^sl-faq][^proton-pass]
+- Der kostenlose Tarif von Addy hat unbegrenzt viele „Standard“-Aliasse, aber die hängen alle an deinem Benutzernamen, etwa `shop@deinname.anonaddy.com`, sodass jeder, der zwei davon sieht, erkennen kann, dass sie zur selben Person gehören. Von den zufälligen Aliassen, die nicht an deinen Benutzernamen gebunden sind, sind nur 10 kostenlos. Zum Antworten brauchst du einen kostenpflichtigen Tarif, und der kostenlose leitet pro Monat E-Mails bis insgesamt 10 MB weiter. Danach werden E-Mails an deine Aliasse bis zum nächsten Monat abgewiesen.[^addy-pricing][^addy-faq]
+- Firefox Relay gibt dir 5 Aliasse kostenlos (dort heißen sie E-Mail-Masken) und kann gängige E-Mail-Tracker aus den weitergeleiteten E-Mails entfernen.[^relay-premium] Zum Antworten brauchst du den kostenpflichtigen Tarif, und E-Mails über 10 MB leitet Relay gar nicht weiter.[^relay-faq]
+- Der kostenlose Tarif von Forward Email funktioniert nur mit einer Domain, die dir schon gehört, und kann E-Mails nicht senden, sondern nur weiterleiten.[^fe-pricing]
+
+Wenn du für iCloud+ bezahlst, ist „E-Mail-Adresse verbergen“ von Apple schon dabei. Damit erstellst du so viele zufällige Adressen, wie du willst, und zwar in Safari, in der App „Mail“ und in den Einstellungen, und deine Antworten werden vom Alias aus verschickt.[^apple-hme] Auch „Mit Apple anmelden“ kann einem neuen Konto eine dieser Adressen geben, und an die kann dann nur diese App oder Website E-Mails schicken.[^apple-siwa]
+
+Jede E-Mail, die über deine Aliasse kommt, läuft durch den Alias-Dienst, also nimm einen, dem du diese E-Mails anvertrauen würdest.
+
+## Wo ein Alias hingehört
+
+<Tip id="accounts-you-cant-lose" priority="essential" effort={5} title="Nimm für Konten, aus denen du nicht ausgesperrt werden darfst, deine echte Adresse">
+Mozilla rät allen, die Relay nutzen, ihrer Bank, ihrer Arztpraxis und ihrer Anwaltskanzlei die echte Adresse zu geben, und genauso jedem Dienst, der die Identität prüft, Anhänge schickt, die unbedingt ankommen müssen, oder Tickets wie Bordkarten verschickt.[^relay-faq] SimpleLogin schreibt dagegen, dass es seine eigenen Bankgeschäfte und Steuerangelegenheiten über Aliasse abwickelt und dir Bescheid gibt, wenn sich etwas nicht zustellen lässt.[^sl-faq]
+
+Wir halten es mit Mozilla, denn entscheidend ist, was du verlieren würdest, wenn der Alias nicht mehr funktioniert. Bei einem Shop sind das Kaufbelege und Versandbestätigungen. Bei deiner Bank, deinem Online-Zugang beim Finanzamt oder deinem Mobilfunkanbieter sind es die E-Mails zum Zurücksetzen des Passworts und die Sicherheitswarnungen für Konten, bei denen es richtig wehtut, wenn du ausgesperrt bist. Lass diese Konten auf die eigentliche Adresse deines Postfachs laufen oder auf einen Alias unter [deiner eigenen Domain](#own-domain). Den kannst du zu einem anderen Dienst mitnehmen, solange du die Domain verlängerst. Und mach die Wiederherstellungsadresse deines Hauptpostfachs nicht zu einem Alias, der in genau dieses Postfach weiterleitet, sonst landet der Code zum Zurücksetzen in dem Postfach, aus dem du ausgesperrt bist.
+</Tip>
+
+<Tip id="password-manager-alias" priority="essential" effort={5} title="Meldest du dich mit einem Alias bei deinem Passwort-Manager an, schalte die Zwei-Faktor-Authentifizierung ein">
+Wenn du dich auf einem Gerät anmeldest, auf dem du bisher noch nie angemeldet warst, schickt Bitwarden einen Code an die E-Mail-Adresse deines Kontos, es sei denn, du hast die Zwei-Faktor-Authentifizierung eingeschaltet.[^bw-ndv] Ist diese Adresse ein Alias, der nicht mehr funktioniert, kannst du dich auf einem Ersatzhandy nicht anmelden, und genau dann bräuchtest du deine Passwörter am dringendsten. Mit der Zwei-Faktor-Authentifizierung für deinen Passwort-Manager, per Authenticator-App oder Sicherheitsschlüssel, fällt dieser Code per E-Mail weg. Heb auch den Wiederherstellungscode gut auf, den du für die Zwei-Faktor-Authentifizierung deines Passwort-Managers bekommst, denn damit kommst du wieder rein, wenn du das Handy oder den Schlüssel verlierst.[^bw-ndv] Welche Methode du nehmen solltest, steht im [Ratgeber zur Zwei-Faktor-Authentifizierung](/de/ratgeber/two-factor/).
+</Tip>
+
+## Richte es so ein, dass es hält
+
+<Tip id="own-domain" priority="optional" effort={30} title="Nimm eine eigene Domain, wenn du überall Aliasse benutzt">
+Mit Aliassen auf einer Domain, die dir gehört, etwa `shop@deinname.com`, bleiben die Adressen dieselben, wenn der Alias-Dienst eingestellt wird oder du wechseln willst. Du ziehst die E-Mail deiner Domain zu einem anderen Dienst um, richtest sie dort ein, und die Websites bekommen davon nichts mit.[^ec-tips] Außerdem kann SimpleLogin einen gelöschten Alias auf deiner eigenen Domain jederzeit wiederherstellen. Bei den Domains von SimpleLogin selbst geht das höchstens 30 Tage lang.[^sl-faq]
+
+SimpleLogin und Addy bieten das nur in kostenpflichtigen Tarifen an, also prüf, was passiert, wenn du nicht mehr zahlst: Bei SimpleLogin funktionieren deine Aliasse weiter, während Addy keine eigenen Domains mehr unterstützt, sobald ein Konto auf den kostenlosen Tarif zurückfällt.[^sl-pricing][^addy-pricing][^sl-faq][^addy-faq] Läuft die Domain aus, kann jemand anderes sie kaufen und bekommt dann die E-Mails zum Zurücksetzen deiner Passwörter,[^pypi] also lies vorher, [wie du dich um eine Domain kümmerst](/de/ratgeber/leave-gmail/#keep-the-domain). Außerdem haben alle deine Aliasse dieselbe Domain. Wer zwei davon sieht, erkennt also, dass beide dir gehören. Um Spam abzustellen, reicht das, aber um deine Konten voneinander zu trennen, taugt es nicht.
+</Tip>
+
+<Tip id="lock-the-alias-account" priority="essential" effort={10} title="Sichere das Alias-Konto so gut ab wie dein E-Mail-Konto">
+Wer in dein Konto beim Alias-Dienst kommt, sieht jeden Alias, den du angelegt hast, und kann sie alle abschalten. Dieses Konto braucht also denselben Schutz wie dein E-Mail-Konto. Gib ihm ein eigenes, langes Passwort und schalte die [Zwei-Faktor-Authentifizierung](/de/ratgeber/two-factor/) ein.
+</Tip>
+
+<Tip id="save-each-alias" priority="optional" effort={2} title="Speichere jeden Alias in deinem Passwort-Manager">
+Trag den Alias bei den Zugangsdaten dieser Website als Benutzernamen ein. Dann weißt du, welchen Alias eine Website hat, ohne raten zu müssen, und bevor du einen abschaltest, zeigt dir eine Suche, ob ihn noch irgendein Konto benutzt. Relay merkt sich selbst, auf welcher Website du welche Maske angelegt hast, sofern du das nicht ausgeschaltet hast, und bei „E-Mail-Adresse verbergen“ kannst du eine Bezeichnung hinzufügen, aber diese Angaben bleiben beim jeweiligen Dienst.[^relay-faq][^apple-hme]
+</Tip>
+
+## Im Alltag
+
+<Tip id="reply-from-the-alias" priority="optional" effort={2} title="Antworte vom Alias aus, nicht von deiner echten Adresse">
+Bei SimpleLogin und „E-Mail-Adresse verbergen“ klickst oder tippst du in deinem gewohnten E-Mail-Programm einfach auf „Antworten“, und die Antwort geht vom Alias aus raus.[^sl-faq][^apple-hme] Mit dem kostenpflichtigen Tarif von Relay kannst du bis zu drei Monate nach Eingang einer E-Mail antworten, aber sobald du jemanden in CC oder BCC setzt, steht deine echte Adresse in der E-Mail.[^relay-faq] Die kostenpflichtigen Tarife von Addy verbergen beim Antworten deine Adresse, aber nicht das, was du schreibst, etwa deinen vollen Namen unter der Nachricht.[^addy-faq]
+
+Mit den kostenlosen Tarifen von Addy, Relay und Forward Email kannst du von einem Alias aus gar nichts senden.[^addy-faq][^relay-premium][^fe-pricing] Wenn du einer Website wahrscheinlich mal antworten musst, gib ihr einen Alias, von dem aus das geht, damit du am Ende nicht doch von deiner echten Adresse antwortest.
+</Tip>
+
+<Tip id="switch-off-dont-delete" priority="essential" effort={5} title="Schalte einen zugespammten Alias ab, statt ihn zu löschen">
+Bevor du einen Alias abschaltest, such in deinem Passwort-Manager danach. Wenn ein Konto ihn noch nutzt, stell dort die E-Mail-Adresse auf einen neuen Alias um und prüf, ob die Bestätigungs-E-Mail der Website beim neuen ankommt.
+
+Schalte den alten Alias dann ab, ohne ihn zu löschen. Bei Addy und Apple heißt das „deaktivieren“, und bei Relay kannst du blockieren, was eine Maske weiterleitet.[^addy-faq][^apple-hme][^relay-faq] Bei Addy werden E-Mails an einen deaktivierten Alias stillschweigend verworfen, und du kannst den Alias wieder einschalten, falls du von dieser Website doch mal eine E-Mail zum Zurücksetzen des Passworts brauchst.[^addy-faq] Löschen lässt sich schwerer rückgängig machen, zumindest bei SimpleLogin und Addy. Ein gelöschter Alias auf den Domains von SimpleLogin lässt sich standardmäßig 30 Tage lang wiederherstellen, und danach kann niemand mehr diese Adresse benutzen, auch du nicht.[^sl-faq] Bei Addy werden E-Mails an einen gelöschten Alias abgewiesen, und manche Absender schicken an eine Adresse, die schon einmal E-Mails abgewiesen hat, gar nichts mehr, selbst wenn sie wieder funktioniert.[^addy-faq]
+</Tip>
+
+<Tip id="refused-aliases" priority="optional" effort={5} title="Wenn eine Website keinen Alias annimmt">
+Manche Websites lehnen Adressen wie `shop@deinname.mozmail.com` ab, bei denen dein eigener Name vor der Domain des Dienstes steht, und ein paar nehmen nur Adressen von Gmail, Hotmail und Yahoo an.[^relay-faq] Steht dein Name so in deinem Alias, kommt ein zufälliger Alias auf der Hauptdomain des Dienstes, etwa `x7k2p9@mozmail.com`, vielleicht durch. Eine Website, die nur die großen Anbieter akzeptiert, nimmt überhaupt keinen Alias an, also musst du ihr eine Adresse bei einem von ihnen geben.
+</Tip>
+
+[^ec-tips]: [Email Comparison: Tipps zur E-Mail-Sicherheit](https://email-comparison.as93.net/email-security-tips)
+[^addy-faq]: [addy.io: Häufig gestellte Fragen](https://addy.io/faq/)
+[^addy-pricing]: [addy.io: Preise](https://addy.io/pricing/)
+[^gmail-plus]: [Gmail-Hilfe: E-Mails über eine andere Adresse oder einen Alias senden](https://support.google.com/mail/answer/22370?hl=de)
+[^sl-faq]: [SimpleLogin: Häufige Fragen](https://simplelogin.io/faq/)
+[^sl-pricing]: [SimpleLogin: Preise](https://simplelogin.io/pricing/)
+[^proton-pass]: [Proton Pass: Mit einem E-Mail-Alias bleibt deine echte E-Mail-Adresse geheim](https://proton.me/de/pass/aliases)
+[^relay-premium]: [Firefox Relay: Relay Premium](https://relay.firefox.com/premium/)
+[^relay-faq]: [Firefox Relay: Häufig gestellte Fragen](https://relay.firefox.com/faq/)
+[^fe-pricing]: [Forward Email: Preise](https://forwardemail.net/en/pricing)
+[^apple-hme]: [iCloud-Benutzerhandbuch: Eindeutige, zufällige E-Mail-Adressen mit „E-Mail-Adresse verbergen“ und iCloud+ erstellen](https://support.apple.com/de-de/guide/icloud/mme38e1602db/icloud)
+[^apple-siwa]: [Apple Support: So verwendest du „E-Mail-Adresse verbergen“ mit „Mit Apple anmelden“](https://support.apple.com/de-de/105078)
+[^bw-ndv]: [Bitwarden-Hilfe: Schutz bei der Anmeldung auf neuen Geräten](https://bitwarden.com/help/new-device-verification/)
+[^pypi]: [PyPI-Blog: Angriffe über wiederbelebte Domains verhindern](https://blog.pypi.org/posts/2025-08-18-preventing-domain-resurrections/)

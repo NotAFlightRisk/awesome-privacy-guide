@@ -1,0 +1,96 @@
+---
+title: "Alias e-mail : comment les utiliser sans perdre vos comptes"
+description: "Un alias e-mail pour chaque site : coupez le spam, repérez qui a divulgué votre adresse et gardez l’accès à vos comptes si un alias disparaît."
+source: "6b2dc657aee68a44"
+sha: "4b9098328f002507ebf9f5deacfafc71d17a572e"
+---
+
+<Short>
+Un alias e-mail est une adresse qui fait suivre les messages vers votre vraie boîte de réception, et le principe est d’en donner un différent à chaque site. Utilisez-en pour les boutiques, les newsletters, les forums et les applications que vous essayez, pour pouvoir [couper le spam site par site](#switch-off-dont-delete) et pour qu’une fuite sur un site ne révèle pas l’adresse que vous utilisez partout. Pour [votre banque et les autres comptes auxquels vous devez toujours pouvoir accéder](#accounts-you-cant-lose), utilisez votre vraie adresse ou un alias sur [un nom de domaine qui vous appartient](#own-domain), car un alias cesse de fonctionner si vous le supprimez ou si le service d’alias ferme.
+</Short>
+
+## À quoi sert un alias
+
+Un <Term slug="email-alias">alias</Term> ressemble à n’importe quelle autre adresse e-mail, et tout ce qu’on y envoie arrive dans votre boîte de réception habituelle. Quand du spam commence à arriver sur un alias que vous n’avez donné qu’à un seul site, vous savez que ce site l’a laissé fuiter ou l’a vendu, et vous pouvez désactiver cet alias sans toucher aux autres.[^ec-tips] En cas de fuite, seul l’alias de ce site est exposé, et non l’adresse que vous utilisez partout, si bien qu’il devient plus difficile de relier vos comptes entre eux.[^addy-faq]
+
+Cela aide aussi contre l’hameçonnage. Si un e-mail qui prétend venir de votre banque arrive sur l’alias que vous n’avez donné qu’à un forum de tricot, votre banque n’a jamais eu cette adresse, alors considérez qu’il s’agit d’une arnaque.
+
+Ajouter un signe + à votre adresse Gmail, comme `vous+boutique@gmail.com`, ce n’est pas la même chose. Les e-mails vous parviennent bien,[^gmail-plus] mais n’importe qui peut effacer ce qui suit le + pour retrouver votre vraie adresse, vos réponses partent de votre vraie adresse, et certains sites refusent carrément les adresses avec un +.[^sl-faq] Le + est pratique pour trier vos e-mails, mais il ne cache pas votre adresse.
+
+## Choisir un service
+
+Voici ceux que retient la liste :
+
+<Picks section="Mail Forwarding" />
+
+Les quatre proposent une offre gratuite, mais leurs limites diffèrent, et vous ne les atteindrez peut-être qu’une fois que vous aurez des alias sur des dizaines de sites :
+
+- L’offre gratuite de SimpleLogin comprend 10 alias, depuis lesquels vous pouvez répondre, mais pour écrire un nouvel e-mail depuis l’un d’eux, il faut l’offre payante.[^sl-pricing] Le service est géré par Proton, et les alias de Proton Pass reposent sur SimpleLogin, donc si vous utilisez Proton Pass, vous pouvez aussi les gérer dans SimpleLogin.[^sl-faq][^proton-pass]
+- L’offre gratuite d’Addy comprend des alias « standard » en nombre illimité, mais ils contiennent tous votre nom d’utilisateur, comme `boutique@votrenom.anonaddy.com`, si bien que quiconque en voit deux peut en déduire qu’ils appartiennent à la même personne. Ses alias aléatoires, qui ne sont pas liés à votre nom d’utilisateur, ne sont gratuits que dans la limite de 10. Pour répondre, il faut une offre payante, et l’offre gratuite ne transfère que 10 Mo d’e-mails par mois : au-delà, les e-mails envoyés à vos alias sont renvoyés à leur expéditeur jusqu’au mois suivant.[^addy-pricing][^addy-faq]
+- Firefox Relay vous donne 5 alias gratuits, et il peut retirer les traqueurs les plus courants des e-mails qu’il transfère.[^relay-premium] Les réponses sont réservées à l’offre payante, et il ne transfère aucun e-mail de plus de 10 Mo.[^relay-faq]
+- L’offre gratuite de Forward Email ne fonctionne qu’avec un nom de domaine qui vous appartient déjà, et elle ne permet pas d’envoyer d’e-mails, seulement de les transférer.[^fe-pricing]
+
+Si vous avez un abonnement iCloud+, vous disposez déjà de la fonctionnalité « Masquer mon adresse e-mail » d’Apple. Elle crée autant d’adresses aléatoires que vous le voulez, depuis Safari, Mail et Réglages, et vos réponses partent de l’alias.[^apple-hme] « Se connecter avec Apple » peut aussi attribuer l’une de ces adresses à un nouveau compte, et seul le site ou l’application en question peut alors y envoyer des e-mails.[^apple-siwa]
+
+Le service d’alias traite chaque e-mail qui passe par vos alias, alors choisissez-en un auquel vous confieriez ces e-mails.
+
+## Où utiliser un alias
+
+<Tip id="accounts-you-cant-lose" priority="essential" effort={5} title="Gardez votre vraie adresse pour les comptes auxquels vous devez toujours pouvoir accéder">
+Mozilla conseille aux utilisateurs de Relay de donner leur vraie adresse à leur banque, à leur médecin et à leur avocat, ainsi qu’à tout service qui vérifie leur identité, leur envoie des pièces jointes indispensables ou des billets comme des cartes d’embarquement.[^relay-faq] SimpleLogin, de son côté, dit faire passer ses propres comptes bancaires et ses impôts par des alias, et vous prévenir quand il n’arrive pas à remettre un e-mail.[^sl-faq]
+
+Nous nous rangeons à l’avis de Mozilla, car ce qui compte, c’est ce que vous perdriez si l’alias cessait de fonctionner. Pour une boutique, ce sont des reçus et des avis de livraison. Pour votre banque, votre compte sur le site des impôts ou votre opérateur mobile, ce sont les e-mails de réinitialisation de mot de passe et les alertes de sécurité de comptes auxquels il serait vraiment grave de ne plus avoir accès. Laissez ces comptes-là sur l’adresse de votre boîte de réception elle-même, ou sur un alias de [votre propre nom de domaine](#own-domain), que vous pourrez emporter chez un autre service tant que vous renouvelez le domaine. Et ne choisissez pas comme adresse de récupération de votre messagerie principale un alias qui fait suivre les e-mails vers cette même messagerie, sinon le code de réinitialisation arrivera justement dans la boîte à laquelle vous n’avez plus accès.
+</Tip>
+
+<Tip id="password-manager-alias" priority="essential" effort={5} title="Si vous vous connectez à votre gestionnaire de mots de passe avec un alias, activez la double authentification">
+Quand vous vous connectez sur un appareil que vous n’avez encore jamais utilisé, Bitwarden envoie un code à l’adresse e-mail de votre compte, sauf si vous avez activé la double authentification.[^bw-ndv] Si cette adresse est un alias et que l’alias ne fonctionne plus, vous ne pourrez pas vous connecter sur un téléphone de remplacement, et c’est justement là que vous auriez le plus besoin de vos mots de passe. Activer la double authentification sur le compte du gestionnaire de mots de passe, avec une application d’authentification ou une clé de sécurité, supprime cet envoi de code par e-mail. Gardez aussi le code de récupération de la double authentification en lieu sûr, car c’est lui qui vous permettra de retrouver l’accès si vous perdez le téléphone ou la clé.[^bw-ndv] Le [guide sur la double authentification](/fr/guides/two-factor/) explique quelle forme choisir.
+</Tip>
+
+## Des alias qui durent
+
+<Tip id="own-domain" priority="optional" effort={30} title="Utilisez votre propre domaine si vous mettez des alias partout">
+Avec des alias sur un nom de domaine qui vous appartient, comme `boutique@votrenom.com`, vos adresses restent les mêmes si le service d’alias ferme ou si vous voulez en changer. Vous confiez la messagerie du domaine à un autre service, vous la configurez là-bas, et les sites ne s’aperçoivent de rien.[^ec-tips] SimpleLogin peut aussi restaurer à tout moment un alias supprimé sur votre propre domaine, alors que sur les domaines de SimpleLogin, ce n’est possible que pendant 30 jours au plus.[^sl-faq]
+
+SimpleLogin et Addy réservent cette option à leurs offres payantes, alors vérifiez ce qui se passe si vous arrêtez de payer : chez SimpleLogin, vos alias continuent de fonctionner, tandis qu’Addy cesse de gérer les domaines personnalisés quand un compte repasse à l’offre gratuite.[^sl-pricing][^addy-pricing][^sl-faq][^addy-faq] Si le domaine expire, quelqu’un d’autre peut l’acheter et recevoir vos e-mails de réinitialisation de mot de passe,[^pypi] alors lisez d’abord [comment veiller sur votre domaine](/fr/guides/leave-gmail/#keep-the-domain). Enfin, tous vos alias affichent le même domaine, si bien que quiconque en voit deux peut en déduire qu’ils sont à vous. Cela suffit pour couper le spam, mais pas pour empêcher qu’on relie vos comptes entre eux.
+</Tip>
+
+<Tip id="lock-the-alias-account" priority="essential" effort={10} title="Sécurisez votre compte d’alias autant que votre messagerie">
+Quiconque accède à votre compte d’alias peut voir tous les alias que vous avez créés et les désactiver, alors protégez-le avec le même soin que votre messagerie. Donnez-lui un long mot de passe qui ne sert nulle part ailleurs, et activez la [double authentification](/fr/guides/two-factor/).
+</Tip>
+
+<Tip id="save-each-alias" priority="optional" effort={2} title="Enregistrez chaque alias dans votre gestionnaire de mots de passe">
+Mettez l’alias dans le champ du nom d’utilisateur de l’identifiant enregistré pour ce site. Vous saurez ainsi quel alias vous avez donné à chaque site, sans avoir à deviner, et avant d’en désactiver un, une simple recherche vous montrera si un compte l’utilise encore. Relay garde de son côté la liste des sites sur lesquels chaque alias a été créé, sauf si vous avez désactivé cette option, et « Masquer mon adresse e-mail » vous permet d’ajouter une étiquette, mais ces informations restent dans le service en question.[^relay-faq][^apple-hme]
+</Tip>
+
+## Au quotidien
+
+<Tip id="reply-from-the-alias" priority="optional" effort={2} title="Répondez depuis l’alias, pas depuis votre vraie adresse">
+Avec SimpleLogin et « Masquer mon adresse e-mail », il suffit de répondre normalement depuis votre application de messagerie habituelle, et la réponse part de l’alias.[^sl-faq][^apple-hme] Avec l’offre payante de Relay, vous pouvez répondre pendant trois mois après la réception d’un e-mail, mais si vous ajoutez quelqu’un en Cc ou en Cci, votre vraie adresse apparaît dans l’e-mail.[^relay-faq] Les offres payantes d’Addy masquent votre adresse quand vous répondez, mais elles ne peuvent pas masquer ce que vous écrivez, comme votre nom complet en bas du message.[^addy-faq]
+
+Les offres gratuites d’Addy, de Relay et de Forward Email ne permettent pas du tout d’envoyer d’e-mails depuis un alias.[^addy-faq][^relay-premium][^fe-pricing] Si vous risquez d’avoir à répondre à un site, donnez-lui un alias depuis lequel c’est possible, pour ne pas finir par lui écrire depuis votre vraie adresse.
+</Tip>
+
+<Tip id="switch-off-dont-delete" priority="essential" effort={5} title="Plutôt que de supprimer un alias qui reçoit du spam, désactivez-le">
+Avant de désactiver un alias, cherchez-le dans votre gestionnaire de mots de passe. Si un compte l’utilise encore, remplacez l’adresse e-mail de ce compte par un nouvel alias, et vérifiez que l’e-mail de confirmation du site arrive bien sur le nouveau.
+
+Ensuite, désactivez l’ancien alias, sans le supprimer. C’est d’ailleurs le terme qu’emploient Addy et Apple, et Relay vous permet de bloquer les e-mails qu’un alias transfère.[^addy-faq][^apple-hme][^relay-faq] Chez Addy, les e-mails envoyés à un alias désactivé sont supprimés en silence, et vous pouvez réactiver l’alias si vous avez un jour besoin de réinitialiser votre mot de passe sur ce site.[^addy-faq] Une suppression est plus difficile à annuler, du moins chez SimpleLogin et Addy. Sur les domaines de SimpleLogin, un alias supprimé peut être restauré pendant 30 jours par défaut, après quoi plus personne ne peut réutiliser cette adresse, vous compris.[^sl-faq] Chez Addy, les e-mails envoyés à un alias supprimé sont renvoyés à leur expéditeur, et certains expéditeurs cessent d’écrire à une adresse qui a rejeté un de leurs e-mails, même une fois qu’elle fonctionne de nouveau.[^addy-faq]
+</Tip>
+
+<Tip id="refused-aliases" priority="optional" effort={5} title="Quand un site refuse les alias">
+Certains sites refusent les adresses comme `boutique@votrenom.mozmail.com`, où votre propre nom précède le domaine du service, et quelques-uns n’acceptent que les adresses Gmail, Hotmail et Yahoo.[^relay-faq] Si votre alias contient ainsi votre nom, un alias aléatoire sur le domaine principal du service, comme `x7k2p9@mozmail.com`, passera peut-être. Un site qui n’accepte que les grands fournisseurs n’acceptera aucun alias, et il faudra lui donner une adresse chez l’un d’eux.
+</Tip>
+
+[^ec-tips]: [Email Comparison : Conseils de sécurité pour vos e-mails](https://email-comparison.as93.net/email-security-tips) (en anglais)
+[^addy-faq]: [addy.io : Foire aux questions](https://addy.io/faq/) (en anglais)
+[^addy-pricing]: [addy.io : Tarifs](https://addy.io/pricing/) (en anglais)
+[^gmail-plus]: [Aide Gmail : Envoyer des e-mails avec une adresse ou un alias différents](https://support.google.com/mail/answer/22370?hl=fr)
+[^sl-faq]: [SimpleLogin : FAQ](https://simplelogin.io/faq/) (en anglais)
+[^sl-pricing]: [SimpleLogin : Tarifs](https://simplelogin.io/pricing/) (en anglais)
+[^proton-pass]: [Proton Pass : Les alias email « hide-my-email »](https://proton.me/fr/pass/aliases)
+[^relay-premium]: [Firefox Relay : Relay Premium](https://relay.firefox.com/premium/)
+[^relay-faq]: [Firefox Relay : Foire aux questions](https://relay.firefox.com/faq/)
+[^fe-pricing]: [Forward Email : Tarifs](https://forwardemail.net/en/pricing) (en anglais)
+[^apple-hme]: [Guide d’utilisation d’iCloud : Créez des adresses e-mail uniques et aléatoires avec Masquer mon adresse e-mail et iCloud+](https://support.apple.com/fr-fr/guide/icloud/mme38e1602db/icloud)
+[^apple-siwa]: [Assistance Apple : Utiliser la fonctionnalité Masquer mon adresse e-mail avec le service Se connecter avec Apple](https://support.apple.com/fr-fr/105078)
+[^bw-ndv]: [Aide Bitwarden : Protection de la connexion sur un nouvel appareil](https://bitwarden.com/help/new-device-verification/) (en anglais)
+[^pypi]: [Blog de PyPI : Empêcher les attaques par résurrection de domaine](https://blog.pypi.org/posts/2025-08-18-preventing-domain-resurrections/) (en anglais)

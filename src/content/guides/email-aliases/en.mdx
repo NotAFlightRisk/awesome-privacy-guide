@@ -16,7 +16,7 @@ checked: 2026-12-01
 ---
 
 <Short>
-An email alias is an address that forwards to your real inbox, and the idea is to give every site its own. Use them for shops, newsletters, forums and apps you're trying out, so you can [switch spam off one site at a time](#switch-off-dont-delete), and a breach at one site doesn't give away the address you use everywhere. For [your bank and the other accounts you can't be locked out of](#accounts-you-cant-lose), use your real address or an alias on [a domain you own](#own-domain), because an alias stops working if the alias service shuts down or you delete it.
+An email alias is an address that forwards to your real inbox, and the idea is to give every site its own. Use them for shops, newsletters, forums and apps you're trying out, so you can [switch spam off one site at a time](#switch-off-dont-delete), and a breach at one site doesn't give away the address you use everywhere. For [your bank and the other accounts you can't be locked out of](#accounts-you-cant-lose), use your real address or an alias on [a domain you own](#own-domain), because an alias stops working if the alias service shuts down or you delete the alias.
 </Short>
 
 ## What an alias gets you
@@ -49,11 +49,11 @@ The alias service handles every email that comes through your aliases, so pick o
 <Tip id="accounts-you-cant-lose" priority="essential" effort={5} title="Keep your real address for the accounts you can't be locked out of">
 Mozilla tells Relay users to give their real address to their bank, their doctor and their lawyer, and to anything that checks who you are, sends attachments you must get, or sends tickets like boarding passes.[^relay-faq] SimpleLogin says it runs its own banking and taxes through aliases, and that it tells you if it can't deliver something.[^sl-faq]
 
-We'd side with Mozilla, because what matters is what you'd lose if the alias stopped working. With a shop, it's receipts and delivery emails. With your bank, your tax account or your mobile network, it's the password resets and security warnings for accounts where a lock-out really hurts. Keep those on your real address (the one your inbox actually has), or on an alias at [your own domain](#own-domain), which you can take to another service as long as you keep the domain renewed. And don't make your main inbox's recovery address an alias that forwards into that same inbox, or the reset code lands in the inbox you're locked out of.
+We'd side with Mozilla, because what matters is what you'd lose if the alias stopped working. With a shop, it's receipts and delivery emails. With your bank, your tax account or your mobile network, it's the password resets and security warnings for accounts where a lock-out really hurts. Keep those on your inbox's own address, or on an alias at [your own domain](#own-domain), which you can take to another service as long as you keep the domain renewed. And don't make your main inbox's recovery address an alias that forwards into that same inbox, or the reset code lands in the inbox you're locked out of.
 </Tip>
 
-<Tip id="password-manager-alias" priority="essential" effort={5} title="If your password manager has an alias, turn on two-step login">
-Bitwarden emails a code to your account address when you sign in on a device you haven't used before, unless you've turned on two-step login.[^bw-ndv] If that address is an alias and the alias has stopped working, you can't sign in on a replacement phone, which is when you'd need your passwords most. Two-step login on the password manager account, with an authenticator app or a security key, turns that emailed code off. Save its recovery code somewhere safe too, since that's your way back in if you lose the phone or the key.[^bw-ndv] The [two-step login guide](/guides/two-factor/) covers which kind to use.
+<Tip id="password-manager-alias" priority="essential" effort={5} title="If you sign in to your password manager with an alias, turn on two-step login">
+Bitwarden emails a code to your account address when you sign in on a device you haven't used before, unless you've turned on two-step login.[^bw-ndv] If that address is an alias and the alias has stopped working, you can't sign in on a replacement phone, which is when you'd need your passwords most. Two-step login on the password manager account, with an authenticator app or a security key, turns that emailed code off. Save the recovery code for that two-step login somewhere safe too, since that's your way back in if you lose the phone or the key.[^bw-ndv] The [two-step login guide](/guides/two-factor/) covers which kind to use.
 </Tip>
 
 ## Set it up so it lasts
@@ -87,7 +87,7 @@ Then turn the old alias off without deleting it. Addy and Apple call this deacti
 </Tip>
 
 <Tip id="refused-aliases" priority="optional" effort={5} title="When a site won't take an alias">
-Some sites refuse addresses like `shop@yourname.mozmail.com`, where your own name comes before the service's domain, and a few only take Gmail, Hotmail and Yahoo addresses.[^relay-faq] If yours looks like that, a random alias on the service's main domain, like `x7k2p9@mozmail.com`, may get through. A site that only takes the big providers won't take an alias at all, so it'll need an address at one of them.
+Some sites refuse addresses like `shop@yourname.mozmail.com`, where your own name comes before the service's domain, and a few only take Gmail, Hotmail and Yahoo addresses.[^relay-faq] If your alias has your name in it like that, a random alias on the service's main domain, like `x7k2p9@mozmail.com`, may get through. A site that only takes the big providers won't take an alias at all, so it'll need an address at one of them.
 </Tip>
 
 [^ec-tips]: [Email Comparison: Email security tips](https://email-comparison.as93.net/email-security-tips)

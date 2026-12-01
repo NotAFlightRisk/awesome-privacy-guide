@@ -1,0 +1,96 @@
+---
+title: "Cómo usar alias de correo sin quedarte fuera de tus cuentas"
+description: "Dale a cada sitio su propia dirección para cortar el spam y saber quién la filtró, y configúralo para que perder un alias no te deje fuera de tus cuentas."
+source: "6b2dc657aee68a44"
+sha: "4b9098328f002507ebf9f5deacfafc71d17a572e"
+---
+
+<Short>
+Un alias de correo es una dirección que reenvía lo que recibe a tu bandeja de entrada real, y la idea es darle uno distinto a cada sitio. Úsalos en tiendas, boletines, foros y apps que estés probando, para poder [cortar el spam sitio por sitio](#switch-off-dont-delete) y para que una filtración en un sitio no deje al descubierto la dirección que usas en todas partes. Para [tu banco y las demás cuentas de las que no te puedes quedar fuera](#accounts-you-cant-lose), usa tu dirección real o un alias en [un dominio tuyo](#own-domain), porque un alias deja de funcionar si cierra el servicio que lo gestiona o si borras ese alias.
+</Short>
+
+## Para qué sirve un alias
+
+Un <Term slug="email-alias">alias</Term> parece una dirección de correo como cualquier otra, y todo lo que llega a él acaba en tu bandeja de entrada de siempre. Si empieza a llegar spam a un alias que solo le diste a un sitio, sabes que ese sitio lo filtró o lo vendió, y puedes desactivar ese alias sin que afecte a los demás[^ec-tips]. Así, una filtración deja al descubierto el alias de un sitio, y no la dirección que usas en todas partes, lo que hace más difícil relacionar tus cuentas entre sí[^addy-faq].
+
+También ayuda con el phishing. Si un correo que dice ser de tu banco llega al alias que solo le diste a un foro de punto de cruz, tu banco nunca ha tenido esa dirección, así que da por hecho que es una estafa.
+
+Añadir un signo más a tu dirección de Gmail, como en `tu+tienda@gmail.com`, no es lo mismo. El correo te sigue llegando[^gmail-plus], pero cualquiera puede borrar lo que va después del más para sacar tu dirección real, tus respuestas salen desde tu dirección real y algunos sitios ni siquiera aceptan el signo más[^sl-faq]. Este truco viene bien para ordenar el correo, pero no oculta tu dirección.
+
+## Cómo elegir un servicio
+
+Estas son las recomendaciones de la lista:
+
+<Picks section="Mail Forwarding" />
+
+Los cuatro tienen un plan gratuito, pero con límites distintos, y puede que no te topes con ellos hasta que tengas alias en decenas de sitios:
+
+- El plan gratuito de SimpleLogin incluye 10 alias y te deja responder desde ellos, pero para escribir un correo nuevo desde un alias necesitas el plan de pago[^sl-pricing]. SimpleLogin es de Proton, y los alias de Proton Pass funcionan con SimpleLogin, así que si usas Proton Pass también puedes gestionarlos desde SimpleLogin[^sl-faq][^proton-pass].
+- El plan gratuito de Addy tiene alias «estándar» ilimitados, pero todos llevan tu nombre de usuario, como `tienda@tunombre.anonaddy.com`, así que cualquiera que vea dos de ellos puede saber que son de la misma persona. De sus alias aleatorios, que no van ligados a tu nombre de usuario, solo 10 son gratis. Para responder necesitas un plan de pago, y el plan gratuito solo reenvía hasta 10 MB de correo al mes. Cuando alcanzas ese límite, el correo que llega a tus alias rebota hasta el mes siguiente[^addy-pricing][^addy-faq].
+- Firefox Relay te da 5 alias gratis (los llama máscaras de correo) y puede quitar los rastreadores de correo más habituales de lo que reenvía[^relay-premium]. Para responder necesitas el plan de pago, y no reenvía ningún correo de más de 10 MB[^relay-faq].
+- El plan gratuito de Forward Email solo funciona con un dominio que ya tengas, y no puede enviar correo, solo reenviarlo[^fe-pricing].
+
+Si pagas iCloud+, ya tienes «Ocultar mi correo electrónico» de Apple. Te deja crear todas las direcciones aleatorias que quieras desde Safari, Mail y Ajustes, y las respuestas salen desde el alias[^apple-hme]. «Iniciar sesión con Apple» también puede darle una de estas direcciones a una cuenta nueva, y solo esa app o ese sitio puede enviar correo a esa dirección[^apple-siwa].
+
+Todo el correo que llega a tus alias pasa por el servicio de alias, así que elige uno al que le confiarías ese correo.
+
+## Dónde usar un alias
+
+<Tip id="accounts-you-cant-lose" priority="essential" effort={5} title="Usa tu dirección real en las cuentas de las que no te puedes quedar fuera">
+Mozilla les dice a los usuarios de Relay que den su dirección real a su banco, a su médico y a su abogado, y a cualquier servicio que compruebe su identidad, les envíe archivos adjuntos imprescindibles o les mande entradas o tarjetas de embarque[^relay-faq]. En SimpleLogin, en cambio, dicen que ellos mismos usan alias para el banco y los impuestos, y que el servicio te avisa si no puede entregar un correo[^sl-faq].
+
+Nosotros le damos la razón a Mozilla, porque lo que importa es qué perderías si el alias dejara de funcionar. Con una tienda, son los recibos y los avisos de envío. Con tu banco, tu cuenta en la agencia tributaria o tu compañía telefónica, son los correos para restablecer la contraseña y los avisos de seguridad de cuentas de las que quedarte fuera es un problema serio. Mantén esas cuentas con la dirección real de tu bandeja de entrada o con un alias de [tu propio dominio](#own-domain), que puedes llevarte a otro servicio siempre que sigas renovando el dominio. Y no pongas como dirección de recuperación de tu correo principal un alias que reenvíe a ese mismo correo, porque el código para restablecer la contraseña llegaría justo a la bandeja de entrada de la que te has quedado fuera.
+</Tip>
+
+<Tip id="password-manager-alias" priority="essential" effort={5} title="Si inicias sesión en tu gestor de contraseñas con un alias, activa la verificación en dos pasos">
+Bitwarden te envía un código a la dirección de tu cuenta cuando inicias sesión en un dispositivo que no has usado antes, salvo que tengas activada la verificación en dos pasos[^bw-ndv]. Si esa dirección es un alias y el alias ha dejado de funcionar, no podrás iniciar sesión en el teléfono que sustituya al tuyo, que es justo cuando más falta te harían tus contraseñas. Si activas la verificación en dos pasos en la cuenta del gestor de contraseñas, con una app de autenticación o una llave de seguridad, Bitwarden deja de pedirte ese código por correo. Guarda también en un lugar seguro el código de recuperación de la verificación en dos pasos del gestor de contraseñas, porque es tu forma de volver a entrar si pierdes el teléfono o la llave[^bw-ndv]. La [guía sobre la verificación en dos pasos](/es/guias/two-factor/) explica qué tipo elegir.
+</Tip>
+
+## Configúralo para que dure
+
+<Tip id="own-domain" priority="optional" effort={30} title="Usa tu propio dominio si vas a poner alias en todas partes">
+Con alias en un dominio tuyo, como `tienda@tunombre.com`, las direcciones no cambian aunque el servicio de alias cierre o quieras dejarlo. Pasas el correo del dominio a otro servicio, lo configuras allí y los sitios no tienen por qué enterarse[^ec-tips]. Además, SimpleLogin puede recuperar en cualquier momento un alias borrado de tu propio dominio, mientras que en los dominios de SimpleLogin solo puede hacerlo durante 30 días como máximo[^sl-faq].
+
+SimpleLogin y Addy solo admiten dominios propios en los planes de pago, así que mira qué pasa si dejas de pagar: SimpleLogin mantiene tus alias funcionando, mientras que Addy deja de gestionar los dominios personalizados cuando una cuenta vuelve al plan gratuito[^sl-pricing][^addy-pricing][^sl-faq][^addy-faq]. Si el dominio caduca, otra persona puede comprarlo y recibir los correos para restablecer tus contraseñas[^pypi], así que antes lee [cómo cuidar un dominio](/es/guias/leave-gmail/#keep-the-domain). Y como todos los alias llevan el mismo dominio, cualquiera que vea dos de ellos puede saber que los dos son tuyos. Para frenar el spam da igual, pero no sirve si lo que quieres es que nadie pueda relacionar tus cuentas.
+</Tip>
+
+<Tip id="lock-the-alias-account" priority="essential" effort={10} title="Protege tu cuenta del servicio de alias como protegerías tu correo">
+Quien entre en tu cuenta del servicio de alias puede ver todos los alias que has creado y desactivarlos, así que esa cuenta necesita el mismo cuidado que tu correo. Ponle una contraseña larga que no uses en ningún otro sitio y activa la [verificación en dos pasos](/es/guias/two-factor/).
+</Tip>
+
+<Tip id="save-each-alias" priority="optional" effort={2} title="Guarda cada alias en tu gestor de contraseñas">
+Pon el alias como nombre de usuario en el inicio de sesión que tienes guardado para ese sitio. Así sabrás qué alias tiene cada sitio sin tener que adivinarlo, y antes de desactivar uno, con una búsqueda verás si alguna cuenta lo sigue usando. Relay apunta por su cuenta en qué sitio creaste cada máscara, salvo que hayas desactivado esa opción, y «Ocultar mi correo electrónico» te deja añadir una etiqueta, pero esos datos se quedan en el servicio[^relay-faq][^apple-hme].
+</Tip>
+
+## En el día a día
+
+<Tip id="reply-from-the-alias" priority="optional" effort={2} title="Responde desde el alias, no desde tu dirección real">
+Con SimpleLogin y «Ocultar mi correo electrónico», solo tienes que responder desde tu app de correo de siempre, y la respuesta sale desde el alias[^sl-faq][^apple-hme]. Con el plan de pago de Relay, puedes responder durante tres meses después de recibir un correo, pero si añades a alguien en CC o CCO, tu dirección real aparece en el correo[^relay-faq]. Los planes de pago de Addy ocultan tu dirección cuando respondes, pero no pueden ocultar lo que escribes, como tu nombre completo al final del mensaje[^addy-faq].
+
+Los planes gratuitos de Addy, Relay y Forward Email no pueden enviar nada desde un alias[^addy-faq][^relay-premium][^fe-pricing]. Si vas a tener que contestar a un sitio, dale un alias desde el que puedas responder, para no acabar haciéndolo desde tu dirección real.
+</Tip>
+
+<Tip id="switch-off-dont-delete" priority="essential" effort={5} title="Desactiva el alias que recibe spam en lugar de borrarlo">
+Antes de desactivar un alias, búscalo en tu gestor de contraseñas. Si alguna cuenta lo sigue usando, cambia la dirección de correo de esa cuenta por un alias nuevo y comprueba que el correo de confirmación del sitio llega al nuevo.
+
+Después, desactiva el alias antiguo sin borrarlo. Addy y Apple tienen una opción para desactivarlo, y en Relay puedes bloquear lo que reenvía una máscara[^addy-faq][^apple-hme][^relay-faq]. En Addy, el correo que llega a un alias desactivado se descarta sin avisar al remitente, y puedes volver a activar el alias si algún día necesitas que ese sitio te envíe un correo para restablecer la contraseña[^addy-faq]. Borrar es más difícil de deshacer, al menos en SimpleLogin y en Addy. Un alias borrado en uno de los dominios de SimpleLogin se puede recuperar durante 30 días por defecto, y después nadie puede volver a usar esa dirección, ni siquiera tú[^sl-faq]. En Addy, el correo que llega a un alias borrado rebota, y algunos remitentes dejan de escribir a una dirección que les ha rebotado, aunque después vuelva a funcionar[^addy-faq].
+</Tip>
+
+<Tip id="refused-aliases" priority="optional" effort={5} title="Cuando un sitio no acepta un alias">
+Algunos sitios rechazan direcciones como `tienda@tunombre.mozmail.com`, en las que tu propio nombre va delante del dominio del servicio, y unos pocos solo aceptan direcciones de Gmail, Hotmail y Yahoo[^relay-faq]. Si tu alias lleva tu nombre de esa forma, puede que funcione uno aleatorio en el dominio principal del servicio, como `x7k2p9@mozmail.com`. Un sitio que solo acepta a los grandes proveedores no va a aceptar ningún alias, así que para ese necesitarás una dirección en uno de ellos.
+</Tip>
+
+[^ec-tips]: [Email Comparison: Consejos de seguridad para el correo electrónico](https://email-comparison.as93.net/email-security-tips)
+[^addy-faq]: [addy.io: Preguntas frecuentes](https://addy.io/faq/)
+[^addy-pricing]: [addy.io: Precios](https://addy.io/pricing/)
+[^gmail-plus]: [Ayuda de Gmail: Enviar correos desde otras direcciones o alias](https://support.google.com/mail/answer/22370?hl=es)
+[^sl-faq]: [SimpleLogin: Preguntas frecuentes](https://simplelogin.io/faq/)
+[^sl-pricing]: [SimpleLogin: Precios](https://simplelogin.io/pricing/)
+[^proton-pass]: [Proton Pass: Los alias de correo garantizan la privacidad de tu dirección de correo real](https://proton.me/es-es/pass/aliases)
+[^relay-premium]: [Firefox Relay: Relay Premium](https://relay.firefox.com/premium/)
+[^relay-faq]: [Firefox Relay: Preguntas frecuentes](https://relay.firefox.com/faq/)
+[^fe-pricing]: [Forward Email: Precios](https://forwardemail.net/en/pricing)
+[^apple-hme]: [Manual de uso de iCloud: Crear direcciones de correo aleatorias y únicas con “Ocultar mi correo electrónico” y iCloud+](https://support.apple.com/es-es/guide/icloud/mme38e1602db/icloud)
+[^apple-siwa]: [Soporte técnico de Apple: Cómo usar Ocultar mi correo electrónico con Iniciar sesión con Apple](https://support.apple.com/es-es/105078)
+[^bw-ndv]: [Ayuda de Bitwarden: Protección del inicio de sesión en dispositivos nuevos](https://bitwarden.com/help/new-device-verification/)
+[^pypi]: [Blog de PyPI: Cómo evitar los ataques de resurrección de dominios](https://blog.pypi.org/posts/2025-08-18-preventing-domain-resurrections/)
