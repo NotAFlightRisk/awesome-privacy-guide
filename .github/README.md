@@ -208,6 +208,16 @@ Start with three changes. What each browser setting actually blocks, where to fi
 <table>
 <tr>
 <td width="260" valign="top">
+<a href="https://awesomeprivacy.peng.ly/guides/email-aliases/"><img src="https://awesomeprivacy.peng.ly/og/d/email-aliases.jpg" width="260" alt="How to use email aliases without locking yourself out"></a>
+</td>
+<td valign="top">
+<a href="https://awesomeprivacy.peng.ly/guides/email-aliases/"><b>How to use email aliases without locking yourself out</b></a><br>
+Give each site its own address, so you can switch spam off and see who leaked it, and set it up so a lost alias never cuts you off from an account.<br>
+<sub>7 min read · 8 tips · email · checked 1 Dec 2026</sub><br>
+</td>
+</tr>
+<tr>
+<td width="260" valign="top">
 <a href="https://awesomeprivacy.peng.ly/guides/do-i-need-a-vpn/"><img src="https://awesomeprivacy.peng.ly/og/d/do-i-need-a-vpn.jpg" width="260" alt="Do you need a VPN? What it hides, and what it doesn't"></a>
 </td>
 <td valign="top">
