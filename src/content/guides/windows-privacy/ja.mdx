@@ -1,0 +1,81 @@
+---
+title: "見直したいWindows 11のプライバシー設定"
+description: "広告やMicrosoftに送られるデータを減らし、BitLockerの回復キーを自分でも保管するためのWindows 11の設定と、それぞれのデメリットを紹介します。"
+source: "6cc569ba2cb5ee01"
+sha: "6a449b76fcec1b806de9a07c86f5cbbc9e79a752"
+---
+
+<Short>
+[パーソナライズされたオファー](#personalized-offers)と[広告ID](#advertising-id)をオフにし、[オプションの診断データ](#diagnostics)の送信を止めて、[BitLockerの回復キーを自分でも保管](#recovery-key)しておきましょう。既定では、Microsoftも同じキーを持っているからです。PCに[リコール](#recall)があっても、自分でオンにしない限りオフなので、本当に使いたいとき以外はそのままにしておきましょう。何をしても、WindowsはMicrosoftにある程度のデータを送り続けます。これについては<Swap product="windows">Windows</Swap>のページで詳しく説明しています。
+</Short>
+
+ここで紹介する設定の場所は、Microsoft自身のWindows 11ヘルプに基づいています。このうち2つの設定は最近のアップデートで場所や名前が変わったので、該当する箇所では以前の名前も載せています。
+
+## 広告とおすすめ
+
+<Tip id="personalized-offers" priority="essential" effort={2} title="パーソナライズされたオファーをオフに">
+「パーソナライズされたオファー」がオンだと、Microsoftは、Windowsの診断データをはじめ、PCとその使い方についての情報をもとに、Windowsに表示するヒントや広告、おすすめを選びます。そこに、アカウントの情報や、Bing、Microsoft 365、Xbox、MSNの利用状況、購入履歴、ほかの会社のウェブサイトから得たデータを組み合わせることもあります。広告は、Microsoftの製品のこともあれば、ほかの会社の製品のこともあります[^offers]。
+
+<Path>設定 --> プライバシーとセキュリティ --> パーソナライズされたオファー</Path>を開き、「Windows アクティビティに基づいてパーソナライズされたヒント、広告、推奨事項を取得する」をオフにします[^offers]。最新のアップデートを入れていないPCでは、この設定は「カスタマイズされたエクスペリエンス」という名前で、<Path>プライバシーとセキュリティ --> 診断とフィードバック</Path>にあります[^diagnostics]。Microsoftのほかの製品がこの目的でデータをどう使うかは別の設定で、Microsoftアカウントの「パーソナライズされた広告とオファー」のページで決められます[^offers]。
+</Tip>
+
+<Tip id="advertising-id" priority="essential" effort={2} title="広告IDをオフにする">
+Windowsは、PCを使う人ごとに固有の広告IDを割り当てていて、アプリやその広告ネットワークはこれを読み取れます。ウェブサイトがCookieを読み取るのと似たようなものです。アプリ側は、集めた情報をこのIDに結びつけ、自分たちのアプリをまたいで広告に使えます。オフにしても広告が減るわけではなく、あまり関係のない広告になるかもしれないというだけです。また、対象になるのはWindowsの広告IDを使うアプリだけで、ウェブサイトが使うCookieには関係ありません[^offers]。
+
+<Path>設定 --> プライバシーとセキュリティ --> 推奨事項 & オファー</Path>を開き、「広告識別子を使用して、アプリにパーソナライズされた広告を表示する」をオフにします。以前のアップデートのままなら、同じスイッチは<Path>プライバシーとセキュリティ --> 全般</Path>にあります[^offers][^general]。
+</Tip>
+
+## Microsoftに送られるデータ
+
+<Tip id="diagnostics" priority="essential" effort={2} title="オプションの診断データを送らない">
+WindowsがMicrosoftに送る診断データには、2つの段階があります。必須の診断データは必要最小限のもので、PCとその設定、正常に動いているかどうかについての情報です。オプションの診断データはそれに加えて送られるもので、閲覧したウェブサイトや、PCの使い方、より詳しいエラーレポートが含まれることがあります。Microsoftによれば、どちらを選んでも、PCの安全性は変わらず、ふつうに動きます[^diagnostics]。
+
+<Path>設定 --> プライバシーとセキュリティ --> 診断とフィードバック</Path>を開き、「オプションの診断データを送信する」をオフにします。同じ画面の「手描き入力とタイプ入力の改善」もオフにしましょう。これがオンだと、入力したり手書きしたりした内容のサンプルがMicrosoftに送られます[^diagnostics]。スイッチが灰色で選べず、「一部の設定が組織によって非表示になっているか、管理されています」と表示されている場合、そのPCはおそらく職場や学校が管理しているもので、変更できるのはそこのIT部門だけです[^diagnostics]。
+</Tip>
+
+## 暗号化キー
+
+<Tip id="recovery-key" priority="essential" effort={10} title="BitLocker回復キーを手元にも">
+MicrosoftアカウントでPCをセットアップすると、PCが対応していれば、Windowsは<Term slug="encryption-at-rest">デバイスの暗号化</Term>をオンにし、回復キーをそのアカウントに保存します[^device-encryption]。締め出されてしまったときは、これでファイルを取り戻せますが、ドライブのロックを解除するキーのコピーをMicrosoftが持っているということでもあります。2026年1月、Forbesは、押収されたノートPC 3台の回復キーを、Microsoftが米連邦捜査局（FBI）に渡したと報じました。Microsoftは同誌に、こうした要請は年に平均20件あると答えています[^techcrunch]。
+
+自分でもバックアップを取っておきましょう。Microsoftのコピーがなくなるわけではありませんが、それに頼らずに済みます。「スタート」を開いて「BitLocker」と入力し、「BitLocker の管理」を選びます。次に「回復キーのバックアップ」を選び、「USB フラッシュ ドライブに保存する」「ファイルに保存」「回復キーを印刷する」のどれかを選びます。保存したキーは、PCから離れた安全な場所に保管してください。PCとそのキーの両方を手にした泥棒は、暗号化を突破できてしまうからです。なくしたキーはMicrosoftのサポートでも作り直せないので、コピーは複数あったほうがいいでしょう[^backup-key]。Microsoftアカウントに保存されているキーは、aka.ms/myrecoverykeyで確認できます[^find-key]。
+</Tip>
+
+<Tip id="local-account" priority="advanced" effort={10} title="ローカルアカウントに切り替えるなら">
+Windows 11 Homeと、個人で使うWindows 11 Proは、セットアップにMicrosoftアカウントとインターネット接続が必要ですが[^specs]、あとからローカルアカウントに切り替えられます。ローカルアカウントはそのPCの中だけにあり、Microsoftのクラウドにはつながっていないので、設定やファイルはそのPCだけにとどまります[^local-account]。
+
+<Path>設定 --> アカウント --> ユーザーの情報</Path>を開き、「ローカル アカウントでのサインインに切り替える」を選んで、画面の手順に従います。切り替えたら、すぐにパスワードリセットディスクを作ってください。これがないと、ローカルアカウントのパスワードを忘れたときにサインインできなくなります[^local-account]。デバイスの暗号化が自動でオンになるのはMicrosoftアカウントのときだけなので、オフになっていたら<Path>設定 --> プライバシーとセキュリティ --> デバイスの暗号化</Path>でオンにしてください。この項目がなければ、PCが対応していないか、管理者としてサインインしていないかのどちらかです[^device-encryption]。オンにしたら、[上のヒント](#recovery-key)のとおり、新しい回復キーをすぐにバックアップしてください。
+</Tip>
+
+## リコール
+
+<Tip id="recall" priority="optional" effort={2} title="特に使いたくなければリコールはオフに">
+リコールは、Copilot+ PCだけにある機能です。画面のスナップショットを定期的に保存して、以前に見たものをあとから検索できるようにします。自分でオンにするまではオフのままで、PCを使う人がそれぞれ、自分のアカウントで使うかどうかを選びます[^recall]。スナップショットはPCの中に保存され、開くにはWindows Helloが必要ですが、画面に表示されたもののほとんどが残っていることがあります。ウェブサイトを除外するフィルタは対応しているブラウザでしか使えず、除外したサイトでも、埋め込まれたコンテンツや、手前に表示されていないタブなど、一部がスナップショットに残ることがあります。ブラウザごと除外するほうが確実です[^recall]。
+
+確かめるには、<Path>設定 --> プライバシーとセキュリティ --> リコールとスナップショット</Path>を開きます。ここで「スナップショットの保存」をオフにしたり、保存されたスナップショットを削除したりできます。リコールをPCから完全に取り除くには、「Windows の機能の有効化または無効化」を使います[^recall]。
+</Tip>
+
+## まとめて済ませる
+
+<Tip id="privacy-tools" priority="advanced" effort={15} title="ツールで数十の設定をまとめて変える">
+リストにあるツールを使えば、「設定」アプリに表示されないものも含めて、ずっと多くの設定を一度に変えられます。
+
+<Picks section="Windows Defences" skip={['windows-spy-blocker', 'hardentools', 'ghostpress', 'keyscrambler', 'safekeys-v3-0', 'rkill', 'iis-crypto', 'netlimiter', 'sigcheck', 'bleachbit', 'usbfix', 'gmer', 'screenwings', 'camwings']} level={4} />
+
+チェックを入れる前に、それぞれの項目を読んでください。ShutUp10は、オフにするよう勧める設定に印を付けていて[^shutup10]、まずはそこから始めるのが無難です。Win11Debloatの説明には、自己責任で使うようにと書かれています。オプションの中には、デバイスの暗号化が自動でオンになるのを止めるものもありますが、これには手を付けないほうがいいでしょう[^win11debloat]。
+</Tip>
+
+設定は、2026年12月時点のMicrosoftのWindows 11ヘルプで確認しました。
+
+[^offers]: [Microsoft サポート：Windows 11 での推奨事項 & オファーのプライバシー設定](https://support.microsoft.com/ja-jp/windows/privacy-settings-for-recommendations-offers-in-windows-11-807608ee-3de2-4498-8e7c-eb10d655567f)
+[^general]: [Microsoft サポート：Windows の一般的なプライバシーの設定](https://support.microsoft.com/ja-jp/windows/privacy/general-privacy-settings-in-windows)
+[^diagnostics]: [Microsoft サポート：Windows での診断、フィードバック、プライバシー](https://support.microsoft.com/ja-jp/windows/diagnostics-feedback-and-privacy-in-windows-28808a2b-a31b-dd73-dcd3-4559a5199319)
+[^device-encryption]: [Microsoft サポート：Windows でのデバイスの暗号化](https://support.microsoft.com/ja-jp/windows/device-encryption-in-windows-cf7e2b6f-3e70-4882-9532-18633605b7df)
+[^techcrunch]: [TechCrunch：Microsoft、容疑者のノートPCのロック解除のためBitLockerの暗号鍵をFBIに提供](https://techcrunch.com/2026/01/23/microsoft-gave-fbi-a-set-of-bitlocker-encryption-keys-to-unlock-suspects-laptops-reports/)
+[^backup-key]: [Microsoft サポート：BitLocker 回復キーをバックアップする](https://support.microsoft.com/ja-jp/windows/security/encryption/back-up-your-bitlocker-recovery-key)
+[^find-key]: [Microsoft サポート：BitLocker 回復キーの検索](https://support.microsoft.com/ja-jp/windows/security/encryption/find-your-bitlocker-recovery-key)
+[^specs]: [Microsoft：Windows 11の仕様とシステム要件](https://www.microsoft.com/en-us/windows/windows-11-specifications)
+[^local-account]: [Microsoft サポート：Windows でローカル アカウントから Microsoft アカウントに変更する](https://support.microsoft.com/ja-jp/accounts-billing/manage/change-from-a-local-account-to-a-microsoft-account-in-windows)
+[^recall]: [Microsoft サポート：リコール エクスペリエンスのプライバシーと制御](https://support.microsoft.com/ja-jp/windows/privacy/privacy-and-control-over-your-recall-experience)
+[^shutup10]: [O&O Software：O&O ShutUp10++](https://www.oo-software.com/en/shutup10)
+[^win11debloat]: [GitHubのWin11Debloat](https://github.com/Raphire/Win11Debloat)
