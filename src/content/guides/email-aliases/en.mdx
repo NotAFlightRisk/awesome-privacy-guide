@@ -36,8 +36,8 @@ These are the list's picks:
 All four have a free plan, but the free plans have different limits, and you might not hit them until you've got aliases on dozens of sites:
 
 - SimpleLogin's free plan has 10 aliases, and you can reply from them, but writing a new email from an alias needs the paid plan.[^sl-pricing] It's run by Proton, and Proton Pass's aliases run on SimpleLogin, so if you use Proton Pass, you can manage them in SimpleLogin too.[^sl-faq][^proton-pass]
-- Addy's free plan has unlimited "standard" aliases, but they all sit under your username, like `shop@yourname.anonaddy.com`, so anyone who sees two of them can tell they belong to the same person. Only 10 of its random aliases, which nobody can link to you, are free. Replying needs a paid plan, and the free plan forwards 10 MB of mail a month, after which mail to your aliases bounces until the next month.[^addy-pricing][^addy-faq]
-- Firefox Relay gives you 5 aliases for free (it calls them masks), and it can remove common email trackers from what it forwards. You need the paid plan to reply, and it won't forward any email over 10 MB.[^relay-premium][^relay-faq]
+- Addy's free plan has unlimited "standard" aliases, but they all sit under your username, like `shop@yourname.anonaddy.com`, so anyone who sees two of them can tell they belong to the same person. Only 10 of its random aliases, which aren't tied to your username, are free. Replying needs a paid plan, and the free plan forwards 10 MB of mail a month, after which mail to your aliases bounces until the next month.[^addy-pricing][^addy-faq]
+- Firefox Relay gives you 5 aliases for free (it calls them masks), and it can remove common email trackers from what it forwards.[^relay-premium] You need the paid plan to reply, and it won't forward any email over 10 MB.[^relay-faq]
 - Forward Email's free plan only works with a domain you already own, and it can't send email, only forward it.[^fe-pricing]
 
 If you pay for iCloud+, you've already got Apple's Hide My Email. It makes as many random addresses as you want, from Safari, Mail and Settings, and replies go out from the alias.[^apple-hme] Sign in with Apple can give a new account one of these addresses too, and only that app or site can send mail to it.[^apple-siwa]
@@ -49,7 +49,7 @@ The alias service handles every email that comes through your aliases, so pick o
 <Tip id="accounts-you-cant-lose" priority="essential" effort={5} title="Keep your real address for the accounts you can't be locked out of">
 Mozilla tells Relay users to give their real address to their bank, their doctor and their lawyer, and to anything that checks who you are, sends attachments you must get, or sends tickets like boarding passes.[^relay-faq] SimpleLogin says it runs its own banking and taxes through aliases, and that it tells you if it can't deliver something.[^sl-faq]
 
-We'd go with Mozilla on this. The question is what you'd lose if the alias stopped working. With a shop, it's receipts and delivery emails. With your bank, your tax account or your mobile network, it's the password resets and security warnings for accounts where a lock-out really hurts. Keep those on your real address (the one your inbox actually has), or on an alias at [your own domain](#own-domain), which you can take to another service. The recovery address for your main inbox should never be an alias either, since an alias forwards straight back into the inbox you're locked out of.
+We'd side with Mozilla, because what matters is what you'd lose if the alias stopped working. With a shop, it's receipts and delivery emails. With your bank, your tax account or your mobile network, it's the password resets and security warnings for accounts where a lock-out really hurts. Keep those on your real address (the one your inbox actually has), or on an alias at [your own domain](#own-domain), which you can take to another service as long as you keep the domain renewed. And don't make your main inbox's recovery address an alias that forwards into that same inbox, or the reset code lands in the inbox you're locked out of.
 </Tip>
 
 <Tip id="password-manager-alias" priority="essential" effort={5} title="If your password manager has an alias, turn on two-step login">
@@ -61,7 +61,7 @@ Bitwarden emails a code to your account address when you sign in on a device you
 <Tip id="own-domain" priority="optional" effort={30} title="Use your own domain if aliases are going on everything">
 With aliases on a domain you own, like `shop@yourname.com`, the addresses stay the same if the alias service shuts or you want to leave. You move the domain's email to another service, set it up there, and the sites never need to know.[^ec-tips] SimpleLogin can also restore a deleted alias on your own domain at any time, which it can't do for its own domains after 30 days at most.[^sl-faq]
 
-There are costs. SimpleLogin and Addy only do it on paid plans, so check what happens if you stop paying: SimpleLogin keeps your aliases working, while Addy stops handling custom domains when an account drops back to free.[^sl-pricing][^addy-pricing][^sl-faq][^addy-faq] If the domain lapses, someone else can buy it and get your password resets, so read [how to look after a domain](/guides/leave-gmail/#keep-the-domain) first. And every alias shows the same domain, so anyone who sees two of them can tell they're both yours. That's fine for stopping spam, but not for keeping accounts apart.
+SimpleLogin and Addy only do this on paid plans, so check what happens if you stop paying: SimpleLogin keeps your aliases working, while Addy stops handling custom domains when an account drops back to free.[^sl-pricing][^addy-pricing][^sl-faq][^addy-faq] If the domain lapses, someone else can buy it and get your password resets,[^pypi] so read [how to look after a domain](/guides/leave-gmail/#keep-the-domain) first. And every alias shows the same domain, so anyone who sees two of them can tell they're both yours. That's fine for stopping spam, but not for keeping accounts apart.
 </Tip>
 
 <Tip id="lock-the-alias-account" priority="essential" effort={10} title="Lock the alias account like you'd lock your email">
@@ -87,7 +87,7 @@ Then turn the old alias off without deleting it. Addy and Apple call this deacti
 </Tip>
 
 <Tip id="refused-aliases" priority="optional" effort={5} title="When a site won't take an alias">
-Some sites refuse addresses like `shop@yourname.mozmail.com`, where your own name comes before the service's domain, and a few only take Gmail, Hotmail and Yahoo addresses.[^relay-faq] If yours looks like that, a random alias without your name in it may get through. A site that only takes the big providers won't take any alias, so use your real address there.
+Some sites refuse addresses like `shop@yourname.mozmail.com`, where your own name comes before the service's domain, and a few only take Gmail, Hotmail and Yahoo addresses.[^relay-faq] If yours looks like that, a random alias on the service's main domain, like `x7k2p9@mozmail.com`, may get through. A site that only takes the big providers won't take an alias at all, so it'll need an address at one of them.
 </Tip>
 
 [^ec-tips]: [Email Comparison: Email security tips](https://email-comparison.as93.net/email-security-tips)
@@ -103,3 +103,4 @@ Some sites refuse addresses like `shop@yourname.mozmail.com`, where your own nam
 [^apple-hme]: [iCloud User Guide: What you can do with iCloud+ and Hide My Email](https://support.apple.com/guide/icloud/what-you-can-do-with-icloud-and-hide-my-email-mme38e1602db/icloud)
 [^apple-siwa]: [Apple Support: How to use Hide My Email with Sign in with Apple](https://support.apple.com/en-gb/105078)
 [^bw-ndv]: [Bitwarden Help: New device login protection](https://bitwarden.com/help/new-device-verification/)
+[^pypi]: [PyPI blog: Preventing domain resurrection attacks](https://blog.pypi.org/posts/2025-08-18-preventing-domain-resurrections/)
