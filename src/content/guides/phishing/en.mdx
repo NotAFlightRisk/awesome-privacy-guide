@@ -1,0 +1,101 @@
+---
+title: How to spot phishing now that scams look real
+description: Typos aren't a reliable sign of phishing any more. The signs that still give it away, habits that protect you anyway, and what to do if you clicked.
+type: explainer
+topic: accounts
+sections: [Online Tools, Email Security Tools]
+terms: [phishing, passkeys, password-manager]
+related: [two-factor, password-manager, after-a-data-breach]
+further:
+  - url: https://www.ncsc.gov.uk/collection/phishing-scams
+    label: The NCSC's guide to spotting and reporting scams
+  - url: https://digital-defense.io/checklist/human-aspect
+    label: The full checklist for scams and social engineering
+published: 2026-12-01
+checked: 2026-12-01
+---
+
+<Short>
+Often you can't tell from the message itself any more. In a 2024 study, phishing emails written entirely by AI got as many clicks as ones written by human experts.[^heiding] So when a message wants you to log in, pay or install something, don't use anything in it: [open the app or website yourself](#go-in-your-own-way). Pressure to act fast is still a giveaway, and so is [being told to move your money somewhere "safe"](#pressure-and-safe-accounts). [Your password manager](#password-manager-alarm) and [passkeys](#passkeys) can check the website for you. If you've already clicked, [start here](#if-you-clicked).
+</Short>
+
+## Why the old advice stopped working
+
+<Term slug="phishing">Phishing</Term> is a message, call or website that's built to get your passwords, bank details or money. The usual advice was to look for bad spelling, an odd sender address or a design that feels off. The NCSC says those used to make scams easier to spot, but scams are getting smarter and some fool the experts.[^ncsc-spot] Criminals also use what they can find about you online, like your social media, to make a message sound like it's meant for you.[^ncsc]
+
+In 2024, researchers sent phishing emails to 101 people taking part in a study. Generic phishing emails got clicked by 12% of the people who got them. Emails written by human experts got 54%, and so did emails where AI did everything, from looking each person up to writing the email.[^heiding] The researchers worked out that AI can make this kind of targeted phishing up to 50 times more profitable when it's sent to lots of people,[^heiding] so there's likely to be a lot more of it.
+
+## Habits that work even when you can't tell
+
+<Tip id="go-in-your-own-way" priority="essential" effort={1} title="Never act from inside the message">
+When an email, text or call wants you to log in, pay, update your card or confirm your details, don't use its links, buttons or phone numbers. Close it, then open the company's app or website yourself, from your bookmark or the address you already know. If it was genuine, you've lost nothing by checking. Real companies don't email or text you a link to update your payment details.[^ftc]
+
+For calls, hang up and ring back on a number you already have, like the one on the back of your card.[^ncsc-spot] The [data breach guide](/guides/after-a-data-breach/#ring-back) explains why the number on your screen proves nothing.
+</Tip>
+
+<Tip id="password-manager-alarm" priority="essential" effort={1} title="If your password manager won't fill in, stop">
+Password managers offer a login on the website it was saved for. Bitwarden, for example, checks the website's domain by default, so a login saved for google.com is offered on accounts.google.com but not on google.net.[^bw-uri]
+
+So when it doesn't offer your login, close the page and open the site yourself. Bitwarden does let you fill in a login on a site that doesn't match,[^bw-autofill] so never use that option on a page you reached from a message. The [password manager guide](/guides/password-manager/) helps if you haven't got one yet.
+</Tip>
+
+<Tip id="passkeys" priority="optional" effort={10} title="Use passkeys where you can, since a fake site can't use them">
+A fake login page can collect your password, and it can collect the 6-digit code from your authenticator app too, as you type it in.[^cisa] A <Term slug="passkeys">passkey</Term> is different. Your browser or phone only lets it work on the website or app that created it, so a lookalike site gets nothing, however convincing it is.[^google-passkeys] CISA, the US cyber security agency, says FIDO/WebAuthn, the standard that passkeys and security keys use, is the only widely available kind of login that can't be phished.[^cisa]
+
+If the account still has a password as well, that can still be phished, so the habits above still apply. The [two-step login guide](/guides/two-factor/) covers which accounts to add passkeys to first.
+</Tip>
+
+## The signs that still give it away
+
+<Tip id="pressure-and-safe-accounts" priority="essential" effort={1} title="Watch for pressure, secrecy and talk of a safe account">
+Scammers try to rush you into acting before you've thought about it.[^ncsc-spot] Watch for a deadline like "within 24 hours", or a threat of a fine or some other trouble if you don't act.[^ncsc-spot] Never approve a sign-in prompt on your phone that you didn't start, however many of them turn up, since sending prompts until someone taps Accept is a known trick.[^cisa]
+
+Some scams pass you from one person to another. In the one the FBI calls "phantom hacker", a fake tech support worker tells you to expect a call from your bank's fraud team. The fake bank says hackers are in your accounts and you need to move your money to a "safe" account, and then a third scammer may join in, pretending to be from the government, with a letter that looks official. You're told not to tell anyone the real reason you're moving the money.[^ic3] Never move money to an account a caller gives you, however urgent they make it sound. Your bank will never email you asking for personal information, or call and ask you to confirm your bank account details,[^ncsc-spot] and the FBI says the US government never asks to be paid by wire transfer to a foreign account, in cryptocurrency or in gift cards.[^ic3]
+</Tip>
+
+<Tip id="qr-codes" priority="optional" effort={1} title="Don't scan QR codes from emails or texts">
+The NCSC says criminals are putting more QR codes in phishing emails.[^ncsc-spot] A scammer's code can take you to a fake site that steals what you type in, or install something that steals your information.[^ftc-qr] Scammers have also stuck their own codes over the real ones on parking meters.[^ftc-qr] If an email or text you weren't expecting wants you to scan something, contact the company yourself instead.[^ftc-qr]
+</Tip>
+
+<Tip id="never-paste-commands" priority="essential" effort={1} title="Never paste something a website gives you into Run or Terminal">
+Some fake pages look like a "prove you're human" check or a browser error, and the fix they offer is a few keyboard steps. In the background, the page has already copied a command, and the steps get you to paste it into the Windows Run box, Windows Terminal or PowerShell and run it.[^ms-clickfix] It's been used against Macs too.[^ms-clickfix] Since you're the one running it, it can get past security software.[^ms-clickfix] If a website asks you to paste something in and run it, it's this scam, so close the tab.
+</Tip>
+
+<Tip id="check-a-link" priority="optional" effort={2} title="Check a link without opening it">
+On a computer, hover over a link to see where it really goes before you click.[^gmail] For a link you're still unsure about, <App name="Redirect Detective" /> follows it and shows you where it ends up, so your own browser never goes there. <App name="Is Legit?" /> checks whether a website or shop is a known scam, and <App name="Site Report" /> shows who hosts a site and where. You can also forward a suspicious email to <App name="Phish.ly" /> to check its links and attachments, but it gets a copy of the whole email, so leave out anything sensitive and forward it from an [alias](/guides/email-aliases/) rather than your main address. None of these can prove a message is genuine, so opening the site yourself is still the safer move.
+</Tip>
+
+## If you've already clicked
+
+<Tip id="if-you-clicked" priority="essential" effort={15} title="If you clicked, typed something in or paid">
+Do whichever of these apply, and if money's involved, do that one first.[^ncsc-what-to-do]
+
+- If you gave your card or bank details, or sent money, call your bank straight away on the number on your card.
+- If you typed in a password, change it by opening the real site yourself, not through the message, and change it anywhere else you used the same one. If the site shows where you're signed in, sign out anything you don't recognise, and add a passkey if it offers one.
+- If you opened the link on a computer, or installed or ran something it told you to, update your security software, then run a full scan and let it remove what it finds.[^ncsc-what-to-do][^ftc] Some of the commands those fake pages hand out install software built to steal information,[^ms-clickfix] so if you ran one, change your important passwords from a different device too.
+- If you can't get into the account any more, or it's sending messages you didn't write, use the site's own account recovery.
+
+<Region place="uk">
+Forward scam emails to report@phishing.gov.uk and scam texts to 7726, which is free.[^ncsc-report-email][^ncsc-report-text] If you've lost money or been hacked, report it to Report Fraud at reportfraud.police.uk or on 0300 123 2040 in England, Wales and Northern Ireland, or to Police Scotland on 101.[^ncsc-report-email]
+</Region>
+
+<Region place="us">
+Forward phishing emails to reportphishing@apwg.org and texts to 7726 (SPAM), and report it to the FTC at ReportFraud.ftc.gov. If a scammer has your Social Security, card or bank account number, IdentityTheft.gov gives you the steps for what was lost.[^ftc]
+</Region>
+</Tip>
+
+[^ncsc]: [NCSC: Phishing scams: how to spot and report them](https://www.ncsc.gov.uk/collection/phishing-scams)
+[^ncsc-spot]: [NCSC: How to spot a scam email, text message or call](https://www.ncsc.gov.uk/collection/phishing-scams/spot-scams)
+[^ncsc-report-email]: [NCSC: Report a scam email](https://www.ncsc.gov.uk/collection/phishing-scams/report-scam-email)
+[^ncsc-report-text]: [NCSC: Report a scam text](https://www.ncsc.gov.uk/collection/phishing-scams/report-scam-text-message)
+[^ncsc-what-to-do]: [NCSC: If you've shared sensitive information](https://www.ncsc.gov.uk/collection/phishing-scams/what-to-do)
+[^heiding]: [Heiding et al.: Evaluating large language models' capability to launch fully automated spear phishing campaigns](https://arxiv.org/abs/2412.00586)
+[^ftc]: [FTC: How to recognize and avoid phishing scams](https://consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams)
+[^ftc-qr]: [FTC: Scammers hide harmful links in QR codes to steal your information](https://consumer.ftc.gov/consumer-alerts/2023/12/scammers-hide-harmful-links-qr-codes-steal-your-information)
+[^bw-uri]: [Bitwarden Help: Forming URIs for autofill](https://bitwarden.com/help/uri-match-detection/)
+[^bw-autofill]: [Bitwarden Help: Autofill from browser extensions](https://bitwarden.com/help/auto-fill-browser/)
+[^cisa]: [CISA: Implementing phishing-resistant MFA](https://www.cisa.gov/sites/default/files/publications/fact-sheet-implementing-phishing-resistant-mfa-508c.pdf)
+[^google-passkeys]: [Google for Developers: Passkeys](https://developers.google.com/identity/passkeys)
+[^ic3]: [FBI IC3: "Phantom hacker" scams target senior citizens](https://www.ic3.gov/PSA/2023/PSA230929)
+[^ms-clickfix]: [Microsoft Security blog: Think before you Click(Fix)](https://www.microsoft.com/en-us/security/blog/2025/08/21/think-before-you-clickfix-analyzing-the-clickfix-social-engineering-technique/)
+[^gmail]: [Gmail Help: Avoid and report phishing emails](https://support.google.com/mail/answer/8253)
