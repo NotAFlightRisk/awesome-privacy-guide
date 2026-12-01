@@ -231,6 +231,13 @@ Give each site its own address, so you can switch spam off and see who leaked it
 <a href="https://awesomeprivacy.peng.ly/guides/phishing/"><b>How to spot phishing now that scams look real</b></a><br>
 Typos aren't a reliable sign of phishing any more. The signs that still give it away, habits that protect you anyway, and what to do if you clicked.<br>
 <sub>6 min read · 8 tips · accounts · checked 1 Dec 2026</sub><br>
+<a href="https://awesomeprivacy.peng.ly/de/ratgeber/phishing/" title="Deutsch: Phishing erkennen, wenn Betrug täuschend echt aussieht"><img src="https://flagcdn.com/40x30/de.png" width="20" alt="Deutsch"></a>
+<a href="https://awesomeprivacy.peng.ly/es/guias/phishing/" title="Español: Cómo detectar phishing ahora que las estafas parecen reales"><img src="https://flagcdn.com/40x30/es.png" width="20" alt="Español"></a>
+<a href="https://awesomeprivacy.peng.ly/fr/guides/phishing/" title="Français: Phishing : reconnaître une arnaque plus vraie que nature"><img src="https://flagcdn.com/40x30/fr.png" width="20" alt="Français"></a>
+<a href="https://awesomeprivacy.peng.ly/pt/guias/phishing/" title="Português: Phishing: como identificar golpes que parecem verdadeiros"><img src="https://flagcdn.com/40x30/br.png" width="20" alt="Português"></a>
+<a href="https://awesomeprivacy.peng.ly/it/guide/phishing/" title="Italiano: Phishing: come riconoscerlo ora che le truffe sembrano vere"><img src="https://flagcdn.com/40x30/it.png" width="20" alt="Italiano"></a>
+<a href="https://awesomeprivacy.peng.ly/ru/guides/phishing/" title="Русский: Как распознать фишинг теперь, когда подделку не отличить"><img src="https://flagcdn.com/40x30/ru.png" width="20" alt="Русский"></a>
+<a href="https://awesomeprivacy.peng.ly/ja/guides/phishing/" title="日本語: フィッシング詐欺の見分け方"><img src="https://flagcdn.com/40x30/jp.png" width="20" alt="日本語"></a>
 </td>
 </tr>
 <tr>
