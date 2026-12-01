@@ -1,0 +1,88 @@
+---
+title: Windows 11 privacy settings worth changing, and why
+description: The Windows 11 settings that cut down the ads and data Microsoft gets from you, keep a copy of your encryption key in your hands, and what each costs.
+type: tips
+topic: devices
+sections: [Windows Defences]
+terms: [telemetry, encryption-at-rest]
+related: [start-here, browser-privacy, android-privacy]
+further:
+  - url: https://digital-defense.io/checklist/personal-computers
+    label: The full personal computers checklist
+published: 2026-12-01
+checked: 2026-12-01
+---
+
+<Short>
+Turn off [personalised offers](#personalized-offers) and the [advertising ID](#advertising-id), stop sending [optional diagnostic data](#diagnostics), and keep [your own copy of your BitLocker recovery key](#recovery-key), since by default Microsoft holds one. If your PC has [Recall](#recall), it's off unless you turned it on, so leave it that way unless you really want it. None of this switches off Windows' data collection completely, and the <Swap product="windows">Windows</Swap> page has more on why.
+</Short>
+
+These paths are from Microsoft's own Windows 11 help. Microsoft moves some of them between updates, so where a page has changed name, the older name is given too.
+
+## Ads and suggestions
+
+<Tip id="personalized-offers" priority="essential" effort={2} title="Turn off personalised offers">
+With Personalized offers on, Microsoft uses information about your PC and how you use it, including Windows diagnostic data, to pick the tips, ads and recommendations Windows shows you. It can combine that with your account info, your use of Bing, Microsoft 365, Xbox and MSN, your purchase history and data from other companies' websites. The ads can be for Microsoft's products or anyone else's.[^offers]
+
+Go to <Path>Settings --> Privacy & security --> Personalized offers</Path> and turn off Get personalized tips, ads, and recommendations based on my Windows activity.[^offers] If your PC hasn't had the latest updates, the setting is called Tailored experiences, under <Path>Privacy & security --> Diagnostics & feedback</Path>.[^diagnostics]
+</Tip>
+
+<Tip id="advertising-id" priority="essential" effort={2} title="Turn off the advertising ID">
+Windows gives each person on a PC a unique advertising ID, which apps and their ad networks can read, a bit like a website reading a cookie. They can then link what they've collected about you to that ID and use it for ads across their apps. Turning it off doesn't mean fewer ads, just ones that may be less relevant. It also only covers Windows apps, not the cookies websites use.[^offers]
+
+Go to <Path>Settings --> Privacy & security --> Recommendations & offers</Path> and turn off Let apps show my personalized ads by using my advertising ID. On older updates, the same switch is under <Path>Privacy & security --> General</Path>.[^offers][^general] On the same page, Show me suggested content in the Settings app is worth turning off too, since it's where Windows suggests apps and content to you inside Settings.[^offers]
+</Tip>
+
+## What Windows sends Microsoft
+
+<Tip id="diagnostics" priority="essential" effort={2} title="Stop sending optional diagnostic data">
+Windows sends Microsoft diagnostic data in two levels. Required diagnostic data is about your PC, its settings and whether it's working properly, and it can't be turned off. Optional diagnostic data adds more, and can include the websites you browse, how you use your PC and fuller error reports. Microsoft says your PC is just as secure and works normally either way.[^diagnostics]
+
+Go to <Path>Settings --> Privacy & security --> Diagnostics & feedback</Path> and turn off Send optional diagnostic data. On the same page, turn off Improve inking & typing, which sends Microsoft samples of what you type and write.[^diagnostics] If those switches are greyed out with a note that some settings are managed by your organisation, your PC is a work or school one, and only its IT department can change them.[^diagnostics]
+</Tip>
+
+## Your encryption key
+
+<Tip id="recovery-key" priority="essential" effort={10} title="Keep your own copy of your BitLocker recovery key">
+When you set up a PC with a Microsoft account, Windows usually turns on <Term slug="encryption-at-rest">device encryption</Term> by itself and saves the recovery key to that account.[^device-encryption] That's handy if you ever get locked out, but it means Microsoft holds a key to your drive. In January 2026, Microsoft confirmed it had given the FBI the recovery keys for three laptops in a fraud case, and said it gets around 20 such requests a year.[^techcrunch]
+
+Make your own backup, so that Microsoft's copy isn't the only one. Open Start, type BitLocker and choose Manage BitLocker, then select Back up your recovery key and pick Save to a USB flash drive, Save to a file or Print the recovery key. Keep it somewhere safe and away from the PC, since a thief with both the PC and the key can get past the encryption. Microsoft can't recover a lost key for you, so it's worth having more than one copy.[^backup-key] You can see the keys saved to your account at aka.ms/myrecoverykey.[^find-key]
+</Tip>
+
+<Tip id="local-account" priority="advanced" effort={10} title="Switch to a local account, if you'd rather not sign in with Microsoft">
+Windows 11 Home, and Pro for personal use, need a Microsoft account and an internet connection to set up,[^specs] but you can switch to a local account afterwards. A local account lives only on that PC and isn't connected to Microsoft's cloud.[^local-account]
+
+Go to <Path>Settings --> Accounts --> Your info</Path>, select Sign in with a local account instead, and follow the steps.[^local-account] There are costs. Your settings won't sync between PCs, and if you forget the password, there's no way to reset it online, so Microsoft suggests making a password reset disk.[^local-account] Device encryption also doesn't turn on by itself on a local account, so check it's on in <Path>Settings --> Privacy & security --> Device encryption</Path>.[^device-encryption]
+</Tip>
+
+## Recall
+
+<Tip id="recall" priority="optional" effort={2} title="Leave Recall off, unless you really want it">
+Recall only exists on Copilot+ PCs. It saves snapshots of your screen every so often, so you can search back through what you've seen. It's off until you choose to turn it on, and each person on the PC has to turn it on for themselves.[^recall] The snapshots stay on the PC and you need Windows Hello to open them, but they can still hold whatever was on your screen. Recall's filters for apps and websites don't catch everything either, since parts of a filtered site can still turn up, like its embedded content or a tab that isn't in front.[^recall]
+
+To check, go to <Path>Settings --> Privacy & security --> Recall & snapshots</Path>, where you can turn off Save snapshots and delete the ones you've got. To take Recall off completely, delete your snapshots there first, then untick Recall in Turn Windows features on or off.[^recall]
+</Tip>
+
+## Doing it all at once
+
+<Tip id="privacy-tools" priority="advanced" effort={15} title="Use a privacy tool to change dozens of settings at once">
+There are many more settings than the ones above, and tools from the list can change lots of them in one go. They reach further than the Settings app does, which is also why they can break things.
+
+<Picks section="Windows Defences" skip={['windows-spy-blocker', 'hardentools', 'ghostpress', 'keyscrambler', 'safekeys-v3-0', 'rkill', 'iis-crypto', 'netlimiter', 'sigcheck', 'bleachbit', 'usbfix', 'gmer', 'screenwings', 'camwings']} level={4} />
+
+Go with the settings each tool marks as safe, rather than everything it offers. Win11Debloat's own instructions say to use it at your own risk, though it also says its changes can be undone.[^win11debloat]
+</Tip>
+
+Settings checked against Microsoft's Windows 11 help in December 2026.
+
+[^offers]: [Microsoft Support: Privacy settings for Recommendations & offers in Windows 11](https://support.microsoft.com/en-us/windows/privacy-settings-for-recommendations-offers-in-windows-11-807608ee-3de2-4498-8e7c-eb10d655567f)
+[^general]: [Microsoft Support: General privacy settings in Windows](https://support.microsoft.com/en-us/windows/privacy/general-privacy-settings-in-windows)
+[^diagnostics]: [Microsoft Support: Diagnostics, feedback, and privacy in Windows](https://support.microsoft.com/en-us/windows/diagnostics-feedback-and-privacy-in-windows-28808a2b-a31b-dd73-dcd3-4559a5199319)
+[^device-encryption]: [Microsoft Support: Device Encryption in Windows](https://support.microsoft.com/en-us/windows/device-encryption-in-windows-cf7e2b6f-3e70-4882-9532-18633605b7df)
+[^techcrunch]: [TechCrunch: Microsoft gave FBI a set of BitLocker encryption keys to unlock suspects' laptops](https://techcrunch.com/2026/01/23/microsoft-gave-fbi-a-set-of-bitlocker-encryption-keys-to-unlock-suspects-laptops-reports/)
+[^backup-key]: [Microsoft Support: Back up your BitLocker recovery key](https://support.microsoft.com/en-us/windows/security/encryption/back-up-your-bitlocker-recovery-key)
+[^find-key]: [Microsoft Support: Find your BitLocker recovery key](https://support.microsoft.com/en-us/windows/security/encryption/find-your-bitlocker-recovery-key)
+[^local-account]: [Microsoft Support: Change from a local account to a Microsoft account in Windows](https://support.microsoft.com/en-us/accounts-billing/manage/change-from-a-local-account-to-a-microsoft-account-in-windows)
+[^recall]: [Microsoft Support: Privacy and control over your Recall experience](https://support.microsoft.com/en-us/windows/privacy/privacy-and-control-over-your-recall-experience)
+[^specs]: [Microsoft: Windows 11 specs and system requirements](https://www.microsoft.com/en-us/windows/windows-11-specifications)
+[^win11debloat]: [Win11Debloat on GitHub](https://github.com/Raphire/Win11Debloat)
