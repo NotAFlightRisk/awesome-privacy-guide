@@ -1,6 +1,6 @@
 ---
 title: How to spot phishing now that scams look real
-description: Phishing doesn't come with typos any more. The signs that still give it away, habits that protect you anyway, and what to do if you've already clicked.
+description: Typos aren't a reliable sign of phishing any more. The signs that still give it away, habits that protect you anyway, and what to do if you clicked.
 type: explainer
 topic: accounts
 sections: [Online Tools, Email Security Tools]
@@ -23,26 +23,26 @@ Often you can't tell from the message itself any more. In a 2024 study, phishing
 
 <Term slug="phishing">Phishing</Term> is a message, call or website that's built to get your passwords, bank details or money. The usual advice was to look for bad spelling, an odd sender address or a design that feels off. The NCSC says those used to make scams easier to spot, but scams are getting smarter and some fool the experts.[^ncsc-spot] Criminals also use what they can find about you online, like your social media, to make a message sound like it's meant for you.[^ncsc]
 
-In 2024, researchers sent phishing emails to 101 people taking part in a study. Generic phishing emails got clicked by 12% of the people who got them. Emails written by human experts got 54%, and so did emails where AI did everything, from looking each person up to writing the email.[^heiding] The researchers worked out that AI can make this kind of targeted phishing up to 50 times more profitable when it's sent to lots of people,[^heiding] so expect more of it, and expect it to read well.
+In 2024, researchers sent phishing emails to 101 people taking part in a study. Generic phishing emails got clicked by 12% of the people who got them. Emails written by human experts got 54%, and so did emails where AI did everything, from looking each person up to writing the email.[^heiding] The researchers worked out that AI can make this kind of targeted phishing up to 50 times more profitable when it's sent to lots of people,[^heiding] so there's likely to be a lot more of it.
 
 ## Habits that work even when you can't tell
 
 <Tip id="go-in-your-own-way" priority="essential" effort={1} title="Never act from inside the message">
-When an email, text or call wants you to log in, pay, update your card or confirm your details, don't use its links, buttons or phone numbers. Close it, then open the company's app or website yourself, from your bookmark or the address you already know. If the message was genuine, the company can deal with it just as well that way. Real companies don't email or text you a link to update your payment details.[^ftc]
+When an email, text or call wants you to log in, pay, update your card or confirm your details, don't use its links, buttons or phone numbers. Close it, then open the company's app or website yourself, from your bookmark or the address you already know. If it was genuine, you've lost nothing by checking. Real companies don't email or text you a link to update your payment details.[^ftc]
 
 For calls, hang up and ring back on a number you already have, like the one on the back of your card.[^ncsc-spot] The [data breach guide](/guides/after-a-data-breach/#ring-back) explains why the number on your screen proves nothing.
 </Tip>
 
 <Tip id="password-manager-alarm" priority="essential" effort={1} title="If your password manager won't fill in, stop">
-A password manager fills in a login on the website it was saved for. Bitwarden, for example, checks the website's domain by default, so a login saved for google.com is offered on accounts.google.com but not on google.net.[^bw-uri] That's a check that doesn't depend on you reading the address carefully.
+Password managers offer a login on the website it was saved for. Bitwarden, for example, checks the website's domain by default, so a login saved for google.com is offered on accounts.google.com but not on google.net.[^bw-uri]
 
-So when it doesn't offer your login, close the page and open the site yourself. Bitwarden does let you fill in a login on a site that doesn't match,[^bw-autofill] and choosing that option is exactly what a fake page needs you to do. The [password manager guide](/guides/password-manager/) helps if you haven't got one yet.
+So when it doesn't offer your login, close the page and open the site yourself. Bitwarden does let you fill in a login on a site that doesn't match,[^bw-autofill] so never use that option on a page you reached from a message. The [password manager guide](/guides/password-manager/) helps if you haven't got one yet.
 </Tip>
 
 <Tip id="passkeys" priority="optional" effort={10} title="Use passkeys where you can, since a fake site can't use them">
 A fake login page can collect your password, and it can collect the 6-digit code from your authenticator app too, as you type it in.[^cisa] A <Term slug="passkeys">passkey</Term> is different. Your browser or phone only lets it work on the website or app that created it, so a lookalike site gets nothing, however convincing it is.[^google-passkeys] CISA, the US cyber security agency, says FIDO/WebAuthn, the standard that passkeys and security keys use, is the only widely available kind of login that can't be phished.[^cisa]
 
-Any other way into the account, like a password you've kept or a recovery code, can still be phished, so the habits above still apply. The [two-step login guide](/guides/two-factor/) covers which accounts to add passkeys to first.
+If the account still has a password as well, that can still be phished, so the habits above still apply. The [two-step login guide](/guides/two-factor/) covers which accounts to add passkeys to first.
 </Tip>
 
 ## The signs that still give it away
@@ -50,7 +50,7 @@ Any other way into the account, like a password you've kept or a recovery code, 
 <Tip id="pressure-and-safe-accounts" priority="essential" effort={1} title="Watch for pressure, secrecy and talk of a safe account">
 Scammers try to rush you into acting before you've thought about it.[^ncsc-spot] Watch for a deadline like "within 24 hours", or a threat of a fine or some other trouble if you don't act.[^ncsc-spot] Never approve a sign-in prompt on your phone that you didn't start, however many of them turn up, since sending prompts until someone taps Accept is a known trick.[^cisa]
 
-The bigger scams pass you from one person to another. In the one the FBI calls "phantom hacker", a fake tech support worker tells you to expect a call from your bank's fraud team. The fake bank says hackers are in your accounts and you need to move your money to a "safe" account, and then a third scammer may join in, pretending to be from the government, with a letter that looks official. You're told not to tell anyone the real reason you're moving the money.[^ic3] A call telling you to move money to keep it safe is the scam. Your bank will never email you asking for personal information, or call and ask you to confirm your bank account details,[^ncsc-spot] and the FBI says the US government never asks to be paid by wire transfer to a foreign account, in cryptocurrency or in gift cards.[^ic3]
+Some scams pass you from one person to another. In the one the FBI calls "phantom hacker", a fake tech support worker tells you to expect a call from your bank's fraud team. The fake bank says hackers are in your accounts and you need to move your money to a "safe" account, and then a third scammer may join in, pretending to be from the government, with a letter that looks official. You're told not to tell anyone the real reason you're moving the money.[^ic3] Never move money to an account a caller gives you, however urgent they make it sound. Your bank will never email you asking for personal information, or call and ask you to confirm your bank account details,[^ncsc-spot] and the FBI says the US government never asks to be paid by wire transfer to a foreign account, in cryptocurrency or in gift cards.[^ic3]
 </Tip>
 
 <Tip id="qr-codes" priority="optional" effort={1} title="Don't scan QR codes from emails or texts">
@@ -58,21 +58,21 @@ The NCSC says criminals are putting more QR codes in phishing emails.[^ncsc-spot
 </Tip>
 
 <Tip id="never-paste-commands" priority="essential" effort={1} title="Never paste something a website gives you into Run or Terminal">
-Some fake pages look like a "prove you're human" check or a browser error, and the fix they offer is a few keyboard steps. In the background, the page has already copied a command, and the steps get you to paste it into the Windows Run box, Windows Terminal or PowerShell and run it.[^ms-clickfix] It's been used against Macs too.[^ms-clickfix] Since you're the one running it, it can get past security software.[^ms-clickfix] If a website asks you to paste and run anything, that's the trick, however the page looks, so close the tab.
+Some fake pages look like a "prove you're human" check or a browser error, and the fix they offer is a few keyboard steps. In the background, the page has already copied a command, and the steps get you to paste it into the Windows Run box, Windows Terminal or PowerShell and run it.[^ms-clickfix] It's been used against Macs too.[^ms-clickfix] Since you're the one running it, it can get past security software.[^ms-clickfix] If a website asks you to paste something in and run it, it's this scam, so close the tab.
 </Tip>
 
 <Tip id="check-a-link" priority="optional" effort={2} title="Check a link without opening it">
-On a computer, hover over a link to see where it really goes before you click.[^gmail] For a link you're still unsure about, <App name="Redirect Detective" /> follows it and shows you where it ends up, so your own browser never goes there. <App name="Is Legit?" /> checks whether a website or shop is a known scam, and <App name="Site Report" /> shows who hosts a site and where. You can also forward a suspicious email to <App name="Phish.ly" /> to check its links and attachments, but it gets a copy of the whole email, so only send it ones with nothing personal in them. None of these can prove a message is genuine, so opening the site yourself is still the safer move.
+On a computer, hover over a link to see where it really goes before you click.[^gmail] For a link you're still unsure about, <App name="Redirect Detective" /> follows it and shows you where it ends up, so your own browser never goes there. <App name="Is Legit?" /> checks whether a website or shop is a known scam, and <App name="Site Report" /> shows who hosts a site and where. You can also forward a suspicious email to <App name="Phish.ly" /> to check its links and attachments, but it gets a copy of the whole email, so leave out anything sensitive and forward it from an [alias](/guides/email-aliases/) rather than your main address. None of these can prove a message is genuine, so opening the site yourself is still the safer move.
 </Tip>
 
 ## If you've already clicked
 
 <Tip id="if-you-clicked" priority="essential" effort={15} title="If you clicked, typed something in or paid">
-Start with whichever of these happened.[^ncsc-what-to-do] Money first:
+Do whichever of these apply, and if money's involved, do that one first.[^ncsc-what-to-do]
 
 - If you gave your card or bank details, or sent money, call your bank straight away on the number on your card.
-- If you typed in a password, change it on the real site, opened yourself rather than from the message, and change it anywhere else you used the same one. If the site offers a passkey, add one.
-- If you opened the link on a computer, or installed or ran something it told you to, update your security software, then run a full scan and let it remove what it finds.[^ftc]
+- If you typed in a password, change it by opening the real site yourself, not through the message, and change it anywhere else you used the same one. If the site shows where you're signed in, sign out anything you don't recognise, and add a passkey if it offers one.
+- If you opened the link on a computer, or installed or ran something it told you to, update your security software, then run a full scan and let it remove what it finds.[^ncsc-what-to-do][^ftc] Some of the commands those fake pages hand out install software that steals passwords,[^ms-clickfix] so if you ran one, change your important passwords from a different device too.
 - If you can't get into the account any more, or it's sending messages you didn't write, use the site's own account recovery.
 
 <Region place="uk">
