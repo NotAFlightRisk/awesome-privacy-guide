@@ -158,6 +158,13 @@ The Android settings that cut down ad tracking, take back access apps don't need
 <a href="https://awesomeprivacy.peng.ly/guides/windows-privacy/"><b>Windows 11 privacy settings worth changing, and why</b></a><br>
 The Windows 11 settings that cut down the ads and data Microsoft gets from you, keep a copy of your encryption key in your hands, and what each costs.<br>
 <sub>5 min read · 7 tips · devices · checked 1 Dec 2026</sub><br>
+<a href="https://awesomeprivacy.peng.ly/de/ratgeber/windows-privacy/" title="Deutsch: Windows 11: Datenschutzeinstellungen, die sich lohnen"><img src="https://flagcdn.com/40x30/de.png" width="20" alt="Deutsch"></a>
+<a href="https://awesomeprivacy.peng.ly/es/guias/windows-privacy/" title="Español: Privacidad en Windows 11: ajustes que vale la pena cambiar"><img src="https://flagcdn.com/40x30/es.png" width="20" alt="Español"></a>
+<a href="https://awesomeprivacy.peng.ly/fr/guides/windows-privacy/" title="Français: Confidentialité Windows 11 : les paramètres à changer"><img src="https://flagcdn.com/40x30/fr.png" width="20" alt="Français"></a>
+<a href="https://awesomeprivacy.peng.ly/pt/guias/windows-privacy/" title="Português: Privacidade no Windows 11: que configurações mudar e por quê"><img src="https://flagcdn.com/40x30/br.png" width="20" alt="Português"></a>
+<a href="https://awesomeprivacy.peng.ly/it/guide/windows-privacy/" title="Italiano: Impostazioni privacy di Windows 11: quali cambiare e perché"><img src="https://flagcdn.com/40x30/it.png" width="20" alt="Italiano"></a>
+<a href="https://awesomeprivacy.peng.ly/ru/guides/windows-privacy/" title="Русский: Настройки конфиденциальности Windows 11: что стоит изменить"><img src="https://flagcdn.com/40x30/ru.png" width="20" alt="Русский"></a>
+<a href="https://awesomeprivacy.peng.ly/ja/guides/windows-privacy/" title="日本語: 見直したいWindows 11のプライバシー設定"><img src="https://flagcdn.com/40x30/jp.png" width="20" alt="日本語"></a>
 </td>
 </tr>
 <tr>
