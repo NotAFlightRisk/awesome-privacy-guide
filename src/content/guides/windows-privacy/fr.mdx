@@ -1,0 +1,81 @@
+---
+title: "Confidentialité Windows 11 : les paramètres à changer"
+description: "Les paramètres Windows 11 qui limitent publicités et télémétrie, et mettent une copie de votre clé BitLocker entre vos mains, avec leurs contreparties."
+source: "6cc569ba2cb5ee01"
+sha: "6a449b76fcec1b806de9a07c86f5cbbc9e79a752"
+---
+
+<Short>
+Désactivez les [offres personnalisées](#personalized-offers) et l’[identifiant de publicité](#advertising-id), arrêtez d’envoyer les [données de diagnostic facultatives](#diagnostics) et gardez [votre propre copie de la clé de récupération BitLocker](#recovery-key), puisque Microsoft en détient une aussi par défaut. Si votre PC propose [Recall](#recall), la fonction reste désactivée tant que vous ne l’avez pas activée vous-même, alors laissez-la ainsi, à moins d’y tenir vraiment. Quoi que vous fassiez, Windows envoie quand même certaines données à Microsoft, et la page <Swap product="windows">Windows</Swap> en dit plus à ce sujet.
+</Short>
+
+Les chemins indiqués ici viennent de l’aide Windows 11 de Microsoft. Deux de ces paramètres ont été déplacés ou renommés lors de mises à jour récentes, et l’ancien nom est alors indiqué aussi.
+
+## Publicités et suggestions
+
+<Tip id="personalized-offers" priority="essential" effort={2} title="Désactivez les offres personnalisées">
+Quand les offres personnalisées sont activées, Microsoft se sert d’informations sur votre PC et sur la façon dont vous l’utilisez, y compris les données de diagnostic Windows, pour choisir les conseils, les publicités et les recommandations que Windows vous montre. Microsoft peut combiner ces informations avec celles de votre compte, votre utilisation de Bing, Microsoft 365, Xbox et MSN, votre historique d’achats et des données venant des sites web d’autres entreprises. Les publicités peuvent porter sur des produits Microsoft comme sur ceux de n’importe quelle autre entreprise.[^offers]
+
+Ouvrez <Path>Paramètres --> Confidentialité et sécurité --> Offres personnalisées</Path> et désactivez « Obtenir des conseils, des publicités et des recommandations personnalisés basés sur mon activité Windows ».[^offers] Si votre PC n’a pas reçu les dernières mises à jour, ce paramètre s’appelle « Expériences personnalisées » et se trouve dans <Path>Confidentialité et sécurité --> Diagnostics et commentaires</Path>.[^diagnostics] La façon dont les autres produits Microsoft utilisent vos données pour ces offres se règle à part, sur la page « Annonces et offres personnalisées » de votre compte Microsoft.[^offers]
+</Tip>
+
+<Tip id="advertising-id" priority="essential" effort={2} title="Désactivez l’identifiant de publicité">
+Windows attribue à chaque personne qui utilise un PC un identifiant de publicité unique, que les applications et leurs régies publicitaires peuvent lire, un peu comme un site web lit un cookie. Elles peuvent ensuite associer à cet identifiant ce qu’elles ont recueilli sur vous et s’en servir pour la publicité dans leurs différentes applications. Le désactiver ne réduit pas le nombre de publicités, qui pourront simplement être moins pertinentes, et cela ne concerne que les applications qui utilisent l’identifiant de publicité de Windows, pas les cookies des sites web.[^offers]
+
+Ouvrez <Path>Paramètres --> Confidentialité et sécurité --> Recommandations et offres</Path> et désactivez « Autoriser les applications à afficher mes annonces personnalisées à l’aide de mon ID de publicité ». Sur les versions plus anciennes de Windows 11, ce même bouton se trouve dans <Path>Confidentialité et sécurité --> Général</Path>.[^offers][^general]
+</Tip>
+
+## Ce que Windows envoie à Microsoft
+
+<Tip id="diagnostics" priority="essential" effort={2} title="Arrêtez d’envoyer les données de diagnostic facultatives">
+Windows envoie à Microsoft des données de diagnostic à deux niveaux. Les données de diagnostic obligatoires sont le niveau minimal et portent sur votre PC, ses paramètres et son bon fonctionnement. Les données de diagnostic facultatives vont plus loin et peuvent inclure les sites web que vous consultez, la façon dont vous utilisez votre PC et des rapports d’erreurs plus complets. Selon Microsoft, votre PC est tout aussi sécurisé et fonctionne normalement dans les deux cas.[^diagnostics]
+
+Ouvrez <Path>Paramètres --> Confidentialité et sécurité --> Diagnostics et commentaires</Path> et désactivez « Envoyer des données de diagnostic facultatives ». Sur la même page, désactivez aussi « Améliorer l’entrée manuscrite et la saisie », qui envoie à Microsoft des échantillons de ce que vous tapez et écrivez à la main.[^diagnostics] Si ces boutons sont grisés et qu’un message indique « Certains paramètres sont masqués ou gérés par votre entreprise », votre PC est probablement géré par une entreprise ou un établissement scolaire, et seul son service informatique peut les modifier.[^diagnostics]
+</Tip>
+
+## Votre clé de chiffrement
+
+<Tip id="recovery-key" priority="essential" effort={10} title="Gardez vous-même une copie de votre clé de récupération BitLocker">
+Quand vous configurez un PC avec un compte Microsoft, Windows active le <Term slug="encryption-at-rest">chiffrement de l’appareil</Term> si votre PC le prend en charge, et enregistre la clé de récupération dans ce compte.[^device-encryption] C’est ce qui vous permet de récupérer vos fichiers si un jour vous n’arrivez plus à y accéder, mais cela veut aussi dire que Microsoft détient une copie de la clé qui déverrouille votre disque. En janvier 2026, Forbes a rapporté que Microsoft avait remis au FBI les clés de récupération de trois ordinateurs portables saisis, et Microsoft a indiqué à Forbes recevoir en moyenne 20 demandes de ce type par an.[^techcrunch]
+
+Faites aussi votre propre sauvegarde. Cela n’enlève pas sa copie à Microsoft, mais vous ne dépendez plus d’elle. Ouvrez le menu Démarrer, tapez BitLocker et sélectionnez « Gérer BitLocker » dans les résultats, puis « Sauvegarder votre clé de récupération » et choisissez « Enregistrer sur une clé USB », « Enregistrer dans un fichier » ou « Imprimer la clé de récupération ». Rangez-la en lieu sûr, loin du PC, car un voleur qui aurait à la fois le PC et cette clé de récupération pourrait contourner le chiffrement. Le Support Microsoft ne peut pas recréer une clé perdue, alors mieux vaut en avoir plusieurs copies.[^backup-key] Vous pouvez voir les clés enregistrées dans votre compte Microsoft sur aka.ms/myrecoverykey.[^find-key]
+</Tip>
+
+<Tip id="local-account" priority="advanced" effort={10} title="Passez à un compte local si vous préférez vous connecter sans compte Microsoft">
+Windows 11 Famille, ainsi que Windows 11 Professionnel pour un usage personnel, ont besoin d’un compte Microsoft et d’une connexion Internet pour la configuration,[^specs] mais vous pouvez passer à un compte local ensuite. Un compte local n’existe que sur ce PC et n’est pas connecté au cloud de Microsoft, si bien que vos paramètres et vos fichiers restent sur ce seul PC.[^local-account]
+
+Ouvrez <Path>Paramètres --> Comptes --> Vos informations</Path>, sélectionnez « Se connecter avec un compte local » et suivez les étapes. Dès que c’est fait, créez un disque de réinitialisation du mot de passe, car sans lui, si vous oubliez le mot de passe d’un compte local, vous ne pourrez plus vous connecter.[^local-account] Le chiffrement de l’appareil ne s’active tout seul qu’avec un compte Microsoft, donc s’il est un jour désactivé, activez-le dans <Path>Paramètres --> Confidentialité et sécurité --> Chiffrement de l’appareil</Path>. S’il n’y figure pas, c’est que votre PC ne le prend pas en charge, ou que vous n’êtes pas connecté avec un compte administrateur.[^device-encryption] Si vous l’activez, sauvegardez tout de suite la nouvelle clé de récupération, comme expliqué dans le [conseil précédent](#recovery-key).
+</Tip>
+
+## Recall
+
+<Tip id="recall" priority="optional" effort={2} title="Laissez Recall désactivé, à moins d’y tenir vraiment">
+Recall, que Microsoft appelle « Retrouver » ou « Rappel » en français, n’existe que sur les PC Copilot+. Il enregistre régulièrement des instantanés de votre écran, pour que vous puissiez retrouver ce que vous avez vu en faisant une recherche. Il reste désactivé tant que vous ne l’activez pas, et chaque personne qui utilise le PC fait ce choix pour son propre compte.[^recall] Les instantanés restent sur le PC et il faut passer par Windows Hello pour les ouvrir, mais ils peuvent contenir l’essentiel de ce qui s’est affiché sur votre écran. Le filtrage d’un site web ne fonctionne que dans les navigateurs pris en charge, et certaines parties d’un site filtré peuvent quand même apparaître, comme son contenu intégré ou un onglet qui n’est pas au premier plan, alors le plus sûr est de filtrer tout le navigateur.[^recall]
+
+Pour vérifier, ouvrez <Path>Paramètres --> Confidentialité et sécurité --> Retrouver et instantanés (Recall & snapshots)</Path>, où vous pouvez désactiver « Enregistrer les instantanés » et supprimer vos instantanés. Vous pouvez aussi retirer complètement Recall du PC dans « Activer ou désactiver les fonctionnalités Windows ».[^recall]
+</Tip>
+
+## Tout changer d’un coup
+
+<Tip id="privacy-tools" priority="advanced" effort={15} title="Utilisez un outil de confidentialité pour changer des dizaines de paramètres d’un coup">
+Les outils de la liste peuvent modifier bien plus de paramètres en une seule fois, y compris certains que l’application Paramètres n’affiche pas.
+
+<Picks section="Windows Defences" skip={['windows-spy-blocker', 'hardentools', 'ghostpress', 'keyscrambler', 'safekeys-v3-0', 'rkill', 'iis-crypto', 'netlimiter', 'sigcheck', 'bleachbit', 'usbfix', 'gmer', 'screenwings', 'camwings']} level={4} />
+
+Lisez chaque option avant de la cocher. ShutUp10 indique quels paramètres il recommande de désactiver,[^shutup10] et c’est un bon point de départ. Les instructions de Win11Debloat disent elles-mêmes de l’utiliser à vos risques et périls, et parmi ses options figure la désactivation du chiffrement automatique de l’appareil, qu’il vaut mieux laisser décochée.[^win11debloat]
+</Tip>
+
+Paramètres vérifiés en décembre 2026 d’après l’aide Windows 11 de Microsoft.
+
+[^offers]: [Support Microsoft : Paramètres de confidentialité pour les recommandations & les offres dans Windows 11](https://support.microsoft.com/fr-fr/windows/privacy-settings-for-recommendations-offers-in-windows-11-807608ee-3de2-4498-8e7c-eb10d655567f)
+[^general]: [Support Microsoft : Paramètres de confidentialité généraux dans Windows](https://support.microsoft.com/fr-fr/windows/privacy/general-privacy-settings-in-windows)
+[^diagnostics]: [Support Microsoft : Diagnostics, commentaires et confidentialité dans Windows](https://support.microsoft.com/fr-fr/windows/diagnostics-feedback-and-privacy-in-windows-28808a2b-a31b-dd73-dcd3-4559a5199319)
+[^device-encryption]: [Support Microsoft : Chiffrement d’appareil dans Windows](https://support.microsoft.com/fr-fr/windows/device-encryption-in-windows-cf7e2b6f-3e70-4882-9532-18633605b7df)
+[^techcrunch]: [TechCrunch : Microsoft a remis au FBI des clés de chiffrement BitLocker pour déverrouiller les ordinateurs portables de suspects](https://techcrunch.com/2026/01/23/microsoft-gave-fbi-a-set-of-bitlocker-encryption-keys-to-unlock-suspects-laptops-reports/) (en anglais)
+[^backup-key]: [Support Microsoft : Sauvegarder votre clé de récupération BitLocker](https://support.microsoft.com/fr-fr/windows/security/encryption/back-up-your-bitlocker-recovery-key)
+[^find-key]: [Support Microsoft : Rechercher votre clé de récupération BitLocker](https://support.microsoft.com/fr-fr/windows/security/encryption/find-your-bitlocker-recovery-key)
+[^specs]: [Microsoft : Spécifications et configuration requise de Windows 11](https://www.microsoft.com/en-us/windows/windows-11-specifications) (en anglais)
+[^local-account]: [Support Microsoft : Passer d’un compte local à un compte Microsoft dans Windows](https://support.microsoft.com/fr-fr/accounts-billing/manage/change-from-a-local-account-to-a-microsoft-account-in-windows)
+[^recall]: [Support Microsoft : Confidentialité et contrôle de votre expérience Retrouver](https://support.microsoft.com/fr-fr/windows/privacy/privacy-and-control-over-your-recall-experience)
+[^shutup10]: [O&O Software : O&O ShutUp10++](https://www.oo-software.com/en/shutup10) (en anglais)
+[^win11debloat]: [Win11Debloat sur GitHub](https://github.com/Raphire/Win11Debloat) (en anglais)
