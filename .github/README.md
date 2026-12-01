@@ -152,6 +152,16 @@ The Android settings that cut down ad tracking, take back access apps don't need
 </tr>
 <tr>
 <td width="260" valign="top">
+<a href="https://awesomeprivacy.peng.ly/guides/windows-privacy/"><img src="https://awesomeprivacy.peng.ly/og/d/windows-privacy.jpg" width="260" alt="Windows 11 privacy settings worth changing, and why"></a>
+</td>
+<td valign="top">
+<a href="https://awesomeprivacy.peng.ly/guides/windows-privacy/"><b>Windows 11 privacy settings worth changing, and why</b></a><br>
+The Windows 11 settings that cut down the ads and data Microsoft gets from you, keep a copy of your encryption key in your hands, and what each costs.<br>
+<sub>5 min read · 7 tips · devices · checked 1 Dec 2026</sub><br>
+</td>
+</tr>
+<tr>
+<td width="260" valign="top">
 <a href="https://awesomeprivacy.peng.ly/guides/iphone-privacy/"><img src="https://awesomeprivacy.peng.ly/og/d/iphone-privacy.jpg" width="260" alt="iPhone privacy settings worth changing, and why"></a>
 </td>
 <td valign="top">
