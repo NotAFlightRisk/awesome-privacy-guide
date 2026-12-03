@@ -135,6 +135,16 @@ Pick one from the list, move your browser's saved passwords in without leaving a
 <table>
 <tr>
 <td width="260" valign="top">
+<a href="https://awesomeprivacy.peng.ly/guides/data-brokers/"><img src="https://awesomeprivacy.peng.ly/og/d/data-brokers.jpg" width="260" alt="How to remove your details from people-search sites"></a>
+</td>
+<td valign="top">
+<a href="https://awesomeprivacy.peng.ly/guides/data-brokers/"><b>How to remove your details from people-search sites</b></a><br>
+Opt out of the big people-search sites yourself, use the deletion rights you've got where you live, and check twice a year, because listings come back.<br>
+<sub>9 min read · 9 tips · basics · checked 3 Dec 2026</sub><br>
+</td>
+</tr>
+<tr>
+<td width="260" valign="top">
 <a href="https://awesomeprivacy.peng.ly/guides/android-privacy/"><img src="https://awesomeprivacy.peng.ly/og/d/android-privacy.jpg" width="260" alt="Android privacy settings worth changing, and why"></a>
 </td>
 <td valign="top">
