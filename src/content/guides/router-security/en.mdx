@@ -4,8 +4,7 @@ description: Why your router's age matters more than any setting, the few change
 type: tips
 topic: network
 sections: [Router Firmware]
-terms: [dns]
-related: [do-i-need-a-vpn, start-here, password-manager]
+related: [do-i-need-a-vpn, password-manager, start-here]
 further:
   - url: https://digital-defense.io/checklist/networks
     label: The full networks checklist
@@ -17,73 +16,81 @@ checked: 2026-12-04
 Find out whether your router still gets security updates, and replace it if it doesn't, because no setting can fix a router its maker has stopped patching. Then [turn off remote management](#remote-management), [change the admin password](#admin-password), use [WPA3, or WPA2/WPA3](#wifi-security) with a long Wi-Fi password, and [turn off WPS](#wps). If your router has a guest network, [put your smart gadgets on it](#guest-network). Hiding your network's name [doesn't help](#tips-to-skip).
 </Short>
 
-Everything here is in your router's settings, which you open in a browser or in your internet provider's app. TODO-VENDOR: where the address and admin login live.
+All of this happens in your router's settings. You open them in a browser, at an address like 192.168.1.254 for a BT Hub, or in your internet provider's or the router maker's app, and the admin password is often on a label or card on the router itself.[^bt-admin][^virgin]
 
 ## Start with the router itself
 
 <Tip id="end-of-life" priority="essential" effort={10} title="Check your router still gets security updates">
-Once a router reaches end of life, its maker stops releasing fixes for it, so the holes found after that stay open.[^fbi-psa] In May 2025, the FBI warned that criminals were taking over old routers with remote administration switched on, using malware that doesn't need the password, and selling them as proxies so other crooks could hide their traffic behind ordinary people's connections.[^fbi-psa][^fbi-flash] The year before, the US government had cleared Chinese state hackers out of hundreds of home and small office routers, and most of them were Cisco and Netgear models past end of life.[^doj]
+Once a router reaches end of life, its maker stops releasing fixes for it, so any hole found after that stays open.[^fbi-psa] In May 2025, the FBI warned that criminals were taking over old routers that had remote administration switched on, using malware that didn't need the password. They then sold the routers as proxies, so other crooks could hide their traffic behind ordinary people's connections.[^fbi-psa][^fbi-flash] In early 2024, the US government had cleared Chinese state hackers out of hundreds of home and small office routers, and most of those were Cisco and Netgear models past end of life.[^doj]
 
-Find the model number on the router's label and look it up on the maker's website. The FBI says routers from 2010 or earlier probably don't get updates any more.[^fbi-psa] If your internet provider gave you the router, ask them whether they update it for you.[^ftc] If yours has stopped getting updates, replace it. Since April 2024, routers sold in the UK have to say how long they'll get security updates, with an end date, so check that before you buy.[^psti][^psti-news] Once you've got one that's supported, turn on automatic updates if it has the option.[^nsa]
+Find the model number on the router's label and look it up on the maker's website. The FBI says routers from 2010 or earlier probably don't get updates any more.[^fbi-psa] If your internet provider gave you the router, ask them whether they update it for you. BT, for one, says it sends updates to its hubs automatically.[^ftc][^bt-security] If yours has stopped getting updates, replace it. Since April 2024, routers sold in the UK have to say how long they'll get security updates, with an end date, so check that before you buy.[^psti][^psti-news] Once you've got one that's still supported, turn on automatic updates if it has the option.[^nsa][^apple]
 </Tip>
 
 <Tip id="remote-management" priority="essential" effort={2} title="Turn off remote management">
-Remote management lets someone open the router's settings over the internet, rather than only from inside your home. That's how the routers in the FBI's warning were taken over, and having a password on it didn't stop the attackers.[^fbi-flash] CISA and the FBI say some makers leave it open to the internet by default, often without telling you,[^cisa-sbd] so check it even if you've never touched it.
+Remote management lets someone open the router's settings over the internet, rather than only from inside your home. That's how the routers in the FBI's warning were taken over, and a password on it didn't stop the attackers.[^fbi-flash] CISA and the FBI say some makers leave their routers' settings open to the internet by default, often without telling you,[^cisa-sbd] so check it even if you've never touched it. It might be called remote management, remote administration or remote access.
 
-It might be called remote management, remote administration or remote access. If you're not sure whether something you use needs it, the NCSC says to ask your internet provider or the router's maker before you turn it off.[^ncsc-devices]
+Newer routers tend to do this through the maker's app and an online account instead. Netgear's version, Anywhere Access, is on by default,[^netgear-aa] so if you keep something like that, turn on two-factor for the account behind it. If you're not sure whether anything you use needs remote access, the NCSC says to ask your internet provider or the router's maker before you turn it off.[^ncsc-devices]
 </Tip>
 
 <Tip id="admin-password" priority="essential" effort={5} title="Change the router's admin password">
-Your router has two passwords: the Wi-Fi password your devices join with, and the admin password that opens its settings. Anyone who gets into the settings can change everything else, including the Wi-Fi password.[^ftc] Since April 2024, new routers sold in the UK can't come with an easy default like admin,[^psti-news] but a unique password printed on the label is still allowed,[^psti] and anyone who's been near the router could have read it.
+Your router has two passwords: the Wi-Fi password your devices join with, and the admin password that opens its settings. Anyone who gets into the settings can change everything else, including the Wi-Fi password.[^ftc] They're not always as different as they should be, though. On Sky's Broadband Hub, the admin password starts out as the Wi-Fi password printed on the back, so anyone you've given that password to can log in, and the Sky Q Hub's is just sky.[^sky] Since April 2024, new routers sold in the UK can't come with an easy default like that,[^psti-news] but a unique password printed on the label is still allowed,[^psti] and anyone who's been near the router could have read it.
 
-Change it to something long and random (the FBI suggests at least 16 characters)[^fbi-psa] and keep it in your [password manager](/guides/password-manager/). While you're there, give the network a new name if it's still the default one, since that usually gives away the make of router, which tells an attacker which known holes to try.[^cisa-home][^nsa]
+Change it to something long and random (the FBI suggests at least 16 characters)[^fbi-psa] and keep it in your [password manager](/guides/password-manager/). While you're there, rename the network if it still has its default name, since that usually gives away the make of router, and so which known holes are worth trying. A default name also means your devices may try to join other people's networks with the same name.[^cisa-home][^apple]
 </Tip>
 
 ## Your Wi-Fi
 
 <Tip id="wifi-security" priority="essential" effort={5} title="Use WPA3, or WPA2/WPA3 if older devices can't connect">
-In the Wi-Fi settings, set the security to WPA3 Personal. If some of your older devices won't connect, choose the mixed WPA2/WPA3 mode instead, so newer devices use WPA3 and the older ones can still join.[^nsa] If the only choices are WEP or WPA, they're outdated and not secure: update the router's software and look again, and if they're still all it offers, it's time for a new router.[^ftc]
+In the Wi-Fi settings, set the security to WPA3 Personal. If some of your older devices won't connect, pick the mixed WPA2/WPA3 mode instead, so newer devices use WPA3 and the older ones can still join.[^nsa][^apple] Don't mix it up with WPA/WPA2, an older mixed mode that Apple lists with WEP and TKIP as settings to avoid.[^apple] If WEP or WPA is all your router offers, update its software and look again, and if they're still the only options, it's time for a new router.[^ftc]
 
-Make the Wi-Fi password long. The NSA suggests at least 20 characters,[^nsa] which a few random words will get you. Changing it means joining every device again, so pick a quiet evening.
+Make the Wi-Fi password long, too. WPA3 protects the password against guessing,[^wifi-alliance] but in the mixed mode the WPA2 side shares the same password, and someone who cracks it there is on your network.[^aruba] The NSA suggests at least 20 characters,[^nsa] which a few random words will get you. Changing it means joining every device again, so pick a quiet evening.
 </Tip>
 
 <Tip id="wps" priority="essential" effort={2} title="Turn off WPS">
-WPS lets a device join by pressing a button on the router or typing its eight-digit PIN, rather than the Wi-Fi password. A design flaw in the PIN method means someone in range of your Wi-Fi needs about 11,000 guesses rather than 100 million, and once they're in, they have your Wi-Fi password and can change the router's settings.[^cert][^cisa-home] There's no fix apart from turning it off, which the FTC says to do as well.[^cert][^ftc] The cost is typing the Wi-Fi password into the odd printer instead of pressing a button.
+WPS lets a device join by pressing a button on the router, or by typing the router's eight-digit PIN, rather than the Wi-Fi password. A design flaw in the PIN method means someone in range of your Wi-Fi needs about 11,000 guesses rather than 100 million, and once they've got it, they have your Wi-Fi password and can change the router's settings.[^cert][^cisa-home] There's no fix apart from turning it off, which the FTC says to do as well.[^cert][^ftc] The cost is small. iPhones can't use WPS anyway,[^tplink-wps] so you'll only miss it on the odd printer or smart plug, where you'll type the Wi-Fi password instead.
 </Tip>
 
 ## What can get in from the internet
 
-<Tip id="upnp" priority="optional" effort={2} title="Turn off UPnP, unless a games console needs it">
-TODO-VENDOR UPnP. Malware on any device in your home can use it to open a way past the router's firewall,[^cisa-home] and the NSA and FTC both say to turn it off.[^nsa][^ftc] TODO-VENDOR Xbox NAT. While you're in there, check the router's firewall is on, and that it covers IPv6 if your provider uses it.[^ftc][^nsa]
+<Tip id="upnp" priority="optional" effort={5} title="Turn off UPnP, unless a games console needs it">
+UPnP lets devices in your home ask the router to open a port to the internet, and the router does it without asking you.[^tplink-upnp] That's handy for a games console, but malware on any device in your home can use it the same way to get past the router's firewall,[^cisa-home] and the NSA and FTC both say to turn it off.[^nsa][^ftc] The cost is online games. If an Xbox starts showing a Strict or Moderate NAT type, UPnP is the usual fix,[^eero-xbox] so turn it back on if you play online and the console complains.
+
+Either way, look through the router's UPnP and port forwarding lists, and delete any you don't recognise.[^tplink-upnp][^google-cast] While you're in there, check the router's firewall is on, and that it covers IPv6 if your provider uses it.[^ftc][^nsa]
 </Tip>
 
 ## Smart devices
 
 <Tip id="guest-network" priority="optional" effort={10} title="Put smart devices on the guest network">
-Cheap cameras, plugs and doorbells TODO. The NSA says to keep your main devices, guests and smart devices on separate networks, so the less secure ones can't talk directly to the rest.[^nsa] The same goes for visitors: if a guest's phone has malware on it, the guest network keeps it off your main one.[^ftc] TODO-VENDOR isolation setting and cost.
+The NSA says to keep your own devices, your guests' and your smart gadgets on separate networks, so the less secure ones can't talk directly to the rest.[^nsa] That's what a guest network is for. On Netgear, eero and FRITZ!Box routers, devices on the guest network can't reach the ones on your main network, and the main network can't reach them either.[^netgear-nighthawk][^eero-guest][^fritz-guest] The same goes for visitors: if a guest's phone has malware on it, the guest network keeps it off your main one.[^ftc]
+
+Check that the guest network doesn't let devices into your main one. On Netgear's Orbi and TP-Link's routers that's a tickbox like Allow guests to access my local network, and it should be off.[^netgear-guest][^tplink-guest] Give the guest network its own password, rather than leaving it open.[^eero-guest][^apple] The cost is that a phone on your main network can't reach anything on the guest network, so casting to a speaker or TV there won't work, since casting needs both on the same network.[^eero-guest][^google-cast-network]
 </Tip>
 
 ## If you think it's been hacked
 
 <Tip id="if-hacked" priority="optional" effort={15} title="If you think someone's got into your router">
-The FBI's signs are a router that overheats, connection problems, and settings you don't remember changing,[^fbi-psa] though it admits you often can't tell, since antivirus can't scan a router.[^fbi-flash] Its advice is to install any updates, change the admin password and then restart the router.[^fbi-psa] Restarting on its own isn't a fix. When the FBI cleaned up the Chinese botnet, restarting a router undid the cleanup and left it open to being taken over again.[^doj] And if the router's past end of life, [replace it](#end-of-life).
+The FBI's signs are a router that overheats, connection problems, and settings you don't remember changing,[^fbi-psa] though it admits you often can't tell, since antivirus can't scan a router.[^fbi-flash] Its advice is to install any updates, change the admin password and then restart the router.[^fbi-psa] Restarting it on its own isn't a fix. After the FBI cleaned up the routers the Chinese hackers had taken over, restarting one undid the cleanup and left it open to being taken over again.[^doj] If the router's past end of life, [replace it](#end-of-life).
 </Tip>
 
 ## Going further
 
-<Tip id="custom-firmware" priority="advanced" effort={60} title="Put open source firmware on a router its maker has dropped">
-TODO-VENDOR OpenWrt.
+<Tip id="custom-firmware" priority="advanced" effort={60} title="Put open source firmware on a router you want to keep">
+Open source firmware replaces the software the maker put on your router, and the list has two.
 
 <Picks section="Router Firmware" level={4} />
+
+OpenWrt gets security updates, but each release stops getting them, even for severe holes, a year after it comes out or six months after the next one, whichever's later. It doesn't update itself, so moving up to each new release is your job.[^openwrt-security] Check your exact model and hardware version in its table of hardware first, and skip routers with only 8 MB of flash storage and 64 MB of memory, which it says are too small to run securely.[^openwrt-toh][^openwrt-start] A corrupt or wrong firmware file can brick the router.[^openwrt-install] It also starts with no admin password at all, so set one straight away.[^openwrt-security]
 </Tip>
 
 ## Tips to skip
 
-Hiding your network's name is the big one. The NSA says it adds no security and can cause problems with devices connecting.[^nsa] TODO-VENDOR Microsoft probing. MAC address filtering TODO-VENDOR Apple.
+Hiding your network's name is the big one. It doesn't hide the network from anyone looking for it, and the NSA says it adds no security and can cause problems with devices connecting.[^nsa][^apple] Apple goes further: your devices have to call out for a hidden network to find it, which can give away the networks you use, your home one included, so Apple devices may show a privacy warning on one.[^apple][^microsoft-hidden]
 
-Rebooting every week is NSA advice, aimed at malware that doesn't survive a restart,[^nsa] but the router malware the FBI found in 2025 does,[^fbi-flash] so it's no stand-in for updates.
+MAC address filtering, which only lets in devices you've listed, doesn't keep anyone out either. Anyone in range can pick an allowed address out of your Wi-Fi traffic and copy it.[^apple][^microsoft-soho] Phones also use a different address for each network, and an iPhone picks a new one if you reset its network settings, so you'd be updating the list by hand.[^apple-private][^android-mac]
 
-Advice checked against the NSA's, FBI's, FTC's and NCSC's guidance in December 2026.
+Rebooting every week is NSA advice, aimed at malware that doesn't survive a restart.[^nsa] It does no harm, but a router with a hole in it can just be infected again,[^doj] so it's no stand-in for updates.
+
+Advice checked against the NSA's, FBI's, FTC's and NCSC's guidance and the vendors' own help pages in December 2026.
 
 [^fbi-psa]: [FBI IC3: Cyber criminal proxy services exploiting end of life routers](https://www.ic3.gov/PSA/2025/PSA250507)
 [^fbi-flash]: [FBI FLASH: Cyber criminal services target end-of-life routers to launch attacks and hide their activities](https://www.ic3.gov/CSA/2025/250507.pdf)
@@ -96,3 +103,29 @@ Advice checked against the NSA's, FBI's, FTC's and NCSC's guidance in December 2
 [^cisa-home]: [CISA: Home network security](https://www.cisa.gov/news-events/news/home-network-security)
 [^ncsc-devices]: [NCSC: Protect your devices](https://www.ncsc.gov.uk/collection/top-tips-for-staying-secure-online/protect-your-devices)
 [^cert]: [CERT/CC: WiFi Protected Setup (WPS) PIN brute force vulnerability](https://www.kb.cert.org/vuls/id/723755)
+[^apple]: [Apple Support: Recommended settings for Wi-Fi routers and access points](https://support.apple.com/en-us/102766)
+[^apple-private]: [Apple Support: Use private Wi-Fi addresses on Apple devices](https://support.apple.com/en-us/102509)
+[^android-mac]: [Android Open Source Project: MAC randomization behavior](https://source.android.com/docs/core/connect/wifi-mac-randomization-behavior)
+[^microsoft-hidden]: [Microsoft: Non-broadcast wireless networks with Microsoft Windows](https://learn.microsoft.com/en-us/previous-versions/tn-archive/bb726942(v=technet.10))
+[^microsoft-soho]: [Microsoft: Recommendations for small office or home office wireless networks](https://learn.microsoft.com/en-us/previous-versions//bb727047(v=technet.10))
+[^bt-admin]: [BT: How can I set up or change the admin password on my BT Hub?](https://www.bt.com/help/broadband/fix-a-problem/log-in-issues/i-can-t-log-in-to-bt-hub-manager/how-can-i-set-up-or-change-the-admin-password-on-my-bt-hub-)
+[^bt-security]: [BT: Security on your BT Hub](https://www.bt.com/help/broadband/learn-about-broadband/security-on-the-bt-hub)
+[^virgin]: [Virgin Media: Change your WiFi name and password](https://www.virginmedia.com/help/how-to/broadband/change-wifi-name-and-password)
+[^sky]: [Sky: Access your Sky Broadband hub settings](https://www.sky.com/help/articles/access-your-sky-broadband-hub-settings-other-hubs)
+[^netgear-aa]: [Netgear: Why is Anywhere Access enabled by default on my NETGEAR or Orbi router?](https://kb.netgear.com/000064332/Why-is-Anywhere-Access-enabled-by-default-on-my-NETGEAR-or-Orbi-router)
+[^wifi-alliance]: [Wi-Fi Alliance: Wi-Fi Alliance introduces Wi-Fi CERTIFIED WPA3 security](https://www.wi-fi.org/news-events/newsroom/wi-fi-alliance-introduces-wi-fi-certified-wpa3-security)
+[^aruba]: [HPE Aruba Networking: WPA3-Personal](https://arubanetworking.hpe.com/techdocs/aos/wifi-design-deploy/security/modes/wpa3-personal/)
+[^tplink-wps]: [TP-Link: How to use the WPS button on your TP-Link router](https://www.tp-link.com/uk/support/faq/2656/)
+[^tplink-upnp]: [TP-Link: UPnP on TP-Link routers and Deco, what it is and how to manage it](https://service-provider.tp-link.com/ro/faq/827/)
+[^eero-xbox]: [eero: How do I fix Xbox NAT issues with eero?](https://eero.com/support/articles/how-do-i-fix-xbox-nat-issues-with-eero)
+[^google-cast]: [Google Nest Help: Google Nest, Chromecast and Google TV Streamer security tips](https://support.google.com/chromecast/answer/9216542)
+[^google-cast-network]: [Google Chromecast Help: Local network for casting](https://support.google.com/chromecast/answer/10063094)
+[^netgear-nighthawk]: [Netgear: How do I set up guest WiFi on my NETGEAR Nighthawk router from the router web interface?](https://kb.netgear.com/24097/How-do-I-set-up-guest-WiFi-on-my-NETGEAR-Nighthawk-router-from-the-router-web-interface)
+[^netgear-guest]: [Netgear: How do I set up a guest network on my Orbi WiFi System?](https://kb.netgear.com/31579/How-do-I-set-up-a-guest-network-on-my-Orbi-WiFi-System)
+[^tplink-guest]: [TP-Link: How to create a network for guests on the TP-Link Wi-Fi routers](https://www.tp-link.com/uk/support/faq/2798/)
+[^eero-guest]: [eero: How do I share my eero network with guests?](https://eero.com/support/articles/how-do-i-share-my-eero-network-with-guests)
+[^fritz-guest]: [AVM: Setting up Wi-Fi guest access in the FRITZ!Box](https://uk.fritz.com/service/knowledge-base/dok/FRITZ-Box-7530/294_Setting-up-Wi-Fi-guest-access-in-the-FRITZ-Box/)
+[^openwrt-security]: [OpenWrt: Security](https://openwrt.org/docs/guide-developer/security)
+[^openwrt-toh]: [OpenWrt: Supported devices](https://openwrt.org/supported_devices)
+[^openwrt-start]: [OpenWrt: Quick start guide](https://openwrt.org/docs/guide-quick-start/start)
+[^openwrt-install]: [OpenWrt: Factory install](https://openwrt.org/docs/guide-quick-start/factory_installation)
