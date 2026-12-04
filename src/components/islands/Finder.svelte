@@ -26,8 +26,11 @@
         throw error;
       }));
 
+  const squash = (text) => text.replace(/\s+/g, '');
+  const match = (name, q) => (name === q ? 100 : name.startsWith(q) ? 60 : name.includes(q) ? 40 : 0);
+
   const score = (item, q) => {
-    const base = item.s === q ? 100 : item.s.startsWith(q) ? 60 : item.s.includes(q) ? 40 : 0;
+    const base = match(item.s, q) || match(squash(item.s), squash(q)) / 2;
     const extra = !base && item.k?.includes(q) ? 15 : 0;
     return base || extra ? base + extra + WEIGHT[item.t] : 0;
   };
