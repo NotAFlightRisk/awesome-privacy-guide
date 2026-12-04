@@ -141,6 +141,13 @@ Pick one from the list, move your browser's saved passwords in without leaving a
 <a href="https://awesomeprivacy.peng.ly/guides/router-security/"><b>How to secure your Wi-Fi router, and what to skip</b></a><br>
 Why your router's age matters more than any setting, the few changes that keep people out of your home network, and the popular tips that don't help.<br>
 <sub>9 min read · 9 tips · network · checked 4 Dec 2026</sub><br>
+<a href="https://awesomeprivacy.peng.ly/de/ratgeber/router-security/" title="Deutsch: WLAN-Router absichern: Was hilft und was nicht"><img src="https://flagcdn.com/40x30/de.png" width="20" alt="Deutsch"></a>
+<a href="https://awesomeprivacy.peng.ly/es/guias/router-security/" title="Español: Cómo proteger tu router Wi-Fi y qué consejos puedes saltarte"><img src="https://flagcdn.com/40x30/es.png" width="20" alt="Español"></a>
+<a href="https://awesomeprivacy.peng.ly/fr/guides/router-security/" title="Français: Sécuriser sa box ou son routeur Wi-Fi : l’utile et l’inutile"><img src="https://flagcdn.com/40x30/fr.png" width="20" alt="Français"></a>
+<a href="https://awesomeprivacy.peng.ly/pt/guias/router-security/" title="Português: Roteador Wi-Fi: como proteger e o que não adianta fazer"><img src="https://flagcdn.com/40x30/br.png" width="20" alt="Português"></a>
+<a href="https://awesomeprivacy.peng.ly/it/guide/router-security/" title="Italiano: Come proteggere il router di casa (e cosa lasciar perdere)"><img src="https://flagcdn.com/40x30/it.png" width="20" alt="Italiano"></a>
+<a href="https://awesomeprivacy.peng.ly/ru/guides/router-security/" title="Русский: Как защитить Wi-Fi-роутер: что сделать, а что пропустить"><img src="https://flagcdn.com/40x30/ru.png" width="20" alt="Русский"></a>
+<a href="https://awesomeprivacy.peng.ly/ja/guides/router-security/" title="日本語: ルーターの安全対策"><img src="https://flagcdn.com/40x30/jp.png" width="20" alt="日本語"></a>
 </td>
 </tr>
 <tr>
