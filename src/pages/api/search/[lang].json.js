@@ -3,6 +3,7 @@ import { getModel } from '../../../lib/data/model.js';
 import { links } from '../../../lib/routes.js';
 import { translator } from '../../../lib/i18n.js';
 import { getGuides, inLanguage } from '../../../lib/data/guides.js';
+import { clip } from '../../../lib/markdown.js';
 
 export const getStaticPaths = () => languages.map(({ code }) => ({ params: { lang: code } }));
 
@@ -49,7 +50,7 @@ export function GET({ params: { lang } }) {
       }), [category.name]),
     ),
     ...glossary.map((term) =>
-      entry('g', tr(term.term), to.term(term), t('nav.glossary'), [term.term, ...(term.aka ?? []), ...(term.aka ?? []).map(tr)]),
+      entry('g', tr(term.term), to.term(term), clip(tr(term.short), 80), [term.term, ...(term.aka ?? []), ...(term.aka ?? []).map(tr)]),
     ),
   ];
   return new Response(JSON.stringify(items), { headers: { 'Content-Type': 'application/json' } });
