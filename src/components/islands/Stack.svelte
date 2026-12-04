@@ -61,7 +61,7 @@
         </legend>
         <div class="options">
           {#each slot.options as option (option.slug)}
-            <label class:on={picks[slot.key] === option.slug}>
+            <label>
               <input
                 type="radio"
                 name={slot.key}
@@ -73,7 +73,7 @@
               {option.name}
             </label>
           {/each}
-          <label class="skip" class:on={!picks[slot.key]}>
+          <label class="skip">
             <input type="radio" name={slot.key} value="" checked={!picks[slot.key]} onchange={() => choose(slot.key, '')} />
             {labels.none}
           </label>
@@ -160,7 +160,7 @@
       outline-offset: 2px;
     }
 
-    &.on {
+    &:has(:checked) {
       border-color: var(--accent);
       background: var(--accent-soft);
       font-weight: 600;

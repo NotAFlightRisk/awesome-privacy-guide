@@ -4,7 +4,7 @@ const { items } = Astro.props;
 
 <ul class="chips">
   {items.map((item) => (
-    <li><a href={item.url}>{item.label}</a></li>
+    <li><a href={item.url} lang={item.lang}>{item.label}</a></li>
   ))}
 </ul>
 

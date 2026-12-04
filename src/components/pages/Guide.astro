@@ -27,7 +27,10 @@ const terms = guide.terms.map((slug) => getModel().glossary.find((entry) => entr
 const related = guide.related
   .map((slug) => getGuides().find((other) => other.slug === slug))
   .filter(Boolean)
-  .map((other) => ({ url: to.guide(other), label: inLanguage(other, lang).title }));
+  .map((other) => {
+    const { title: label, fallback } = inLanguage(other, lang);
+    return { url: to.guide(other), label, lang: fallback ? 'en' : undefined };
+  });
 const checklist = PRIORITIES.map((priority) => ({
   priority,
   tips: version.tips.filter((tip) => tip.priority === priority),
