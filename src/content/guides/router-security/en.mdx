@@ -1,17 +1,98 @@
 ---
 title: How to secure your home Wi-Fi router, and what to skip
-description: The router settings that actually stop someone getting in, what to do when yours stops getting updates, and the popular tips that don't help.
+description: Why your router's age matters more than any setting, the few changes that keep people out of your home network, and the popular tips that don't help.
 type: tips
 topic: network
-sections: [Router Firmware, DNS Providers]
+sections: [Router Firmware]
 terms: [dns]
-related: [do-i-need-a-vpn, start-here, browser-privacy]
+related: [do-i-need-a-vpn, start-here, password-manager]
 further:
-  - url: https://digital-defense.io/checklist/networking
-    label: The full networking checklist
+  - url: https://digital-defense.io/checklist/networks
+    label: The full networks checklist
 published: 2026-12-04
 checked: 2026-12-04
-draft: true
 ---
 
-WIP
+<Short>
+Find out whether your router still gets security updates, and replace it if it doesn't, because no setting can fix a router its maker has stopped patching. Then [turn off remote management](#remote-management), [change the admin password](#admin-password), use [WPA3, or WPA2/WPA3](#wifi-security) with a long Wi-Fi password, and [turn off WPS](#wps). If your router has a guest network, [put your smart gadgets on it](#guest-network). Hiding your network's name [doesn't help](#tips-to-skip).
+</Short>
+
+Everything here is in your router's settings, which you open in a browser or in your internet provider's app. TODO-VENDOR: where the address and admin login live.
+
+## Start with the router itself
+
+<Tip id="end-of-life" priority="essential" effort={10} title="Check your router still gets security updates">
+Once a router reaches end of life, its maker stops releasing fixes for it, so the holes found after that stay open.[^fbi-psa] In May 2025, the FBI warned that criminals were taking over old routers with remote administration switched on, using malware that doesn't need the password, and selling them as proxies so other crooks could hide their traffic behind ordinary people's connections.[^fbi-psa][^fbi-flash] The year before, the US government had cleared Chinese state hackers out of hundreds of home and small office routers, and most of them were Cisco and Netgear models past end of life.[^doj]
+
+Find the model number on the router's label and look it up on the maker's website. The FBI says routers from 2010 or earlier probably don't get updates any more.[^fbi-psa] If your internet provider gave you the router, ask them whether they update it for you.[^ftc] If yours has stopped getting updates, replace it. Since April 2024, routers sold in the UK have to say how long they'll get security updates, with an end date, so check that before you buy.[^psti][^psti-news] Once you've got one that's supported, turn on automatic updates if it has the option.[^nsa]
+</Tip>
+
+<Tip id="remote-management" priority="essential" effort={2} title="Turn off remote management">
+Remote management lets someone open the router's settings over the internet, rather than only from inside your home. That's how the routers in the FBI's warning were taken over, and having a password on it didn't stop the attackers.[^fbi-flash] CISA and the FBI say some makers leave it open to the internet by default, often without telling you,[^cisa-sbd] so check it even if you've never touched it.
+
+It might be called remote management, remote administration or remote access. If you're not sure whether something you use needs it, the NCSC says to ask your internet provider or the router's maker before you turn it off.[^ncsc-devices]
+</Tip>
+
+<Tip id="admin-password" priority="essential" effort={5} title="Change the router's admin password">
+Your router has two passwords: the Wi-Fi password your devices join with, and the admin password that opens its settings. Anyone who gets into the settings can change everything else, including the Wi-Fi password.[^ftc] Since April 2024, new routers sold in the UK can't come with an easy default like admin,[^psti-news] but a unique password printed on the label is still allowed,[^psti] and anyone who's been near the router could have read it.
+
+Change it to something long and random (the FBI suggests at least 16 characters)[^fbi-psa] and keep it in your [password manager](/guides/password-manager/). While you're there, give the network a new name if it's still the default one, since that usually gives away the make of router, which tells an attacker which known holes to try.[^cisa-home][^nsa]
+</Tip>
+
+## Your Wi-Fi
+
+<Tip id="wifi-security" priority="essential" effort={5} title="Use WPA3, or WPA2/WPA3 if older devices can't connect">
+In the Wi-Fi settings, set the security to WPA3 Personal. If some of your older devices won't connect, choose the mixed WPA2/WPA3 mode instead, so newer devices use WPA3 and the older ones can still join.[^nsa] If the only choices are WEP or WPA, they're outdated and not secure: update the router's software and look again, and if they're still all it offers, it's time for a new router.[^ftc]
+
+Make the Wi-Fi password long. The NSA suggests at least 20 characters,[^nsa] which a few random words will get you. Changing it means joining every device again, so pick a quiet evening.
+</Tip>
+
+<Tip id="wps" priority="essential" effort={2} title="Turn off WPS">
+WPS lets a device join by pressing a button on the router or typing its eight-digit PIN, rather than the Wi-Fi password. A design flaw in the PIN method means someone in range of your Wi-Fi needs about 11,000 guesses rather than 100 million, and once they're in, they have your Wi-Fi password and can change the router's settings.[^cert][^cisa-home] There's no fix apart from turning it off, which the FTC says to do as well.[^cert][^ftc] The cost is typing the Wi-Fi password into the odd printer instead of pressing a button.
+</Tip>
+
+## What can get in from the internet
+
+<Tip id="upnp" priority="optional" effort={2} title="Turn off UPnP, unless a games console needs it">
+TODO-VENDOR UPnP. Malware on any device in your home can use it to open a way past the router's firewall,[^cisa-home] and the NSA and FTC both say to turn it off.[^nsa][^ftc] TODO-VENDOR Xbox NAT. While you're in there, check the router's firewall is on, and that it covers IPv6 if your provider uses it.[^ftc][^nsa]
+</Tip>
+
+## Smart devices
+
+<Tip id="guest-network" priority="optional" effort={10} title="Put smart devices on the guest network">
+Cheap cameras, plugs and doorbells TODO. The NSA says to keep your main devices, guests and smart devices on separate networks, so the less secure ones can't talk directly to the rest.[^nsa] The same goes for visitors: if a guest's phone has malware on it, the guest network keeps it off your main one.[^ftc] TODO-VENDOR isolation setting and cost.
+</Tip>
+
+## If you think it's been hacked
+
+<Tip id="if-hacked" priority="optional" effort={15} title="If you think someone's got into your router">
+The FBI's signs are a router that overheats, connection problems, and settings you don't remember changing,[^fbi-psa] though it admits you often can't tell, since antivirus can't scan a router.[^fbi-flash] Its advice is to install any updates, change the admin password and then restart the router.[^fbi-psa] Restarting on its own isn't a fix. When the FBI cleaned up the Chinese botnet, restarting a router undid the cleanup and left it open to being taken over again.[^doj] And if the router's past end of life, [replace it](#end-of-life).
+</Tip>
+
+## Going further
+
+<Tip id="custom-firmware" priority="advanced" effort={60} title="Put open source firmware on a router its maker has dropped">
+TODO-VENDOR OpenWrt.
+
+<Picks section="Router Firmware" level={4} />
+</Tip>
+
+## Tips to skip
+
+Hiding your network's name is the big one. The NSA says it adds no security and can cause problems with devices connecting.[^nsa] TODO-VENDOR Microsoft probing. MAC address filtering TODO-VENDOR Apple.
+
+Rebooting every week is NSA advice, aimed at malware that doesn't survive a restart,[^nsa] but the router malware the FBI found in 2025 does,[^fbi-flash] so it's no stand-in for updates.
+
+Advice checked against the NSA's, FBI's, FTC's and NCSC's guidance in December 2026.
+
+[^fbi-psa]: [FBI IC3: Cyber criminal proxy services exploiting end of life routers](https://www.ic3.gov/PSA/2025/PSA250507)
+[^fbi-flash]: [FBI FLASH: Cyber criminal services target end-of-life routers to launch attacks and hide their activities](https://www.ic3.gov/CSA/2025/250507.pdf)
+[^doj]: [US Department of Justice: U.S. government disrupts botnet People's Republic of China used to conceal hacking of critical infrastructure](https://www.justice.gov/archives/opa/pr/us-government-disrupts-botnet-peoples-republic-china-used-conceal-hacking-critical)
+[^nsa]: [NSA: Best practices for securing your home network](https://media.defense.gov/2023/Feb/22/2003165170/-1/-1/0/CSI_BEST_PRACTICES_FOR_SECURING_YOUR_HOME_NETWORK.PDF)
+[^ftc]: [FTC: How to secure your home Wi-Fi network](https://consumer.ftc.gov/articles/how-secure-your-home-wi-fi-network)
+[^psti]: [GOV.UK: The UK Product Security and Telecommunications Infrastructure (Product Security) regime](https://www.gov.uk/government/publications/the-uk-product-security-and-telecommunications-infrastructure-product-security-regime)
+[^psti-news]: [GOV.UK: New laws to protect consumers from cyber criminals come into force in the UK](https://www.gov.uk/government/news/new-laws-to-protect-consumers-from-cyber-criminals-come-into-force-in-the-uk)
+[^cisa-sbd]: [CISA: Secure by Design alert, security design improvements for SOHO device manufacturers](https://www.cisa.gov/resources-tools/resources/secure-design-alert-security-design-improvements-soho-device-manufacturers)
+[^cisa-home]: [CISA: Home network security](https://www.cisa.gov/news-events/news/home-network-security)
+[^ncsc-devices]: [NCSC: Protect your devices](https://www.ncsc.gov.uk/collection/top-tips-for-staying-secure-online/protect-your-devices)
+[^cert]: [CERT/CC: WiFi Protected Setup (WPS) PIN brute force vulnerability](https://www.kb.cert.org/vuls/id/723755)
