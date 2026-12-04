@@ -65,9 +65,11 @@ export const kinds = (protect = (html) => html) => ({
       type: 'html',
       payload: protect(html),
       read(out, lang) {
-        const html = unkeep(out, lang).replace(/<a href=["'](\d+)["']>/g, (tag, i) =>
-          links[i] ? `<a href="${links[i]}" rel="noopener">` : tag,
-        );
+        const html = unkeep(out, lang)
+          .replace(/<a href=["'](\d+)["']>/g, (tag, i) =>
+            links[i] ? `<a href="${links[i]}" rel="noopener">` : tag,
+          )
+          .replace(/ ([.,])(?=\s|<|$)/g, '$1');
         return /<a href=["']\d+["']|<a [^>]*>\s*<\/a>/.test(html) ? undefined : html;
       },
     };
