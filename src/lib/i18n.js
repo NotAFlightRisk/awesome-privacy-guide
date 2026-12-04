@@ -59,5 +59,4 @@ export const translator = (lang) => ({
   t: (key, vars) => t(lang, key, vars),
   tr: (text) => tr(lang, text),
   md: (markdown) => trMd(lang, markdown),
-  has: (text) => lang === 'en' || lookup(lang, text) !== undefined,
 });

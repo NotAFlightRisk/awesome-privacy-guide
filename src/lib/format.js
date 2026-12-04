@@ -12,12 +12,12 @@ export const minutes = (value, lang) =>
   new Intl.NumberFormat(locale(lang), { style: 'unit', unit: 'minute', unitDisplay: 'short' }).format(value);
 
 export const day = (date, lang) =>
-  new Intl.DateTimeFormat(locale(lang), { day: 'numeric', month: 'short', year: 'numeric' }).format(
+  new Intl.DateTimeFormat(locale(lang), { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(
     new Date(date),
   );
 
 export const month = (date, lang) =>
-  new Intl.DateTimeFormat(locale(lang), { month: 'short', year: 'numeric' }).format(new Date(date));
+  new Intl.DateTimeFormat(locale(lang), { month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(date));
 
 /** "Bitwarden, KeePass and 3 more" in whatever the language says for "and", for prose */
 export const list = (items, lang, max = items.length) => {

@@ -3,7 +3,7 @@ import Check from '@lucide/astro/icons/check';
 import Minus from '@lucide/astro/icons/minus';
 import TriangleAlert from '@lucide/astro/icons/triangle-exclamation-point';
 import { translator } from '../../lib/i18n.js';
-import { appLinks, gradeOf, quietSince, sourceOf, tosdrUrl } from '../../lib/facts.js';
+import { appLinks, gradeOf, gradeTone, quietSince, sourceOf, tosdrUrl } from '../../lib/facts.js';
 import { compact, month } from '../../lib/format.js';
 
 const { service, lang } = Astro.props;
@@ -18,7 +18,7 @@ const icons = { good: Check, none: Minus, warn: TriangleAlert, bad: TriangleAler
 const rows = [
   {
     label: t('facts.source'),
-    tone: source.state === 'open' ? 'good' : source.state === 'public' ? 'good' : 'none',
+    tone: source.state === 'none' ? 'none' : 'good',
     value:
       source.state === 'open'
         ? source.licence ? t('facts.source.open.licence', { licence: source.licence }) : t('facts.source.open')
@@ -34,7 +34,7 @@ const rows = [
   },
   service.tosdr && {
     label: t('facts.tosdr'),
-    tone: grade ? ({ A: 'good', B: 'good', C: 'warn' }[grade] ?? 'bad') : 'none',
+    tone: gradeTone(grade),
     value: grade ? t('facts.tosdr.grade', { grade }) : t('facts.tosdr.none'),
     link: { url: tosdrUrl(service.tosdr.id), text: 'tosdr.org' },
     via: 'ToS;DR',
