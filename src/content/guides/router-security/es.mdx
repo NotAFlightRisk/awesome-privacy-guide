@@ -1,0 +1,131 @@
+---
+title: "Cómo proteger tu router Wi-Fi y qué consejos puedes saltarte"
+description: "Por qué la antigüedad de tu router importa más que cualquier ajuste, los pocos cambios que impiden que alguien se cuele en tu red de casa y los consejos populares que no sirven."
+source: "96a9d1ea4cae7a1a"
+sha: "5d3cfb79eb61cd5b77199d89e8170a1c5d2f86f7"
+---
+
+<Short>
+Comprueba si tu router sigue recibiendo actualizaciones de seguridad y, si ya no las recibe, cámbialo por otro. Después, [desactiva la administración remota](#remote-management), [cambia la contraseña de administrador](#admin-password), usa [WPA3, o WPA2/WPA3](#wifi-security) con una contraseña Wi-Fi larga y [desactiva WPS](#wps). Si tu router tiene red de invitados, [pon en ella tus aparatos inteligentes](#guest-network). Ocultar el nombre de tu red [no sirve de nada](#consejos-que-puedes-saltarte).
+</Short>
+
+Todos estos cambios los haces en la configuración del router. En el BT Hub, el router del proveedor británico BT, por ejemplo, escribes 192.168.1.254 en el navegador, mientras que otros routers se configuran con la app de tu proveedor de internet o con la del fabricante. La contraseña de administrador suele estar en una etiqueta o en una tarjeta del propio router[^bt-admin][^virgin]. Si hay una opción para hacer una copia de seguridad de la configuración del router, úsala antes de cambiar nada, para poder restaurarla después[^apple].
+
+## Empieza por el propio router
+
+<Tip id="end-of-life" priority="essential" effort={10} title="Mira si tu router aún recibe actualizaciones de seguridad">
+Cuando un router llega al final de su vida útil, el fabricante deja de publicar correcciones para él, así que los agujeros de seguridad que se descubran a partir de entonces se quedan sin arreglar[^fbi-psa]. En mayo de 2025, el FBI avisó de que unos delincuentes estaban tomando el control de routers antiguos que tenían activada la administración remota, con un malware que podía entrar sin la contraseña. Después vendían esos routers como proxies, para que otros delincuentes pudieran esconder su tráfico detrás de las conexiones de gente corriente[^fbi-psa][^fbi-flash]. A principios de 2024, el Gobierno de Estados Unidos expulsó a hackers al servicio del Estado chino de cientos de routers de casas y pequeñas oficinas, y la mayoría eran modelos de Cisco y Netgear que ya habían llegado al final de su vida útil[^doj].
+
+Busca el número de modelo en la etiqueta del router y consúltalo en el sitio web del fabricante. Como referencia aproximada, el FBI dice que los routers de 2010 o anteriores probablemente ya no reciben actualizaciones[^fbi-psa]. Si el router te lo dio tu proveedor de internet, pregúntale si se encarga él de actualizarlo. BT, por ejemplo, dice que envía las actualizaciones a sus routers automáticamente[^ftc][^bt-security]. Si el tuyo ya no recibe actualizaciones, cámbialo por otro.
+
+<Region place="uk">
+Desde abril de 2024, los dispositivos inteligentes nuevos que se venden en el Reino Unido, entre los que el Gobierno incluye los routers de banda ancha, tienen que indicar durante cuánto tiempo recibirán actualizaciones de seguridad, con una fecha de fin. Compruébalo antes de comprar uno[^psti][^psti-news].
+</Region>
+
+Cuando tengas uno que siga recibiendo soporte, activa las actualizaciones automáticas si tiene esa opción[^nsa][^apple].
+</Tip>
+
+<Tip id="remote-management" priority="essential" effort={2} title="Desactiva la administración remota del router">
+La administración remota permite que alguien abra la configuración del router a través de internet, y no solo desde dentro de tu casa. Así es como se hicieron con los routers de los que avisó el FBI, y tener contraseña no lo impidió[^fbi-flash]. La CISA, la agencia de ciberseguridad de Estados Unidos, y el FBI dicen que algunos fabricantes dejan por defecto la configuración de sus routers abierta a internet, a menudo sin avisarte[^cisa-sbd], así que compruébalo aunque nunca hayas tocado ese ajuste. Puede aparecer como administración remota, gestión remota o acceso remoto.
+
+Algunos routers más nuevos ofrecen, en cambio, la administración remota a través de la app del fabricante y una cuenta en línea. La versión de Netgear, Anywhere Access, viene activada por defecto[^netgear-aa], así que, si decides dejar activado algo así, activa la autenticación de dos factores en la cuenta asociada. Si no tienes claro si algo de lo que usas necesita el acceso remoto, el NCSC, la agencia británica de ciberseguridad, aconseja preguntar a tu proveedor de internet o al fabricante del router antes de desactivarlo[^ncsc-devices].
+</Tip>
+
+<Tip id="admin-password" priority="essential" effort={5} title="Cambia la contraseña de administrador del router">
+Tu router tiene dos contraseñas: la contraseña Wi-Fi con la que se conectan tus dispositivos y la contraseña de administrador, que da acceso a su configuración. Quien entre en la configuración puede cambiar todo lo demás, incluida la contraseña Wi-Fi[^ftc]. Aun así, no siempre son tan distintas como deberían. En el Sky Broadband Hub, el router de Sky, otro proveedor británico, la contraseña de administrador es al principio la misma contraseña Wi-Fi que viene impresa en la parte de atrás, así que cualquiera a quien se la hayas dado puede entrar en la configuración, y la del Sky Q Hub es simplemente sky[^sky]. Desde abril de 2024, la ley británica prohíbe contraseñas predeterminadas tan fáciles como esas en los dispositivos inteligentes nuevos, routers de banda ancha incluidos[^psti-news], pero una contraseña única impresa en la etiqueta sigue estando permitida[^psti], y cualquiera que haya estado cerca del router podría haberla leído.
+
+Cámbiala por una larga y aleatoria (el FBI recomienda al menos 16 caracteres)[^fbi-psa] y guárdala en tu [gestor de contraseñas](/es/guias/password-manager/) antes de cerrar sesión. Si la olvidas, en muchos routers de proveedores, incluido el de Virgin Media, la única forma de volver a entrar es restablecer los valores de fábrica, lo que también borra el resto de tus cambios[^virgin][^bt-admin]. Ya que estás, cambia el nombre de la red si todavía tiene el predeterminado, porque suele delatar la marca del router y, con ello, qué agujeros conocidos vale la pena probar. Con un nombre predeterminado, además, tus dispositivos pueden intentar conectarse a redes de otras personas que se llamen igual[^cisa-home][^apple].
+</Tip>
+
+## Tu red Wi-Fi
+
+<Tip id="wifi-security" priority="essential" effort={5} title="Usa WPA3, o WPA2/WPA3 si tus dispositivos antiguos no se conectan">
+En la configuración Wi-Fi, elige WPA3 Personal como tipo de seguridad. Si alguno de tus dispositivos más antiguos no se conecta, elige en su lugar el modo mixto WPA2/WPA3, para que los más nuevos usen WPA3 y los antiguos puedan seguir conectándose[^nsa][^apple]. No lo confundas con WPA/WPA2, un modo mixto más antiguo que Apple incluye, junto con WEP y TKIP, entre los ajustes que hay que evitar[^apple]. Si tu router solo ofrece WEP o WPA, actualiza su software y vuelve a mirar, y si siguen siendo las únicas opciones, ha llegado el momento de cambiar de router[^ftc].
+
+La contraseña Wi-Fi también tiene que ser larga. WPA3 protege la contraseña contra los intentos de adivinarla[^wifi-alliance], pero en el modo mixto la parte WPA2 usa la misma contraseña, y quien la descifre por ese lado ya está dentro de tu red. Además, un ataque puede hacer que un dispositivo WPA3 pase a usar WPA2[^aruba], así que, cuando todo lo que tengas pueda usar WPA3, desactiva el modo mixto. La NSA recomienda al menos 20 caracteres[^nsa], y con unas cuantas palabras al azar los tienes. Cambiarla supone volver a conectar todos los dispositivos, así que deja la tarea para una noche tranquila.
+</Tip>
+
+<Tip id="wps" priority="essential" effort={2} title="Desactiva WPS">
+WPS permite que un dispositivo se conecte presionando un botón del router, o escribiendo el PIN de ocho cifras que viene en su etiqueta, en lugar de la contraseña Wi-Fi[^tplink-wps][^cisa-home]. Por un fallo de diseño del método del PIN, a quien esté al alcance de tu red Wi-Fi le bastan unos 11 000 intentos en lugar de 100 millones, y muchos routers no bloquean a quien lo intenta después de unos cuantos fallos. Cuando da con el PIN, tiene tu contraseña Wi-Fi y puede cambiar la configuración del router[^cert][^cisa-home]. El CERT no conoce ninguna solución práctica y aconseja desactivarlo, igual que la FTC, la Comisión Federal de Comercio de Estados Unidos[^cert][^ftc]. De todos modos, los iPhone no pueden usar WPS[^tplink-wps], así que normalmente solo tendrás que escribir la contraseña Wi-Fi en alguna que otra impresora o enchufe inteligente.
+</Tip>
+
+## Lo que puede entrar desde internet
+
+<Tip id="upnp" priority="optional" effort={5} title="Desactiva UPnP, salvo que lo necesite una consola">
+UPnP permite que los dispositivos de tu casa le pidan al router que deje pasar conexiones desde internet (que abra un puerto), y el router lo hace sin preguntarte[^tplink-upnp]. Está pensado para cosas como las consolas de videojuegos, pero el malware de cualquier dispositivo de tu casa puede usarlo de la misma forma para saltarse el firewall del router[^cisa-home], y tanto la NSA como la FTC aconsejan desactivarlo[^nsa][^ftc]. Donde más lo vas a notar es en una consola. Si una Xbox muestra el tipo de NAT Estricto o Moderado, eero dice que activar UPnP resuelve la mayoría de esos problemas[^eero-xbox]. Si juegas en línea y la consola se queja, compensa volver a activar UPnP, siempre que recuerdes que vuelve a estar activado para todos los dispositivos de la casa.
+
+Si lo dejas activado, revisa de vez en cuando la lista de UPnP del router por si hay puertos abiertos que no esperabas[^tplink-upnp]. Y comprueba que el firewall del router está activado[^ftc].
+</Tip>
+
+## Dispositivos inteligentes
+
+<Tip id="guest-network" priority="optional" effort={10} title="Pon los dispositivos inteligentes en la red de invitados">
+La NSA aconseja tener en redes separadas tus propios dispositivos, los de tus visitas y tus aparatos inteligentes, para que los menos seguros no puedan comunicarse directamente con el resto[^nsa]. En muchos routers, eso es lo que hace la red de invitados, pero hasta qué punto los separa depende de la marca. En los routers Nighthawk de Netgear, en eero y en el FRITZ!Box, los dispositivos de la red de invitados no pueden llegar a los de tu red principal, y la red principal tampoco puede llegar a ellos[^netgear-nighthawk][^eero-guest][^fritz-guest]. Nest Wifi de Google funciona al revés: tus aparatos se quedan en la red principal y tú eliges cuáles pueden usar tus visitas[^google-guest][^google-nest-privacy]. La FTC añade que, si el teléfono de una visita tiene malware, la red de invitados lo mantiene fuera de tu red principal[^ftc].
+
+Si pasas tus aparatos a la red de invitados, comprueba que esa red no deja entrar a sus dispositivos en tu red principal. En los Orbi de Netgear y en los routers de TP-Link, eso es una casilla del estilo de «Permitir que los invitados accedan a mi red local», y tiene que estar desmarcada[^netgear-guest][^tplink-guest]. Ponle a la red de invitados su propia contraseña, en lugar de dejarla abierta[^eero-guest][^apple]. Después, comprueba que cada aparato sigue funcionando, porque todo lo que necesite que el teléfono y el aparato estén en la misma red, como enviar contenido a un altavoz o a un televisor, dejará de ir[^google-cast-network]. En eero, un portátil conectado a la red de invitados ni siquiera puede reproducir música en un altavoz que también está en la red de invitados[^eero-guest].
+</Tip>
+
+## Si crees que lo han hackeado
+
+<Tip id="if-hacked" priority="optional" effort={15} title="Si crees que alguien ha entrado en tu router">
+Las señales que da el FBI son que el router se sobrecaliente, que haya problemas de conexión y que veas ajustes que no recuerdas haber cambiado[^fbi-psa], aunque reconoce que a menudo no hay forma de saberlo, porque un antivirus no puede analizar un router[^fbi-flash]. El consejo del FBI es instalar las actualizaciones que haya, cambiar la contraseña de administrador y, después, reiniciar el router, en ese orden[^fbi-psa]. Reiniciarlo sin más no lo arregla. Después de que el FBI limpiara los routers de los que se habían apoderado los hackers chinos, reiniciar uno deshacía la limpieza y lo dejaba expuesto a que volvieran a tomar el control[^doj]. Si el router ya ha llegado al final de su vida útil, [cámbialo por otro](#end-of-life).
+</Tip>
+
+## Para ir más allá
+
+<Tip id="custom-firmware" priority="advanced" effort={60} title="Instala firmware de código abierto en un router que quieras conservar">
+El firmware de código abierto sustituye al software que traía tu router. Estos son los dos que recomienda la lista:
+
+<Picks section="Router Firmware" level={4} />
+
+OpenWrt recibe actualizaciones de seguridad, pero cada versión principal deja de recibirlas un año después de salir o seis meses después de que salga la siguiente, lo que ocurra más tarde, y a partir de ahí no se corrigen ni siquiera los agujeros graves. Así que hazte a la idea de actualizar a cada nueva versión principal, como recomienda OpenWrt[^openwrt-security]. Primero, busca el modelo exacto de tu router y su versión de hardware en la tabla de hardware de OpenWrt, y descarta los routers que solo tienen 8 MB de almacenamiento flash y 64 MB de memoria, que según OpenWrt son demasiado pequeños para funcionar de forma segura[^openwrt-toh][^openwrt-start]. Antes de instalarlo, comprueba que la descarga no está dañada (la guía de OpenWrt explica cómo hacerlo con una suma de verificación), porque un archivo dañado o equivocado puede dejar el router inservible. Prepárate para quedarte sin internet unos minutos mientras lo haces[^openwrt-install][^openwrt-start]. Además, viene sin ninguna contraseña de administrador, así que pon una enseguida[^openwrt-security].
+</Tip>
+
+## Consejos que puedes saltarte
+
+No te molestes en ocultar el nombre de tu red. Eso no la esconde de nadie que la esté buscando, y la NSA dice que no aporta seguridad y que puede causar problemas de compatibilidad[^nsa][^apple]. Apple va más allá: para encontrar una red oculta, tus dispositivos tienen que ir preguntando por ella, lo que puede delatar las redes que usas, incluida la de tu casa, así que los dispositivos de Apple pueden mostrar una advertencia de privacidad al conectarse a una red así[^apple][^microsoft-hidden].
+
+El filtrado de direcciones MAC, que solo deja entrar a los dispositivos que hayas añadido a una lista, tampoco deja fuera a nadie. Cualquiera que esté al alcance puede sacar una dirección permitida de tu tráfico Wi-Fi y hacerse pasar por ese dispositivo[^apple][^microsoft-soho]. Además, los iPhone y los teléfonos Android usan por defecto una dirección distinta para cada red, y un iPhone elige una nueva si restableces sus ajustes de red, así que te tocaría actualizar la lista a mano[^apple-private][^android-mac].
+
+La NSA recomienda reiniciar el router una vez por semana, lo que elimina el malware que no sobrevive a un reinicio[^nsa]. Pero un router con un agujero de seguridad puede volver a infectarse sin más[^doj], así que el reinicio no sustituye a las actualizaciones.
+
+Consejos comprobados en diciembre de 2026 con las recomendaciones de la NSA, el FBI, la FTC y el NCSC y con las páginas de ayuda de los propios fabricantes.
+
+[^fbi-psa]: [FBI IC3: Servicios de proxy de ciberdelincuentes que se aprovechan de routers al final de su vida útil](https://www.ic3.gov/PSA/2025/PSA250507)
+[^fbi-flash]: [FBI FLASH: Servicios de ciberdelincuentes van a por routers al final de su vida útil para lanzar ataques y ocultar su actividad](https://www.ic3.gov/CSA/2025/250507.pdf)
+[^doj]: [Departamento de Justicia de Estados Unidos: El Gobierno de Estados Unidos desarticula una botnet que la República Popular China usaba para ocultar sus ataques a infraestructuras críticas](https://www.justice.gov/archives/opa/pr/us-government-disrupts-botnet-peoples-republic-china-used-conceal-hacking-critical)
+[^nsa]: [NSA: Buenas prácticas para proteger la red de tu casa](https://media.defense.gov/2023/Feb/22/2003165170/-1/-1/0/CSI_BEST_PRACTICES_FOR_SECURING_YOUR_HOME_NETWORK.PDF)
+[^ftc]: [FTC: Cómo proteger la red Wi-Fi de tu casa](https://consumer.ftc.gov/articles/how-secure-your-home-wi-fi-network)
+[^psti]: [GOV.UK: El régimen británico de seguridad de productos de la ley PSTI (Product Security and Telecommunications Infrastructure)](https://www.gov.uk/government/publications/the-uk-product-security-and-telecommunications-infrastructure-product-security-regime)
+[^psti-news]: [GOV.UK: Entran en vigor en el Reino Unido nuevas leyes para proteger a los consumidores de los ciberdelincuentes](https://www.gov.uk/government/news/new-laws-to-protect-consumers-from-cyber-criminals-come-into-force-in-the-uk)
+[^cisa-sbd]: [CISA: Alerta Secure by Design, mejoras de seguridad en el diseño para los fabricantes de dispositivos para pequeñas oficinas y hogares (SOHO)](https://www.cisa.gov/resources-tools/resources/secure-design-alert-security-design-improvements-soho-device-manufacturers)
+[^cisa-home]: [CISA: Seguridad de la red doméstica](https://www.cisa.gov/news-events/news/home-network-security)
+[^ncsc-devices]: [NCSC: Protege tus dispositivos](https://www.ncsc.gov.uk/collection/top-tips-for-staying-secure-online/protect-your-devices)
+[^cert]: [CERT/CC: Vulnerabilidad de fuerza bruta en el PIN de WiFi Protected Setup (WPS)](https://www.kb.cert.org/vuls/id/723755)
+[^apple]: [Soporte técnico de Apple: Ajustes recomendados para routers y puntos de acceso wifi](https://support.apple.com/es-es/102766)
+[^apple-private]: [Soporte técnico de Apple: Usar direcciones wifi privadas en dispositivos Apple](https://support.apple.com/es-es/102509)
+[^android-mac]: [Android Open Source Project: Comportamiento de la aleatorización de MAC](https://source.android.com/docs/core/connect/wifi-mac-randomization-behavior?hl=es)
+[^microsoft-hidden]: [Microsoft: Redes inalámbricas que no difunden su nombre en Microsoft Windows](https://learn.microsoft.com/en-us/previous-versions/tn-archive/bb726942(v=technet.10))
+[^microsoft-soho]: [Microsoft: Recomendaciones para redes inalámbricas de pequeñas oficinas y hogares](https://learn.microsoft.com/en-us/previous-versions//bb727047(v=technet.10))
+[^bt-admin]: [BT: ¿Cómo configuro o cambio la contraseña de administrador de mi BT Hub?](https://www.bt.com/help/broadband/fix-a-problem/log-in-issues/i-can-t-log-in-to-bt-hub-manager/how-can-i-set-up-or-change-the-admin-password-on-my-bt-hub-)
+[^bt-security]: [BT: La seguridad de tu BT Hub](https://www.bt.com/help/broadband/learn-about-broadband/security-on-the-bt-hub)
+[^virgin]: [Virgin Media: Cambiar el nombre y la contraseña de tu red Wi-Fi](https://www.virginmedia.com/help/how-to/broadband/change-wifi-name-and-password)
+[^sky]: [Sky: Cómo acceder a la configuración de tu router de Sky Broadband](https://www.sky.com/help/articles/access-your-sky-broadband-hub-settings-other-hubs)
+[^netgear-aa]: [Netgear: ¿Por qué Anywhere Access viene activado por defecto en mi router NETGEAR u Orbi?](https://kb.netgear.com/000064332/Why-is-Anywhere-Access-enabled-by-default-on-my-NETGEAR-or-Orbi-router)
+[^wifi-alliance]: [Wi-Fi Alliance: Wi-Fi Alliance presenta la seguridad Wi-Fi CERTIFIED WPA3](https://www.wi-fi.org/news-events/newsroom/wi-fi-alliance-introduces-wi-fi-certified-wpa3-security)
+[^aruba]: [HPE Aruba Networking: WPA3-Personal](https://arubanetworking.hpe.com/techdocs/aos/wifi-design-deploy/security/modes/wpa3-personal/)
+[^tplink-wps]: [TP-Link: Cómo utilizar la función WPS en el router Wi-Fi TP-Link](https://www.tp-link.com/es/support/faq/2656/)
+[^tplink-upnp]: [TP-Link: UPnP en los routers TP-Link y Deco, qué es y cómo gestionarlo](https://service-provider.tp-link.com/ro/faq/827/)
+[^eero-xbox]: [eero: ¿Cómo soluciono los problemas de NAT de Xbox con eero?](https://eero.com/support/articles/how-do-i-fix-xbox-nat-issues-with-eero)
+[^google-guest]: [Ayuda de Google Nest: Crear, modificar y compartir una red Wi-Fi para invitados](https://support.google.com/googlehome/answer/6327302?hl=es)
+[^google-nest-privacy]: [Ayuda de Google Nest: Google Nest Wifi y tu privacidad](https://support.google.com/googlehome/answer/6246642?hl=es)
+[^google-cast-network]: [Ayuda de Google Chromecast: Red local para enviar contenido](https://support.google.com/chromecast/answer/10063094?hl=es)
+[^netgear-nighthawk]: [Netgear: ¿Cómo configuro la red Wi-Fi de invitados en mi router NETGEAR Nighthawk desde su interfaz web?](https://kb.netgear.com/24097/How-do-I-set-up-guest-WiFi-on-my-NETGEAR-Nighthawk-router-from-the-router-web-interface)
+[^netgear-guest]: [Netgear: ¿Cómo configuro una red de invitados en mi sistema Wi-Fi Orbi?](https://kb.netgear.com/31579/How-do-I-set-up-a-guest-network-on-my-Orbi-WiFi-System)
+[^tplink-guest]: [TP-Link: Cómo crear una red para invitados en los routers Wi-Fi TP-Link](https://www.tp-link.com/es/support/faq/2798/)
+[^eero-guest]: [eero: ¿Cómo comparto mi red eero con invitados?](https://eero.com/support/articles/how-do-i-share-my-eero-network-with-guests)
+[^fritz-guest]: [AVM: Configurar el acceso de invitados por Wi-Fi en el FRITZ!Box](https://uk.fritz.com/service/knowledge-base/dok/FRITZ-Box-7530/294_Setting-up-Wi-Fi-guest-access-in-the-FRITZ-Box/)
+[^openwrt-security]: [OpenWrt: Seguridad](https://openwrt.org/docs/guide-developer/security)
+[^openwrt-toh]: [OpenWrt: Dispositivos compatibles](https://openwrt.org/supported_devices)
+[^openwrt-start]: [OpenWrt: Guía de inicio rápido](https://openwrt.org/docs/guide-quick-start/start)
+[^openwrt-install]: [OpenWrt: Instalación desde el firmware de fábrica](https://openwrt.org/docs/guide-quick-start/factory_installation)

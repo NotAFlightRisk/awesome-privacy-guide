@@ -1,0 +1,131 @@
+---
+title: "ルーターの安全対策"
+description: "Wi-Fiルーターは、どんな設定よりも機種の古さが大事です。その理由と、家のネットワークに他人を入れないための最低限の設定、よく勧められるのに効果のない対策を説明します。"
+source: "96a9d1ea4cae7a1a"
+sha: "5d3cfb79eb61cd5b77199d89e8170a1c5d2f86f7"
+---
+
+<Short>
+まず、ルーターがまだセキュリティアップデートを受けられるかを確かめ、受けられないなら買い替えてください。そのうえで、[リモート管理をオフにし](#remote-management)、[管理者パスワードを変え](#admin-password)、[WPA3かWPA2/WPA3を使い](#wifi-security)、Wi-Fiパスワードは長くして、[WPSをオフにします](#wps)。ルーターにゲストネットワークがあるなら、[スマート家電はそちらにつなぎましょう](#guest-network)。ネットワーク名を隠しても[効果はありません](#やらなくていい対策)。
+</Short>
+
+ここで紹介する変更は、どれもルーターの設定画面で行います。たとえば英国のプロバイダーBTのBT Hubなら、ブラウザに192.168.1.254と入力して開きますが、ほかのルーターでは、プロバイダーやメーカーのアプリを使います。管理者パスワードは、ルーター本体のラベルや付属のカードに書かれていることがよくあります[^bt-admin][^virgin]。設定をバックアップする機能があれば、何かを変える前に使っておきましょう。そうすれば元に戻せます[^apple]。
+
+## まずはルーター本体から
+
+<Tip id="end-of-life" priority="essential" effort={10} title="まだアップデートが届くか確かめる">
+ルーターがサポート終了（EOL）を迎えると、メーカーはそのルーター向けの修正を出さなくなるので、それ以降に見つかった脆弱性は直されません[^fbi-psa]。2025年5月、米連邦捜査局（FBI）は、リモート管理がオンになっている古いルーターを、犯罪者がパスワードを知らなくても使えるマルウェアで乗っ取っていると警告しました。乗っ取られたルーターはプロキシとして売られ、ほかの犯罪者が、一般の人の回線の陰に自分たちの通信を隠すのに使っていました[^fbi-psa][^fbi-flash]。2024年初めには、米国政府が、家庭や小規模オフィスのルーター数百台から中国政府系のハッカーを締め出しましたが、その大半はサポートが終了したCiscoとNetgearの機種でした[^doj]。
+
+ルーターのラベルで型番を確かめて、メーカーのサイトで調べてください。目安として、FBIによれば、2010年以前のルーターにはおそらくもうアップデートが提供されていません[^fbi-psa]。ルーターがプロバイダーから提供されたものなら、アップデートをしてくれるのかどうか問い合わせてください。たとえばBTは、自社のBT Hubには自動でアップデートを配信しているとしています[^ftc][^bt-security]。もうアップデートが届いていないなら、買い替えてください。
+
+<Region place="uk">
+2024年4月から、英国で販売される新しいスマートデバイスは、セキュリティアップデートをいつまで受けられるかを、終了日まで含めて示さなければならなくなりました。政府によれば、ブロードバンドルーターもこれに含まれます。買う前に確かめてください[^psti][^psti-news]。
+</Region>
+
+サポートが続いているルーターを用意できたら、自動アップデートの設定があればオンにしておきましょう[^nsa][^apple]。
+</Tip>
+
+<Tip id="remote-management" priority="essential" effort={2} title="リモート管理をオフにする">
+リモート管理は、家の中からだけでなく、インターネット経由でもルーターの設定画面を開けるようにする機能です。FBIの警告にあったルーターはこれを通じて乗っ取られていて、パスワードを設定していても攻撃者は止められませんでした[^fbi-flash]。CISA（米国政府のサイバーセキュリティ機関）とFBIによれば、初期設定でルーターの設定画面をインターネットに公開していて、しかもそれを知らせないことが多いメーカーもあります[^cisa-sbd]。ですから、一度も触ったことがなくても確認してください。設定の名前は「リモート管理」のほか、「リモートアクセス」などになっていることもあります。
+
+新しいルーターのなかには、代わりにメーカーのアプリとオンラインアカウントを通じてリモート管理できるものもあります。Netgearの場合はAnywhere Accessという機能で、初期設定でオンになっているので[^netgear-aa]、こうした機能を残しておくなら、その機能にひも付いたアカウントで2段階認証をオンにしてください。使っているもののなかにリモートアクセスが必要なものがあるかどうかわからなければ、オフにする前に、契約しているプロバイダーかルーターのメーカーに問い合わせるよう、英国のNCSC（国家サイバーセキュリティセンター）は勧めています[^ncsc-devices]。
+</Tip>
+
+<Tip id="admin-password" priority="essential" effort={5} title="管理者パスワードを変える">
+ルーターにはパスワードが2つあります。デバイスをWi-Fiにつなぐときのパスワードと、設定画面を開くための管理者パスワードです。設定画面に入れる人なら、Wi-Fiのパスワードも含めて、ほかのすべてを変えられます[^ftc]。ところが、この2つがきちんと別々になっていないこともあります。英国のプロバイダーSkyのSky Broadband Hubでは、管理者パスワードの初期値が背面に印刷されたWi-Fiのパスワードと同じなので、そのパスワードを教えた相手なら誰でも設定画面に入れますし、Sky Q Hubに至ってはただの「sky」です[^sky]。英国では2024年4月から、ブロードバンドルーターを含む新しいスマートデバイスで、こうした簡単な初期パスワードが法律で禁止されています[^psti-news]。ただし、機器ごとに違うパスワードをラベルに印刷するのは今も認められていて[^psti]、ルーターに近づいたことのある人なら誰でも、それを読めたかもしれません。
+
+管理者パスワードは、長くてランダムなもの（FBIは16文字以上を勧めています[^fbi-psa]）に変えて、ログアウトする前に[パスワードマネージャー](/ja/guides/password-manager/)に保存してください。忘れてしまうと、Virgin Mediaのものも含めて多くのルーターでは、初期化（工場出荷時の状態に戻すこと）しないと入れなくなり、ほかの変更も消えてしまいます[^virgin][^bt-admin]。設定画面を開いたついでに、ネットワーク名（SSID）が初期設定のままなら変えておきましょう。初期設定の名前からはたいていルーターのメーカーがわかり、それがわかれば、どの既知の脆弱性を試せばいいかもわかってしまうからです。また、初期設定の名前のままだと、あなたのデバイスが、同じ名前のよそのネットワークに接続しようとすることがあります[^cisa-home][^apple]。
+</Tip>
+
+## Wi-Fiの設定
+
+<Tip id="wifi-security" priority="essential" effort={5} title="WPA3、無理ならWPA2/WPA3">
+Wi-Fiの設定で、セキュリティを「WPA3 Personal」にします。古いデバイスのなかにつながらないものがあれば、代わりにWPA2/WPA3の混在モードを選んでください。新しいデバイスはWPA3を使い、古いデバイスもそのまま接続できます[^nsa][^apple]。WPA/WPA2と混同しないでください。こちらはさらに古い混在モードで、AppleはWEPやTKIPと並べて、避けるべき設定に挙げています[^apple]。ルーターで選べるのがWEPかWPAだけなら、ルーターのソフトウェアをアップデートしてからもう一度確認し、それでもそれしかなければ、ルーターを買い替える時期です[^ftc]。
+
+Wi-Fiのパスワードも長くしてください。WPA3はパスワードを推測から守ってくれますが[^wifi-alliance]、混在モードではWPA2の側も同じパスワードを使うので、そちらで破られれば、相手はもうあなたのネットワークの中です。攻撃者がWPA3対応のデバイスを無理やりWPA2で接続させることもできるので[^aruba]、持っているものがすべてWPA3を使えるようになったら、混在モードはオフにしましょう。米国家安全保障局（NSA）は20文字以上を勧めていて[^nsa]、ランダムな単語をいくつか並べればそれくらいになります。パスワードを変えると、すべてのデバイスをつなぎ直すことになるので、時間のある夜にやりましょう。
+</Tip>
+
+<Tip id="wps" priority="essential" effort={2} title="WPSをオフにする">
+WPSは、Wi-Fiのパスワードの代わりに、ルーターのボタンを押すか、ルーターのラベルにある8桁のPINを入力するだけでデバイスをつなげる機能です[^tplink-wps][^cisa-home]。PIN方式には設計上の欠陥があり、Wi-Fiの届く範囲にいる人なら、1億通りではなく約1万1,000通りを試すだけで済みます。しかも、何度か間違えても締め出さないルーターが少なくありません。PINを突き止められると、Wi-Fiのパスワードを知られ、ルーターの設定も変えられてしまいます[^cert][^cisa-home]。米国で脆弱性への対応を調整しているCERTは、現実的な修正方法を把握しておらず、オフにするよう勧めています。米連邦取引委員会（FTC）も同じです[^cert][^ftc]。そもそもiPhoneはWPSを使えないので[^tplink-wps]、代わりにWi-Fiのパスワードを入力しなければならないのは、たいていプリンターやスマートプラグが1つか2つある程度です。
+</Tip>
+
+## インターネットから入ってくるもの
+
+<Tip id="upnp" priority="optional" effort={5} title="ゲーム機に不要ならUPnPはオフに">
+UPnPは、家の中のデバイスがルーターに、インターネットからの接続を通すよう（ポートを開けるよう）頼める機能で、ルーターはあなたに確認せずにそれに従います[^tplink-upnp]。ゲーム機などのための機能ですが、家の中のどれかのデバイスに入り込んだマルウェアも、同じようにこれを使ってルーターのファイアウォールをすり抜けられます[^cisa-home]。NSAもFTCも、オフにするよう勧めています[^nsa][^ftc]。オフにして一番影響が出やすいのはゲーム機です。XboxのNATタイプが「厳密」（Strict）や「中程度」（Moderate）と表示される場合、eeroによれば、UPnPをオンにすればほとんどの問題は解決します[^eero-xbox]。オンラインで遊んでいて、ゲーム機に警告が出るなら、UPnPをオンに戻すのも十分ありです。ただし、家にあるすべてのデバイスに対してオンに戻ったことは忘れないでください。
+
+オンのままにしておくなら、ときどきルーターのUPnPの一覧を見て、開いているはずのないポートがないか確かめてください[^tplink-upnp]。ルーターのファイアウォールがオンになっているかも確認しておきましょう[^ftc]。
+</Tip>
+
+## スマート家電
+
+<Tip id="guest-network" priority="optional" effort={10} title="スマート家電はゲストネットワークへ">
+NSAは、自分のデバイス、来客のデバイス、スマート家電をそれぞれ別のネットワークに分けて、セキュリティの弱いものがほかと直接やり取りできないようにするよう勧めています[^nsa]。多くのルーターではゲストネットワークがその役目を果たしますが、どこまで分けてくれるかはメーカーによって違います。NetgearのNighthawkシリーズ、eero、FRITZ!Boxでは、ゲストネットワーク上のデバイスはメインのネットワーク上のデバイスにアクセスできず、メインのネットワークからもゲストネットワーク上のデバイスにはアクセスできません[^netgear-nighthawk][^eero-guest][^fritz-guest]。GoogleのNest Wifiは逆の考え方で、スマート家電はメインのネットワークに置いたまま、ゲストが使えるものをあなたが選びます[^google-guest][^google-nest-privacy]。FTCによれば、来客のスマホがマルウェアに感染していても、ゲストネットワークならメインのネットワークには入り込まれずに済みます[^ftc]。
+
+スマート家電を移すなら、ゲストネットワークからメインのネットワークにデバイスが入れない設定になっているか確かめてください。NetgearのOrbiやTP-Linkのルーターでは、ゲストにローカルネットワークへのアクセスを許可するチェックボックス（英語の画面ではAllow guests to access my local network）があり、これはオフにしておきます[^netgear-guest][^tplink-guest]。ゲストネットワークはパスワードなしで開放せず、専用のパスワードを設定してください[^eero-guest][^apple]。そのあとで、それぞれのスマート家電がまだ使えるか確かめてください。スピーカーやテレビへのキャストのように、スマホとその機器が同じネットワークにある必要があるものは、使えなくなるからです[^google-cast-network]。eeroでは、ゲストネットワークにつないだノートPCから、同じゲストネットワークにあるスピーカーで音楽を流すことさえできません[^eero-guest]。
+</Tip>
+
+## 乗っ取られたかもと思ったら
+
+<Tip id="if-hacked" priority="optional" effort={15} title="ルーターに侵入されたと思ったら">
+FBIが挙げる兆候は、ルーターが熱くなりすぎる、接続が不安定になる、変えた覚えのない設定がある、といったものです[^fbi-psa]。ただしFBIも、ウイルス対策ソフトではルーターをスキャンできないので、気づけないことも多いと認めています[^fbi-flash]。FBIは、アップデートがあればインストールし、次に管理者パスワードを変え、最後にルーターを再起動する、という順番を勧めています[^fbi-psa]。再起動だけでは解決になりません。中国のハッカーに乗っ取られていたルーターをFBIが元に戻したあと、そのルーターを再起動すると、FBIの対処が取り消され、また乗っ取られうる状態に戻りました[^doj]。ルーターがサポート終了を過ぎているなら、[買い替えてください](#end-of-life)。
+</Tip>
+
+## さらに踏み込むなら
+
+<Tip id="custom-firmware" priority="advanced" effort={60} title="使い続けるならOpenWrtなどに">
+オープンソースのファームウェアは、ルーターに最初から入っているソフトウェアの代わりになるものです。リストのおすすめはこの2つです。
+
+<Picks section="Router Firmware" level={4} />
+
+OpenWrtにはセキュリティアップデートがありますが、各メジャーリリースへの提供は、そのリリースから1年後か、次のメジャーリリースから6か月後の、どちらか遅いほうで終わり、それ以降は深刻な脆弱性でさえ修正されません。ですから、OpenWrtが勧めているとおり、新しいメジャーリリースが出るたびにアップグレードするつもりでいてください[^openwrt-security]。まず、OpenWrtの対応機種の一覧で、自分のルーターの正確な型番とハードウェアのバージョンを調べてください。フラッシュストレージが8MB、メモリが64MBしかないルーターは、OpenWrtによれば安全に動かすには小さすぎるので、避けましょう[^openwrt-toh][^openwrt-start]。インストールする前に、ダウンロードしたファイルが壊れていないか確かめてください（OpenWrtのガイドに、チェックサムを使った方法が載っています）。壊れたファイルや間違ったファイルを使うと、ルーターが動かなくなることがあります。作業中の数分間はインターネットが使えなくなると思っておいてください[^openwrt-install][^openwrt-start]。また、インストールした直後は管理者パスワードがまったく設定されていないので、すぐに設定してください[^openwrt-security]。
+</Tip>
+
+## やらなくていい対策
+
+ネットワーク名（SSID）を隠すステルス機能は、わざわざ使う必要はありません。探している人からネットワークを隠せるわけではなく、NSAによれば、セキュリティは何も高まらず、互換性の問題を起こすこともあります[^nsa][^apple]。Appleはさらに踏み込んでいます。非表示のネットワークを見つけるには、デバイスのほうからそのネットワークを呼び続けなければならず、それによって自宅を含め、使っているネットワークが知られてしまうことがあるので、Appleのデバイスでは、非表示のネットワークにプライバシーに関する警告が表示されることがあります[^apple][^microsoft-hidden]。
+
+MACアドレスフィルタリング（登録したデバイスしか接続させない機能）も、誰かを締め出す役には立ちません。Wi-Fiの届く範囲にいる人なら誰でも、通信の中から許可されたアドレスを拾い、そのデバイスになりすませます[^apple][^microsoft-soho]。また、iPhoneとAndroidのスマホは、初期設定でネットワークごとに違うアドレスを使い、iPhoneはネットワーク設定をリセットすると新しいアドレスを選ぶので、一覧を手作業で更新し続けることになります[^apple-private][^android-mac]。
+
+NSAは週に1回の再起動を勧めていて、これで再起動を乗り越えられないマルウェアは消えます[^nsa]。ただ、脆弱性が残っているルーターはまた感染するだけなので[^doj]、アップデートの代わりにはなりません。
+
+アドバイスは、2026年12月時点のNSA、FBI、FTC、NCSCのガイダンスと、各メーカーのヘルプページで確認しました。
+
+[^fbi-psa]: [FBI IC3：サポートが終了したルーターを悪用するサイバー犯罪者のプロキシサービス](https://www.ic3.gov/PSA/2025/PSA250507)
+[^fbi-flash]: [FBI FLASH：サポートが終了したルーターを狙い、攻撃や活動の隠蔽に使うサイバー犯罪サービス](https://www.ic3.gov/CSA/2025/250507.pdf)
+[^doj]: [米国司法省：中国が重要インフラへのハッキングを隠すのに使っていたボットネットを米国政府が妨害](https://www.justice.gov/archives/opa/pr/us-government-disrupts-botnet-peoples-republic-china-used-conceal-hacking-critical)
+[^nsa]: [NSA：家庭のネットワークを守るためのベストプラクティス](https://media.defense.gov/2023/Feb/22/2003165170/-1/-1/0/CSI_BEST_PRACTICES_FOR_SECURING_YOUR_HOME_NETWORK.PDF)
+[^ftc]: [FTC：自宅のWi-Fiネットワークを守る方法](https://consumer.ftc.gov/articles/how-secure-your-home-wi-fi-network)
+[^psti]: [GOV.UK：英国の製品セキュリティ・電気通信インフラ（製品セキュリティ）制度](https://www.gov.uk/government/publications/the-uk-product-security-and-telecommunications-infrastructure-product-security-regime)
+[^psti-news]: [GOV.UK：サイバー犯罪者から消費者を守る新しい法律が英国で施行](https://www.gov.uk/government/news/new-laws-to-protect-consumers-from-cyber-criminals-come-into-force-in-the-uk)
+[^cisa-sbd]: [CISA：Secure by Designアラート、SOHO機器メーカーに求めるセキュリティ設計の改善](https://www.cisa.gov/resources-tools/resources/secure-design-alert-security-design-improvements-soho-device-manufacturers)
+[^cisa-home]: [CISA：家庭のネットワークのセキュリティ](https://www.cisa.gov/news-events/news/home-network-security)
+[^ncsc-devices]: [NCSC：デバイスを守る](https://www.ncsc.gov.uk/collection/top-tips-for-staying-secure-online/protect-your-devices)
+[^cert]: [CERT/CC：WiFi Protected Setup（WPS）のPINが総当たりで破られる脆弱性](https://www.kb.cert.org/vuls/id/723755)
+[^apple]: [Apple サポート：Wi-Fiルーターとアクセスポイントの推奨設定](https://support.apple.com/en-us/102766)
+[^apple-private]: [Apple サポート：AppleデバイスでプライベートWi-Fiアドレスを使う](https://support.apple.com/en-us/102509)
+[^android-mac]: [Android オープンソース プロジェクト：MACアドレスのランダム化の動作](https://source.android.com/docs/core/connect/wifi-mac-randomization-behavior)
+[^microsoft-hidden]: [Microsoft：Microsoft Windowsでの非ブロードキャストのワイヤレスネットワーク](https://learn.microsoft.com/en-us/previous-versions/tn-archive/bb726942(v=technet.10))
+[^microsoft-soho]: [Microsoft：小規模オフィスや家庭のワイヤレスネットワークに関する推奨事項](https://learn.microsoft.com/en-us/previous-versions//bb727047(v=technet.10))
+[^bt-admin]: [BT：BT Hubの管理者パスワードを設定または変更するには](https://www.bt.com/help/broadband/fix-a-problem/log-in-issues/i-can-t-log-in-to-bt-hub-manager/how-can-i-set-up-or-change-the-admin-password-on-my-bt-hub-)
+[^bt-security]: [BT：BT Hubのセキュリティ](https://www.bt.com/help/broadband/learn-about-broadband/security-on-the-bt-hub)
+[^virgin]: [Virgin Media：Wi-Fiの名前とパスワードを変更する](https://www.virginmedia.com/help/how-to/broadband/change-wifi-name-and-password)
+[^sky]: [Sky：Sky Broadbandのハブの設定を開く](https://www.sky.com/help/articles/access-your-sky-broadband-hub-settings-other-hubs)
+[^netgear-aa]: [Netgear：NETGEARやOrbiのルーターでAnywhere Accessが初期設定で有効になっているのはなぜですか](https://kb.netgear.com/000064332/Why-is-Anywhere-Access-enabled-by-default-on-my-NETGEAR-or-Orbi-router)
+[^wifi-alliance]: [Wi-Fi Alliance：Wi-Fi AllianceがWi-Fi CERTIFIED WPA3セキュリティを発表](https://www.wi-fi.org/news-events/newsroom/wi-fi-alliance-introduces-wi-fi-certified-wpa3-security)
+[^aruba]: [HPE Aruba Networking：WPA3-Personal](https://arubanetworking.hpe.com/techdocs/aos/wifi-design-deploy/security/modes/wpa3-personal/)
+[^tplink-wps]: [TP-Link：TP-LinkルーターのWPSボタンの使い方](https://www.tp-link.com/uk/support/faq/2656/)
+[^tplink-upnp]: [TP-Link：TP-LinkのルーターとDecoのUPnPとは何か、その管理方法](https://service-provider.tp-link.com/ro/faq/827/)
+[^eero-xbox]: [eero：eeroでXboxのNATの問題を解決するには](https://eero.com/support/articles/how-do-i-fix-xbox-nat-issues-with-eero)
+[^google-guest]: [Google Nest ヘルプ：ゲスト用Wi-Fiネットワークを作成、編集、共有する](https://support.google.com/googlehome/answer/6327302)
+[^google-nest-privacy]: [Google Nest ヘルプ：Google Nest Wifiとプライバシー](https://support.google.com/googlehome/answer/6246642)
+[^google-cast-network]: [Google Chromecast ヘルプ：キャスト用のローカルネットワーク](https://support.google.com/chromecast/answer/10063094)
+[^netgear-nighthawk]: [Netgear：NETGEAR Nighthawkルーターのウェブ管理画面からゲストWi-Fiを設定するには](https://kb.netgear.com/24097/How-do-I-set-up-guest-WiFi-on-my-NETGEAR-Nighthawk-router-from-the-router-web-interface)
+[^netgear-guest]: [Netgear：Orbi WiFiシステムでゲストネットワークを設定するには](https://kb.netgear.com/31579/How-do-I-set-up-a-guest-network-on-my-Orbi-WiFi-System)
+[^tplink-guest]: [TP-Link：TP-LinkのWi-Fiルーターでゲスト用のネットワークを作る方法](https://www.tp-link.com/uk/support/faq/2798/)
+[^eero-guest]: [eero：eeroのネットワークをゲストと共有するには](https://eero.com/support/articles/how-do-i-share-my-eero-network-with-guests)
+[^fritz-guest]: [AVM：FRITZ!BoxでWi-Fiのゲストアクセスを設定する](https://uk.fritz.com/service/knowledge-base/dok/FRITZ-Box-7530/294_Setting-up-Wi-Fi-guest-access-in-the-FRITZ-Box/)
+[^openwrt-security]: [OpenWrt：セキュリティ](https://openwrt.org/docs/guide-developer/security)
+[^openwrt-toh]: [OpenWrt：対応機種](https://openwrt.org/supported_devices)
+[^openwrt-start]: [OpenWrt：クイックスタートガイド](https://openwrt.org/docs/guide-quick-start/start)
+[^openwrt-install]: [OpenWrt：工場出荷時のファームウェアからのインストール](https://openwrt.org/docs/guide-quick-start/factory_installation)
