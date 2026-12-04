@@ -327,8 +327,9 @@ To refresh the data yourself, `GITHUB_TOKEN=... npm run sync`, then `AZURE_TRANS
 
 The live site is a Cloudflare Worker serving `dist/` as static assets, deployed by the Deploy workflow on every push to `main`.
 It needs `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` secrets.
+To put your own copy on Cloudflare, just run `npx wrangler deploy --name awesomeprivacy --assets dist --compatibility-date 2026-11-01` after `npm run build`. That puts it on your `workers.dev` address without the site's own 404 page - the config in the Deploy workflow shows how to add that and a domain.
 
-Every release has the built site attached as `site.zip`, which runs on any static host - just unzip and serve it.
+Every release has the built site attached as `site.zip`, which runs on any static host - just unzip and serve it. Cloudflare Pages and Netlify pick up its `_headers` file too.
 
 There's also a multi-arch Docker image (nginx, port 8080) on DockerHub ([`notaflightrisk/awesome-privacy-guide`](https://hub.docker.com/r/notaflightrisk/awesome-privacy-guide)) and GHCR:
 
