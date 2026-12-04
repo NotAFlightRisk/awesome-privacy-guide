@@ -9,7 +9,10 @@ import { translator } from '../../lib/i18n.js';
 const { lang, guides, title = 'guide.links', callout = false } = Astro.props;
 const { t } = translator(lang);
 const to = links(lang);
-const items = guides.map((guide) => ({ url: to.guide(guide), label: inLanguage(guide, lang).title }));
+const items = guides.map((guide) => {
+  const { title: label, fallback } = inLanguage(guide, lang);
+  return { url: to.guide(guide), label, lang: fallback ? 'en' : undefined };
+});
 ---
 
 {items.length > 0 && (callout ? (
@@ -18,7 +21,7 @@ const items = guides.map((guide) => ({ url: to.guide(guide), label: inLanguage(g
     <div>
       <h2 id="guides">{t(title)}</h2>
       <ul>
-        {items.map((item) => <li><a href={item.url}>{item.label}</a></li>)}
+        {items.map((item) => <li><a href={item.url} lang={item.lang}>{item.label}</a></li>)}
       </ul>
     </div>
   </aside>

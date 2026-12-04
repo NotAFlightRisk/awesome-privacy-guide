@@ -224,8 +224,12 @@ const title = `${a.name} vs ${b.name}`;
   .links {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-xs) var(--space-md);
+    gap: 0 var(--space-md);
     font: var(--text-xs) var(--font-mono);
+
+    & a {
+      padding-block: var(--space-2xs);
+    }
   }
 
   .stack {

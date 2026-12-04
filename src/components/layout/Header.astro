@@ -37,7 +37,7 @@ const current = Astro.url.pathname;
           <li><a href={url} aria-current={current.startsWith(url) ? 'page' : undefined}>{label}</a></li>
         ))}
       </ul>
-      <details class="menu">
+      <details class="menu" name="header-menu">
         <summary aria-label={t('nav.menu')}><Menu size={20} aria-hidden="true" /></summary>
         <ul>
           {nav.map(({ label, url }) => (
@@ -52,7 +52,7 @@ const current = Astro.url.pathname;
         <Search size={18} aria-hidden="true" />
       </a>
       {versions.length > 1 && (
-        <details class="langs">
+        <details class="langs" name="header-menu">
           <summary class="tool" aria-label={`${t('nav.language')}: ${lang}`}>
             <Languages size={18} aria-hidden="true" />
             <span>{lang}</span>
@@ -102,6 +102,17 @@ const current = Astro.url.pathname;
       } catch {}
     });
   }
+  const menus = [...document.querySelectorAll<HTMLDetailsElement>('details[name="header-menu"]')];
+  const close = () => menus.forEach((menu) => (menu.open = false));
+  document.addEventListener('pointerdown', (event) => {
+    if (!menus.some((menu) => menu.contains(event.target as Node))) close();
+  });
+  document.addEventListener('keydown', (event) => {
+    const open = menus.find((menu) => menu.open);
+    if (event.key !== 'Escape' || !open) return;
+    if (open.contains(document.activeElement)) open.querySelector('summary')?.focus();
+    close();
+  });
   document.querySelectorAll('[data-lang]').forEach((link) =>
     link.addEventListener('click', () => {
       try {
@@ -265,7 +276,7 @@ const current = Astro.url.pathname;
     }
   }
 
-  @media (max-width: 80rem) {
+  @media (width < 80rem) {
     .links {
       display: none;
     }
