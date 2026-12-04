@@ -135,6 +135,16 @@ Pick one from the list, move your browser's saved passwords in without leaving a
 <table>
 <tr>
 <td width="260" valign="top">
+<a href="https://awesomeprivacy.peng.ly/guides/router-security/"><img src="https://awesomeprivacy.peng.ly/og/d/router-security.jpg" width="260" alt="How to secure your Wi-Fi router, and what to skip"></a>
+</td>
+<td valign="top">
+<a href="https://awesomeprivacy.peng.ly/guides/router-security/"><b>How to secure your Wi-Fi router, and what to skip</b></a><br>
+Why your router's age matters more than any setting, the few changes that keep people out of your home network, and the popular tips that don't help.<br>
+<sub>9 min read · 9 tips · network · checked 4 Dec 2026</sub><br>
+</td>
+</tr>
+<tr>
+<td width="260" valign="top">
 <a href="https://awesomeprivacy.peng.ly/guides/data-brokers/"><img src="https://awesomeprivacy.peng.ly/og/d/data-brokers.jpg" width="260" alt="How to remove your details from people-search sites"></a>
 </td>
 <td valign="top">
