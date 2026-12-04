@@ -23,9 +23,6 @@ const marked = new Marked({
 /** Upstream markdown to HTML, with raw HTML (bar line breaks) and odd links defanged */
 export const renderMarkdown = (markdown) => (markdown ? marked.parse(markdown.trim()) : '');
 
-export const renderInline = (markdown) =>
-  markdown ? marked.parseInline(markdown.trim().replace(/\s*\n\s*/g, ' ')) : '';
-
 const entities = { amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'", nbsp: ' ' };
 
 /** Plain text off markdown or HTML, for meta descriptions and search */

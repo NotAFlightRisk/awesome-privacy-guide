@@ -28,7 +28,7 @@ test('a fallback guide is English, noindex, out of the sitemap and still in the 
   assert.match(html, /<html lang="fr"/);
   assert.match(html, /<meta name="robots" content="noindex">/);
   assert.match(html, /<article class="guide" lang="en"/);
-  assert.match(html, /data-lang="fr"/);
+  assert.match(html, /hreflang="fr" lang="fr" aria-current="true"/);
   assert.doesNotMatch(read('sitemap-fr.xml'), /kitchen-sink/);
   assert.match(read('sitemap-en.xml'), /kitchen-sink\/<\/loc><lastmod>/);
 });

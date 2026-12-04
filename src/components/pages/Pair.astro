@@ -8,7 +8,7 @@ import { getModel } from '../../lib/data/model.js';
 import { links } from '../../lib/routes.js';
 import { translator } from '../../lib/i18n.js';
 import { plainText, clip } from '../../lib/markdown.js';
-import { appLinks, gradeOf, quietSince, sourceOf } from '../../lib/facts.js';
+import { appLinks, gradeOf, gradeTone, quietSince, sourceOf } from '../../lib/facts.js';
 import { compact, month } from '../../lib/format.js';
 
 const { lang, page } = Astro.props;
@@ -27,7 +27,7 @@ const sourceCell = (svc) => {
 };
 const gradeCell = (svc) => {
   const grade = gradeOf(svc);
-  return grade ? { tone: { A: 'good', B: 'good', C: 'warn' }[grade] ?? 'bad', text: grade } : { tone: 'none', text: t('compare.unknown') };
+  return grade ? { tone: gradeTone(grade), text: grade } : { tone: 'none', text: t('compare.unknown') };
 };
 const activityCell = (svc) => {
   const gh = svc.github;

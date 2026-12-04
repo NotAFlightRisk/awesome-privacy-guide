@@ -65,7 +65,6 @@ const current = Astro.url.pathname;
                   hreflang={version.hreflang}
                   lang={version.hreflang}
                   aria-current={version.code === lang ? 'true' : undefined}
-                  data-lang={version.code}
                 >
                   {version.name}
                 </a>
@@ -113,13 +112,6 @@ const current = Astro.url.pathname;
     if (open.contains(document.activeElement)) open.querySelector('summary')?.focus();
     close();
   });
-  document.querySelectorAll('[data-lang]').forEach((link) =>
-    link.addEventListener('click', () => {
-      try {
-        localStorage.setItem('lang', (link as HTMLElement).dataset.lang ?? '');
-      } catch {}
-    }),
-  );
 </script>
 
 <style>

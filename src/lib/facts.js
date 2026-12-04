@@ -24,6 +24,8 @@ export const quietSince = (svc) => {
 
 export const gradeOf = (svc) => svc.tosdr?.rating?.match(/^[A-E]$/)?.[0];
 
+export const gradeTone = (grade) => GRADE_TONE[grade] ?? 'none';
+
 /** The short badges a service card shows, best news first */
 export function badgesFor(svc) {
   const source = sourceOf(svc);
@@ -33,7 +35,7 @@ export function badgesFor(svc) {
     source.state === 'open' && { key: 'badge.open', tone: 'good' },
     source.state === 'public' && { key: 'badge.public', tone: 'neutral' },
     svc.audited && { key: 'badge.audited', tone: 'good' },
-    grade && { key: 'badge.tosdr', tone: GRADE_TONE[grade], vars: { grade } },
+    grade && { key: 'badge.tosdr', tone: gradeTone(grade), vars: { grade } },
     svc.crypto && { key: 'badge.crypto', tone: 'neutral' },
     svc.github?.archived && { key: 'badge.archived', tone: 'bad' },
     !svc.github?.archived && quiet && { key: 'badge.quiet', tone: 'warn', vars: { year: quiet.slice(0, 4) } },
