@@ -48,3 +48,16 @@ test('a kept name gets its space back when Azure glues it to the next word', () 
   assert.equal(job.read('Gepflegt auf <span class="notranslate">GitHub</span>von Leuten', 'de'), 'Gepflegt auf GitHub von Leuten');
   assert.equal(job.read('<span class="notranslate">GitHub</span>で管理', 'ja'), 'GitHubで管理');
 });
+
+test('the space Azure leaves before a full stop or comma goes, but a .onion keeps its own', () => {
+  const { markdown } = kinds(protector(['Mailfence']));
+  const job = markdown('Runs over [Tor](https://www.torproject.org). Mailfence servers, and a .onion site');
+  const back = job.read(
+    '<p>Usa la red <a href="0">Tor</a> . Servidores <span class="notranslate">Mailfence</span> , y un sitio .onion</p>',
+    'es',
+  );
+  assert.equal(
+    back,
+    '<p>Usa la red <a href="https://www.torproject.org" rel="noopener">Tor</a>. Servidores Mailfence, y un sitio .onion</p>',
+  );
+});

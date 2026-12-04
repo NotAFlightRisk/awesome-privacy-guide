@@ -3,15 +3,17 @@ import { readCache } from './data/load.js';
 import { hash } from './i18n.js';
 import { jobs } from './jobs.js';
 
-// Low enough that a week of upstream churn never takes a live language down
+// How much of a new language has to be translated before it goes up
 const READY = 0.75;
 
-function coverage(code) {
-  const cache = readCache(code);
+function coverage(cache) {
   const sizes = jobs().map((job) => [job.payload.length, hash(job.text) in cache]);
   const total = sizes.reduce((sum, [size]) => sum + size, 0);
   return sizes.reduce((sum, [size, done]) => sum + (done ? size : 0), 0) / total;
 }
 
-/** English, plus each language with most of its text translated, so an unstarted one never ships */
-export const published = languages.filter(({ code }) => code === 'en' || coverage(code) >= READY);
+/** English and live languages always ship, and a new one once most of its text is translated */
+export const ready = ({ code, live }, cache = readCache(code)) =>
+  code === 'en' || live || coverage(cache) >= READY;
+
+export const published = languages.filter((lang) => ready(lang));
