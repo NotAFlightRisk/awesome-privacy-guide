@@ -43,7 +43,7 @@ jobs:
           package-manager-cache: false
       - run: npm ci
       - run: npm test
-      - run: npm run build
+      - run: SENTRY_RELEASE=$(git rev-parse HEAD) npm run build
         env:
           PUBLIC_PLAUSIBLE_SCRIPT: ${{ vars.PUBLIC_PLAUSIBLE_SCRIPT }}
           PUBLIC_SENTRY_DSN: ${{ vars.PUBLIC_SENTRY_DSN }}

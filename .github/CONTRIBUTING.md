@@ -25,7 +25,7 @@ npm install
 npm run dev
 ```
 
-There's a bit more detail in the [Development](./README.md#development) section of the README.
+There's a bit more detail in the [Running it](./README.md#running-it) section of the README.
 
 ---
 
