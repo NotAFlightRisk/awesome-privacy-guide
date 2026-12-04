@@ -21,13 +21,13 @@ All of this happens in your router's settings. You open them in a browser, at an
 ## Start with the router itself
 
 <Tip id="end-of-life" priority="essential" effort={10} title="Check your router still gets security updates">
-Once a router reaches end of life, its maker stops releasing fixes for it, so any hole found after that stays open.[^fbi-psa] In May 2025, the FBI warned that criminals were taking over old routers that had remote administration switched on, using malware that didn't need the password. They then sold the routers as proxies, so other crooks could hide their traffic behind ordinary people's connections.[^fbi-psa][^fbi-flash] In early 2024, the US government had cleared Chinese state hackers out of hundreds of home and small office routers, and most of those were Cisco and Netgear models past end of life.[^doj]
+Once a router reaches end of life, its maker stops releasing fixes for it, so any hole found after that stays open.[^fbi-psa] In May 2025, the FBI warned that criminals were taking over old routers that had remote administration switched on, using malware that didn't need the password. They then sold the routers as proxies, so other crooks could hide their traffic behind ordinary people's connections.[^fbi-psa][^fbi-flash] In early 2024, the US government cleared Chinese state hackers out of hundreds of home and small office routers, and most of those were Cisco and Netgear models past end of life.[^doj]
 
 Find the model number on the router's label and look it up on the maker's website. The FBI says routers from 2010 or earlier probably don't get updates any more.[^fbi-psa] If your internet provider gave you the router, ask them whether they update it for you. BT, for one, says it sends updates to its hubs automatically.[^ftc][^bt-security] If yours has stopped getting updates, replace it. Since April 2024, routers sold in the UK have to say how long they'll get security updates, with an end date, so check that before you buy.[^psti][^psti-news] Once you've got one that's still supported, turn on automatic updates if it has the option.[^nsa][^apple]
 </Tip>
 
 <Tip id="remote-management" priority="essential" effort={2} title="Turn off remote management">
-Remote management lets someone open the router's settings over the internet, rather than only from inside your home. That's how the routers in the FBI's warning were taken over, and a password on it didn't stop the attackers.[^fbi-flash] CISA and the FBI say some makers leave their routers' settings open to the internet by default, often without telling you,[^cisa-sbd] so check it even if you've never touched it. It might be called remote management, remote administration or remote access.
+Remote management lets someone open the router's settings over the internet, rather than only from inside your home. That's how the routers in the FBI's warning were taken over, and having a password on it didn't stop the attackers.[^fbi-flash] CISA and the FBI say some makers leave their routers' settings open to the internet by default, often without telling you,[^cisa-sbd] so check it even if you've never touched it. It might be called remote management, remote administration or remote access.
 
 Newer routers tend to do this through the maker's app and an online account instead. Netgear's version, Anywhere Access, is on by default,[^netgear-aa] so if you keep something like that, turn on two-factor for the account behind it. If you're not sure whether anything you use needs remote access, the NCSC says to ask your internet provider or the router's maker before you turn it off.[^ncsc-devices]
 </Tip>
@@ -47,15 +47,15 @@ Make the Wi-Fi password long, too. WPA3 protects the password against guessing,[
 </Tip>
 
 <Tip id="wps" priority="essential" effort={2} title="Turn off WPS">
-WPS lets a device join by pressing a button on the router, or by typing the router's eight-digit PIN, rather than the Wi-Fi password. A design flaw in the PIN method means someone in range of your Wi-Fi needs about 11,000 guesses rather than 100 million, and once they've got it, they have your Wi-Fi password and can change the router's settings.[^cert][^cisa-home] There's no fix apart from turning it off, which the FTC says to do as well.[^cert][^ftc] The cost is small. iPhones can't use WPS anyway,[^tplink-wps] so you'll only miss it on the odd printer or smart plug, where you'll type the Wi-Fi password instead.
+WPS lets a device join by pressing a button on the router, or by typing the router's eight-digit PIN, rather than the Wi-Fi password. A design flaw in the PIN method means someone in range of your Wi-Fi needs about 11,000 guesses rather than 100 million, and once they've got it, they have your Wi-Fi password and can change the router's settings.[^cert][^cisa-home] There's no fix apart from turning it off, which the FTC says to do as well.[^cert][^ftc] You won't miss it much. iPhones can't use WPS anyway,[^tplink-wps] so it's only the odd printer or smart plug that needs the Wi-Fi password typed in instead.
 </Tip>
 
 ## What can get in from the internet
 
 <Tip id="upnp" priority="optional" effort={5} title="Turn off UPnP, unless a games console needs it">
-UPnP lets devices in your home ask the router to open a port to the internet, and the router does it without asking you.[^tplink-upnp] That's handy for a games console, but malware on any device in your home can use it the same way to get past the router's firewall,[^cisa-home] and the NSA and FTC both say to turn it off.[^nsa][^ftc] The cost is online games. If an Xbox starts showing a Strict or Moderate NAT type, UPnP is the usual fix,[^eero-xbox] so turn it back on if you play online and the console complains.
+UPnP lets devices in your home ask the router to open a port to the internet, and the router does it without asking you.[^tplink-upnp] That's handy for a games console, but malware on any device in your home can use it the same way to get past the router's firewall,[^cisa-home] and the NSA and FTC both say to turn it off.[^nsa][^ftc] Games consoles are where you'll notice. If an Xbox starts showing a Strict or Moderate NAT type, UPnP is the usual fix,[^eero-xbox] so turn it back on if you play online and the console complains.
 
-Either way, look through the router's UPnP and port forwarding lists, and delete any you don't recognise.[^tplink-upnp][^google-cast] While you're in there, check the router's firewall is on, and that it covers IPv6 if your provider uses it.[^ftc][^nsa]
+Either way, look through the router's UPnP and port forwarding lists, and delete any you don't recognise.[^tplink-upnp][^google-cast] And check the router's firewall is on, and that it covers IPv6 if your provider uses it.[^ftc][^nsa]
 </Tip>
 
 ## Smart devices
@@ -63,7 +63,7 @@ Either way, look through the router's UPnP and port forwarding lists, and delete
 <Tip id="guest-network" priority="optional" effort={10} title="Put smart devices on the guest network">
 The NSA says to keep your own devices, your guests' and your smart gadgets on separate networks, so the less secure ones can't talk directly to the rest.[^nsa] That's what a guest network is for. On Netgear, eero and FRITZ!Box routers, devices on the guest network can't reach the ones on your main network, and the main network can't reach them either.[^netgear-nighthawk][^eero-guest][^fritz-guest] The same goes for visitors: if a guest's phone has malware on it, the guest network keeps it off your main one.[^ftc]
 
-Check that the guest network doesn't let devices into your main one. On Netgear's Orbi and TP-Link's routers that's a tickbox like Allow guests to access my local network, and it should be off.[^netgear-guest][^tplink-guest] Give the guest network its own password, rather than leaving it open.[^eero-guest][^apple] The cost is that a phone on your main network can't reach anything on the guest network, so casting to a speaker or TV there won't work, since casting needs both on the same network.[^eero-guest][^google-cast-network]
+Check that the guest network doesn't let devices into your main one. On Netgear's Orbi and TP-Link's routers that's a tickbox like Allow guests to access my local network, and it should be off.[^netgear-guest][^tplink-guest] Give the guest network its own password, rather than leaving it open.[^eero-guest][^apple] The catch is that a phone on your main network can't reach anything on the guest network, so casting to a speaker or TV there won't work, since casting needs both on the same network.[^eero-guest][^google-cast-network]
 </Tip>
 
 ## If you think it's been hacked
@@ -88,7 +88,7 @@ Hiding your network's name is the big one. It doesn't hide the network from anyo
 
 MAC address filtering, which only lets in devices you've listed, doesn't keep anyone out either. Anyone in range can pick an allowed address out of your Wi-Fi traffic and copy it.[^apple][^microsoft-soho] Phones also use a different address for each network, and an iPhone picks a new one if you reset its network settings, so you'd be updating the list by hand.[^apple-private][^android-mac]
 
-Rebooting every week is NSA advice, aimed at malware that doesn't survive a restart.[^nsa] It does no harm, but a router with a hole in it can just be infected again,[^doj] so it's no stand-in for updates.
+Rebooting every week is NSA advice, aimed at malware that doesn't survive a restart.[^nsa] But a router with a hole in it can just be infected again,[^doj] so it's no stand-in for updates.
 
 Advice checked against the NSA's, FBI's, FTC's and NCSC's guidance and the vendors' own help pages in December 2026.
 
