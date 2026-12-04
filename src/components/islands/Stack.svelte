@@ -13,10 +13,17 @@
       .filter(({ option }) => option),
   );
 
-  onMount(() => {
+  function load() {
     const saved = new URLSearchParams(location.hash.slice(1));
-    picks = Object.fromEntries(slots.map((slot) => [slot.key, saved.get(slot.key) ?? '']));
-  });
+    picks = Object.fromEntries(
+      slots.map((slot) => {
+        const slug = saved.get(slot.key);
+        return [slot.key, slot.options.some((option) => option.slug === slug) ? slug : ''];
+      }),
+    );
+  }
+
+  onMount(load);
 
   function choose(slot, slug) {
     picks[slot] = slug;
@@ -51,6 +58,8 @@
     track('Stack', { action: 'json' });
   }
 </script>
+
+<svelte:window onhashchange={load} />
 
 <div class="builder">
   <div class="slots">
