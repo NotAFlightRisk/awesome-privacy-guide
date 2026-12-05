@@ -1,0 +1,97 @@
+---
+title: "Quem mais pode ver a sua câmera de segurança"
+description: "O fabricante, a polícia e quem tiver a sua senha podem ver as imagens da sua câmera de segurança ou campainha. Veja como cada um faz isso e o que fazer."
+source: "d1432204b1cb3e87"
+sha: "bb60e6e830e095dd3fc47b398daa4f532d589416"
+---
+
+<Short>
+Se a sua câmera guarda os vídeos na nuvem do fabricante sem criptografia de ponta a ponta, a empresa consegue acessá-los, e a Ring e o Google podem entregá-los às autoridades numa emergência sem consultar você. Quem tiver a sua senha também consegue assistir. Por isso, [use na conta uma senha exclusiva e ative a verificação em duas etapas](#account), [ative a criptografia de ponta a ponta](#encryption) se a sua câmera tiver essa opção, [desative os recursos de compartilhamento que você nunca escolheu](#sharing) e [aponte a câmera só para o seu próprio imóvel](#aim), porque, no Reino Unido e na União Europeia, a lei de proteção de dados pode se aplicar a você quando ela filma além dos limites do imóvel.
+</Short>
+
+## Quem pode ver os seus vídeos
+
+As câmeras inteligentes costumam ficar conectadas à internet, para você poder assistir de qualquer lugar e receber um alerta quando algo se mexe.[^ncsc] Muitas também guardam as gravações nos servidores do fabricante, como fazem as câmeras Nest, do Google, quando você tem uma assinatura.[^nest]
+
+A empresa consegue acessar os vídeos que guarda, a não ser que eles tenham criptografia de ponta a ponta. Em 2023, a FTC, a agência americana de defesa do consumidor, disse que a Ring deixava qualquer funcionário ou terceirizado assistir aos vídeos particulares dos clientes, e que uma pessoa da equipe tinha visto milhares de gravações. A Ring aceitou pagar US$ 5,8 milhões em reembolsos.[^ftc] Um bug também pode abrir os seus vídeos para outras pessoas. Em fevereiro de 2024, uma falha na Wyze fez cerca de 13.000 clientes verem miniaturas das câmeras de outras pessoas, e 1.504 deles tocaram nessas miniaturas.[^wyze] As câmeras vendidas com a marca eufy chegavam a ser anunciadas como criptografadas de ponta a ponta, mas a Procuradoria-Geral de Nova York encontrou transmissões que nem sempre eram criptografadas e que qualquer pessoa com o link conseguia ver.[^nyag]
+
+A polícia pode pedir o seu vídeo à empresa e, às vezes, recebê-lo sem que ninguém pergunte nada a você. O Google diz que, se acreditar que pode evitar que alguém morra ou se machuque gravemente, pode passar informações a um órgão do governo, e que talvez não avise você na hora.[^google-requests] A Ring também entrega vídeos em emergências, sem mandado judicial e sem autorização de quem tem a câmera, e contou a um senador americano que, até o começo de julho de 2022, já tinha feito isso 11 vezes naquele ano.[^markey] A polícia também pode pedir os vídeos diretamente a você pelo app Neighbors, da Ring, como explicamos [mais abaixo](#sharing).
+
+Qualquer pessoa com a sua senha consegue assistir, e ao vivo. Entre 2017 e 2018, hackers invadiram as contas de cerca de 55.000 clientes da Ring nos EUA, testando senhas vazadas de outros sites ou simplesmente chutando. Alguns dos invasores usaram os alto-falantes das câmeras para ameaçar e ofender quem estava em casa, inclusive crianças.[^ftc] Algumas câmeras vêm com uma senha padrão conhecida ou fácil de adivinhar, como admin ou 00000.[^ncsc]
+
+## O que fazer
+
+<Tip id="account" priority="essential" effort={5} title="Use uma senha exclusiva e a verificação em duas etapas na conta da câmera">
+A conta do app dá acesso a todas as câmeras cadastradas nela, então crie uma senha que você não use em nenhum outro lugar, guarde no seu [gerenciador de senhas](/pt/guias/password-manager/) e ative a [verificação em duas etapas](/pt/guias/two-factor/) se o app oferecer. Uma senha usada só ali é o que barra o ataque que deu certo contra os clientes da Ring. A Ring só passou a oferecer a verificação em duas etapas em 2019.[^ftc]
+
+Se outra pessoa da casa precisar assistir, convide essa pessoa pelo app, se ele permitir, para que ela tenha o próprio login e você possa tirar o acesso dela depois sem trocar a sua senha. Na Ring, isso se chama Usuários compartilhados (Shared Users), e o app Casa, da Apple, deixa você escolher se cada pessoa pode ver as gravações ou assistir de fora de casa.[^ring-e2ee][^apple-hksv]
+
+Se a câmera veio com uma senha padrão própria, troque essa também. Nas câmeras mais antigas, talvez você precise digitar o endereço da câmera no navegador para fazer isso.[^ncsc] Desde abril de 2024, os produtos inteligentes novos vendidos no Reino Unido, inclusive as campainhas inteligentes, não podem vir com senhas padrão fáceis de adivinhar.[^psti-news]
+</Tip>
+
+<Tip id="encryption" priority="essential" effort={10} title="Use a criptografia de ponta a ponta, se a sua câmera tiver">
+Com a <Term slug="e2ee">criptografia de ponta a ponta</Term>, os seus vídeos ficam trancados com chaves que só você controla. A Ring diz que, com ela ativada, ninguém além dos celulares que você adicionou consegue assistir aos vídeos, nem a própria Ring.[^ring-e2ee] Na Ring, ela fica no app, em <Path>Menu --> Central de controle (Control Center) --> Criptografia de vídeo (Video Encryption)</Path>.
+
+Só que você perde muitos recursos. Com ela ativada, a Ring desliga, entre outras coisas, os Usuários compartilhados, a integração com a Alexa e o Fire TV, a visualização pelo ring.com, a Busca de vídeo (Video Search), os Alertas inteligentes (Smart Alerts) e os Rostos conhecidos (Familiar Faces), então confira a lista na página da Ring antes de ativar.[^ring-e2ee] Você também recebe uma frase secreta de 12 palavras (12-word passphrase). Se perder essa frase e também o backup da chave, que a Ring se oferece para guardar no iCloud ou na sua conta do Google, a Ring não tem como recuperar os seus vídeos, então guarde a frase secreta no seu gerenciador de senhas.[^ring-e2ee]
+
+Com o Vídeo Seguro do HomeKit, da Apple, você abre mão de bem menos coisas. Se a sua câmera for compatível, as gravações vão para o iCloud com criptografia de ponta a ponta, a sua central da casa (um HomePod, uma Apple TV ou um iPad) decide ali mesmo, no próprio aparelho, o que vale a pena gravar, e você continua podendo compartilhar o acesso com outras pessoas. Ele exige um plano do iCloud+ e guarda os últimos 10 dias.[^apple-hksv][^apple-hksv-setup]
+
+Se a sua câmera não oferece nenhuma das duas coisas e guarda os vídeos na nuvem do fabricante, a empresa consegue acessá-los, então procure criptografia de ponta a ponta quando for comprar a próxima.
+</Tip>
+
+<Tip id="sharing" priority="optional" effort={5} title="Desative os recursos de compartilhamento que você não escolheu">
+A Ring tem dois recursos em que a sua câmera é chamada a ajudar outras pessoas. Com o Community Requests, a polícia local publica no app Neighbors um pedido de vídeos dirigido a todo mundo de uma região. Responder fica a seu critério, e a polícia não vê quem ignorou o pedido. Mas, se você mandar um vídeo, o seu endereço residencial e o seu e-mail vão junto, e não dá para desfazer o envio.[^ring-cr] Para deixar de ver os pedidos, desmarque Community Requests no app Neighbors, em <Path>Menu --> Neighborhood Settings --> Feed Settings</Path>,[^pcworld-cr] e desative os e-mails em <Path>Menu --> Control Center --> Public Safety</Path>.[^ring-cr]
+
+O Search Party vem ativado por padrão nas câmeras externas.[^pcworld-pets] Quando alguém da vizinhança avisa que um cachorro sumiu, o recurso usa IA para vasculhar o que a sua câmera vê e pergunta se você quer compartilhar o que encontrar. Ele está disponível nos EUA e no Reino Unido. Para desativá-lo, vá em <Path>Menu --> Control Center --> Search Party</Path> e desligue a opção Search for Lost Pets, ou desative-o câmera por câmera na mesma tela.[^ring-sp]
+
+Nenhuma dessas duas opções muda as entregas de vídeo em emergências citadas acima. O que muda isso é a criptografia de ponta a ponta, já que, com ela ativada, nem a própria Ring consegue ver os seus vídeos.[^ring-e2ee]
+</Tip>
+
+<Tip id="updates" priority="essential" effort={5} title="Ative as atualizações automáticas e confira quando elas acabam">
+Procure uma opção de atualização, de firmware ou de software no app da câmera e ative as atualizações automáticas, se ela existir.[^ncsc] Depois, confira por quanto tempo a câmera vai recebê-las. O Google promete atualizações críticas de segurança para os aparelhos Nest por pelo menos cinco anos a partir de quando começa a vender cada modelo, o que não é o mesmo que cinco anos a partir de quando você comprou o seu.[^nest] No Reino Unido, desde abril de 2024, os fabricantes de produtos inteligentes novos são obrigados a divulgar até quando vão oferecer atualizações de segurança.[^psti] Depois dessa data, as falhas encontradas na câmera deixam de ser corrigidas.
+
+Se você nunca assiste às imagens da câmera quando está fora de casa, o NCSC, o centro nacional de cibersegurança do Reino Unido, sugere desativar a visualização remota, mas talvez você perca também os alertas de movimento no celular.[^ncsc] Ele também sugere desativar o UPnP no roteador, um recurso que deixa os aparelhos se abrirem para a internet por conta própria. O [guia do roteador explica como fazer isso](/pt/guias/router-security/#upnp) e também como colocar aparelhos como câmeras numa [rede de convidados](/pt/guias/router-security/#guest-network).
+</Tip>
+
+<Tip id="aim" priority="essential" effort={10} title="Aponte a câmera só para o seu próprio imóvel">
+O ICO, a autoridade de proteção de dados do Reino Unido, sugere usar filtros de privacidade que borram ou cobrem as partes da imagem de que você não precisa, como a janela da casa ao lado.[^ico] Na Ring, eles se chamam Zonas de privacidade (Privacy Zones). Você pode criar até duas por câmera, e elas ficam tarjadas de preto no vídeo ao vivo e nas gravações. Um movimento atrás delas ainda pode disparar uma gravação, então ajuste também as suas zonas de movimento (Motion Zones) para deixar essas áreas de fora.[^ring-privacy] Se você não precisa de som, desative Transmissão e gravação de áudio (Audio Streaming and Recording) nas configurações da câmera, o que exige uma assinatura da Ring.[^ring-privacy]
+
+<Region place="uk">
+Se a sua câmera grava qualquer coisa além dos limites da sua propriedade, como a rua, o corredor do prédio ou o quintal da casa ao lado, a lei de proteção de dados se aplica a você. Você precisa colocar um aviso de que o local está sendo filmado, gravar só o necessário, guardar as imagens em segurança, apagá-las com regularidade e atender aos pedidos de cópia das pessoas que aparecem nelas, normalmente em até um mês.[^ico] As orientações do governo britânico acrescentam que postar os vídeos nas redes sociais não é apropriado e que, se você não seguir as regras, tanto o ICO quanto as pessoas que você filmou podem tomar medidas contra você.[^govuk-cctv]
+</Region>
+
+<Region place="eu">
+A mais alta corte da União Europeia decidiu, em 2014, que, quando uma câmera instalada numa residência também filma um espaço público, isso não conta como uma atividade puramente doméstica e, por isso, não fica isento da lei de proteção de dados.[^rynes]
+</Region>
+</Tip>
+
+## Para ir além
+
+<Tip id="build-your-own" priority="advanced" effort={120} title="Monte uma câmera que não depende da nuvem de ninguém">
+Se você prefere que nenhuma empresa guarde os seus vídeos, a indicação da lista é uma câmera de código aberto que você monta num Raspberry Pi Zero 2 W. Ela tem criptografia de ponta a ponta até o app no seu celular, e você pode hospedar por conta própria o servidor de retransmissão dela:
+
+<Picks section="Security Cameras" level={4} />
+</Tip>
+
+Configurações conferidas em dezembro de 2026 com as páginas de ajuda da Ring, do Google e da Apple e com as orientações do NCSC e do ICO.
+
+[^ncsc]: [NCSC: Câmeras de segurança inteligentes, como usá-las com segurança em casa](https://www.ncsc.gov.uk/guidance/smart-security-cameras-using-them-safely-in-your-home)
+[^ftc]: [FTC: Funcionários da Ring vigiaram clientes ilegalmente e a empresa não impediu que hackers assumissem o controle das câmeras, diz a FTC](https://www.ftc.gov/news-events/news/press-releases/2023/05/ftc-says-ring-employees-illegally-surveilled-customers-failed-stop-hackers-taking-control-users)
+[^wyze]: [CBS News: Falha nas câmeras da Wyze deixou 13.000 clientes espiarem a casa de outras pessoas](https://www.cbsnews.com/news/wyze-camera-breach-let-13000-customers-peek-into-others-homes)
+[^nyag]: [Procuradoria-Geral de Nova York: Procuradora-geral James fecha acordo de US$ 450 mil com empresas que vendiam câmeras de segurança domésticas sem proteger os vídeos particulares](https://ag.ny.gov/press-release/2025/attorney-general-james-secures-450000-companies-selling-home-security-cameras)
+[^google-requests]: [Google: Como o Google lida com solicitações governamentais de informações de usuários](https://policies.google.com/terms/information-requests?hl=pt-BR)
+[^markey]: [PBS NewsHour: Amazon entregou vídeos de campainhas Ring à polícia sem o consentimento dos usuários](https://www.pbs.org/newshour/economy/amazon-handed-ring-doorbell-footage-to-police-without-user-consent)
+[^ring-e2ee]: [Ring: Como usar a criptografia de ponta a ponta nos vídeos](https://ring.com/support/articles/myr75/using-video-end-to-end-encryption)
+[^ring-cr]: [Ring: Primeiros passos com o Community Requests](https://ring.com/support/articles/uds27/Community-request)
+[^pcworld-cr]: [PCWorld: A Ring deixa a polícia pedir vídeos de câmeras de segurança, veja como desativar](https://www.pcworld.com/article/2945470/ring-lets-police-ask-for-security-videos-heres-how-to-opt-out.html)
+[^pcworld-pets]: [PCWorld: O localizador de pets com IA da Ring está chegando, e já vem ativado para você](https://www.pcworld.com/article/2951106/rings-ai-powered-pet-finder-is-coming-and-youre-already-signed-up.html)
+[^ring-sp]: [Ring: Como manter a sua vizinhança segura com o Search Party](https://ring.com/support/articles/pkhj7/search-party)
+[^ring-privacy]: [Ring: Como usar os recursos de privacidade do app Ring](https://ring.com/support/articles/g4e2w/using-privacy-features-in-the-ring-app)
+[^apple-hksv]: [Apple: Armazene imagens criptografadas de câmeras de segurança no iCloud com o Vídeo Seguro do HomeKit](https://support.apple.com/pt-br/guide/icloud/mme054c72692/icloud)
+[^apple-hksv-setup]: [Apple: Configure o Vídeo Seguro do HomeKit em todos os seus dispositivos](https://support.apple.com/pt-br/guide/icloud/mm7c90d21583/icloud)
+[^nest]: [Google: Compromissos de segurança e privacidade do Google Nest](https://safety.google/intl/pt-BR/nest/)
+[^psti]: [GOV.UK: O regime de segurança de produtos da lei britânica PSTI (Product Security and Telecommunications Infrastructure)](https://www.gov.uk/government/publications/the-uk-product-security-and-telecommunications-infrastructure-product-security-regime)
+[^psti-news]: [GOV.UK: Novas leis para proteger os consumidores contra criminosos virtuais entram em vigor no Reino Unido](https://www.gov.uk/government/news/new-laws-to-protect-consumers-from-cyber-criminals-come-into-force-in-the-uk)
+[^ico]: [ICO: Sistemas de CFTV residenciais](https://ico.org.uk/for-the-public/home-cctv-systems)
+[^govuk-cctv]: [GOV.UK: CFTV doméstico, como usar sistemas de CFTV na sua propriedade](https://www.gov.uk/government/publications/domestic-cctv-using-cctv-systems-on-your-property/domestic-cctv-using-cctv-systems-on-your-property)
+[^rynes]: [Tribunal de Justiça da União Europeia: František Ryneš contra Úřad pro ochranu osobních údajů, C-212/13](https://eur-lex.europa.eu/legal-content/PT/TXT/HTML/?uri=CELEX:62013CJ0212)
