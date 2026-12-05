@@ -242,6 +242,16 @@ Start with three changes. What each browser setting actually blocks, where to fi
 <table>
 <tr>
 <td width="260" valign="top">
+<a href="https://awesomeprivacy.peng.ly/guides/smart-cameras/"><img src="https://awesomeprivacy.peng.ly/og/d/smart-cameras.jpg" width="260" alt="Who else can watch your camera and doorbell videos"></a>
+</td>
+<td valign="top">
+<a href="https://awesomeprivacy.peng.ly/guides/smart-cameras/"><b>Who else can watch your camera and doorbell videos</b></a><br>
+The camera's maker, the police and anyone with your password can get at your videos. Here's how each of them does it, and what you can do about it.<br>
+<sub>7 min read · 6 tips · devices · checked 5 Dec 2026</sub><br>
+</td>
+</tr>
+<tr>
+<td width="260" valign="top">
 <a href="https://awesomeprivacy.peng.ly/guides/email-aliases/"><img src="https://awesomeprivacy.peng.ly/og/d/email-aliases.jpg" width="260" alt="How to use email aliases without locking yourself out"></a>
 </td>
 <td valign="top">
