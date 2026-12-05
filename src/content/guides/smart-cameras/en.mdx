@@ -1,0 +1,108 @@
+---
+title: Who else can watch your camera and doorbell videos
+description: The camera's maker, the police and anyone with your password can get at your videos. Here's how each of them does it, and the settings that stop them.
+type: explainer
+topic: devices
+sections: [Security Cameras]
+products: [ring, nest-cam, eufy, wyze, arlo]
+terms: [e2ee]
+related: [router-security, password-manager, two-factor]
+further:
+  - url: https://digital-defense.io/checklist/smart-home
+    label: The full smart home checklist
+  - url: https://www.ncsc.gov.uk/guidance/smart-security-cameras-using-them-safely-in-your-home
+    label: "NCSC: Using smart security cameras safely in your home"
+published: 2026-12-05
+checked: 2026-12-05
+---
+
+<Short>
+Unless you've turned on end-to-end encryption, the company behind your camera can get at your videos, and Ring and Google may hand them to police in an emergency without asking you. Anyone with your password can watch too. So give the account [its own password and two-factor](#account), [turn on end-to-end encryption](#encryption) if your camera has it, [switch off the sharing you never chose](#sharing), and [point the camera at your own property](#aim), because in the UK and EU the law takes an interest once it films past your boundary.
+</Short>
+
+## Who can see your videos
+
+Most smart cameras send what they see over the internet, so you can watch from anywhere and get an alert when something moves.[^ncsc] Many also keep their recordings on the maker's servers, like Google's Nest cameras do with a subscription.[^nest] That copy is the one other people can get at.
+
+The company can, unless you've switched on end-to-end encryption. In 2023 the FTC said Ring had let any employee or contractor watch customers' private videos, and that one employee had watched thousands of recordings. Ring agreed to pay $5.8 million.[^ftc] Mistakes do it too. In February 2024, a fault at Wyze showed about 13,000 of its customers thumbnails from other people's cameras, and 1,504 of them tapped on them.[^wyze] And a promise on the box isn't proof. Cameras sold under the eufy brand were marketed as end-to-end encrypted, but New York's attorney general found streams that weren't always encrypted and that anyone with the link could watch.[^nyag]
+
+The police can ask the company, and sometimes it'll hand your video over without asking you. Google says that if it believes it can stop someone dying or being seriously hurt, it may give information to the police, and it might not tell you until the emergency's over.[^google-requests] Ring does the same, without a warrant or your say-so, and told a US senator it had done it 11 times in the first half of 2022.[^markey] Police can also ask you directly through Ring's Neighbors app, which is [covered below](#sharing).
+
+Anyone with your password can watch, live. Between 2017 and 2018, hackers got into the accounts of about 55,000 US Ring customers, by trying passwords leaked from other sites or just guessing. Some used the cameras' speakers to threaten and abuse the people at home, children included.[^ftc] Cheap cameras can be easier still, since some come with a default password like admin that anyone can look up.[^ncsc]
+
+## What to do
+
+<Tip id="account" priority="essential" effort={5} title="Give the camera account its own password and two-factor">
+The camera app's account opens every camera on it, so give it a password you don't use anywhere else, saved in your [password manager](/guides/password-manager/), and turn on [two-factor](/guides/two-factor/) if the app has it. A password that's only used here is what stops the trick that worked on Ring's customers. Ring didn't add two-factor until 2019.[^ftc]
+
+If someone else at home needs to watch, invite them from the app so they get their own login, rather than handing over your password. Ring calls it Shared Users, and Apple's Home app lets you choose whether each person can see recordings or watch from outside the house.[^ring-e2ee][^apple-hksv]
+
+If the camera came with a default password of its own, change that too. On older cameras, you might have to type the camera's address into a browser to do it.[^ncsc] New smart products sold in the UK, smart doorbells included, haven't been allowed easily guessed default passwords since April 2024.[^psti-news]
+</Tip>
+
+<Tip id="encryption" priority="essential" effort={10} title="Turn on end-to-end encryption, if your camera has it">
+With <Term slug="e2ee">end-to-end encryption</Term>, your videos are locked with keys that only your own phones hold. Ring says that once it's on, nobody but the phones you've added can watch them, Ring included.[^ring-e2ee] On Ring, it's in the app under <Path>Menu --> Control Center --> Video Encryption</Path>.
+
+It costs you a lot of features, though. With it on, Ring turns off Shared Users, Alexa and Fire TV, watching on ring.com, video search, Smart Alerts and Familiar Faces, among others, so check the list on Ring's page before you switch.[^ring-e2ee] You also get a 12-word passphrase. If you lose that and your phone's backup, Ring can't get your videos back for you, so keep it in your password manager.[^ring-e2ee]
+
+Apple's HomeKit Secure Video keeps more of what you'd miss. If your camera works with it, its recordings go to iCloud end-to-end encrypted, your home hub (a HomePod, Apple TV or iPad) works out on the spot what's worth recording, and you can still share access with other people. It needs an iCloud+ plan, and it keeps the last 10 days.[^apple-hksv][^apple-hksv-setup]
+
+If your camera can do neither, the next two tips matter more, and it's worth checking for end-to-end encryption before you buy the next one.
+</Tip>
+
+<Tip id="sharing" priority="optional" effort={5} title="Switch off the sharing you didn't choose">
+Ring has two features that put your camera to work for other people. With Community Requests, local police post in the Neighbors app asking everyone in an area for clips. Answering is up to you, and the police can't see who ignored them. But if you do send a clip, your home address and email address go with it, and you can't take it back.[^ring-cr] To stop seeing the requests, untick Community Requests in the Neighbors app under <Path>Menu --> Neighborhood Settings --> Feed Settings</Path>,[^pcworld-cr] and turn off the emails under <Path>Menu --> Control Center --> Public Safety</Path>.[^ring-cr]
+
+Search Party is on by default on outdoor cameras.[^pcworld-pets] When someone nearby reports a lost dog, it uses AI to look through what your camera sees, and asks whether you want to share what it finds. It's available in the US and the UK. To turn it off, go to <Path>Menu --> Control Center --> Search Party</Path> and switch off Search for Lost Pets, or turn it off for each camera from the same screen.[^ring-sp]
+
+Neither switch changes the emergency route, which you can't opt out of. End-to-end encryption is the only setting that leaves Ring with nothing it can watch.[^ring-e2ee]
+</Tip>
+
+<Tip id="updates" priority="essential" effort={5} title="Turn on automatic updates, and check when they stop">
+Look for an update, firmware or software option in the camera's app, and turn on automatic updates if there is one.[^ncsc] Then check how long the camera will get them. Google promises security updates for Nest devices for at least five years from when it starts selling a model, which isn't five years from when you bought yours.[^nest] In the UK, makers of new smart products have had to publish an end date for security updates since April 2024.[^psti] Past that date, any hole found in the camera stays open.
+
+If you never watch the camera while you're out, the NCSC suggests turning off remote viewing, though you'll lose the motion alerts on your phone as well.[^ncsc] It also suggests turning off UPnP on your router, which lets devices open themselves up to the internet. The [router guide covers that](/guides/router-security/#upnp), along with putting gadgets like cameras on a [guest network](/guides/router-security/#guest-network).
+</Tip>
+
+<Tip id="aim" priority="essential" effort={10} title="Point it at your own property">
+This one's about the people your camera films. Ring lets you black out up to two areas of each camera's view with Privacy Zones, like a neighbour's window, and they stay blacked out in live video and in recordings. Movement behind them can still set off a recording, so set your motion zones to match.[^ring-privacy] If you don't need sound, turn off Audio Streaming and Recording in the camera's settings, which needs a Ring subscription.[^ring-privacy]
+
+<Region place="uk">
+If your camera records anything beyond your boundary, like the street, a shared hallway or a neighbour's garden, data protection law applies to you. You have to put up a sign saying recording's going on, record no more than you need, keep the footage secure, delete it regularly, and give people a copy of the footage they're in if they ask, usually within a month.[^ico] The government's guidance adds that posting the clips on social media isn't appropriate, and that if you don't follow the rules, the ICO can take action and so can the people you've filmed.[^govuk-cctv]
+</Region>
+
+<Region place="eu">
+The EU's top court ruled in 2014 that a camera on a family home which also films a public space doesn't count as a purely household activity, so it isn't exempt from data protection law.[^rynes] Your country's data protection authority can say what that means for your camera.
+</Region>
+</Tip>
+
+## Going further
+
+<Tip id="build-your-own" priority="advanced" effort={120} title="Build a camera that doesn't need anyone's cloud">
+If you'd rather no company held your video at all, the list's pick is an open source camera you put together yourself on a Raspberry Pi Zero 2 W. It's end-to-end encrypted all the way to the app on your phone, and you can run the relay it uses yourself:
+
+<Picks section="Security Cameras" level={4} />
+</Tip>
+
+Settings checked against Ring's, Google's and Apple's help pages and the NCSC's and ICO's guidance in December 2026.
+
+[^ncsc]: [NCSC: Smart security cameras, using them safely in your home](https://www.ncsc.gov.uk/guidance/smart-security-cameras-using-them-safely-in-your-home)
+[^ftc]: [FTC: FTC says Ring employees illegally surveilled customers, failed to stop hackers from taking control of users' cameras](https://www.ftc.gov/news-events/news/press-releases/2023/05/ftc-says-ring-employees-illegally-surveilled-customers-failed-stop-hackers-taking-control-users)
+[^wyze]: [CBS News: Wyze camera breach let 13,000 customers peek into others' homes](https://www.cbsnews.com/news/wyze-camera-breach-let-13000-customers-peek-into-others-homes)
+[^nyag]: [New York Attorney General: Attorney General James secures $450,000 from companies selling home security cameras that failed to secure private videos](https://ag.ny.gov/press-release/2025/attorney-general-james-secures-450000-companies-selling-home-security-cameras)
+[^google-requests]: [Google: How Google handles government requests for user information](https://policies.google.com/terms/information-requests)
+[^markey]: [PBS NewsHour: Amazon handed Ring doorbell footage to police without user consent](https://www.pbs.org/newshour/economy/amazon-handed-ring-doorbell-footage-to-police-without-user-consent)
+[^ring-e2ee]: [Ring: Using video end-to-end encryption](https://ring.com/support/articles/myr75/using-video-end-to-end-encryption)
+[^ring-cr]: [Ring: Getting started with Community Requests](https://ring.com/support/articles/uds27/Community-request)
+[^pcworld-cr]: [PCWorld: Ring lets police ask for security videos, here's how to opt out](https://www.pcworld.com/article/2945470/ring-lets-police-ask-for-security-videos-heres-how-to-opt-out.html)
+[^pcworld-pets]: [PCWorld: Ring's AI-powered pet finder is coming, and you're already signed up](https://www.pcworld.com/article/2951106/rings-ai-powered-pet-finder-is-coming-and-youre-already-signed-up.html)
+[^ring-sp]: [Ring: Keeping your community safe with Search Party](https://ring.com/support/articles/pkhj7/search-party)
+[^ring-privacy]: [Ring: Using privacy features in the Ring app](https://ring.com/support/articles/g4e2w/using-privacy-features-in-the-ring-app)
+[^apple-hksv]: [Apple: Store encrypted security camera footage in iCloud with HomeKit Secure Video](https://support.apple.com/guide/icloud/mme054c72692/icloud)
+[^apple-hksv-setup]: [Apple: Set up HomeKit Secure Video on all your devices](https://support.apple.com/guide/icloud/mm7c90d21583/icloud)
+[^nest]: [Google: Privacy in the home](https://safety.google/nest/)
+[^psti]: [GOV.UK: The UK Product Security and Telecommunications Infrastructure (Product Security) regime](https://www.gov.uk/government/publications/the-uk-product-security-and-telecommunications-infrastructure-product-security-regime)
+[^psti-news]: [GOV.UK: New laws to protect consumers from cyber criminals come into force in the UK](https://www.gov.uk/government/news/new-laws-to-protect-consumers-from-cyber-criminals-come-into-force-in-the-uk)
+[^ico]: [ICO: Home CCTV systems](https://ico.org.uk/for-the-public/home-cctv-systems)
+[^govuk-cctv]: [GOV.UK: Domestic CCTV, using CCTV systems on your property](https://www.gov.uk/government/publications/domestic-cctv-using-cctv-systems-on-your-property/domestic-cctv-using-cctv-systems-on-your-property)
+[^rynes]: [Court of Justice of the EU: František Ryneš v Úřad pro ochranu osobních údajů, C-212/13](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:62013CJ0212)
