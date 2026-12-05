@@ -1,10 +1,12 @@
 ---
 title: "Caméra, sonnette : qui peut voir vos vidéos ?"
 description: "Le fabricant, la police et quiconque a votre mot de passe peuvent voir les vidéos de votre caméra ou sonnette. Voici comment, et comment vous protéger."
+source: "d1432204b1cb3e87"
+sha: "bb60e6e830e095dd3fc47b398daa4f532d589416"
 ---
 
 <Short>
-Si votre caméra stocke ses vidéos dans le cloud de son fabricant sans chiffrement de bout en bout, ce fabricant peut y accéder, et Ring comme Google peuvent les remettre aux autorités en cas d’urgence sans vous demander votre avis. Toute personne qui connaît votre mot de passe peut aussi les regarder. Protégez donc le compte par [un mot de passe unique et la double authentification](#account), [activez le chiffrement de bout en bout](#encryption) si votre caméra le propose, [désactivez les partages que vous n’avez jamais choisis](#sharing) et [ne filmez que votre propriété](#aim) : au Royaume-Uni et dans l’UE, la législation sur la protection des données peut s’appliquer à vous dès que la caméra filme au-delà des limites de votre propriété.
+Si votre caméra stocke ses vidéos dans le cloud de son fabricant sans chiffrement de bout en bout, ce fabricant peut y accéder, et Ring comme Google peuvent les remettre aux autorités en cas d’urgence sans vous demander votre avis. Toute personne qui connaît votre mot de passe peut aussi les regarder. Protégez donc le compte par [un mot de passe rien qu’à lui et la double authentification](#account), [activez le chiffrement de bout en bout](#encryption) si votre caméra le propose, [désactivez les fonctions de partage que vous n’avez jamais choisies](#sharing) et [ne filmez que votre propriété](#aim) : au Royaume-Uni et dans l’UE, la législation sur la protection des données peut s’appliquer à vous dès que la caméra filme au-delà des limites de votre propriété.
 </Short>
 
 ## Qui peut voir vos vidéos
@@ -19,7 +21,7 @@ Quiconque a votre mot de passe peut regarder, et en direct. Entre 2017 et 2018, 
 
 ## Ce que vous pouvez faire
 
-<Tip id="account" priority="essential" effort={5} title="Protégez le compte de la caméra par un mot de passe unique et la double authentification">
+<Tip id="account" priority="essential" effort={5} title="Protégez le compte de la caméra par un mot de passe rien qu’à lui et la double authentification">
 Le compte de l’application donne accès à toutes les caméras qui y sont rattachées. Donnez-lui donc un mot de passe que vous n’utilisez nulle part ailleurs, enregistré dans votre [gestionnaire de mots de passe](/fr/guides/password-manager/), et activez la [double authentification](/fr/guides/two-factor/) si l’application la propose. Un mot de passe réservé à ce compte, c’est ce qui bloque la technique utilisée contre les clients de Ring. Ring n’a ajouté la double authentification qu’en 2019.[^ftc]
 
 Si quelqu’un d’autre chez vous doit pouvoir regarder, invitez cette personne depuis l’application, si c’est possible : elle aura ses propres identifiants, et vous pourrez lui retirer l’accès plus tard sans changer votre mot de passe. Chez Ring, la fonction s’appelle « Utilisateurs en partage », et l’app Maison d’Apple vous laisse choisir, pour chaque personne, si elle peut voir les enregistrements ou regarder les caméras quand elle n’est pas à la maison.[^ring-e2ee][^apple-hksv]
@@ -37,7 +39,7 @@ Avec Vidéo sécurisée HomeKit, chez Apple, vous perdez moins de fonctions. Si 
 Si votre caméra ne propose ni l’un ni l’autre et stocke ses vidéos dans le cloud de son fabricant, celui-ci peut y accéder : à votre prochain achat, cherchez donc une caméra qui propose le chiffrement de bout en bout.
 </Tip>
 
-<Tip id="sharing" priority="optional" effort={5} title="Désactivez les partages que vous n’avez pas choisis">
+<Tip id="sharing" priority="optional" effort={5} title="Désactivez les fonctions de partage que vous n’avez pas choisies">
 Ring a deux fonctions qui demandent à votre caméra de rendre service à d’autres. Avec Community Requests, la police locale publie dans l’application Neighbors des demandes de vidéos adressées à tous les utilisateurs d’un secteur. Libre à vous d’y répondre, et la police ne peut pas voir qui les a ignorées. Mais si vous envoyez une vidéo, l’adresse de votre domicile et votre adresse e-mail l’accompagnent, et vous ne pouvez plus revenir en arrière.[^ring-cr] Pour ne plus voir ces demandes, décochez « Community Requests » dans l’application Neighbors, sous <Path>Menu --> Neighborhood Settings --> Feed Settings</Path>,[^pcworld-cr] et désactivez les e-mails sous <Path>Menu --> Control Center --> Public Safety</Path>.[^ring-cr]
 
 La fonction Search Party est activée par défaut sur les caméras extérieures.[^pcworld-pets] Quand quelqu’un près de chez vous signale la perte d’un chien, elle passe en revue ce que voit votre caméra à l’aide de l’IA, et vous demande si vous voulez partager ce qu’elle a trouvé. Elle est disponible aux États-Unis et au Royaume-Uni. Pour la désactiver, allez dans <Path>Menu --> Control Center --> Search Party</Path> et désactivez « Search for Lost Pets », ou coupez-la caméra par caméra depuis le même écran.[^ring-sp]
