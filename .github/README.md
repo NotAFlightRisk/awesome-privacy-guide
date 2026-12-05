@@ -248,6 +248,13 @@ Start with three changes. What each browser setting actually blocks, where to fi
 <a href="https://awesomeprivacy.peng.ly/guides/smart-cameras/"><b>Who else can watch your camera and doorbell videos</b></a><br>
 The camera's maker, the police and anyone with your password can get at your videos. Here's how each of them does it, and what you can do about it.<br>
 <sub>7 min read · 6 tips · devices · checked 5 Dec 2026</sub><br>
+<a href="https://awesomeprivacy.peng.ly/de/ratgeber/smart-cameras/" title="Deutsch: Wer deine Kamera- und Klingelvideos sehen kann"><img src="https://flagcdn.com/40x30/de.png" width="20" alt="Deutsch"></a>
+<a href="https://awesomeprivacy.peng.ly/es/guias/smart-cameras/" title="Español: Quién más puede ver tus cámaras de seguridad"><img src="https://flagcdn.com/40x30/es.png" width="20" alt="Español"></a>
+<a href="https://awesomeprivacy.peng.ly/fr/guides/smart-cameras/" title="Français: Caméra, sonnette : qui peut voir vos vidéos ?"><img src="https://flagcdn.com/40x30/fr.png" width="20" alt="Français"></a>
+<a href="https://awesomeprivacy.peng.ly/pt/guias/smart-cameras/" title="Português: Quem mais pode ver a sua câmera de segurança"><img src="https://flagcdn.com/40x30/br.png" width="20" alt="Português"></a>
+<a href="https://awesomeprivacy.peng.ly/it/guide/smart-cameras/" title="Italiano: Chi può vedere i video delle tue telecamere"><img src="https://flagcdn.com/40x30/it.png" width="20" alt="Italiano"></a>
+<a href="https://awesomeprivacy.peng.ly/ru/guides/smart-cameras/" title="Русский: Кто ещё может видеть записи с вашей камеры"><img src="https://flagcdn.com/40x30/ru.png" width="20" alt="Русский"></a>
+<a href="https://awesomeprivacy.peng.ly/ja/guides/smart-cameras/" title="日本語: 自宅カメラの映像を見られるのは誰？"><img src="https://flagcdn.com/40x30/jp.png" width="20" alt="日本語"></a>
 </td>
 </tr>
 <tr>
