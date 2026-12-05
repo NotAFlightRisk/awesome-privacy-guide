@@ -1,0 +1,95 @@
+---
+title: "家の防犯カメラの映像、誰に見られる？"
+description: "防犯カメラやスマートドアベルの映像は、メーカーや警察、パスワードを知っている人に見られることがあります。それぞれの経路と、自分でできる対策を説明します。"
+---
+
+<Short>
+カメラの映像をエンドツーエンド暗号化なしでメーカーのクラウドに保存しているなら、カメラのメーカーはその映像にアクセスできます。RingとGoogleは、緊急時にはあなたに確認せず、映像を当局に渡すこともあります。パスワードを知っている人も見られます。ですから、アカウントには[専用のパスワードと2段階認証を設定し](#account)、カメラが対応していれば[エンドツーエンド暗号化をオンにし](#encryption)、[自分で選んだ覚えのない共有はオフにしてください](#sharing)。また、英国やEUでは、敷地の外まで映すとあなた自身にデータ保護法が適用されることがあるので、[カメラは自分の敷地に向けましょう](#aim)。
+</Short>
+
+## 誰が映像を見られるのか
+
+スマートカメラはたいていインターネットにつながっていて、どこからでも映像を見たり、何かが動いたときに通知を受け取ったりできます[^ncsc]。録画をメーカーのサーバーに保存するものも多く、たとえばGoogleのNestカメラも、サブスクリプションに登録するとそうなります[^nest]。
+
+メーカーは、自社のサーバーに保存している映像に、エンドツーエンドで暗号化されていない限りアクセスできます。2023年、米連邦取引委員会（FTC）は、Ringがどの従業員や委託業者にも顧客のプライベートな映像を見られるようにしていて、ある従業員は何千本もの録画を見ていたと指摘しました。Ringは、顧客への返金として580万ドルを支払うことで合意しています[^ftc]。不具合で見られてしまうこともあります。2024年2月には、Wyzeで起きた障害により、約1万3,000人のユーザーにほかの人のカメラのサムネイルが表示され、そのうち1,504人がそれをタップしました[^wyze]。eufyブランドで売られているカメラに至っては、エンドツーエンド暗号化をうたって宣伝されていましたが、米ニューヨーク州の司法長官が調べたところ、映像のストリーミングは常に暗号化されているわけではなく、リンクさえあれば誰でも見られるものもありました[^nyag]。
+
+警察は、メーカーに映像の提供を求めることができ、誰もあなたに確認しないまま手に入れることもあります。Googleは、誰かの死亡や重傷を防げると判断した場合には政府機関に情報を提供することがあり、その時点ではあなたに知らせないこともある、としています[^google-requests]。Ringも緊急時には、令状も所有者の許可もなく映像を渡していて、米国の上院議員に対し、2022年は7月初めまでに11回そうしたと答えています[^markey]。警察はRingのNeighborsアプリを通じて、あなたに直接映像を求めることもできます。これについては[後で説明します](#sharing)。
+
+パスワードを知っている人なら、誰でもリアルタイムで映像を見られます。2017年から2018年にかけて、ハッカーはほかのサイトから流出したパスワードを試したり、単に推測したりして、米国のRingユーザー約5万5,000人のアカウントに侵入しました。なかには、カメラのスピーカーを使って、子どもを含め、家にいる人を脅したり暴言を浴びせたりした者もいました[^ftc]。カメラのなかには、「admin」や「00000」のように、よく知られていたり推測しやすかったりする初期パスワードが設定されているものもあります[^ncsc]。
+
+## やっておきたいこと
+
+<Tip id="account" priority="essential" effort={5} title="カメラのアカウントに専用のパスワードと2段階認証を設定する">
+カメラのアプリのアカウントにログインできれば、登録されているカメラはすべて見られます。ですから、ほかでは使っていないパスワードを設定して[パスワードマネージャー](/ja/guides/password-manager/)に保存し、アプリが対応していれば[2段階認証](/ja/guides/two-factor/)をオンにしてください。ここでしか使わないパスワードなら、Ringの顧客が被害に遭った手口は通用しません。Ringが2段階認証を導入したのは、2019年になってからでした[^ftc]。
+
+家族など、ほかの人も映像を見る必要があるなら、アプリでできる場合は、その人を招待しましょう。そうすれば相手は自分のアカウントでログインでき、あとで見られないようにするときも、あなたのパスワードを変えずに済みます。Ringでは「共有ユーザー」という機能です。Appleのホームアプリでは、録画を見られるか、家の外から見られるかを人ごとに選べます[^ring-e2ee][^apple-hksv]。
+
+カメラ本体にも初期パスワードが設定されていたなら、それも変えてください。古いカメラでは、ブラウザにカメラのアドレスを入力して変更しなければならないこともあります[^ncsc]。英国で販売される新しいスマート製品では、スマートドアベルも含めて、2024年4月から推測しやすい初期パスワードが認められなくなりました[^psti-news]。
+</Tip>
+
+<Tip id="encryption" priority="essential" effort={10} title="対応していればエンドツーエンド暗号化を使う">
+<Term slug="e2ee">エンドツーエンド暗号化</Term>を使うと、映像はあなただけが管理する鍵で暗号化されます。Ringによれば、オンにすると、登録したスマホ以外では、Ring自身も含めて誰も映像を見られなくなります[^ring-e2ee]。Ringでは、アプリの<Path>メニュー --> コントロールセンター --> ビデオ暗号化</Path>にあります。
+
+ただし、引き換えに使えなくなる機能がかなりあります。オンにすると、Ringでは「共有ユーザー」「AlexaおよびFire TVとの連携」「ring.comでのビデオの確認」「ビデオ検索」「スマートアラート」「顔なじみ認識」などが使えなくなるので、切り替える前にRingのページで一覧を確かめてください[^ring-e2ee]。また、12語のパスフレーズが発行されます。これをなくし、Ringが用意しているiCloudやGoogleへの鍵のバックアップも失うと、Ringに頼んでも映像は取り戻せません。パスフレーズはパスワードマネージャーに保存しておきましょう[^ring-e2ee]。
+
+AppleのHomeKitセキュアビデオなら、手放す機能はもっと少なくて済みます。カメラが対応していれば、録画はエンドツーエンドで暗号化されてiCloudに保存され、録画が必要な映像かどうかは、ホームハブ（HomePod、Apple TV、iPadのいずれか）が家の中で判断します。ほかの人との共有もそのまま使えます。iCloud+のプランが必要で、保存されるのは直近10日分です[^apple-hksv][^apple-hksv-setup]。
+
+どちらにも対応していないカメラで、映像をメーカーのクラウドに保存しているなら、メーカーはその映像にアクセスできます。次にカメラを買うときは、エンドツーエンド暗号化に対応しているかを確かめましょう。
+</Tip>
+
+<Tip id="sharing" priority="optional" effort={5} title="選んだ覚えのない共有をオフにする">
+Ringには、あなたのカメラをほかの人の役に立てようとする機能が2つあります。Community Requestsでは、地元の警察がNeighborsアプリに投稿して、ある地域の全員に映像の提供を呼びかけます。応じるかどうかは自由で、誰が応じなかったかは警察にはわかりません。ただし、映像を送ると、自宅の住所とメールアドレスも一緒に渡り、あとから取り消すことはできません[^ring-cr]。依頼が表示されないようにするには、Neighborsアプリの<Path>Menu --> Neighborhood Settings --> Feed Settings</Path>で「Community Requests」のチェックを外し[^pcworld-cr]、メールは<Path>Menu --> Control Center --> Public Safety</Path>でオフにします[^ring-cr]。
+
+Search Partyは、屋外用のカメラでは初期設定でオンになっています[^pcworld-pets]。近所の人が迷子の犬を報告すると、RingがAIでカメラに映るものを調べ、見つかった映像を共有するかどうか尋ねてきます。使えるのは米国と英国です。オフにするには、<Path>Menu --> Control Center --> Search Party</Path>を開いて「Search for Lost Pets」をオフにするか、同じ画面でカメラごとにオフにします[^ring-sp]。
+
+どちらをオフにしても、上で説明した、緊急時に映像が当局に渡る件には影響しません。そちらを変えられるのはエンドツーエンド暗号化です。オンにすれば、Ring自身も映像を見られなくなるからです[^ring-e2ee]。
+</Tip>
+
+<Tip id="updates" priority="essential" effort={5} title="自動アップデートをオンにして、いつまで届くかも確かめる">
+カメラのアプリでアップデート、ファームウェア、ソフトウェアといった項目を探し、自動アップデートの設定があればオンにしてください[^ncsc]。そのうえで、カメラがいつまでアップデートを受けられるかを確かめます。GoogleはNestデバイスに、その機種の販売開始から少なくとも5年間、重要なセキュリティアップデートを提供するとしています。購入日から5年ではありません[^nest]。英国では2024年4月から、新しいスマート製品のメーカーに、セキュリティアップデートの終了日を公表することが義務づけられています[^psti]。その日を過ぎると、カメラに脆弱性が見つかっても修正されません。
+
+外出先でカメラの映像を見ないなら、リモート視聴をオフにするよう、英国のNCSC（国家サイバーセキュリティセンター）は勧めています。ただし、スマホへのモーション通知も届かなくなるかもしれません[^ncsc]。NCSCはまた、ルーターのUPnPをオフにすることも勧めています。UPnPは、デバイスが自分でインターネットに向けて入り口を開けられるようにする機能です。これは[ルーターのガイドで説明しています](/ja/guides/router-security/#upnp)。カメラのような機器を[ゲストネットワーク](/ja/guides/router-security/#guest-network)につなぐ方法も、そちらで扱っています。
+</Tip>
+
+<Tip id="aim" priority="essential" effort={10} title="カメラは自分の敷地に向ける">
+英国のデータ保護当局であるICO（情報コミッショナー事務局）は、隣の家の窓のように映す必要のない部分を、ぼかしたり隠したりするプライバシーフィルターを勧めています[^ico]。Ringでは「プライバシーマスク」という機能で、カメラ1台につき2つまで作成でき、ライブ映像でも録画でも黒塗りのまま表示されます。マスクした部分の動きでも録画は始まるので、その範囲はモーション検知ゾーンからも外しておきましょう[^ring-privacy]。音声が要らないなら、カメラの設定で「音声のストリーミングと録音」をオフにしましょう。これには対象のRingプランが必要です[^ring-privacy]。
+
+<Region place="uk">
+道路や共用の廊下、隣の家の庭など、敷地の外まで録画しているなら、あなたにもデータ保護法が適用されます。録画中であることを知らせる掲示を出し、必要以上に録画せず、映像を安全に保管して定期的に削除し、映っている人からコピーを求められたら、通常は1か月以内に対応しなければなりません[^ico]。政府のガイダンスはさらに、映像をSNSに投稿するのは適切ではないこと、ルールを守らなければICOが措置をとることがあり、撮影された人も法的手段をとれることを挙げています[^govuk-cctv]。
+</Region>
+
+<Region place="eu">
+EUの最高裁判所にあたる欧州連合司法裁判所は2014年、家族が住む家に取り付けたカメラが公共の場所まで撮影している場合、それは純粋に家庭内の活動とはいえず、データ保護法の適用を免れないと判断しました[^rynes]。
+</Region>
+</Tip>
+
+## さらに踏み込むなら
+
+<Tip id="build-your-own" priority="advanced" effort={120} title="誰のクラウドにも頼らないカメラを自作する">
+映像をどの会社にも預けたくないなら、リストのおすすめは、Raspberry Pi Zero 2 Wを使って自分で組み立てるオープンソースのカメラです。スマホのアプリに届くまでずっとエンドツーエンドで暗号化されていて、途中で使う中継サーバー（リレー）も自分で運用できます。
+
+<Picks section="Security Cameras" level={4} />
+</Tip>
+
+設定は、2026年12月時点のRing、Google、Appleのヘルプページと、NCSCとICOのガイダンスで確認しました。
+
+[^ncsc]: [NCSC：スマート防犯カメラを家庭で安全に使う](https://www.ncsc.gov.uk/guidance/smart-security-cameras-using-them-safely-in-your-home)
+[^ftc]: [FTC：Ringの従業員が顧客を違法に監視し、ハッカーによるカメラの乗っ取りも防げなかったとFTCが指摘](https://www.ftc.gov/news-events/news/press-releases/2023/05/ftc-says-ring-employees-illegally-surveilled-customers-failed-stop-hackers-taking-control-users)
+[^wyze]: [CBS News：Wyzeのカメラの不具合で、1万3,000人の顧客がほかの人の家をのぞける状態に](https://www.cbsnews.com/news/wyze-camera-breach-let-13000-customers-peek-into-others-homes)
+[^nyag]: [ニューヨーク州司法長官：ジェームズ州司法長官、プライベートな映像を守れなかった家庭用防犯カメラの販売会社から45万ドルを獲得](https://ag.ny.gov/press-release/2025/attorney-general-james-secures-450000-companies-selling-home-security-cameras)
+[^google-requests]: [Google：Google は政府からのユーザー情報リクエストにどう対応しているか](https://policies.google.com/terms/information-requests?hl=ja)
+[^markey]: [PBS NewsHour：Amazon、ユーザーの同意なしにRingのドアベルの映像を警察に提供](https://www.pbs.org/newshour/economy/amazon-handed-ring-doorbell-footage-to-police-without-user-consent)
+[^ring-e2ee]: [Ring：ビデオエンドツーエンド暗号化を利用する](https://ring.com/jp/ja/support/articles/myr75/using-video-end-to-end-encryption)
+[^ring-cr]: [Ring：Community Requestsを使い始める](https://ring.com/support/articles/uds27/Community-request)
+[^pcworld-cr]: [PCWorld：警察が防犯カメラの映像を依頼できるRingの機能と、そのオプトアウト方法](https://www.pcworld.com/article/2945470/ring-lets-police-ask-for-security-videos-heres-how-to-opt-out.html)
+[^pcworld-pets]: [PCWorld：RingのAIペット探し機能が登場へ、しかも最初から参加済み](https://www.pcworld.com/article/2951106/rings-ai-powered-pet-finder-is-coming-and-youre-already-signed-up.html)
+[^ring-sp]: [Ring：Search Partyで地域の安全を守る](https://ring.com/support/articles/pkhj7/search-party)
+[^ring-privacy]: [Ring：Ringアプリでプライバシー機能を使用する](https://ring.com/jp/ja/support/articles/g4e2w/using-privacy-features-in-the-ring-app)
+[^apple-hksv]: [Apple：HomeKitセキュアビデオにより、防犯カメラの映像を暗号化してiCloudに保存する](https://support.apple.com/ja-jp/guide/icloud/mme054c72692/icloud)
+[^apple-hksv-setup]: [Apple：すべてのデバイスでHomeKitセキュアビデオを設定する](https://support.apple.com/ja-jp/guide/icloud/mm7c90d21583/icloud)
+[^nest]: [Google：Google Nest のセキュリティとプライバシーに関する取り組み](https://safety.google/intl/ja/nest/)
+[^psti]: [GOV.UK：英国の製品セキュリティ・電気通信インフラ（製品セキュリティ）制度](https://www.gov.uk/government/publications/the-uk-product-security-and-telecommunications-infrastructure-product-security-regime)
+[^psti-news]: [GOV.UK：サイバー犯罪者から消費者を守る新しい法律が英国で施行](https://www.gov.uk/government/news/new-laws-to-protect-consumers-from-cyber-criminals-come-into-force-in-the-uk)
+[^ico]: [ICO：家庭用の防犯カメラシステム](https://ico.org.uk/for-the-public/home-cctv-systems)
+[^govuk-cctv]: [GOV.UK：家庭用CCTV、自宅で防犯カメラシステムを使う](https://www.gov.uk/government/publications/domestic-cctv-using-cctv-systems-on-your-property/domestic-cctv-using-cctv-systems-on-your-property)
+[^rynes]: [欧州連合司法裁判所：František Ryneš対Úřad pro ochranu osobních údajů事件（C-212/13）](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:62013CJ0212)
