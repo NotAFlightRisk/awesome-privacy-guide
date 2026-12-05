@@ -1,6 +1,6 @@
 ---
 title: Who else can watch your camera and doorbell videos
-description: The camera's maker, the police and anyone with your password can get at your videos. Here's how each of them does it, and the settings that stop them.
+description: The camera's maker, the police and anyone with your password can get at your videos. Here's how each of them does it, and what you can do about it.
 type: explainer
 topic: devices
 sections: [Security Cameras]
@@ -17,62 +17,62 @@ checked: 2026-12-05
 ---
 
 <Short>
-Unless you've turned on end-to-end encryption, the company behind your camera can get at your videos, and Ring and Google may hand them to police in an emergency without asking you. Anyone with your password can watch too. So give the account [its own password and two-factor](#account), [turn on end-to-end encryption](#encryption) if your camera has it, [switch off the sharing you never chose](#sharing), and [point the camera at your own property](#aim), because in the UK and EU the law takes an interest once it films past your boundary.
+If your camera keeps its videos in the maker's cloud without end-to-end encryption, the company can get at them, and Ring and Google may hand them to the authorities in an emergency without asking you. Anyone with your password can watch too. So give the account [its own password and two-factor](#account), [turn on end-to-end encryption](#encryption) if your camera has it, [switch off the sharing you never chose](#sharing), and [point the camera at your own property](#aim), because in the UK and EU, data protection law can apply to you once it films past your boundary.
 </Short>
 
 ## Who can see your videos
 
-Most smart cameras send what they see over the internet, so you can watch from anywhere and get an alert when something moves.[^ncsc] Many also keep their recordings on the maker's servers, like Google's Nest cameras do with a subscription.[^nest] That copy is the one other people can get at.
+Smart cameras usually connect to the internet, so you can watch from anywhere and get an alert when something moves.[^ncsc] Many also keep their recordings on the maker's servers, like Google's Nest cameras do with a subscription.[^nest]
 
-The company can, unless you've switched on end-to-end encryption. In 2023 the FTC said Ring had let any employee or contractor watch customers' private videos, and that one employee had watched thousands of recordings. Ring agreed to pay $5.8 million.[^ftc] Bugs can do it too. In February 2024, a fault at Wyze showed about 13,000 of its customers thumbnails from other people's cameras, and 1,504 of them tapped on them.[^wyze] And a promise on the box isn't proof. Cameras sold under the eufy brand were marketed as end-to-end encrypted, but New York's attorney general found streams that weren't always encrypted and that anyone with the link could watch.[^nyag]
+The company can get at the videos it stores, unless they're end-to-end encrypted. In 2023 the FTC said Ring had let any employee or contractor watch customers' private videos, and that one employee had watched thousands of recordings. Ring agreed to pay $5.8 million in refunds.[^ftc] Bugs can do it too. In February 2024, a fault at Wyze showed about 13,000 of its customers thumbnails from other people's cameras, and 1,504 of them tapped on them.[^wyze] Cameras sold under the eufy brand were even marketed as end-to-end encrypted, but New York's attorney general found streams that weren't always encrypted and could be watched by anyone with the link.[^nyag]
 
-Then there's the police, who can ask the company for your video, and sometimes get it without anyone asking you. Google says that if it believes it can stop someone dying or being seriously hurt, it may give information to the police, and it might not tell you until the emergency's over.[^google-requests] Ring does the same, without a warrant or your say-so, and told a US senator it had done it 11 times in the first half of 2022.[^markey] Police can also ask you directly through Ring's Neighbors app, which is [covered below](#sharing).
+Police can ask the company for your video, and sometimes get it without anyone asking you. Google says that if it believes it can stop someone dying or being seriously hurt, it may give information to a government agency, and it might not tell you at the time.[^google-requests] Ring hands video over in emergencies too, without a warrant or the owner's permission, and told a US senator it had done so 11 times in 2022 by the start of July.[^markey] Police can also ask you directly through Ring's Neighbors app, which is [covered below](#sharing).
 
-Anyone with your password can watch, live. Between 2017 and 2018, hackers got into the accounts of about 55,000 US Ring customers, by trying passwords leaked from other sites or just guessing. Some used the cameras' speakers to threaten and abuse the people at home, children included.[^ftc] Cheap cameras can be easier still, since some come with a default password like admin that anyone can look up.[^ncsc]
+Anyone with your password can watch, live. Between 2017 and 2018, hackers got into the accounts of about 55,000 US Ring customers, by trying passwords leaked from other sites or just guessing. Some used the cameras' speakers to threaten and abuse the people at home, children included.[^ftc] Some cameras come with a default password that's well known or easy to guess, like admin or 00000.[^ncsc]
 
 ## What to do
 
 <Tip id="account" priority="essential" effort={5} title="Give the camera account its own password and two-factor">
 The camera app's account opens every camera on it, so give it a password you don't use anywhere else, saved in your [password manager](/guides/password-manager/), and turn on [two-factor](/guides/two-factor/) if the app has it. A password that's only used here is what stops the trick that worked on Ring's customers. Ring didn't add two-factor until 2019.[^ftc]
 
-If someone else at home needs to watch, invite them from the app so they get their own login, rather than handing over your password. Ring calls it Shared Users, and Apple's Home app lets you choose whether each person can see recordings or watch from outside the house.[^ring-e2ee][^apple-hksv]
+If someone else at home needs to watch, invite them from the app if it lets you, so they get their own login and you can take it away later without changing your password. Ring calls it Shared Users, and Apple's Home app lets you choose whether each person can see recordings or watch from outside the house.[^ring-e2ee][^apple-hksv]
 
 If the camera came with a default password of its own, change that too. On older cameras, you might have to type the camera's address into a browser to do it.[^ncsc] New smart products sold in the UK, smart doorbells included, haven't been allowed easily guessed default passwords since April 2024.[^psti-news]
 </Tip>
 
 <Tip id="encryption" priority="essential" effort={10} title="Turn on end-to-end encryption, if your camera has it">
-With <Term slug="e2ee">end-to-end encryption</Term>, your videos are locked with keys that only your own phones hold. Ring says that once it's on, nobody but the phones you've added can watch them, Ring included.[^ring-e2ee] On Ring, it's in the app under <Path>Menu --> Control Center --> Video Encryption</Path>.
+With <Term slug="e2ee">end-to-end encryption</Term>, your videos are locked with keys only you control. Ring says that once it's on, nobody but the phones you've added can watch them, Ring included.[^ring-e2ee] On Ring, it's in the app under <Path>Menu --> Control Center --> Video Encryption</Path>.
 
-It costs you a lot of features, though. With it on, Ring turns off Shared Users, Alexa and Fire TV, watching on ring.com, video search, Smart Alerts and Familiar Faces, among others, so check the list on Ring's page before you switch.[^ring-e2ee] You also get a 12-word passphrase. If you lose that and your phone's backup, Ring can't get your videos back for you, so keep it in your password manager.[^ring-e2ee]
+It costs you a lot of features, though. With it on, Ring turns off Shared Users, Alexa and Fire TV, watching on ring.com, video search, Smart Alerts and Familiar Faces, among others, so check the list on Ring's page before you switch.[^ring-e2ee] You also get a 12-word passphrase. If you lose that and the backup of your key that Ring offers to keep in iCloud or Google, Ring can't get your videos back for you, so keep the passphrase in your password manager.[^ring-e2ee]
 
 Apple's HomeKit Secure Video keeps more of what you'd miss. If your camera works with it, its recordings go to iCloud end-to-end encrypted, your home hub (a HomePod, Apple TV or iPad) works out on the spot what's worth recording, and you can still share access with other people. It needs an iCloud+ plan, and it keeps the last 10 days.[^apple-hksv][^apple-hksv-setup]
 
-If yours can do neither, assume the company can see what it records, and look for end-to-end encryption when you buy the next one.
+If your camera can do neither and keeps its videos in the maker's cloud, the company can get at them, so look for end-to-end encryption when you buy the next one.
 </Tip>
 
 <Tip id="sharing" priority="optional" effort={5} title="Switch off the sharing you didn't choose">
-Ring has two features that put your camera to work for other people. With Community Requests, local police post in the Neighbors app asking everyone in an area for clips. Answering is up to you, and the police can't see who ignored them. But if you do send a clip, your home address and email address go with it, and you can't take it back.[^ring-cr] To stop seeing the requests, untick Community Requests in the Neighbors app under <Path>Menu --> Neighborhood Settings --> Feed Settings</Path>,[^pcworld-cr] and turn off the emails under <Path>Menu --> Control Center --> Public Safety</Path>.[^ring-cr]
+Ring has two features that ask your camera to help other people. With Community Requests, local police post in the Neighbors app asking everyone in an area for clips. Answering is up to you, and the police can't see who ignored them. But if you do send a clip, your home address and email address go with it, and you can't take it back.[^ring-cr] To stop seeing the requests, untick Community Requests in the Neighbors app under <Path>Menu --> Neighborhood Settings --> Feed Settings</Path>,[^pcworld-cr] and turn off the emails under <Path>Menu --> Control Center --> Public Safety</Path>.[^ring-cr]
 
 Search Party is on by default on outdoor cameras.[^pcworld-pets] When someone nearby reports a lost dog, it uses AI to look through what your camera sees, and asks whether you want to share what it finds. It's available in the US and the UK. To turn it off, go to <Path>Menu --> Control Center --> Search Party</Path> and switch off Search for Lost Pets, or turn it off for each camera from the same screen.[^ring-sp]
 
-Neither switch changes the emergency route, which you can't opt out of. End-to-end encryption is the only setting that leaves Ring with nothing it can watch.[^ring-e2ee]
+Neither switch affects the emergency disclosures above. End-to-end encryption is what changes those, since with it on, Ring can't watch your videos itself.[^ring-e2ee]
 </Tip>
 
 <Tip id="updates" priority="essential" effort={5} title="Turn on automatic updates, and check when they stop">
-Look for an update, firmware or software option in the camera's app, and turn on automatic updates if there is one.[^ncsc] Then check how long the camera will get them. Google promises security updates for Nest devices for at least five years from when it starts selling a model, which isn't five years from when you bought yours.[^nest] In the UK, makers of new smart products have had to publish an end date for security updates since April 2024.[^psti] Past that date, any hole found in the camera stays open.
+Look for an update, firmware or software option in the camera's app, and turn on automatic updates if there is one.[^ncsc] Then check how long the camera will get them. Google promises critical security updates for Nest devices for at least five years from when it starts selling a model, which isn't five years from when you bought yours.[^nest] In the UK, makers of new smart products have had to publish an end date for security updates since April 2024.[^psti] Past that date, holes found in the camera don't get fixed.
 
-If you never watch the camera while you're out, the NCSC suggests turning off remote viewing, though you'll lose the motion alerts on your phone as well.[^ncsc] It also suggests turning off UPnP on your router, which lets devices open themselves up to the internet. The [router guide covers that](/guides/router-security/#upnp), along with putting gadgets like cameras on a [guest network](/guides/router-security/#guest-network).
+If you never watch the camera while you're out, the NCSC suggests turning off remote viewing, though you might lose the motion alerts on your phone as well.[^ncsc] It also suggests turning off UPnP on your router, which lets devices open themselves up to the internet. The [router guide covers that](/guides/router-security/#upnp), along with putting gadgets like cameras on a [guest network](/guides/router-security/#guest-network).
 </Tip>
 
 <Tip id="aim" priority="essential" effort={10} title="Point it at your own property">
-This one's about the people your camera films. The ICO suggests privacy filters that blur or block out the parts of the picture you don't need, like a neighbour's window.[^ico] On Ring, they're called Privacy Zones. You get up to two for each camera, and they stay blacked out in live video and in recordings. Movement behind them can still set off a recording, so set your motion zones to match.[^ring-privacy] If you don't need sound, turn off Audio Streaming and Recording in the camera's settings, which needs a Ring subscription.[^ring-privacy]
+The ICO suggests privacy filters that blur or block out the parts of the picture you don't need, like a neighbour's window.[^ico] On Ring, they're called Privacy Zones. You get up to two for each camera, and they stay blacked out in live video and in recordings. Movement behind them can still set off a recording, so set your motion zones to match.[^ring-privacy] If you don't need sound, turn off Audio Streaming and Recording in the camera's settings, which needs a Ring subscription.[^ring-privacy]
 
 <Region place="uk">
-If your camera records anything beyond your boundary, like the street, a shared hallway or a neighbour's garden, data protection law applies to you. You have to put up a sign saying recording's going on, record no more than you need, keep the footage secure, delete it regularly, and give people a copy of the footage they're in if they ask, usually within a month.[^ico] The government's guidance adds that posting the clips on social media isn't appropriate, and that if you don't follow the rules, the ICO can take action and so can the people you've filmed.[^govuk-cctv]
+If your camera records anything beyond your boundary, like the street, a shared hallway or a neighbour's garden, data protection law applies to you. You have to put up a sign saying recording's going on, record no more than you need, keep the footage secure, delete it regularly, and deal with requests for a copy from the people in it, usually within a month.[^ico] The government's guidance adds that posting the clips on social media isn't appropriate, and that if you don't follow the rules, the ICO can take action and so can the people you've filmed.[^govuk-cctv]
 </Region>
 
 <Region place="eu">
-The EU's top court ruled in 2014 that a camera on a family home which also films a public space doesn't count as a purely household activity, so it isn't exempt from data protection law.[^rynes] Your country's data protection authority can say what that means for your camera.
+The EU's top court ruled in 2014 that a camera on a family home which also films a public space doesn't count as a purely household activity, so it isn't exempt from data protection law.[^rynes]
 </Region>
 </Tip>
 
