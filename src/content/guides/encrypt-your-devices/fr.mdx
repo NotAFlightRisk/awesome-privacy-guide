@@ -1,0 +1,157 @@
+---
+title: "Chiffrer son téléphone et son ordinateur, et mettre la clé à l’abri"
+description: "Votre téléphone est sans doute déjà chiffré. Comment vérifier que votre ordinateur l’est, où est sa clé de récupération, qui d’autre l’a et les limites du chiffrement."
+source: "373f026ca73b772b"
+sha: "0129b2bee39aa85f7f93f416a54e99d233fb7aa5"
+---
+
+<Short>
+Un iPhone protégé par un code, ou un téléphone sorti avec Android 10 ou une version ultérieure, est déjà chiffré, et un [code plus long](#passcode) rend ce chiffrement plus difficile à casser. Pour les ordinateurs portables, c’est moins systématique : [vérifiez le vôtre](#turn-it-on), puis [assurez-vous de pouvoir accéder à sa clé de récupération](#recovery-key) sans l’ordinateur, car un mot de passe oublié ou une mise à jour du micrologiciel peut vous obliger à la saisir, et si vous en avez perdu toutes les copies, c’en est fini de vos fichiers. Sous Windows, Microsoft [garde aussi une copie de cette clé](#who-has-a-copy). Le chiffrement est le plus efficace sur un appareil [éteint](#switch-it-off), et il ne couvre [ni vos sauvegardes ni vos clés USB](#backups-and-drives), sauf si vous l’activez aussi pour elles.
+</Short>
+
+Le <Term slug="encryption-at-rest">chiffrement</Term> rend illisible ce qui est stocké sur votre appareil : quelqu’un qui met la main dessus a aussi besoin de votre mot de passe, ou de votre visage ou de votre empreinte digitale, pour lire quoi que ce soit. L’EFF, une association américaine de défense des libertés numériques, le résume ainsi : quel que soit le nom que lui donne votre appareil, le chiffrement ne vaut que ce que vaut votre mot de passe.[^eff-data]
+
+## Votre téléphone
+
+<Tip id="passcode" priority="essential" effort={5} title="Choisissez un code plus long, puisque c’est lui qui protège la clé">
+Il n’y a rien à activer. Définir un code sur un iPhone active son chiffrement,[^apple-iphone-passcode] et tout téléphone sorti avec Android 10 ou une version ultérieure doit chiffrer vos données, avec des clés protégées par votre code, votre schéma ou votre mot de passe.[^aosp-fbe]
+
+Ce que vous pouvez changer, c’est le code. Selon Apple, plus le code est solide, plus la clé de chiffrement l’est aussi.[^apple-passcodes] La documentation technique de Google elle-même explique que les codes, schémas et mots de passe de verrouillage de l’écran sont généralement trop courts pour que les calculs de chiffrement suffisent à les protéger, et que ce qui les protège vraiment, c’est le matériel sécurisé du téléphone, qui limite la vitesse à laquelle on peut faire des essais.[^aosp-fbe] Chaque chiffre en plus multiplie par dix le nombre de codes possibles : six chiffres sont donc bien plus difficiles à deviner que quatre, et un code plus long l’est encore plus.
+
+<Platforms>
+<Platform name="ios">
+Ouvrez <Path>Réglages --> Face ID et code</Path> (Touch ID et code sur les iPhone dotés de Touch ID), touchez « Changer le code », puis « Options de code », et choisissez « Code numérique perso » ou « Code alphanumérique perso ».[^apple-iphone-passcode] Selon Apple, un code numérique plus long peut être aussi sûr qu’un mot de passe court, tout en étant plus facile à saisir.[^apple-passcodes]
+</Platform>
+<Platform name="android">
+Ouvrez <Path>Paramètres --> Sécurité --> Déverrouillage de l’écran</Path>. Google recommande un code d’au moins six chiffres et présente le mot de passe comme l’option la plus sûre, alors que « Balayage » et « Aucun » n’offrent aucune protection.[^android-lock] Sur les téléphones qui ne sont pas fabriqués par Google, « Déverrouillage de l’écran » peut se trouver ailleurs dans Paramètres.
+</Platform>
+</Platforms>
+</Tip>
+
+## Votre ordinateur portable
+
+<Tip id="turn-it-on" priority="essential" effort={10} title="Vérifiez que votre ordinateur est chiffré, et activez le chiffrement s’il ne l’est pas">
+Contrairement aux téléphones, les ordinateurs portables ne sont pas toujours chiffrés d’origine, alors mieux vaut vérifier.[^ico] Si vous devez activer le chiffrement, sauvegardez d’abord tout ce que vous ne pourriez pas remplacer, et préparez-vous à enregistrer la clé de récupération qu’on vous donnera, car sans elle, vous risquez de perdre vos données pour de bon.[^cisa]
+
+<Platforms>
+<Platform name="windows">
+Windows 11 active tout seul le chiffrement de l’appareil quand vous configurez un PC avec un compte Microsoft, à condition que le PC le prenne en charge,[^ms-device-encryption] et depuis la version 24H2, c’est le cas de beaucoup plus de PC.[^ms-learn-bitlocker] Pour vérifier, ouvrez <Path>Paramètres --> Confidentialité et sécurité --> Chiffrement de l’appareil</Path> et assurez-vous qu’il est activé.[^ms-device-encryption] Sous Windows Professionnel, vous aurez peut-être BitLocker à la place : tapez BitLocker dans le menu Démarrer, choisissez « Gérer BitLocker », et si votre lecteur système propose « Activer BitLocker », c’est qu’il n’est pas encore chiffré.[^ms-bitlocker]
+
+Avec un compte local, c’est différent. Sans compte Microsoft, le chiffrement de l’appareil ne termine pas son activation tout seul, et Microsoft précise que le lecteur reste non protégé même s’il est chiffré, parce que la clé est laissée juste à côté.[^ms-learn-bitlocker] Si « Gérer BitLocker » affiche « En attente d’activation », ou si le lecteur porte une icône d’avertissement jaune dans l’Explorateur de fichiers, c’est ce qui s’est passé : activez correctement le chiffrement, et enregistrez la clé de récupération quand Windows vous le demande.[^ms-operations][^ms-learn-bitlocker]
+
+S’il n’y a pas de page « Chiffrement de l’appareil », soit votre PC n’en est pas capable, soit vous n’utilisez pas un compte administrateur. Pour le savoir, cherchez « Informations système » dans le menu Démarrer et lancez l’outil en tant qu’administrateur : la ligne « Prise en charge du chiffrement de l’appareil » (« Prise en charge du chiffrement automatique de l’appareil » sur certains PC) indique pourquoi le chiffrement n’est pas disponible.[^ms-device-encryption] « Gérer BitLocker » n’existe que sous Windows Professionnel et les éditions supérieures.[^ms-bitlocker]
+</Platform>
+<Platform name="macos">
+Les Mac équipés d’une puce Apple ou d’une puce T2 chiffrent automatiquement leur disque, mais sans FileVault, la clé n’est protégée que par la puce du Mac. FileVault la lie à votre mot de passe d’ouverture de session, ce qui protège vos données même si quelqu’un a le Mac entre les mains.[^apple-manage-filevault] Sous macOS 26.4 ou version ultérieure, si vous vous connectez à votre compte Apple pendant la configuration, FileVault s’active automatiquement.[^apple-manage-filevault]
+
+Pour vérifier, choisissez <Path>Menu Pomme --> Réglages Système --> Confidentialité et sécurité --> FileVault</Path> (vous devrez peut-être faire défiler la page vers le bas) et activez FileVault s’il est désactivé. Les Mac plus anciens, sans puce Apple ni puce T2, ne sont pas chiffrés du tout tant que vous ne l’avez pas fait.[^apple-filevault]
+</Platform>
+<Platform name="linux">
+Sous Linux, le chiffrement se choisit à l’installation. Dans le programme d’installation d’Ubuntu 26.04, vous pouvez l’activer après avoir choisi « Effacer le disque et installer Ubuntu », une option qui efface tout le disque. Ubuntu recommande « Chiffrer avec une phrase de passe », tandis que « Utiliser le chiffrement par matériel » est plus pratique, mais ne fonctionne que sur les PC récents.[^ubuntu-install] Le chiffrement par matériel ne peut pas être activé après l’installation, et sans phrase de passe qui lui soit propre, vos données ne sont protégées que par le mot de passe utilisateur le plus faible du PC.[^ubuntu-tpm] Sur un ordinateur portable, Ubuntu conseille donc d’y ajouter un code PIN ou une phrase de passe dans <Path>Centre de sécurité --> Chiffrement disque</Path>.[^ubuntu-hw][^ubuntu-tpm-config]
+</Platform>
+</Platforms>
+</Tip>
+
+<Tip id="recovery-key" priority="essential" effort={10} title="Gardez la clé de récupération à portée de main, loin de l’ordinateur">
+Le chiffrement d’un ordinateur portable s’accompagne d’une solution de secours pour le jour où votre mot de passe ne fonctionne plus. Sous Windows, c’est une clé de récupération (un nombre à 48 chiffres),[^ms-overview] sur Mac une clé de secours, et sous Ubuntu une clé de secours ou la phrase de passe elle-même. Windows peut vous la demander sans prévenir, puisqu’il la réclame chaque fois qu’il détecte ce qui pourrait être une attaque, y compris une mise à jour du micrologiciel du PC (le logiciel intégré à son matériel) ou une modification de sa puce de sécurité.[^ms-recovery] Quand une mise à jour défectueuse de CrowdStrike a touché 8,5 millions d’appareils Windows en juillet 2024,[^crowdstrike] la procédure de réparation de Microsoft prévenait qu’il faudrait peut-être la clé de récupération de chacun d’eux.[^kb5042429] Sur un Mac, vous en avez besoin si vous oubliez votre mot de passe et ne pouvez pas le réinitialiser.[^apple-manage-filevault]
+
+Si vous en perdez toutes les copies, il n’y a plus aucun moyen d’accéder à vos données. Apple prévient que vos fichiers et vos réglages deviennent irrécupérables,[^apple-manage-filevault] le Support Microsoft ne peut pas recréer une clé perdue,[^ms-backup-key] et Ubuntu indique que sans votre phrase de passe, vous ne récupérerez pas vos données.[^ubuntu-install]
+
+Quiconque possède la clé peut déverrouiller le disque et lire tout ce qu’il contient,[^ms-recovery] elle n’est donc en sécurité que loin de l’ordinateur. L’exemple que donne l’ICO, l’autorité britannique de protection des données, est celui d’un ordinateur portable volé avec son mot de passe noté sur un bout de papier, dans le même sac.[^ico] Ubuntu suggère un gestionnaire de mots de passe, et l’EFF une version imprimée, rangée ailleurs que chez vous, par exemple chez une personne de confiance.[^ubuntu-tpm][^eff-encrypt]
+
+<Platforms>
+<Platform name="windows">
+Si vous avez configuré le PC avec un compte Microsoft, la clé y a été enregistrée, et vous pouvez la consulter depuis votre téléphone sur aka.ms/myrecoverykey.[^ms-find-key] Faites aussi votre propre copie : tapez BitLocker dans le menu Démarrer, choisissez « Gérer BitLocker », puis « Sauvegarder votre clé de récupération », et imprimez-la ou enregistrez-la sur une clé USB qui ne reste pas dans la sacoche de l’ordinateur.[^ms-backup-key] Le [guide sur la confidentialité de Windows](/fr/guides/windows-privacy/#recovery-key) en dit plus à ce sujet.
+</Platform>
+<Platform name="macos">
+Si le trousseau iCloud est activé, la clé apparaît dans l’app Mots de passe sur votre iPhone, votre iPad et votre Mac. Vous pouvez aussi la voir sur le Mac dans <Path>Réglages Système --> Confidentialité et sécurité --> FileVault</Path>, en cliquant sur « Afficher » à côté de « Clé de secours ».[^apple-manage-filevault] Si vous avez activé FileVault vous-même et choisi de créer une clé de secours plutôt que d’utiliser votre compte iCloud, c’est à vous de la garder en lieu sûr.[^apple-filevault]
+</Platform>
+<Platform name="linux">
+Avec une phrase de passe, c’est la phrase de passe qui sert de clé : notez-la et gardez-la ailleurs que sur l’ordinateur.[^ubuntu-install] Avec le chiffrement par matériel, le programme d’installation d’Ubuntu affiche une clé de secours une seule fois, à la fin, et vous pouvez l’enregistrer sur une autre clé USB ou dans votre gestionnaire de mots de passe. Vous ne pourrez plus la consulter ensuite, seulement la remplacer, dans <Path>Centre de sécurité --> Chiffrement disque</Path>, et uniquement tant que vous pouvez encore vous connecter.[^ubuntu-tpm][^ubuntu-tpm-config]
+</Platform>
+</Platforms>
+</Tip>
+
+<Tip id="who-has-a-copy" priority="optional" effort={5} title="Sachez qui d’autre détient une copie de votre clé">
+Windows enregistre votre clé de récupération dans votre compte Microsoft pour que vous puissiez la retrouver,[^ms-device-encryption] ce qui veut dire que Microsoft l’a aussi. En janvier 2026, Forbes a rapporté que Microsoft avait remis au FBI les clés de récupération de trois ordinateurs portables saisis, et Microsoft a indiqué à Forbes recevoir en moyenne 20 demandes de ce type par an.[^techcrunch] Cette copie peut vous sauver la mise si vous perdez la vôtre. Qu’elle vous dérange ou non revient donc à savoir si vous craignez que les autorités accèdent à votre ordinateur.
+
+Sur un Mac, la clé de secours est conservée dans votre trousseau et, si le trousseau iCloud est activé, synchronisée avec lui.[^apple-fv-security] Apple indique que les éléments synchronisés de cette façon ne peuvent pas être déchiffrés par Apple.[^apple-keychain]
+
+<Region place="uk">
+La police n’a pas toujours besoin de la copie d’une entreprise. En vertu du Regulation of Investigatory Powers Act, la loi britannique de 2000 qui encadre les pouvoirs d’enquête, une personne disposant de l’autorisation requise peut vous adresser une injonction écrite de remettre une clé ou un mot de passe, si c’est nécessaire et proportionné, pour des motifs comme la sécurité nationale ou la prévention et la détection des infractions. Ne pas s’y conformer est une infraction, punie de deux ans de prison au plus, ou de cinq ans dans les affaires de sécurité nationale et de pédopornographie.[^ripa-49][^ripa-53]
+</Region>
+</Tip>
+
+## Ce que le chiffrement ne couvre pas
+
+<Tip id="switch-it-off" priority="optional" effort={1} title="Éteignez-le, au lieu de le mettre en veille, quand il n’est plus entre vos mains">
+C’est quand l’appareil est éteint que le chiffrement protège le mieux vos données. Une fois qu’il est déverrouillé, tout ce qui se trouve sur le disque est lisible, par vous comme par toute application malveillante qui dispose des autorisations nécessaires.[^ico] Un PC Windows en veille garde vos documents ouverts en mémoire et se réveille sans demander de code PIN de chiffrement : Microsoft conseille donc de l’arrêter ou de le mettre en veille prolongée avant qu’il ne soit plus entre vos mains. Face à des attaquants chevronnés, Microsoft précise que cette précaution a ses limites, à moins que le PC ne demande aussi un code PIN au démarrage, ce qu’il ne fait pas par défaut.[^ms-countermeasures] Pour franchir une frontière, l’EFF conseille d’éteindre complètement l’ordinateur portable plutôt que de simplement rabattre l’écran.[^eff-border]
+
+Les téléphones ont eux aussi un état plus sûr. Tant qu’un téléphone Android n’a pas été déverrouillé une première fois après un redémarrage, l’essentiel de son contenu reste chiffré,[^aosp-fbe] et un iPhone demande alors votre code, pas votre visage ni votre empreinte.[^apple-iphone-passcode] Les iPhone sous iOS 18.1 ou version ultérieure redémarrent d’eux-mêmes quand ils restent verrouillés longtemps, pour revenir à cet état,[^apple-restart] et la Protection Avancée d’Android fait de même au bout de 72 heures.[^android-advanced] Avant un passage de frontière, ou dès qu’il risque de ne plus être entre vos mains, éteignez-le.
+</Tip>
+
+<Tip id="backups-and-drives" priority="optional" effort={15} title="Chiffrez aussi vos sauvegardes et vos clés USB">
+Chiffrer l’ordinateur ne protège pas les copies. Apple prévient que toute personne qui met la main sur un disque Time Machine non chiffré peut lire tout ce qui y est sauvegardé,[^apple-tm-secure] et sous Windows, le chiffrement de l’appareil ne s’applique pas aux lecteurs externes ou USB.[^ms-learn-bitlocker]
+
+<Platforms>
+<Platform name="windows">
+BitLocker To Go chiffre les clés USB, les cartes SD et les disques externes. Ouvrez « Gérer BitLocker » et choisissez « Activer BitLocker » à côté du lecteur, sous « Lecteurs de données amovibles ».[^ms-bitlocker][^ms-faq] Il vous faut Windows Professionnel ou une édition supérieure pour chiffrer un lecteur de cette façon,[^ms-specs] donc sous Windows Famille, regardez plutôt du côté de VeraCrypt, dans la liste ci-dessous.
+</Platform>
+<Platform name="macos">
+Pour un disque Time Machine que vous utilisez déjà, cliquez sur l’icône du Finder dans le Dock, cliquez sur le disque de sauvegarde en maintenant la touche Contrôle enfoncée, cliquez sur « Chiffrer » et choisissez un mot de passe. Un disque externe conserve les sauvegardes qu’il contient déjà, alors qu’un disque réseau repart de zéro.[^apple-tm-secure] Vous aurez besoin du mot de passe pour en restaurer quoi que ce soit.[^apple-tm-password]
+</Platform>
+<Platform name="ios">
+Si vous sauvegardez votre iPhone sur un ordinateur, cochez « Chiffrer la sauvegarde locale » dans le Finder ou dans l’app Appareils Apple. L’option est désactivée par défaut, et une sauvegarde chiffrée conserve aussi vos mots de passe enregistrés et vos données de santé. Vous ne pourrez pas la restaurer sans son mot de passe, alors gardez-le lui aussi en lieu sûr.[^apple-encrypted-backup][^apple-backup-password] Pour les sauvegardes iCloud, consultez la partie sur la protection avancée des données dans le [guide sur la confidentialité de l’iPhone](/fr/guides/iphone-privacy/#advanced-data-protection).
+</Platform>
+<Platform name="android">
+Google indique que la sauvegarde de votre téléphone est en partie <Term slug="e2ee">chiffrée de bout en bout</Term> grâce au verrouillage de l’écran, à condition qu’il s’agisse d’un code, d’un schéma ou d’un mot de passe, et non d’un simple balayage. Les photos et vidéos de Google Photos n’en bénéficient pas.[^android-backup]
+</Platform>
+</Platforms>
+
+Pour des fichiers et des dossiers, ou pour un disque qui doit s’ouvrir sur plusieurs types d’ordinateurs, voici ce que propose la liste. Cryptomator est conçu pour les fichiers que vous gardez dans un service de stockage en ligne.
+
+<Picks section="File Encryption" skip={['age']} level={4} />
+</Tip>
+
+Guide vérifié en décembre 2026 d’après l’aide d’Apple pour iOS 27 et macOS 26.4 ou version ultérieure, l’aide Android de Google, l’aide de Microsoft pour Windows 11 version 24H2 ou ultérieure, et Ubuntu 26.04 LTS.
+
+[^eff-data]: [EFF Surveillance Self-Defense : Protéger vos données](https://ssd.eff.org/fr/module/keeping-your-data-safe)
+[^apple-iphone-passcode]: [Guide d’utilisation de l’iPhone : Définir un code sur l’iPhone](https://support.apple.com/fr-fr/guide/iphone/iph14a867ae/ios)
+[^aosp-fbe]: [Android Open Source Project : Chiffrement basé sur les fichiers](https://source.android.com/docs/security/features/encryption/file-based?hl=fr)
+[^apple-passcodes]: [Apple Platform Security : Codes et mots de passe](https://support.apple.com/en-gb/guide/security/sec20230a10d/web) (en anglais)
+[^android-lock]: [Aide Android : Définir le verrouillage de l’écran sur un appareil Android](https://support.google.com/android/answer/9079129?hl=fr)
+[^ms-device-encryption]: [Support Microsoft : Chiffrement d’appareil dans Windows](https://support.microsoft.com/fr-fr/windows/device-encryption-in-windows-cf7e2b6f-3e70-4882-9532-18633605b7df)
+[^ms-learn-bitlocker]: [Microsoft Learn : Chiffrement de l’appareil BitLocker](https://learn.microsoft.com/fr-fr/windows/security/operating-system-security/data-protection/bitlocker/)
+[^ms-bitlocker]: [Support Microsoft : Chiffrement de lecteur BitLocker](https://support.microsoft.com/fr-fr/windows/security/encryption/bitlocker-drive-encryption)
+[^ms-operations]: [Microsoft Learn : Guide des opérations BitLocker](https://learn.microsoft.com/fr-fr/windows/security/operating-system-security/data-protection/bitlocker/operations-guide)
+[^apple-manage-filevault]: [Apple Platform Support : Gérer FileVault](https://support.apple.com/en-gb/guide/platform-support/supe5b6bc3d2/web) (en anglais)
+[^apple-filevault]: [Guide d’utilisation du Mac : Protéger les données du Mac avec FileVault](https://support.apple.com/fr-fr/guide/mac-help/mh11785/mac)
+[^ubuntu-install]: [Documentation d’Ubuntu Desktop : Installer Ubuntu Desktop](https://documentation.ubuntu.com/desktop/en/latest/tutorial/install-ubuntu-desktop/) (en anglais)
+[^ubuntu-tpm]: [Documentation d’Ubuntu Desktop : Chiffrer votre disque avec le TPM](https://documentation.ubuntu.com/desktop/en/latest/how-to/encrypt-your-disk-with-tpm/) (en anglais)
+[^ubuntu-hw]: [Documentation d’Ubuntu Desktop : Le chiffrement de disque par matériel](https://documentation.ubuntu.com/desktop/en/latest/explanation/hardware-backed-disk-encryption/) (en anglais)
+[^ubuntu-tpm-config]: [Documentation d’Ubuntu Desktop : Configurer le chiffrement de disque par matériel](https://documentation.ubuntu.com/desktop/en/latest/how-to/configure-hardware-backed-disk-encryption/) (en anglais)
+[^cisa]: [CISA : Comment protéger les données stockées sur vos appareils](https://www.cisa.gov/resources-tools/training/how-protect-data-stored-your-devices) (en anglais)
+[^ms-overview]: [Support Microsoft : Vue d’ensemble de BitLocker](https://support.microsoft.com/fr-fr/windows/security/encryption/bitlocker-overview)
+[^ms-recovery]: [Microsoft Learn : Vue d’ensemble de la récupération BitLocker](https://learn.microsoft.com/fr-fr/windows/security/operating-system-security/data-protection/bitlocker/recovery-overview)
+[^crowdstrike]: [Microsoft : Aider nos clients face à la panne CrowdStrike](https://blogs.microsoft.com/blog/2024/07/20/helping-our-customers-through-the-crowdstrike-outage/) (en anglais)
+[^kb5042429]: [Support Microsoft : Nouvel outil de récupération pour résoudre le problème CrowdStrike affectant les appareils Windows](https://support.microsoft.com/fr-fr/help/5042429)
+[^ms-backup-key]: [Support Microsoft : Sauvegarder votre clé de récupération BitLocker](https://support.microsoft.com/fr-fr/windows/security/encryption/back-up-your-bitlocker-recovery-key)
+[^ico]: [ICO : Chiffrement et stockage des données](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/security/encryption/encryption-and-data-storage/) (en anglais)
+[^eff-encrypt]: [EFF Surveillance Self-Defense : Chiffrer votre ordinateur Windows, Mac ou Linux](https://ssd.eff.org/fr/module/how-encrypt-your-windows-device)
+[^ms-find-key]: [Support Microsoft : Rechercher votre clé de récupération BitLocker](https://support.microsoft.com/fr-fr/windows/security/encryption/find-your-bitlocker-recovery-key)
+[^techcrunch]: [TechCrunch : Microsoft a remis au FBI des clés de chiffrement BitLocker pour déverrouiller les ordinateurs portables de suspects](https://techcrunch.com/2026/01/23/microsoft-gave-fbi-a-set-of-bitlocker-encryption-keys-to-unlock-suspects-laptops-reports/) (en anglais)
+[^apple-fv-security]: [Apple Platform Security : Le chiffrement de volume avec FileVault dans macOS](https://support.apple.com/en-gb/guide/security/sec4c6dc1b6e/web) (en anglais)
+[^apple-keychain]: [Apple Platform Security : La synchronisation sécurisée du trousseau](https://support.apple.com/en-gb/guide/security/sec0a319b35f/web) (en anglais)
+[^ripa-49]: [legislation.gov.uk : Regulation of Investigatory Powers Act 2000, article 49](https://www.legislation.gov.uk/ukpga/2000/23/section/49) (en anglais)
+[^ripa-53]: [legislation.gov.uk : Regulation of Investigatory Powers Act 2000, article 53](https://www.legislation.gov.uk/ukpga/2000/23/section/53) (en anglais)
+[^ms-countermeasures]: [Microsoft Learn : Contre-mesures BitLocker](https://learn.microsoft.com/fr-fr/windows/security/operating-system-security/data-protection/bitlocker/countermeasures)
+[^eff-border]: [EFF : La protection de la vie privée numérique à la frontière américaine](https://www.eff.org/wp/digital-privacy-us-border-2017) (en anglais)
+[^apple-restart]: [Apple Platform Security : Protéger les données des utilisateurs face aux attaques](https://support.apple.com/en-gb/guide/security/secf5549a4f5/web) (en anglais)
+[^android-advanced]: [Aide Android : Renforcer la sécurité de votre appareil avec la Protection Avancée pour Android](https://support.google.com/android/answer/16339980?hl=fr)
+[^apple-tm-secure]: [Guide d’utilisation du Mac : Préserver la sécurité de votre disque de sauvegarde Time Machine](https://support.apple.com/fr-fr/guide/mac-help/mh21241/mac)
+[^ms-faq]: [Microsoft Learn : FAQ sur BitLocker](https://learn.microsoft.com/fr-fr/windows/security/operating-system-security/data-protection/bitlocker/faq)
+[^ms-specs]: [Microsoft : Caractéristiques techniques et configuration requise pour Windows 11](https://www.microsoft.com/fr-fr/windows/windows-11-specifications)
+[^apple-tm-password]: [Guide d’utilisation du Mac : À propos du mot de passe de sauvegarde Time Machine sur Mac](https://support.apple.com/fr-fr/guide/mac-help/mh35720/mac)
+[^apple-encrypted-backup]: [Assistance Apple : À propos des sauvegardes chiffrées sur votre iPhone, iPad ou iPod touch](https://support.apple.com/fr-fr/108353)
+[^apple-backup-password]: [Assistance Apple : Si vous avez oublié le mot de passe de la sauvegarde chiffrée de votre iPhone, iPad ou iPod touch](https://support.apple.com/fr-fr/108313)
+[^android-backup]: [Aide Android : Sauvegarder ou restaurer des données sur votre appareil Android](https://support.google.com/android/answer/2819582?hl=fr)

@@ -1,0 +1,157 @@
+---
+title: "Handy und Laptop verschlüsseln und den Schlüssel sicher aufbewahren"
+description: "Dein Handy ist wahrscheinlich schon verschlüsselt. So prüfst du, ob dein Laptop es auch ist, wo sein Wiederherstellungsschlüssel liegt, wer noch eine Kopie hat und was die Verschlüsselung nicht abdeckt."
+source: "373f026ca73b772b"
+sha: "0129b2bee39aa85f7f93f416a54e99d233fb7aa5"
+---
+
+<Short>
+Ein iPhone mit Code ist schon verschlüsselt, genau wie jedes Android-Handy, das mit Android 10 oder neuer auf den Markt kam, und ein [längerer Code](#passcode) macht diese Verschlüsselung schwerer zu knacken. Ob ein Laptop schon verschlüsselt ist, ist weniger sicher, also [prüf deinen](#turn-it-on) und [sorg dafür, dass du auch ohne den Laptop an seinen Wiederherstellungsschlüssel kommst](#recovery-key). Ein vergessenes Passwort oder ein Firmware-Update kann nämlich dazu führen, dass du ihn brauchst, und wenn alle Kopien weg sind, sind es deine Dateien auch. Unter Windows [hat Microsoft ebenfalls eine Kopie dieses Schlüssels](#who-has-a-copy). Am besten wirkt die Verschlüsselung auf einem Gerät, das [ausgeschaltet](#switch-it-off) ist, und [deine Backups und USB-Sticks](#backups-and-drives) sind nur geschützt, wenn du die Verschlüsselung auch für sie einschaltest.
+</Short>
+
+<Term slug="encryption-at-rest">Verschlüsselung</Term> macht das, was auf deinem Gerät gespeichert ist, für andere unlesbar. Wer es in die Finger bekommt, braucht also zusätzlich dein Passwort, dein Gesicht oder deinen Fingerabdruck, um irgendetwas zu lesen. Die EFF sagt es so: Egal, wie dein Gerät es nennt, die Verschlüsselung ist nur so gut wie dein Passwort.[^eff-data]
+
+## Dein Handy
+
+<Tip id="passcode" priority="essential" effort={5} title="Nimm einen längeren Code, denn er schützt den Schlüssel">
+Einschalten musst du nichts. Sobald du auf einem iPhone einen Code festlegst, ist die Verschlüsselung an,[^apple-iphone-passcode] und jedes Android-Handy, das mit Android 10 oder neuer auf den Markt kam, muss deine Daten verschlüsseln, wobei die Schlüssel durch deine PIN, dein Muster oder dein Passwort geschützt sind.[^aosp-fbe]
+
+Was du ändern kannst, ist der Code. Laut Apple gilt: Je stärker der Code, desto stärker der Schlüssel, mit dem verschlüsselt wird.[^apple-passcodes] In Googles eigener technischer Dokumentation steht, dass Codes für die Displaysperre meist zu kurz sind, als dass die Mathematik der Verschlüsselung sie allein gut schützen könnte, und dass ihr eigentlicher Schutz die sichere Hardware des Handys ist, die bremst, wie schnell jemand raten kann.[^aosp-fbe] Jede zusätzliche Ziffer bedeutet zehnmal so viele Möglichkeiten, also sind sechs Ziffern viel schwerer zu erraten als vier, und ein noch längerer Code erst recht.
+
+<Platforms>
+<Platform name="ios">
+Öffne <Path>Einstellungen --> Face ID & Code</Path> (auf iPhones mit Touch ID heißt es „Touch ID & Code“), tippe auf „Code ändern“, dann auf „Codeoptionen“ und wähl „Eigener numerischer Code“ oder „Eigener alphanumerischer Code“.[^apple-iphone-passcode] Laut Apple kann eine längere Zahl so sicher sein wie ein kurzes Passwort, und sie lässt sich leichter eintippen.[^apple-passcodes]
+</Platform>
+<Platform name="android">
+Öffne <Path>Einstellungen --> Sicherheit --> Displaysperre</Path>. Google empfiehlt eine PIN mit mindestens sechs Ziffern und nennt ein Passwort die sicherste Option, während „Wischen“ und „Keine“ überhaupt nicht schützen.[^android-lock] Auf Handys, die nicht von Google selbst kommen, kann die Displaysperre auch an einer anderen Stelle in den Einstellungen stecken.
+</Platform>
+</Platforms>
+</Tip>
+
+## Dein Laptop
+
+<Tip id="turn-it-on" priority="essential" effort={10} title="Prüf, ob dein Laptop verschlüsselt ist, und hol das sonst nach">
+Anders als Handys sind Laptops nicht immer ab Werk verschlüsselt, deshalb lohnt sich ein Blick.[^ico] Wenn du die Verschlüsselung erst einschalten musst, sichere vorher alles, was du nicht ersetzen könntest, und halte dich bereit, den Wiederherstellungsschlüssel zu speichern, den du dabei bekommst. Wenn du ihn verlierst, können deine Daten nämlich für immer weg sein.[^cisa]
+
+<Platforms>
+<Platform name="windows">
+Windows 11 schaltet die Geräteverschlüsselung von selbst ein, wenn du einen PC mit einem Microsoft-Konto einrichtest, sofern der PC sie unterstützt,[^ms-device-encryption] und ab Version 24H2 können das deutlich mehr PCs.[^ms-learn-bitlocker] Zum Prüfen öffne <Path>Einstellungen --> Datenschutz und Sicherheit --> Geräteverschlüsselung</Path> und sorg dafür, dass sie eingeschaltet ist.[^ms-device-encryption] Unter Windows Pro bekommst du stattdessen vielleicht BitLocker: Gib im Startmenü BitLocker ein und wähl „BitLocker verwalten“. Wenn dir dein Systemlaufwerk dort „BitLocker aktivieren“ anbietet, ist es noch nicht verschlüsselt.[^ms-bitlocker]
+
+Mit einem lokalen Konto sieht es anders aus. Ohne Microsoft-Konto schaltet sich die Geräteverschlüsselung nicht ganz ein, und laut Microsoft bleibt das Laufwerk dann ungeschützt, obwohl es verschlüsselt ist, weil der Schlüssel direkt daneben liegt.[^ms-learn-bitlocker] Wenn bei „BitLocker verwalten“ „Warten auf Aktivierung“ steht oder das Laufwerk im Datei-Explorer ein gelbes Warnsymbol hat, ist genau das passiert. Schalte die Verschlüsselung dann richtig ein und speichere den Wiederherstellungsschlüssel, wenn du danach gefragt wirst.[^ms-operations][^ms-learn-bitlocker]
+
+Wenn es die Seite „Geräteverschlüsselung“ nicht gibt, kann dein PC sie nicht, oder du bist nicht als Administrator angemeldet. Um das herauszufinden, such im Startmenü nach „Systeminformationen“ und starte sie mit „Als Administrator ausführen“. In der Zeile „Unterstützung der Geräteverschlüsselung“ (auf manchen PCs „Unterstützung der automatischen Geräteverschlüsselung“) steht dann, warum sie nicht verfügbar ist.[^ms-device-encryption] „BitLocker verwalten“ gibt es nur ab Windows Pro.[^ms-bitlocker]
+</Platform>
+<Platform name="macos">
+Macs mit Apple-Chip oder T2-Chip verschlüsseln ihr Laufwerk automatisch, aber ohne FileVault schützt nur der Chip im Mac selbst den Schlüssel. FileVault knüpft ihn an dein Anmeldepasswort, und das schützt deine Daten auch dann, wenn jemand den Mac in den Händen hält.[^apple-manage-filevault] Ab macOS 26.4 schaltet sich FileVault von selbst ein, wenn du dich bei der Einrichtung mit deinem Apple Account anmeldest.[^apple-manage-filevault]
+
+Zum Prüfen wähl <Path>Apple-Menü --> Systemeinstellungen --> Datenschutz & Sicherheit --> FileVault</Path> (eventuell musst du nach unten scrollen) und schalte FileVault ein, falls es aus ist. Ältere Macs ohne Apple-Chip oder T2-Chip sind überhaupt nicht verschlüsselt, bis du das tust.[^apple-filevault]
+</Platform>
+<Platform name="linux">
+Unter Linux wählst du die Verschlüsselung bei der Installation aus. Im Installer von Ubuntu 26.04 kannst du sie einschalten, nachdem du „Festplatte löschen und Ubuntu installieren“ gewählt hast, und dabei wird alles auf der Festplatte gelöscht. Ubuntu empfiehlt „Mit einer Passphrase verschlüsseln“. „Hardwaregestützte Verschlüsselung verwenden“ ist bequemer, funktioniert aber nur auf neueren PCs.[^ubuntu-install] Die hardwaregestützte Variante lässt sich nach der Installation nicht mehr einschalten, und ohne eigene Passphrase sind deine Daten nur so sicher wie das schwächste Benutzerpasswort auf dem PC.[^ubuntu-tpm] Auf einem Laptop schlägt Ubuntu deshalb vor, der hardwaregestützten Verschlüsselung unter <Path>Sicherheitszentrum --> Festplattenverschlüsselung</Path> eine PIN oder Passphrase hinzuzufügen.[^ubuntu-hw][^ubuntu-tpm-config]
+</Platform>
+</Platforms>
+</Tip>
+
+<Tip id="recovery-key" priority="essential" effort={10} title="Bewahr den Schlüssel so auf, dass du auch ohne den Laptop drankommst">
+Zur Laptop-Verschlüsselung gehört ein Weg zurück ins Gerät für den Fall, dass dein Passwort nicht funktioniert. Unter Windows und auf dem Mac ist das ein Wiederherstellungsschlüssel (unter Windows eine 48-stellige Zahl),[^ms-overview] und unter Ubuntu ein Wiederherstellungsschlüssel oder die Passphrase selbst. Windows kann völlig unerwartet danach fragen, denn es fragt immer dann, wenn es etwas bemerkt, das ein Angriff sein könnte. Dazu gehören auch ein Update der Firmware des PCs (der Software, die fest in seiner Hardware steckt) und Änderungen an seinem Sicherheitschip.[^ms-recovery] Als im Juli 2024 ein fehlerhaftes Update von CrowdStrike 8,5 Millionen Windows-Geräte lahmlegte,[^crowdstrike] warnte Microsoft in seiner Reparaturanleitung, dass für jedes einzelne der Wiederherstellungsschlüssel nötig sein kann.[^kb5042429] Auf dem Mac brauchst du ihn, wenn du dein Passwort vergisst und es nicht zurücksetzen kannst.[^apple-manage-filevault]
+
+Wenn du alle Kopien verlierst, kommst du nicht mehr rein. Laut Apple sind deine Dateien und Einstellungen dann nicht mehr wiederherstellbar,[^apple-manage-filevault] der Microsoft-Support kann einen verlorenen Schlüssel nicht neu erstellen,[^ms-backup-key] und Ubuntu sagt, dass du deine Daten ohne deine Passphrase nicht zurückbekommst.[^ubuntu-install]
+
+Wer den Schlüssel hat, kann das Laufwerk entsperren und alles darauf lesen,[^ms-recovery] also ist er nur getrennt vom Laptop sicher. Die britische Datenschutzbehörde ICO nennt als Beispiel einen gestohlenen Laptop, dessen Passwort auf einem Zettel in derselben Tasche steckte.[^ico] Ubuntu schlägt einen Passwort-Manager vor, und die EFF einen Ausdruck, den du nicht zu Hause aufbewahrst, sondern zum Beispiel bei jemandem, dem du vertraust.[^ubuntu-tpm][^eff-encrypt]
+
+<Platforms>
+<Platform name="windows">
+Wenn du den PC mit einem Microsoft-Konto eingerichtet hast, wurde der Schlüssel dort gespeichert, und du kannst ihn auf deinem Handy unter aka.ms/myrecoverykey nachsehen.[^ms-find-key] Mach trotzdem auch eine eigene Kopie: Gib im Startmenü BitLocker ein, wähl „BitLocker verwalten“ und dann „Wiederherstellungsschlüssel sichern“. Druck ihn aus oder speichere ihn auf einem USB-Stick, den du nicht in der Laptoptasche aufbewahrst.[^ms-backup-key] Mehr dazu steht im [Ratgeber zum Windows-Datenschutz](/de/ratgeber/windows-privacy/#recovery-key).
+</Platform>
+<Platform name="macos">
+Wenn der iCloud-Schlüsselbund eingeschaltet ist, taucht der Schlüssel in der App „Passwörter“ auf deinem iPhone, iPad und Mac auf. Auf dem Mac siehst du ihn auch unter <Path>Systemeinstellungen --> Datenschutz & Sicherheit --> FileVault</Path>, wenn du neben „Wiederherstellungsschlüssel“ auf „Anzeigen“ klickst.[^apple-manage-filevault] Wenn du FileVault selbst eingeschaltet und „Wiederherstellungsschlüssel erstellen und meinen iCloud-Account nicht verwenden“ gewählt hast, musst du selbst dafür sorgen, dass er sicher aufbewahrt ist.[^apple-filevault]
+</Platform>
+<Platform name="linux">
+Mit einer Passphrase ist die Passphrase der Schlüssel, also schreib sie auf und bewahr sie woanders als beim Computer auf.[^ubuntu-install] Bei der hardwaregestützten Verschlüsselung zeigt der Installer von Ubuntu am Ende einmal einen Wiederherstellungsschlüssel an, den du auf einem anderen USB-Stick speichern oder in deinen Passwort-Manager eintragen kannst. Später nachsehen kannst du ihn nicht mehr, nur unter <Path>Sicherheitszentrum --> Festplattenverschlüsselung</Path> ersetzen, und das auch nur, solange du dich noch anmelden kannst.[^ubuntu-tpm][^ubuntu-tpm-config]
+</Platform>
+</Platforms>
+</Tip>
+
+<Tip id="who-has-a-copy" priority="optional" effort={5} title="Finde heraus, wer noch eine Kopie deines Schlüssels hat">
+Windows speichert deinen Wiederherstellungsschlüssel in deinem Microsoft-Konto, damit du ihn zurückbekommen kannst,[^ms-device-encryption] und das heißt, dass auch Microsoft ihn hat. Im Januar 2026 berichtete Forbes, dass Microsoft der US-Bundespolizei FBI die Wiederherstellungsschlüssel für drei beschlagnahmte Laptops gegeben hatte, und Microsoft sagte gegenüber Forbes, dass im Schnitt 20 solcher Anfragen pro Jahr eingehen.[^techcrunch] Diese Kopie kann dich retten, wenn du deine eigene verlierst. Ob sie dich stört, hängt also davon ab, ob du befürchtest, dass Behörden an die Daten auf deinem Laptop kommen.
+
+Auf dem Mac liegt der Wiederherstellungsschlüssel in deinem Schlüsselbund und wird mit dem iCloud-Schlüsselbund synchronisiert, wenn der eingeschaltet ist,[^apple-fv-security] und laut Apple kann Apple Objekte, die auf diesem Weg synchronisiert werden, nicht entschlüsseln.[^apple-keychain]
+
+<Region place="uk">
+Die Polizei ist nicht immer auf die Kopie eines Unternehmens angewiesen. Nach dem britischen Regulation of Investigatory Powers Act kann dich jemand mit der nötigen Befugnis schriftlich auffordern, einen Schlüssel oder ein Passwort herauszugeben, wenn das notwendig und verhältnismäßig ist, etwa aus Gründen der nationalen Sicherheit oder um Straftaten zu verhindern oder aufzuklären. Wer dem nicht nachkommt, macht sich strafbar. Darauf stehen bis zu zwei Jahre Haft, in Fällen, in denen es um die nationale Sicherheit oder um Missbrauchsdarstellungen von Kindern geht, bis zu fünf.[^ripa-49][^ripa-53]
+</Region>
+</Tip>
+
+## Was die Verschlüsselung nicht abdeckt
+
+<Tip id="switch-it-off" priority="optional" effort={1} title="Schalte es ganz aus statt nur in den Standby, wenn du es aus der Hand gibst">
+Am besten schützt die Verschlüsselung deine Daten, solange das Gerät aus ist. Sobald es entsperrt ist, ist alles auf dem Laufwerk lesbar, für dich und für jede bösartige App mit den passenden Berechtigungen.[^ico] Ein Windows-PC im Energiesparmodus behält deine geöffneten Dokumente im Arbeitsspeicher und wacht auf, ohne nach einer PIN für die Verschlüsselung zu fragen. Microsoft rät deshalb, ein Gerät herunterzufahren oder in den Ruhezustand zu versetzen, bevor es aus deiner Kontrolle gerät. Gegen geübte Angreifer bringt das laut Microsoft aber nur begrenzt etwas, es sei denn, der PC fragt beim Start zusätzlich nach einer PIN, und das tut er standardmäßig nicht.[^ms-countermeasures] Für den Grenzübertritt rät die EFF, einen Laptop herunterzufahren, statt nur den Deckel zuzuklappen.[^eff-border]
+
+Auch Handys haben einen sichereren Zustand. Bis ein Android-Handy nach einem Neustart zum ersten Mal entsperrt wurde, bleibt das meiste darauf verschlüsselt,[^aosp-fbe] und ein iPhone will dann deinen Code und nicht dein Gesicht oder deinen Fingerabdruck.[^apple-iphone-passcode] iPhones mit iOS 18.1 oder neuer starten von selbst neu, wenn sie lange gesperrt waren, damit sie wieder in diesem Zustand sind,[^apple-restart] und das erweiterte Sicherheitsprogramm von Android macht das nach 72 Stunden auch.[^android-advanced] Bevor du über eine Grenze gehst oder sonst irgendwohin kommst, wo du von deinem Handy getrennt werden könntest, schalte es aus.
+</Tip>
+
+<Tip id="backups-and-drives" priority="optional" effort={15} title="Verschlüssle auch deine Backups und USB-Sticks">
+Die Verschlüsselung des Laptops gilt nicht für die Kopien. Laut Apple ist auf einer unverschlüsselten Backup-Festplatte von Time Machine alles lesbar, was darauf gesichert ist, sobald jemand sie in die Hände bekommt,[^apple-tm-secure] und die Geräteverschlüsselung von Windows lässt externe Laufwerke und USB-Laufwerke außen vor.[^ms-learn-bitlocker]
+
+<Platforms>
+<Platform name="windows">
+BitLocker To Go verschlüsselt USB-Sticks, SD-Karten und externe Laufwerke. Öffne „BitLocker verwalten“ und wähl unter „Wechseldatenträger“ neben dem Laufwerk „BitLocker aktivieren“.[^ms-bitlocker][^ms-faq] Um ein Laufwerk auf diese Weise zu verschlüsseln, brauchst du mindestens Windows Pro,[^ms-specs] also sieh dir unter Windows Home stattdessen VeraCrypt weiter unten an.
+</Platform>
+<Platform name="macos">
+Für eine Festplatte, die du schon für Time Machine benutzt: Klick im Dock auf das Finder-Symbol, klick bei gedrückter Control-Taste auf die Backup-Festplatte, dann auf „Verschlüsseln“, und leg ein Passwort fest. Auf einer externen Festplatte bleiben die vorhandenen Backups erhalten, ein Netzwerklaufwerk fängt dagegen wieder bei null an.[^apple-tm-secure] Um etwas daraus wiederherzustellen, brauchst du dann das Passwort.[^apple-tm-password]
+</Platform>
+<Platform name="ios">
+Wenn du dein iPhone auf einem Computer sicherst, wähl im Finder oder in der App „Apple-Geräte“ die Option „Lokales Backup verschlüsseln“. Standardmäßig ist sie aus, und ein verschlüsseltes Backup enthält auch deine gespeicherten Passwörter und Gesundheitsdaten. Ohne das Passwort kannst du es nicht wiederherstellen, also bewahr auch das gut auf.[^apple-encrypted-backup][^apple-backup-password] Wie es mit Backups in iCloud aussieht, steht im [Ratgeber zum iPhone-Datenschutz](/de/ratgeber/iphone-privacy/#advanced-data-protection) beim erweiterten Datenschutz.
+</Platform>
+<Platform name="android">
+Laut Google ist das Backup deines Handys teilweise mit deiner Displaysperre <Term slug="e2ee">Ende-zu-Ende-verschlüsselt</Term>, sofern das eine PIN, ein Muster oder ein Passwort ist und nicht nur Wischen. Fotos und Videos in Google Fotos sind davon nicht abgedeckt.[^android-backup]
+</Platform>
+</Platforms>
+
+Für Dateien und Ordner oder für ein Laufwerk, das sich an verschiedenen Arten von Computern öffnen lassen soll, findest du in der Liste diese Tools. Cryptomator ist für Dateien gemacht, die du in einem Cloud-Speicher ablegst.
+
+<Picks section="File Encryption" skip={['age']} level={4} />
+</Tip>
+
+Im Dezember 2026 geprüft anhand von Apples Hilfe für iOS 27 und macOS 26.4 oder neuer, Googles Android-Hilfe, Microsofts Hilfe für Windows 11 ab Version 24H2 und Ubuntu 26.04 LTS.
+
+[^eff-data]: [EFF Surveillance Self-Defense: Deine Daten schützen](https://ssd.eff.org/module/keeping-your-data-safe)
+[^apple-iphone-passcode]: [iPhone-Benutzerhandbuch: Code auf dem iPhone festlegen](https://support.apple.com/de-de/guide/iphone/iph14a867ae/ios)
+[^aosp-fbe]: [Android Open Source Project: Dateibasierte Verschlüsselung](https://source.android.com/docs/security/features/encryption/file-based?hl=de)
+[^apple-passcodes]: [Sicherheit der Apple-Plattformen: Gerätecodes und Passwörter](https://support.apple.com/de-de/guide/security/sec20230a10d/web)
+[^android-lock]: [Android-Hilfe: Displaysperre auf einem Android-Gerät einrichten](https://support.google.com/android/answer/9079129?hl=de)
+[^ms-device-encryption]: [Microsoft Support: Geräteverschlüsselung in Windows](https://support.microsoft.com/de-de/windows/device-encryption-in-windows-cf7e2b6f-3e70-4882-9532-18633605b7df)
+[^ms-learn-bitlocker]: [Microsoft Learn: BitLocker-Geräteverschlüsselung](https://learn.microsoft.com/de-de/windows/security/operating-system-security/data-protection/bitlocker/)
+[^ms-bitlocker]: [Microsoft Support: BitLocker-Laufwerkverschlüsselung](https://support.microsoft.com/de-de/windows/security/encryption/bitlocker-drive-encryption)
+[^ms-operations]: [Microsoft Learn: BitLocker-Betriebshandbuch](https://learn.microsoft.com/de-de/windows/security/operating-system-security/data-protection/bitlocker/operations-guide)
+[^apple-manage-filevault]: [Apple Platform Support: FileVault verwalten](https://support.apple.com/en-gb/guide/platform-support/supe5b6bc3d2/web)
+[^apple-filevault]: [Mac-Benutzerhandbuch: Daten auf deinem Mac mit FileVault schützen](https://support.apple.com/de-de/guide/mac-help/mh11785/mac)
+[^ubuntu-install]: [Ubuntu-Desktop-Dokumentation: Ubuntu Desktop installieren](https://documentation.ubuntu.com/desktop/en/latest/tutorial/install-ubuntu-desktop/)
+[^ubuntu-tpm]: [Ubuntu-Desktop-Dokumentation: Festplatte mit TPM verschlüsseln](https://documentation.ubuntu.com/desktop/en/latest/how-to/encrypt-your-disk-with-tpm/)
+[^ubuntu-hw]: [Ubuntu-Desktop-Dokumentation: Hardwaregestützte Festplattenverschlüsselung](https://documentation.ubuntu.com/desktop/en/latest/explanation/hardware-backed-disk-encryption/)
+[^ubuntu-tpm-config]: [Ubuntu-Desktop-Dokumentation: Hardwaregestützte Festplattenverschlüsselung einrichten](https://documentation.ubuntu.com/desktop/en/latest/how-to/configure-hardware-backed-disk-encryption/)
+[^cisa]: [CISA: So schützt du die Daten, die auf deinen Geräten gespeichert sind](https://www.cisa.gov/resources-tools/training/how-protect-data-stored-your-devices)
+[^ms-overview]: [Microsoft Support: Übersicht über BitLocker](https://support.microsoft.com/de-de/windows/security/encryption/bitlocker-overview)
+[^ms-recovery]: [Microsoft Learn: Übersicht über die BitLocker-Wiederherstellung](https://learn.microsoft.com/de-de/windows/security/operating-system-security/data-protection/bitlocker/recovery-overview)
+[^crowdstrike]: [Microsoft: Wie wir unseren Kunden durch den CrowdStrike-Ausfall helfen](https://blogs.microsoft.com/blog/2024/07/20/helping-our-customers-through-the-crowdstrike-outage/)
+[^kb5042429]: [Microsoft Support: Neues Wiederherstellungstool für das CrowdStrike-Problem auf Windows-Geräten](https://support.microsoft.com/de-de/help/5042429)
+[^ms-backup-key]: [Microsoft Support: Sichern Ihres BitLocker-Wiederherstellungsschlüssels](https://support.microsoft.com/de-de/windows/security/encryption/back-up-your-bitlocker-recovery-key)
+[^ico]: [ICO: Verschlüsselung und Datenspeicherung](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/security/encryption/encryption-and-data-storage/)
+[^eff-encrypt]: [EFF Surveillance Self-Defense: So verschlüsselst du deinen Windows-, Mac- oder Linux-Computer](https://ssd.eff.org/module/how-encrypt-your-windows-device)
+[^ms-find-key]: [Microsoft Support: Ihren BitLocker-Wiederherstellungsschlüssel suchen](https://support.microsoft.com/de-de/windows/security/encryption/find-your-bitlocker-recovery-key)
+[^techcrunch]: [TechCrunch: Microsoft hat dem FBI BitLocker-Schlüssel gegeben, mit denen sich die Laptops von Verdächtigen entsperren ließen](https://techcrunch.com/2026/01/23/microsoft-gave-fbi-a-set-of-bitlocker-encryption-keys-to-unlock-suspects-laptops-reports/)
+[^apple-fv-security]: [Sicherheit der Apple-Plattformen: Volumeverschlüsselung mit FileVault in macOS](https://support.apple.com/de-de/guide/security/sec4c6dc1b6e/web)
+[^apple-keychain]: [Sicherheit der Apple-Plattformen: Sichere Schlüsselbundsynchronisierung](https://support.apple.com/de-de/guide/security/sec0a319b35f/web)
+[^ripa-49]: [legislation.gov.uk: Regulation of Investigatory Powers Act 2000, Section 49](https://www.legislation.gov.uk/ukpga/2000/23/section/49)
+[^ripa-53]: [legislation.gov.uk: Regulation of Investigatory Powers Act 2000, Section 53](https://www.legislation.gov.uk/ukpga/2000/23/section/53)
+[^ms-countermeasures]: [Microsoft Learn: BitLocker-Gegenmaßnahmen](https://learn.microsoft.com/de-de/windows/security/operating-system-security/data-protection/bitlocker/countermeasures)
+[^eff-border]: [EFF: Digitale Privatsphäre an der US-Grenze](https://www.eff.org/wp/digital-privacy-us-border-2017)
+[^apple-restart]: [Sicherheit der Apple-Plattformen: Schützen von Benutzerdaten bei Angriffen](https://support.apple.com/de-de/guide/security/secf5549a4f5/web)
+[^android-advanced]: [Android-Hilfe: Gerätesicherheit mit dem erweiterten Sicherheitsprogramm für Android verbessern](https://support.google.com/android/answer/16339980?hl=de)
+[^apple-tm-secure]: [Mac-Benutzerhandbuch: Schützen des Time Machine-Backup-Volumes auf dem Mac](https://support.apple.com/de-de/guide/mac-help/mh21241/mac)
+[^ms-faq]: [Microsoft Learn: Häufig gestellte Fragen zu BitLocker](https://learn.microsoft.com/de-de/windows/security/operating-system-security/data-protection/bitlocker/faq)
+[^ms-specs]: [Microsoft: Windows-11-Spezifikationen und Systemanforderungen](https://www.microsoft.com/de-de/windows/windows-11-specifications)
+[^apple-tm-password]: [Mac-Benutzerhandbuch: Backup-Passwort für Time Machine auf dem Mac](https://support.apple.com/de-de/guide/mac-help/mh35720/mac)
+[^apple-encrypted-backup]: [Apple Support: Informationen zu verschlüsselten Backups auf dem iPhone, iPad oder iPod touch](https://support.apple.com/de-de/108353)
+[^apple-backup-password]: [Apple Support: Wenn du dich nicht an das Passwort für das verschlüsselte Backup deines iPhone, iPad oder iPod touch erinnern kannst](https://support.apple.com/de-de/108313)
+[^android-backup]: [Android-Hilfe: Daten auf einem Android-Gerät sichern oder wiederherstellen](https://support.google.com/android/answer/2819582?hl=de)

@@ -1,0 +1,157 @@
+---
+title: "Crittografare telefono e portatile senza perdere la chiave"
+description: "Il telefono probabilmente è già crittografato. Come controllare che lo sia anche il portatile, dove trovare la chiave di ripristino, chi altro ne ha una copia e cosa la crittografia non copre."
+source: "373f026ca73b772b"
+sha: "0129b2bee39aa85f7f93f416a54e99d233fb7aa5"
+---
+
+<Short>
+Un iPhone con un codice, o un telefono Android uscito con Android 10 o versioni successive, è già crittografato, e un [codice più lungo](#passcode) rende quella crittografia più difficile da forzare. Con i portatili è meno scontato, quindi [controlla il tuo](#turn-it-on) e poi [assicurati di poter recuperare la chiave di ripristino](#recovery-key) senza il portatile, perché dopo una password dimenticata o un aggiornamento del firmware potrebbe servirti, e se non te ne resta nessuna copia i tuoi file non li recuperi più. Su Windows, anche Microsoft [ne tiene una copia](#who-has-a-copy). La crittografia funziona meglio su un dispositivo [spento](#switch-it-off), e non copre [i backup né le chiavette USB](#backups-and-drives) se non la attivi anche per quelli.
+</Short>
+
+La <Term slug="encryption-at-rest">crittografia</Term> rende illeggibile quello che è salvato sul dispositivo, così chi se ne impossessa ha bisogno anche della tua password, o del tuo volto o della tua impronta, per leggerci qualcosa. Come dice l'EFF, un'associazione statunitense che difende i diritti digitali, in qualunque modo la chiami il tuo dispositivo, la crittografia vale quanto la tua password.[^eff-data]
+
+## Il telefono
+
+<Tip id="passcode" priority="essential" effort={5} title="Usa un codice più lungo, perché protegge la chiave">
+Non c'è niente da attivare. Impostare un codice su un iPhone attiva la crittografia,[^apple-iphone-passcode] e ogni telefono Android uscito con Android 10 o versioni successive deve crittografare i tuoi dati, con le chiavi protette dal PIN, dalla sequenza o dalla password.[^aosp-fbe]
+
+Quello che puoi cambiare è il codice. Secondo Apple, più il codice è sicuro, più è sicura la chiave di crittografia.[^apple-passcodes] La documentazione tecnica di Google spiega che i codici di blocco schermo di solito sono troppo corti perché i calcoli della crittografia bastino da soli a proteggerli, e che a proteggerli davvero è l'hardware di sicurezza del telefono, che limita la velocità con cui qualcuno può fare tentativi.[^aosp-fbe] Ogni cifra in più moltiplica per dieci i codici possibili, quindi sei cifre sono molto più difficili da indovinare di quattro, e un codice più lungo lo è ancora di più.
+
+<Platforms>
+<Platform name="ios">
+Vai in <Path>Impostazioni --> Face ID e codice</Path> (Touch ID e codice sugli iPhone con Touch ID), tocca «Cambia codice», poi «Opzioni codice» e scegli «Codice numerico personalizzato» o «Codice alfanumerico personalizzato».[^apple-iphone-passcode] Secondo Apple un numero più lungo può essere sicuro quanto una password corta, ed è più comodo da digitare.[^apple-passcodes]
+</Platform>
+<Platform name="android">
+Vai in <Path>Impostazioni --> Sicurezza --> Blocco schermo</Path>. Google consiglia un PIN di almeno sei cifre e considera la password l'opzione più sicura, mentre «Scorrimento» e «Nessuno» non offrono alcuna protezione.[^android-lock] Sui telefoni di produttori diversi da Google, «Blocco schermo» potrebbe trovarsi in un'altra parte delle Impostazioni.
+</Platform>
+</Platforms>
+</Tip>
+
+## Il portatile
+
+<Tip id="turn-it-on" priority="essential" effort={10} title="Controlla se il portatile è crittografato e, se non lo è, attiva la crittografia">
+A differenza dei telefoni, i portatili non sempre sono crittografati appena acquistati, quindi conviene controllare.[^ico] Se devi attivare la crittografia, prima fai un backup di tutto quello che non potresti sostituire, e preparati a salvare la chiave di ripristino che ti viene data, perché perderla può voler dire perdere i dati per sempre.[^cisa]
+
+<Platforms>
+<Platform name="windows">
+Windows 11 attiva da solo la crittografia del dispositivo quando configuri un PC con un account Microsoft, se il PC la supporta,[^ms-device-encryption] e dalla versione 24H2 la supportano molti più PC.[^ms-learn-bitlocker] Per controllare, vai in <Path>Impostazioni --> Privacy e sicurezza --> Crittografia dispositivo</Path> e verifica che sia attiva.[^ms-device-encryption] Su Windows Pro potresti trovare invece BitLocker: digita BitLocker in Start, scegli «Gestisci BitLocker» e, se per l'unità di sistema compare «Attiva BitLocker», vuol dire che non è ancora crittografata.[^ms-bitlocker]
+
+Con un account locale le cose cambiano. Senza un account Microsoft la crittografia del dispositivo non completa l'attivazione da sola, e Microsoft spiega che l'unità resta senza protezione anche se è crittografata, perché la chiave rimane lì accanto.[^ms-learn-bitlocker] Se in «Gestisci BitLocker» compare «In attesa di attivazione», o in Esplora file l'unità ha un'icona di avviso gialla, è successo proprio questo: attiva la crittografia fino in fondo e salva la chiave di ripristino quando te lo chiede.[^ms-operations][^ms-learn-bitlocker]
+
+Se la pagina «Crittografia dispositivo» non c'è, il PC non la supporta oppure non hai fatto l'accesso come amministratore. Per capire quale dei due, cerca «Informazioni di sistema» in Start e scegli «Esegui come amministratore»: la riga «Supporto crittografia dispositivo» (su alcuni PC «Supporto crittografia automatica dispositivo») ti dice perché non è disponibile.[^ms-device-encryption] «Gestisci BitLocker» esiste solo su Windows Pro e versioni superiori.[^ms-bitlocker]
+</Platform>
+<Platform name="macos">
+I Mac con chip Apple o con chip T2 crittografano il disco automaticamente, ma senza FileVault la chiave è protetta solo dal chip del Mac. FileVault la lega alla tua password di login, e così i dati restano protetti anche se qualcuno ha il Mac in mano.[^apple-manage-filevault] Su macOS 26.4 o versioni successive, se accedi al tuo Account Apple durante la configurazione iniziale, FileVault si attiva da solo.[^apple-manage-filevault]
+
+Per controllare, scegli <Path>menu Apple --> Impostazioni di Sistema --> Privacy e sicurezza --> FileVault</Path> (forse dovrai scorrere verso il basso) e attivalo se è disattivato. I Mac meno recenti, senza chip Apple né chip T2, non sono crittografati per niente finché non lo fai.[^apple-filevault]
+</Platform>
+<Platform name="linux">
+Su Linux la crittografia si sceglie durante l'installazione. Nell'installer di Ubuntu 26.04 puoi attivarla dopo aver scelto «Cancella il disco e installa Ubuntu», che elimina tutto quello che c'è sul disco. Ubuntu consiglia «Cifra con una frase d'accesso», mentre «Usa cifratura con supporto hardware» è più comoda ma funziona solo sui PC recenti.[^ubuntu-install] La crittografia con supporto hardware non si può attivare dopo l'installazione e, senza una passphrase dedicata, i tuoi dati sono al sicuro solo quanto la password utente più debole del PC.[^ubuntu-tpm] Per questo, su un portatile, Ubuntu suggerisce di aggiungerle un PIN o una passphrase in <Path>Centro Sicurezza --> Crittografia del disco</Path>.[^ubuntu-hw][^ubuntu-tpm-config]
+</Platform>
+</Platforms>
+</Tip>
+
+<Tip id="recovery-key" priority="essential" effort={10} title="Conserva la chiave di ripristino dove la trovi anche senza portatile">
+La crittografia del portatile prevede un modo per rientrare quando la password non funziona. Su Windows è una chiave di ripristino, cioè un numero di 48 cifre,[^ms-overview] sul Mac una chiave di recupero, e su Ubuntu una chiave di ripristino oppure la passphrase stessa. Windows può chiedertela all'improvviso, perché lo fa ogni volta che nota qualcosa che potrebbe essere un attacco, compresi un aggiornamento del firmware del PC (il software integrato nel suo hardware) e le modifiche al suo chip di sicurezza.[^ms-recovery] Quando a luglio 2024 un aggiornamento difettoso di CrowdStrike ha colpito 8,5 milioni di dispositivi Windows,[^crowdstrike] la procedura di riparazione di Microsoft avvertiva che poteva servire la chiave di ripristino di ciascuno.[^kb5042429] Sul Mac ti serve se dimentichi la password e non riesci a reimpostarla.[^apple-manage-filevault]
+
+Se perdi tutte le copie, non c'è modo di rientrare. Apple dice che file e impostazioni diventano irrecuperabili,[^apple-manage-filevault] il supporto tecnico Microsoft non può ricreare una chiave persa[^ms-backup-key] e Ubuntu avverte che senza la passphrase non recuperi i tuoi dati.[^ubuntu-install]
+
+Chiunque abbia la chiave può sbloccare l'unità e leggere tutto quello che contiene,[^ms-recovery] quindi è al sicuro solo lontano dal portatile. L'esempio che fa l'ICO, l'autorità britannica per la protezione dei dati, è un portatile rubato con la password scritta su un foglietto nella stessa borsa.[^ico] Ubuntu suggerisce un password manager, e l'EFF una copia stampata da tenere fuori casa, per esempio da una persona di fiducia.[^ubuntu-tpm][^eff-encrypt]
+
+<Platforms>
+<Platform name="windows">
+Se hai configurato il PC con un account Microsoft, la chiave è stata salvata lì, e puoi leggerla dal telefono su aka.ms/myrecoverykey.[^ms-find-key] Fatti anche una copia tua: digita BitLocker in Start, scegli «Gestisci BitLocker», poi «Esegui backup della chiave di ripristino», e stampala o salvala su una chiavetta USB che non stia nella borsa del portatile.[^ms-backup-key] La [guida alla privacy di Windows](/it/guide/windows-privacy/#recovery-key) ne parla più nel dettaglio.
+</Platform>
+<Platform name="macos">
+Se il portachiavi iCloud è attivo, la chiave compare nell'app Password su iPhone, iPad e Mac. Puoi vederla anche sul Mac in <Path>Impostazioni di Sistema --> Privacy e sicurezza --> FileVault</Path>, facendo clic su «Mostra» accanto a «Chiave di recupero».[^apple-manage-filevault] Se hai attivato FileVault tu e hai scelto di creare una chiave di recupero invece di usare il tuo account iCloud, custodirla è compito tuo.[^apple-filevault]
+</Platform>
+<Platform name="linux">
+Se usi una passphrase, la chiave è la passphrase stessa, quindi scrivila e tienila da qualche parte che non sia il computer.[^ubuntu-install] Se usi la crittografia con supporto hardware, l'installer di Ubuntu mostra una chiave di ripristino una sola volta, alla fine, e puoi salvarla su un'altra chiavetta USB o metterla nel tuo password manager. In seguito non puoi più rivederla, solo sostituirla in <Path>Centro Sicurezza --> Crittografia del disco</Path>, e solo finché riesci ancora ad accedere.[^ubuntu-tpm][^ubuntu-tpm-config]
+</Platform>
+</Platforms>
+</Tip>
+
+<Tip id="who-has-a-copy" priority="optional" effort={5} title="Scopri chi altro ha una copia della tua chiave">
+Windows salva la chiave di ripristino nel tuo account Microsoft per permetterti di recuperarla,[^ms-device-encryption] e questo vuol dire che ce l'ha anche Microsoft. A gennaio 2026 Forbes ha scritto che Microsoft aveva consegnato all'FBI, la polizia federale statunitense, le chiavi di ripristino di tre portatili sequestrati, e Microsoft ha detto a Forbes di ricevere in media 20 richieste di questo tipo all'anno.[^techcrunch] Quella copia può tirarti fuori dai guai se perdi la tua, quindi se sia un problema o no dipende da quanto ti preoccupa che le autorità possano accedere al tuo portatile.
+
+Sul Mac, la chiave di recupero è conservata nel portachiavi e viene sincronizzata con il portachiavi iCloud, se è attivo.[^apple-fv-security] Apple dice che gli elementi sincronizzati in questo modo non possono essere decifrati da Apple.[^apple-keychain]
+
+<Region place="uk">
+La polizia non ha sempre bisogno della copia di un'azienda. In base al Regulation of Investigatory Powers Act, chi ha l'autorizzazione necessaria può notificarti per iscritto l'obbligo di consegnare una chiave o una password, se è necessario e proporzionato, per motivi come la sicurezza nazionale o la prevenzione e l'accertamento dei reati. Non farlo è un reato, punito con la reclusione fino a due anni, o fino a cinque nei casi che riguardano la sicurezza nazionale o la pedopornografia.[^ripa-49][^ripa-53]
+</Region>
+</Tip>
+
+## Cosa non copre la crittografia
+
+<Tip id="switch-it-off" priority="optional" effort={1} title="Spegnilo, non metterlo in sospensione, quando non è con te">
+La crittografia protegge al meglio i dati quando il dispositivo è spento. Una volta sbloccato il dispositivo, tutto quello che c'è sull'unità è leggibile da te, e da qualsiasi app dannosa che abbia le autorizzazioni giuste.[^ico] Un PC Windows in sospensione tiene in memoria i documenti aperti e si riattiva senza chiedere un PIN di crittografia, quindi Microsoft consiglia di spegnerlo o metterlo in ibernazione prima che esca dal tuo controllo. Contro aggressori esperti, aggiunge, questo serve fino a un certo punto, a meno che il PC non chieda anche un PIN all'avvio, cosa che di default non fa.[^ms-countermeasures] Per attraversare una frontiera, l'EFF consiglia di spegnere il portatile, non solo di chiuderne il coperchio.[^eff-border]
+
+Anche i telefoni hanno uno stato più sicuro. Finché non viene sbloccato una prima volta dopo un riavvio, la maggior parte di quello che c'è su un telefono Android resta crittografata,[^aosp-fbe] e in quel momento l'iPhone vuole il codice, non il volto o l'impronta.[^apple-iphone-passcode] Gli iPhone con iOS 18.1 o versioni successive si riavviano da soli dopo essere rimasti bloccati a lungo, proprio per tornare a quello stato,[^apple-restart] e la protezione avanzata di Android fa lo stesso dopo 72 ore.[^android-advanced] Prima di passare una frontiera, o in qualunque situazione in cui potresti doverti separare dal telefono, spegnilo.
+</Tip>
+
+<Tip id="backups-and-drives" priority="optional" effort={15} title="Crittografa anche i backup e le chiavette USB">
+Crittografare il portatile non protegge le copie. Apple avverte che chiunque entri in possesso di un disco di Time Machine non crittografato può leggere tutto quello che c'è nel backup,[^apple-tm-secure] e la crittografia del dispositivo di Windows non tocca le unità esterne o USB.[^ms-learn-bitlocker]
+
+<Platforms>
+<Platform name="windows">
+BitLocker To Go crittografa chiavette USB, schede SD e unità esterne. Apri «Gestisci BitLocker» e scegli «Attiva BitLocker» accanto all'unità, nella sezione «Unità dati rimovibili - BitLocker To Go».[^ms-bitlocker][^ms-faq] Per crittografare un'unità in questo modo ti serve Windows Pro o superiore,[^ms-specs] quindi su Windows Home dai un'occhiata a VeraCrypt, più sotto.
+</Platform>
+<Platform name="macos">
+Per un disco di Time Machine che usi già, fai clic sull'icona del Finder nel Dock, fai clic sul disco di backup tenendo premuto il tasto Ctrl, scegli «Esegui crittografia» e imposta una password. Un disco esterno conserva i backup che ha già, mentre un disco di rete riparte da zero.[^apple-tm-secure] Per ripristinare qualcosa da quel disco ti servirà la password.[^apple-tm-password]
+</Platform>
+<Platform name="ios">
+Se fai il backup dell'iPhone su un computer, seleziona «Esegui crittografia backup locale» nel Finder o nell'app Dispositivi Apple. L'opzione è disattivata di default, e un backup crittografato conserva anche le password salvate e i dati dell'app Salute. Senza la password non puoi ripristinarlo, quindi tieni anche quella in un posto sicuro.[^apple-encrypted-backup][^apple-backup-password] Per i backup su iCloud, leggi la parte sulla protezione avanzata dei dati nella [guida alla privacy dell'iPhone](/it/guide/iphone-privacy/#advanced-data-protection).
+</Platform>
+<Platform name="android">
+Google dice che il backup del telefono è in parte protetto con <Term slug="e2ee">crittografia end-to-end</Term> tramite il blocco schermo, purché sia un PIN, una sequenza o una password e non lo scorrimento. Le foto e i video di Google Foto restano esclusi.[^android-backup]
+</Platform>
+</Platforms>
+
+Per file e cartelle, o per un'unità che deve aprirsi su più tipi di computer, la lista propone questi strumenti. Cryptomator è pensato per i file che tieni su uno spazio cloud.
+
+<Picks section="File Encryption" skip={['age']} level={4} />
+</Tip>
+
+Verificato a dicembre 2026 sulla documentazione di Apple per iOS 27 e macOS 26.4 o versioni successive, sulla guida di Android di Google, sulla documentazione di Microsoft per Windows 11 versione 24H2 e successive, e su Ubuntu 26.04 LTS.
+
+[^eff-data]: [EFF Surveillance Self-Defense: come proteggere i tuoi dati](https://ssd.eff.org/module/keeping-your-data-safe)
+[^apple-iphone-passcode]: [Manuale utente di iPhone: Impostare un codice su iPhone](https://support.apple.com/it-it/guide/iphone/iph14a867ae/ios)
+[^aosp-fbe]: [Android Open Source Project: Crittografia basata su file](https://source.android.com/docs/security/features/encryption/file-based?hl=it)
+[^apple-passcodes]: [Sicurezza delle piattaforme Apple: Codici e password](https://support.apple.com/it-it/guide/security/sec20230a10d/web)
+[^android-lock]: [Guida di Android: Impostare il blocco schermo su un dispositivo Android](https://support.google.com/android/answer/9079129?hl=it)
+[^ms-device-encryption]: [Supporto Microsoft: Crittografia dispositivo in Windows](https://support.microsoft.com/it-it/windows/device-encryption-in-windows-cf7e2b6f-3e70-4882-9532-18633605b7df)
+[^ms-learn-bitlocker]: [Microsoft Learn: Crittografia dispositivo BitLocker](https://learn.microsoft.com/it-it/windows/security/operating-system-security/data-protection/bitlocker/)
+[^ms-bitlocker]: [Supporto Microsoft: Crittografia unità BitLocker](https://support.microsoft.com/it-it/windows/security/encryption/bitlocker-drive-encryption)
+[^ms-operations]: [Microsoft Learn: Guida alle operazioni di BitLocker](https://learn.microsoft.com/it-it/windows/security/operating-system-security/data-protection/bitlocker/operations-guide)
+[^apple-manage-filevault]: [Apple Platform Support: gestire FileVault](https://support.apple.com/en-gb/guide/platform-support/supe5b6bc3d2/web)
+[^apple-filevault]: [Manuale utente del Mac: Proteggere i dati sul Mac con FileVault](https://support.apple.com/it-it/guide/mac-help/mh11785/mac)
+[^ubuntu-install]: [Documentazione di Ubuntu Desktop: installare Ubuntu Desktop](https://documentation.ubuntu.com/desktop/en/latest/tutorial/install-ubuntu-desktop/)
+[^ubuntu-tpm]: [Documentazione di Ubuntu Desktop: crittografare il disco con il TPM](https://documentation.ubuntu.com/desktop/en/latest/how-to/encrypt-your-disk-with-tpm/)
+[^ubuntu-hw]: [Documentazione di Ubuntu Desktop: la crittografia del disco con supporto hardware](https://documentation.ubuntu.com/desktop/en/latest/explanation/hardware-backed-disk-encryption/)
+[^ubuntu-tpm-config]: [Documentazione di Ubuntu Desktop: configurare la crittografia del disco con supporto hardware](https://documentation.ubuntu.com/desktop/en/latest/how-to/configure-hardware-backed-disk-encryption/)
+[^cisa]: [CISA: come proteggere i dati salvati sui tuoi dispositivi](https://www.cisa.gov/resources-tools/training/how-protect-data-stored-your-devices)
+[^ms-overview]: [Supporto Microsoft: Panoramica di BitLocker](https://support.microsoft.com/it-it/windows/security/encryption/bitlocker-overview)
+[^ms-recovery]: [Microsoft Learn: Panoramica del ripristino di BitLocker](https://learn.microsoft.com/it-it/windows/security/operating-system-security/data-protection/bitlocker/recovery-overview)
+[^crowdstrike]: [Microsoft: come stiamo aiutando i clienti durante l'interruzione causata da CrowdStrike](https://blogs.microsoft.com/blog/2024/07/20/helping-our-customers-through-the-crowdstrike-outage/)
+[^kb5042429]: [Supporto Microsoft: Nuovo strumento di ripristino per risolvere il problema di CrowdStrike che interessa i dispositivi Windows](https://support.microsoft.com/it-it/help/5042429)
+[^ms-backup-key]: [Supporto Microsoft: Esegui il backup della chiave di ripristino di BitLocker](https://support.microsoft.com/it-it/windows/security/encryption/back-up-your-bitlocker-recovery-key)
+[^ico]: [ICO: crittografia e archiviazione dei dati](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/security/encryption/encryption-and-data-storage/)
+[^eff-encrypt]: [EFF Surveillance Self-Defense: come crittografare un computer Windows, Mac o Linux](https://ssd.eff.org/module/how-encrypt-your-windows-device)
+[^ms-find-key]: [Supporto Microsoft: Trovare la chiave di ripristino di BitLocker](https://support.microsoft.com/it-it/windows/security/encryption/find-your-bitlocker-recovery-key)
+[^techcrunch]: [TechCrunch: Microsoft ha consegnato all'FBI una serie di chiavi di crittografia BitLocker per sbloccare i portatili di alcuni sospettati](https://techcrunch.com/2026/01/23/microsoft-gave-fbi-a-set-of-bitlocker-encryption-keys-to-unlock-suspects-laptops-reports/)
+[^apple-fv-security]: [Sicurezza delle piattaforme Apple: Codifica del volume con FileVault in macOS](https://support.apple.com/it-it/guide/security/sec4c6dc1b6e/web)
+[^apple-keychain]: [Sicurezza delle piattaforme Apple: Sincronizzazione sicura del portachiavi](https://support.apple.com/it-it/guide/security/sec0a319b35f/web)
+[^ripa-49]: [legislation.gov.uk: Regulation of Investigatory Powers Act 2000, sezione 49](https://www.legislation.gov.uk/ukpga/2000/23/section/49)
+[^ripa-53]: [legislation.gov.uk: Regulation of Investigatory Powers Act 2000, sezione 53](https://www.legislation.gov.uk/ukpga/2000/23/section/53)
+[^ms-countermeasures]: [Microsoft Learn: Contromisure di BitLocker](https://learn.microsoft.com/it-it/windows/security/operating-system-security/data-protection/bitlocker/countermeasures)
+[^eff-border]: [EFF: la privacy digitale alla frontiera degli Stati Uniti](https://www.eff.org/wp/digital-privacy-us-border-2017)
+[^apple-restart]: [Sicurezza delle piattaforme Apple: Protezione dei dati dell'utente dagli attacchi](https://support.apple.com/it-it/guide/security/secf5549a4f5/web)
+[^android-advanced]: [Guida di Android: Migliora la sicurezza del dispositivo con la protezione avanzata per Android](https://support.google.com/android/answer/16339980?hl=it)
+[^apple-tm-secure]: [Manuale utente del Mac: Mantenere sicuro il disco di backup di Time Machine per il Mac](https://support.apple.com/it-it/guide/mac-help/mh21241/mac)
+[^ms-faq]: [Microsoft Learn: Domande frequenti su BitLocker](https://learn.microsoft.com/it-it/windows/security/operating-system-security/data-protection/bitlocker/faq)
+[^ms-specs]: [Microsoft: Specifiche e requisiti di sistema di Windows 11](https://www.microsoft.com/it-it/windows/windows-11-specifications)
+[^apple-tm-password]: [Manuale utente del Mac: Informazioni sulla password di backup di Time Machine sul Mac](https://support.apple.com/it-it/guide/mac-help/mh35720/mac)
+[^apple-encrypted-backup]: [Supporto Apple: Informazioni sui backup codificati su iPhone, iPad o iPod touch](https://support.apple.com/it-it/108353)
+[^apple-backup-password]: [Supporto Apple: Se non ricordi la password per il backup codificato di iPhone, iPad o iPod touch](https://support.apple.com/it-it/108313)
+[^android-backup]: [Guida di Android: Fai il backup o il ripristino dei dati su un dispositivo Android](https://support.google.com/android/answer/2819582?hl=it)
