@@ -19,14 +19,14 @@ checked: 2026-12-08
 If your phone has a PIN or passcode, it's already encrypted, and a [longer passcode](#passcode) makes that encryption harder to break. Laptops are less certain, so [check yours](#turn-it-on), then [make sure you can get at its recovery key](#recovery-key) without the laptop, because a forgotten password or a firmware update can lock you out of your files for good without it. On Windows, Microsoft [keeps a copy of that key](#who-has-a-copy) too. Encryption works best on a device that's [switched off](#switch-it-off), and it doesn't cover [your backups or USB sticks](#backups-and-drives) unless you turn it on for them as well.
 </Short>
 
-<Term slug="encryption-at-rest">Encryption</Term> scrambles what's stored on your device, so anyone who gets hold of it also needs your password to read anything. EFF puts the catch simply: whatever your device calls it, encryption is only as good as your password.[^eff-data]
+<Term slug="encryption-at-rest">Encryption</Term> scrambles what's stored on your device, so anyone who gets hold of it also needs your password to read anything. The catch, as EFF puts it, is that whatever your device calls it, encryption is only as good as your password.[^eff-data]
 
 ## Your phone
 
 <Tip id="passcode" priority="essential" effort={5} title="Use a longer passcode, since it protects the key">
 There's nothing to switch on. Setting a passcode on an iPhone turns on its encryption,[^apple-iphone-passcode] and every Android phone that came out with Android 10 or later has to encrypt your data, with the keys protected by your PIN, pattern or password.[^aosp-fbe]
 
-So the passcode is what's worth changing. Apple says that the stronger the passcode, the stronger the encryption key.[^apple-passcodes] Google's own engineering docs say that a PIN is usually too short to add much on its own, and that what really protects it is the phone's security chip limiting how fast someone can guess.[^aosp-fbe] Every extra digit means ten times as many guesses, so six beats four, and a long one beats six.
+So the passcode is what's worth changing. Apple says that the stronger the passcode, the stronger the encryption key.[^apple-passcodes] Google's own engineering docs say that a PIN is usually too short to add much on its own, and that what really protects it is the phone's security chip limiting how fast someone can guess.[^aosp-fbe] Every extra digit means ten times as many guesses, so six digits beat four, and a longer code beats six.
 
 <Platforms>
 <Platform name="ios">
