@@ -26,7 +26,7 @@ An iPhone with a passcode, or an Android phone that came out with Android 10 or 
 <Tip id="passcode" priority="essential" effort={5} title="Use a longer passcode, since it protects the key">
 There's nothing to switch on. Setting a passcode on an iPhone turns on its encryption,[^apple-iphone-passcode] and every Android phone that came out with Android 10 or later has to encrypt your data, with the keys protected by your PIN, pattern or password.[^aosp-fbe]
 
-What you can change is the passcode. Apple says that the stronger the passcode, the stronger the encryption key.[^apple-passcodes] Google's own engineering docs say that a PIN is usually too short to add much on its own, and that what really protects it is the phone's security chip limiting how fast someone can guess.[^aosp-fbe] Every extra digit means ten times as many guesses, so six digits are far harder to guess than four, and a longer code is harder still.
+What you can change is the passcode. Apple says that the stronger the passcode, the stronger the encryption key.[^apple-passcodes] Google's own engineering docs say that a PIN is usually too short for the encryption maths to protect much on its own, and that what really protects it is the phone's secure hardware limiting how fast someone can guess.[^aosp-fbe] Every extra digit means ten times as many guesses, so six digits are far harder to guess than four, and a longer code is harder still.
 
 <Platforms>
 <Platform name="ios">
@@ -88,7 +88,7 @@ Windows saves your recovery key to your Microsoft account so you can get it back
 On a Mac, the recovery key is kept in your keychain and synced with iCloud Keychain if that's on,[^apple-fv-security] and Apple says items synced that way can't be decrypted by Apple.[^apple-keychain]
 
 <Region place="uk">
-The police don't always need a company's copy. Under the Regulation of Investigatory Powers Act, someone with the right permission can give you a written notice to hand over a key or password, if it's necessary and proportionate for national security, for preventing or detecting crime, or for the UK's economic well-being. Not doing it is a crime, with up to two years in prison, or five in national security and child indecency cases.[^ripa-49][^ripa-53]
+The police don't always need a company's copy. Under the Regulation of Investigatory Powers Act, someone with the right permission can give you a written notice to hand over a key or password, if it's necessary and proportionate, for reasons like national security or preventing or detecting crime. Not doing it is a crime, with up to two years in prison, or five in national security and child indecency cases.[^ripa-49][^ripa-53]
 </Region>
 </Tip>
 
