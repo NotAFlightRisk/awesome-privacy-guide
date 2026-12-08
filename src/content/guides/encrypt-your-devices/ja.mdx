@@ -1,0 +1,157 @@
+---
+title: "端末の暗号化と回復キー"
+description: "スマホはたいてい最初から暗号化されています。パソコンが暗号化されているかの確かめ方と、回復キーの保管場所、ほかに誰がそのキーを持っているか、暗号化では守れないものを説明します。"
+source: "373f026ca73b772b"
+sha: "0129b2bee39aa85f7f93f416a54e99d233fb7aa5"
+---
+
+<Short>
+パスコードを設定したiPhoneと、Android 10以降を搭載して発売されたAndroidスマホは、すでに暗号化されています。[パスコードを長くすれば](#passcode)、その暗号化はさらに破られにくくなります。パソコンはそうとは限らないので、[暗号化されているか確かめ](#turn-it-on)、[パソコンがなくても回復キーを取り出せるように](#recovery-key)しておきましょう。パスワードを忘れたときや、ファームウェアのアップデートのあとに必要になることがあり、コピーをすべてなくしていたら、ファイルは戻ってきません。Windowsでは、Microsoftも[そのキーのコピーを持っています](#who-has-a-copy)。暗号化がいちばん効果を発揮するのは[電源が切れている](#switch-it-off)ときで、[バックアップやUSBメモリ](#backups-and-drives)は、それぞれ暗号化をオンにしない限り守られません。
+</Short>
+
+<Term slug="encryption-at-rest">暗号化</Term>は、デバイスに保存されているデータを読めない形に変えます。そのため、デバイスを手に入れた人も、中身を読むにはパスワードか、顔や指紋が必要になります。米国の非営利団体EFF（電子フロンティア財団）が言うように、デバイスによって呼び名は違っても、暗号化の強さはパスワード次第です[^eff-data]。
+
+## スマホ
+
+<Tip id="passcode" priority="essential" effort={5} title="暗号鍵を守るパスコードは長めに">
+スマホの暗号化は、自分でオンにする必要はありません。iPhoneはパスコードを設定すると暗号化がオンになり[^apple-iphone-passcode]、Android 10以降を搭載して発売されたAndroidスマホは、どれもデータの暗号化が義務づけられていて、その鍵はPIN、パターン、パスワードで守られています[^aosp-fbe]。
+
+自分で変えられるのはパスコードのほうです。Appleによれば、パスコードが強力なほど、暗号鍵も強力になります[^apple-passcodes]。Googleが公開しているAndroidの技術文書によると、画面ロックのコード（PIN、パターン、パスワード）はふつう短すぎて、暗号化の計算だけではあまり守れず、本当に守っているのは、推測を試せる速さを制限するスマホのセキュリティ専用ハードウェアです[^aosp-fbe]。1桁増えるごとに、ありうるコードの数は10倍になるので、6桁は4桁よりはるかに当てにくく、もっと長いコードならさらに当てにくくなります。
+
+<Platforms>
+<Platform name="ios">
+<Path>設定 --> Face IDとパスコード</Path>（Touch ID搭載のiPhoneでは「Touch IDとパスコード」）を開いて「パスコードを変更」をタップし、「パスコードオプション」をタップして「カスタムの数字コード」か「カスタムの英数字コード」を選びます[^apple-iphone-passcode]。Appleによれば、数字だけの長いコードでも短い英数字のパスワードと同じくらい安全にでき、そのうえ入力しやすいそうです[^apple-passcodes]。
+</Platform>
+<Platform name="android">
+<Path>設定 --> セキュリティ --> 画面ロック</Path>を開きます。Googleは6桁以上のPINを勧めていて、いちばん安全なのはパスワードだとしています。「スワイプ」と「なし」では、まったく保護されません[^android-lock]。Google以外のメーカーのスマホでは、「画面ロック」が「設定」の別の場所にあることがあります。
+</Platform>
+</Platforms>
+</Tip>
+
+## パソコン
+
+<Tip id="turn-it-on" priority="essential" effort={10} title="パソコンの暗号化を確かめてオンに">
+スマホと違って、パソコンは買ったときから暗号化されているとは限らないので、一度確かめておきましょう[^ico]。オンにする必要があるなら、先に替えのきかないファイルをバックアップし、そのとき表示される回復キーを保存する準備をしておいてください。回復キーをなくすと、データを永久に失うこともあるからです[^cisa]。
+
+<Platforms>
+<Platform name="windows">
+Windows 11では、PCが対応していれば、MicrosoftアカウントでPCをセットアップしたときにデバイスの暗号化が自動でオンになります[^ms-device-encryption]。バージョン24H2からは、対応するPCがずっと増えました[^ms-learn-bitlocker]。確かめるには、<Path>設定 --> プライバシーとセキュリティ --> デバイスの暗号化</Path>を開き、オンになっているか見てください[^ms-device-encryption]。Windows Proでは、代わりにBitLockerが使われていることがあります。「スタート」で「BitLocker」と入力して「BitLocker の管理」を選び、システムドライブに「BitLocker を有効にする」が表示されていれば、まだ暗号化されていません[^ms-bitlocker]。
+
+ローカルアカウントの場合は事情が違います。Microsoftアカウントがないと、デバイスの暗号化は自動では最後までオンにならず、Microsoftによれば、ドライブは暗号化されていても保護されていない状態になります。鍵がドライブにそのまま置かれているからです[^ms-learn-bitlocker]。「BitLocker の管理」に「アクティブ化を待機中」（Waiting for Activation）と表示されている場合や、エクスプローラーでドライブに黄色の警告マークが付いている場合は、この状態です。暗号化をきちんとオンにして、求められたら回復キーを保存してください[^ms-operations][^ms-learn-bitlocker]。
+
+「デバイスの暗号化」の項目がない場合は、PCが対応していないか、管理者としてサインインしていないかのどちらかです。どちらなのかを調べるには、「スタート」で「システム情報」を検索し、「管理者として実行」で開きます。「デバイス暗号化のサポート」の行（PCによっては「自動デバイス暗号化サポート」）に、使えない理由が表示されます[^ms-device-encryption]。「BitLocker の管理」があるのは、Windows Pro以上だけです[^ms-bitlocker]。
+</Platform>
+<Platform name="macos">
+AppleシリコンまたはT2チップを搭載したMacは、ドライブを自動で暗号化しますが、FileVaultがオフのままだと、鍵を守っているのはMac自身のチップだけです。FileVaultは鍵をログインパスワードと結びつけるので、誰かがMacを手にしてもデータは守られます[^apple-manage-filevault]。macOS 26.4以降では、セットアップ中にApple Accountにサインインすると、FileVaultが自動でオンになります[^apple-manage-filevault]。
+
+確かめるには、<Path>アップルメニュー --> システム設定 --> プライバシーとセキュリティ --> FileVault</Path>と選び（下にスクロールしないと見えないことがあります）、オフならオンにします。AppleシリコンもT2チップも搭載していない古いMacは、オンにするまでまったく暗号化されていません[^apple-filevault]。
+</Platform>
+<Platform name="linux">
+Linuxでは、暗号化するかどうかをインストールのときに選びます。Ubuntu 26.04のインストーラーでは、「ディスクを削除して Ubuntu をインストールする」（ディスクの中身はすべて消去されます）を選んだあと、次の画面でオンにできます。Ubuntuが勧めているのは「パスフレーズで暗号化」で、「ハードウェアベースのディスク暗号化を使用」はより手軽ですが、最近のPCでしか使えません[^ubuntu-install]。ハードウェアベースの暗号化はインストール後にはオンにできません。また、専用のパスフレーズを設定しないと、データの安全性は、そのPCでいちばん弱いユーザーパスワードと同じになります[^ubuntu-tpm]。そのため、ノートパソコンでは<Path>セキュリティセンター --> ディスク暗号化</Path>でPINかパスフレーズを追加するよう、Ubuntuは勧めています[^ubuntu-hw][^ubuntu-tpm-config]。
+</Platform>
+</Platforms>
+</Tip>
+
+<Tip id="recovery-key" priority="essential" effort={10} title="回復キーはパソコンとは別の場所に">
+パソコンの暗号化には、パスワードで開けられないときのための、もう1つの開け方が用意されています。WindowsとMacでは回復キー（Windowsでは48桁の数字）[^ms-overview]、Ubuntuでは回復キーかパスフレーズそのものです。Windowsは、攻撃かもしれない変化に気づくたびに回復キーを求めるので、思いがけないときに求められることがあります。PCのファームウェア（ハードウェアに組み込まれたソフトウェア）のアップデートや、セキュリティチップの変更もこれに含まれます[^ms-recovery]。2024年7月、CrowdStrikeの不具合のあるアップデートが850万台のWindowsデバイスに影響したときも[^crowdstrike]、Microsoftの復旧手順には、1台ごとに回復キーが必要になる場合があると書かれていました[^kb5042429]。Macでは、パスワードを忘れて、リセットもできないときに必要になります[^apple-manage-filevault]。
+
+コピーをすべてなくすと、二度とデータにアクセスできなくなります。Appleは、ファイルと設定が復元できなくなるとしています[^apple-manage-filevault]。なくしたキーはMicrosoftのサポートでも作り直せず[^ms-backup-key]、Ubuntuも、パスフレーズがなければデータは取り戻せないとしています[^ubuntu-install]。
+
+キーを持っている人は誰でも、ドライブのロックを解除して中身をすべて読めるので[^ms-recovery]、パソコンから離れた場所に置いて初めて安全です。英国のデータ保護当局であるICO（情報コミッショナー事務局）が挙げている例は、パスワードを書いた紙が同じかばんに入ったまま盗まれたノートパソコンです[^ico]。Ubuntuはパスワードマネージャーを勧めていて、EFFは、印刷したものを自宅以外の場所、たとえば信頼できる人のところに置いておくよう勧めています[^ubuntu-tpm][^eff-encrypt]。
+
+<Platforms>
+<Platform name="windows">
+MicrosoftアカウントでPCをセットアップした場合、キーはそのアカウントに保存されていて、スマホからaka.ms/myrecoverykeyで確認できます[^ms-find-key]。自分でもコピーを取っておきましょう。「スタート」で「BitLocker」と入力して「BitLocker の管理」を選び、「回復キーのバックアップ」を選んで、印刷するか、パソコンと同じかばんには入れておかないUSBメモリに保存します[^ms-backup-key]。詳しくは[Windowsのプライバシーガイド](/ja/guides/windows-privacy/#recovery-key)で説明しています。
+</Platform>
+<Platform name="macos">
+Macでは、回復キーを「復旧キー」と呼びます。iCloudキーチェーンがオンなら、復旧キーはiPhone、iPad、Macの「パスワード」アプリに表示されます。Macでは、<Path>システム設定 --> プライバシーとセキュリティ --> FileVault</Path>で「復旧キー」の横にある「表示」（Show）をクリックしても確認できます[^apple-manage-filevault]。FileVaultを自分でオンにしたときに「復旧キーを作成して、iCloudアカウントは使用しない」を選んだ場合は、キーを安全に保管するのは自分の役目です[^apple-filevault]。
+</Platform>
+<Platform name="linux">
+パスフレーズで暗号化した場合は、パスフレーズがそのままキーになるので、書き留めてパソコン以外の場所に保管してください[^ubuntu-install]。ハードウェアベースの暗号化では、インストールの最後に一度だけ、インストーラーが回復キー（画面上では「リカバリーキー」）を表示します。別のUSBメモリに保存するか、パスワードマネージャーに入れておきましょう。あとからもう一度表示することはできず、<Path>セキュリティセンター --> ディスク暗号化</Path>で新しいキーに置き換えられるだけで、それもログインできるうちに限られます[^ubuntu-tpm][^ubuntu-tpm-config]。
+</Platform>
+</Platforms>
+</Tip>
+
+<Tip id="who-has-a-copy" priority="optional" effort={5} title="ほかに誰がキーを持っているか">
+Windowsは、あとで取り戻せるように回復キーをMicrosoftアカウントに保存します[^ms-device-encryption]。つまり、Microsoftもそのキーを持っているということです。2026年1月、Forbesは、押収されたノートパソコン3台の回復キーをMicrosoftが米連邦捜査局（FBI）に渡したと報じました。Microsoftは同誌に、こうした要請は年に平均20件あると答えています[^techcrunch]。自分のコピーをなくしたときには、このコピーに助けられることもあります。気にするべきかどうかは、警察などの当局にパソコンの中を見られることを心配しているかどうかで決まります。
+
+Macでは、復旧キーはキーチェーンに保存され、iCloudキーチェーンがオンならそれと同期されます[^apple-fv-security]。こうして同期された項目は、Apple自身も復号できないとしています[^apple-keychain]。
+
+<Region place="uk">
+警察は、必ずしも会社が持っているコピーを必要とするわけではありません。英国の捜査権限規制法（Regulation of Investigatory Powers Act）のもとでは、適切な許可を得た者が書面で通知して、キーやパスワードを引き渡すようあなたに求めることができます。国家安全保障や、犯罪の防止・摘発などの理由で、それが必要かつ目的に見合っている場合です。従わないと犯罪になり、最長で懲役2年、国家安全保障や児童のわいせつ画像に関わる事件では最長で懲役5年です[^ripa-49][^ripa-53]。
+</Region>
+</Tip>
+
+## 暗号化だけでは守れないもの
+
+<Tip id="switch-it-off" priority="optional" effort={1} title="手放すときはスリープでなく電源オフ">
+暗号化がいちばんよくデータを守るのは、デバイスの電源が切れているときです。いったんロックを解除すると、ドライブの中身はすべて、あなたにも、必要な権限を持った悪意のあるアプリにも読める状態になります[^ico]。スリープ中のWindows PCは、開いている書類をメモリに残したままで、復帰するときに暗号化のPINを求めません。そのためMicrosoftは、デバイスが自分の手を離れる前に、シャットダウンするか休止状態にするよう勧めています。ただし、高度な技術を持つ攻撃者が相手だと、PCが起動時にPINも求めるようにしていない限り、それだけでは限界があるとしています。初期設定では、起動時にPINは求められません[^ms-countermeasures]。EFFは、国境を越えるときは、ノートパソコンのふたを閉じるだけでなく、シャットダウンするよう勧めています[^eff-border]。
+
+スマホにも、より安全な状態があります。再起動したあと一度ロックを解除するまでは、Androidスマホの中身の大半は暗号化されたままで[^aosp-fbe]、iPhoneは顔や指紋ではなくパスコードを求めます[^apple-iphone-passcode]。iOS 18.1以降のiPhoneは、長いあいだロックされたままだと自動で再起動して、この状態に戻ります[^apple-restart]。Androidの高度な保護機能も、72時間たつと同じことをします[^android-advanced]。国境を越える前や、ほかにもスマホが手元から離れるかもしれない場面では、電源を切っておきましょう。
+</Tip>
+
+<Tip id="backups-and-drives" priority="optional" effort={15} title="バックアップとUSBメモリも暗号化する">
+パソコンを暗号化しても、コピーまでは守られません。暗号化されていないTime Machineディスクを手に入れた人は、そこにバックアップされたものをすべて読めると、Appleは説明しています[^apple-tm-secure]。また、Windowsのデバイスの暗号化は、外付けドライブやUSBドライブには及びません[^ms-learn-bitlocker]。
+
+<Platforms>
+<Platform name="windows">
+BitLocker To Goを使うと、USBメモリ、SDカード、外付けドライブを暗号化できます。「BitLocker の管理」を開き、「リムーバブル データ ドライブ - BitLocker To Go」の下で、ドライブの横にある「BitLocker を有効にする」を選びます[^ms-bitlocker][^ms-faq]。この方法でドライブを暗号化するにはWindows Pro以上が必要なので[^ms-specs]、Windows Homeなら、下にあるVeraCryptを検討してください。
+</Platform>
+<Platform name="macos">
+すでに使っているTime Machineディスクなら、DockのFinderアイコンをクリックし、Controlキーを押しながらバックアップディスクをクリックして「暗号化」をクリックし、パスワードを設定します。外付けディスクでは、すでにあるバックアップがそのまま残りますが、ネットワークディスクは最初からバックアップし直しになります[^apple-tm-secure]。そのディスクから何かを復元するときは、このパスワードが必要です[^apple-tm-password]。
+</Platform>
+<Platform name="ios">
+iPhoneをパソコンにバックアップしているなら、Finderか「Appleデバイス」アプリで「ローカルのバックアップを暗号化」を選びます。初期設定ではオフになっていて、暗号化したバックアップには、保存したパスワードやヘルスケアデータも含まれます。パスワードがないと復元できないので、そのパスワードも安全な場所に保管してください[^apple-encrypted-backup][^apple-backup-password]。iCloudバックアップについては、[iPhoneのプライバシーガイド](/ja/guides/iphone-privacy/#advanced-data-protection)の「高度なデータ保護」を見てください。
+</Platform>
+<Platform name="android">
+Googleによれば、スマホのバックアップの一部は、画面ロックを使って<Term slug="e2ee">エンドツーエンドで暗号化</Term>されます。ただし、画面ロックがスワイプではなく、PIN、パターン、パスワードの場合に限ります。Google Photosの写真や動画は対象外です[^android-backup]。
+</Platform>
+</Platforms>
+
+ファイルやフォルダを暗号化したいときや、種類の違うパソコンでも開けるドライブが必要なときは、リストにある次のツールを使えます。Cryptomatorは、クラウドドライブに置くファイル向けに作られています。
+
+<Picks section="File Encryption" skip={['age']} level={4} />
+</Tip>
+
+2026年12月時点で、iOS 27とmacOS 26.4以降のAppleのヘルプ、GoogleのAndroidヘルプ、Windows 11バージョン24H2以降のMicrosoftのヘルプ、Ubuntu 26.04 LTSで確認しました。
+
+[^eff-data]: [EFF Surveillance Self-Defense：データを安全に保つ](https://ssd.eff.org/module/keeping-your-data-safe)
+[^apple-iphone-passcode]: [iPhoneユーザガイド：iPhoneでパスコードを設定する](https://support.apple.com/ja-jp/guide/iphone/iph14a867ae/ios)
+[^aosp-fbe]: [Android Open Source Project：ファイルベースの暗号化](https://source.android.com/docs/security/features/encryption/file-based?hl=ja)
+[^apple-passcodes]: [Appleプラットフォームのセキュリティ：パスコードとパスワード](https://support.apple.com/ja-jp/guide/security/sec20230a10d/web)
+[^android-lock]: [Android ヘルプ：Android デバイスで画面ロックを設定する](https://support.google.com/android/answer/9079129?hl=ja)
+[^ms-device-encryption]: [Microsoft サポート：Windows でのデバイスの暗号化](https://support.microsoft.com/ja-jp/windows/device-encryption-in-windows-cf7e2b6f-3e70-4882-9532-18633605b7df)
+[^ms-learn-bitlocker]: [Microsoft Learn：BitLocker によるデバイスの暗号化](https://learn.microsoft.com/ja-jp/windows/security/operating-system-security/data-protection/bitlocker/)
+[^ms-bitlocker]: [Microsoft サポート：BitLocker ドライブ暗号化](https://support.microsoft.com/ja-jp/windows/security/encryption/bitlocker-drive-encryption)
+[^ms-operations]: [Microsoft Learn：BitLocker 操作ガイド](https://learn.microsoft.com/ja-jp/windows/security/operating-system-security/data-protection/bitlocker/operations-guide)
+[^apple-manage-filevault]: [Appleプラットフォームサポート：FileVaultを管理する](https://support.apple.com/en-gb/guide/platform-support/supe5b6bc3d2/web)
+[^apple-filevault]: [Macユーザガイド：MacのデータをFileVaultで保護する](https://support.apple.com/ja-jp/guide/mac-help/mh11785/mac)
+[^ubuntu-install]: [Ubuntu Desktopドキュメント：Ubuntu Desktopをインストールする](https://documentation.ubuntu.com/desktop/en/latest/tutorial/install-ubuntu-desktop/)
+[^ubuntu-tpm]: [Ubuntu Desktopドキュメント：TPMでディスクを暗号化する](https://documentation.ubuntu.com/desktop/en/latest/how-to/encrypt-your-disk-with-tpm/)
+[^ubuntu-hw]: [Ubuntu Desktopドキュメント：ハードウェアベースのディスク暗号化](https://documentation.ubuntu.com/desktop/en/latest/explanation/hardware-backed-disk-encryption/)
+[^ubuntu-tpm-config]: [Ubuntu Desktopドキュメント：ハードウェアベースのディスク暗号化を設定する](https://documentation.ubuntu.com/desktop/en/latest/how-to/configure-hardware-backed-disk-encryption/)
+[^cisa]: [CISA：デバイスに保存されたデータを守る方法](https://www.cisa.gov/resources-tools/training/how-protect-data-stored-your-devices)
+[^ms-overview]: [Microsoft サポート：BitLocker の概要](https://support.microsoft.com/ja-jp/windows/security/encryption/bitlocker-overview)
+[^ms-recovery]: [Microsoft Learn：BitLocker 回復の概要](https://learn.microsoft.com/ja-jp/windows/security/operating-system-security/data-protection/bitlocker/recovery-overview)
+[^crowdstrike]: [Microsoft：CrowdStrikeの障害を受けたお客様への支援](https://blogs.microsoft.com/blog/2024/07/20/helping-our-customers-through-the-crowdstrike-outage/)
+[^kb5042429]: [Microsoft サポート：Windows デバイスに影響を与える CrowdStrike の問題に役立つ新しい回復ツール](https://support.microsoft.com/ja-jp/help/5042429)
+[^ms-backup-key]: [Microsoft サポート：BitLocker 回復キーをバックアップする](https://support.microsoft.com/ja-jp/windows/security/encryption/back-up-your-bitlocker-recovery-key)
+[^ico]: [ICO：暗号化とデータの保存](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/security/encryption/encryption-and-data-storage/)
+[^eff-encrypt]: [EFF Surveillance Self-Defense：Windows、Mac、Linuxのパソコンを暗号化する方法](https://ssd.eff.org/module/how-encrypt-your-windows-device)
+[^ms-find-key]: [Microsoft サポート：BitLocker 回復キーの検索](https://support.microsoft.com/ja-jp/windows/security/encryption/find-your-bitlocker-recovery-key)
+[^techcrunch]: [TechCrunch：Microsoft、容疑者のノートPCのロック解除のためBitLockerの暗号鍵をFBIに提供](https://techcrunch.com/2026/01/23/microsoft-gave-fbi-a-set-of-bitlocker-encryption-keys-to-unlock-suspects-laptops-reports/)
+[^apple-fv-security]: [Appleプラットフォームのセキュリティ：macOSでのFileVaultによるボリュームの暗号化](https://support.apple.com/ja-jp/guide/security/sec4c6dc1b6e/web)
+[^apple-keychain]: [Appleプラットフォームのセキュリティ：キーチェーンの安全な同期](https://support.apple.com/ja-jp/guide/security/sec0a319b35f/web)
+[^ripa-49]: [legislation.gov.uk：2000年捜査権限規制法 第49条](https://www.legislation.gov.uk/ukpga/2000/23/section/49)
+[^ripa-53]: [legislation.gov.uk：2000年捜査権限規制法 第53条](https://www.legislation.gov.uk/ukpga/2000/23/section/53)
+[^ms-countermeasures]: [Microsoft Learn：BitLocker の対策](https://learn.microsoft.com/ja-jp/windows/security/operating-system-security/data-protection/bitlocker/countermeasures)
+[^eff-border]: [EFF：米国国境でのデジタルプライバシー](https://www.eff.org/wp/digital-privacy-us-border-2017)
+[^apple-restart]: [Appleプラットフォームのセキュリティ：攻撃を受けたときのユーザデータ保護](https://support.apple.com/ja-jp/guide/security/secf5549a4f5/web)
+[^android-advanced]: [Android ヘルプ：Android の高度な保護機能でデバイスのセキュリティを強化する](https://support.google.com/android/answer/16339980?hl=ja)
+[^apple-tm-secure]: [Macユーザガイド：MacのTime Machineバックアップディスクを安全に保管する](https://support.apple.com/ja-jp/guide/mac-help/mh21241/mac)
+[^ms-faq]: [Microsoft Learn：BitLocker FAQ](https://learn.microsoft.com/ja-jp/windows/security/operating-system-security/data-protection/bitlocker/faq)
+[^ms-specs]: [Microsoft：Windows 11 の仕様とシステム要件](https://www.microsoft.com/ja-jp/windows/windows-11-specifications)
+[^apple-tm-password]: [Macユーザガイド：MacのTime Machineバックアップパスワードについて](https://support.apple.com/ja-jp/guide/mac-help/mh35720/mac)
+[^apple-encrypted-backup]: [Apple サポート：iPhone、iPad、iPod touchのバックアップの暗号化について](https://support.apple.com/ja-jp/108353)
+[^apple-backup-password]: [Apple サポート：iPhone、iPad、iPod touchの暗号化したバックアップのパスワードを思い出せない場合](https://support.apple.com/ja-jp/108313)
+[^android-backup]: [Android ヘルプ：Android デバイスのデータをバックアップ、復元する](https://support.google.com/android/answer/2819582?hl=ja)

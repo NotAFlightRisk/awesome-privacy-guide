@@ -1,0 +1,157 @@
+---
+title: "Как зашифровать телефон и ноутбук и сберечь ключ"
+description: "Телефон, скорее всего, уже зашифрован. Как проверить, зашифрован ли ноутбук, где хранится его ключ восстановления, у кого ещё есть копия и от чего шифрование не спасает."
+source: "373f026ca73b772b"
+sha: "0129b2bee39aa85f7f93f416a54e99d233fb7aa5"
+---
+
+<Short>
+iPhone с код-паролем и Android-телефон, выпущенный с Android 10 или новее, уже зашифрованы, а с [более длинным кодом разблокировки](#passcode) это шифрование труднее взломать. С ноутбуками такой уверенности нет, поэтому [проверьте свой](#turn-it-on), а потом [убедитесь, что сможете добраться до его ключа восстановления](#recovery-key) без самого ноутбука: ключ может понадобиться, если вы забудете пароль или обновится прошивка, а если потерять все копии ключа, файлы пропадут. В Windows [копия этого ключа есть и у Microsoft](#who-has-a-copy). Лучше всего шифрование работает, когда устройство [выключено](#switch-it-off), и оно не распространяется на [резервные копии и флешки](#backups-and-drives), если не включить его и для них.
+</Short>
+
+<Term slug="encryption-at-rest">Шифрование</Term> делает всё, что хранится на устройстве, нечитаемым, так что тому, кто им завладеет, понадобится ещё и ваш пароль, лицо или отпечаток пальца, чтобы хоть что-то прочитать. Как пишет правозащитная организация EFF, как бы это ни называлось на вашем устройстве, шифрование надёжно ровно настолько, насколько надёжен ваш пароль.[^eff-data]
+
+## Ваш телефон
+
+<Tip id="passcode" priority="essential" effort={5} title="Сделайте код разблокировки длиннее: он защищает ключ">
+Включать ничего не нужно. Когда вы задаёте код-пароль на iPhone, включается и шифрование,[^apple-iphone-passcode] а каждый Android-телефон, выпущенный с Android 10 или новее, обязан шифровать ваши данные, и ключи к ним защищены вашим PIN-кодом, графическим ключом или паролем.[^aosp-fbe]
+
+Изменить вы можете сам код. По словам Apple, чем надёжнее код-пароль, тем надёжнее ключ шифрования.[^apple-passcodes] А в технической документации Android от самой Google сказано, что коды блокировки экрана обычно слишком короткие, чтобы математика шифрования сама по себе хорошо их защищала, и что по-настоящему их охраняет защищённое оборудование телефона, которое ограничивает скорость подбора.[^aosp-fbe] Каждая дополнительная цифра увеличивает число возможных кодов в десять раз, так что шесть цифр подобрать гораздо труднее, чем четыре, а код подлиннее — ещё труднее.
+
+<Platforms>
+<Platform name="ios">
+Откройте <Path>Настройки --> Face ID и код-пароль</Path> (на iPhone с Touch ID — «Touch ID и код-пароль»), нажмите «Сменить код-пароль», затем «Параметры код-пароля» и выберите «Произвольный код (цифры)» или «Произвольный код (буквы + цифры)».[^apple-iphone-passcode] По словам Apple, длинный цифровой код может защищать не хуже короткого пароля из букв и цифр, а вводить его проще.[^apple-passcodes]
+</Platform>
+<Platform name="android">
+Откройте <Path>Настройки --> Защита --> Способ разблокировки экрана</Path>. Google советует PIN-код хотя бы из шести цифр, а самым надёжным вариантом называет пароль, тогда как «Провести по экрану» и «Нет» вообще не защищают телефон.[^android-lock] На телефонах не от Google пункт «Способ разблокировки экрана» может находиться в другом разделе настроек.
+</Platform>
+</Platforms>
+</Tip>
+
+## Ваш ноутбук
+
+<Tip id="turn-it-on" priority="essential" effort={10} title="Проверьте, зашифрован ли ноутбук, и включите шифрование, если нет">
+В отличие от телефонов, ноутбуки не всегда зашифрованы из коробки, так что это стоит проверить.[^ico] Если шифрование придётся включать, сначала сделайте резервную копию всего, что нельзя восстановить, и приготовьтесь сохранить ключ восстановления, который покажет система: если его потерять, данные можно потерять навсегда.[^cisa]
+
+<Platforms>
+<Platform name="windows">
+Если настроить компьютер с учётной записью Microsoft, Windows 11 сама включает шифрование устройства, при условии что компьютер его поддерживает,[^ms-device-encryption] а начиная с версии 24H2 его поддерживает гораздо больше компьютеров.[^ms-learn-bitlocker] Чтобы проверить, откройте <Path>Параметры --> Конфиденциальность и безопасность --> Шифрование устройства</Path> и убедитесь, что оно включено.[^ms-device-encryption] В Windows Pro вместо этого может быть BitLocker: откройте меню «Пуск», введите BitLocker и выберите «Управление BitLocker». Если для системного диска там предлагается «Включить BitLocker», он ещё не зашифрован.[^ms-bitlocker]
+
+С локальной учётной записью всё иначе. Без учётной записи Microsoft шифрование устройства не включается до конца, и, по словам Microsoft, диск остаётся незащищённым, хотя и зашифрован, потому что ключ лежит прямо рядом с ним.[^ms-learn-bitlocker] Если в окне «Управление BitLocker» написано «Ожидание активации» или в Проводнике на диске стоит жёлтый предупреждающий значок, значит, так и произошло. Тогда включите шифрование как следует и сохраните ключ восстановления, когда Windows это предложит.[^ms-operations][^ms-learn-bitlocker]
+
+Если страницы «Шифрование устройства» нет, значит, ваш компьютер его не поддерживает или вы вошли не как администратор. Чтобы узнать, в чём дело, найдите в меню «Пуск» приложение «Сведения о системе» и запустите его от имени администратора: в строке «Поддержка шифрования устройства» (на некоторых компьютерах — «Поддержка автоматического шифрования устройства») будет написано, почему шифрование недоступно.[^ms-device-encryption] «Управление BitLocker» есть только в Windows Pro и выше.[^ms-bitlocker]
+</Platform>
+<Platform name="macos">
+Компьютеры Mac с чипом Apple или чипом T2 шифруют диск автоматически, но без FileVault ключ защищён только чипом самого Mac. FileVault привязывает его к паролю для входа, и тогда данные защищены, даже если Mac попал кому-то в руки.[^apple-manage-filevault] В macOS 26.4 и новее FileVault включается сам, если при настройке Mac войти в аккаунт Apple.[^apple-manage-filevault]
+
+Чтобы проверить, выберите <Path>Меню Apple --> Системные настройки --> Конфиденциальность и безопасность --> FileVault</Path> (возможно, придётся прокрутить вниз) и включите FileVault, если он выключен. Старые Mac без чипа Apple или T2 вообще не зашифрованы, пока вы этого не сделаете.[^apple-filevault]
+</Platform>
+<Platform name="linux">
+В Linux шифрование выбирают при установке. В установщике Ubuntu 26.04 его можно включить после выбора варианта «Стереть диск и установить Ubuntu», который стирает весь диск. Ubuntu рекомендует «Использовать шифрование с паролем», а «Использовать аппаратное шифрование диска» удобнее, но работает только на новых компьютерах.[^ubuntu-install] Аппаратное шифрование нельзя включить после установки, и без собственной парольной фразы ваши данные защищены не лучше, чем самый слабый пароль пользователя на этом компьютере.[^ubuntu-tpm] Поэтому на ноутбуке Ubuntu советует добавить к аппаратному шифрованию PIN-код или парольную фразу в разделе <Path>Центр безопасности --> Шифрование диска</Path>.[^ubuntu-hw][^ubuntu-tpm-config]
+</Platform>
+</Platforms>
+</Tip>
+
+<Tip id="recovery-key" priority="essential" effort={10} title="Храните ключ восстановления там, где его можно достать без ноутбука">
+У шифрования ноутбука есть запасной вход на случай, если пароль не сработает. В Windows и на Mac это ключ восстановления (в Windows это 48-значное число),[^ms-overview] а в Ubuntu — ключ восстановления или сама парольная фраза. Windows может запросить ключ совершенно неожиданно: она делает это каждый раз, когда замечает что-то похожее на атаку, в том числе обновление прошивки компьютера (программы, встроенной в его оборудование) и изменения в его чипе безопасности.[^ms-recovery] Когда в июле 2024 года неисправное обновление CrowdStrike вывело из строя 8,5 миллиона устройств с Windows,[^crowdstrike] в инструкциях Microsoft по восстановлению предупреждалось, что для каждого из них может понадобиться ключ восстановления.[^kb5042429] На Mac он нужен, если вы забыли пароль и не можете его сбросить.[^apple-manage-filevault]
+
+Если вы потеряете все копии, попасть внутрь уже не получится. По словам Apple, файлы и настройки станет невозможно восстановить,[^apple-manage-filevault] служба поддержки Microsoft не может воссоздать потерянный ключ,[^ms-backup-key] а Ubuntu предупреждает, что без парольной фразы данные не вернуть.[^ubuntu-install]
+
+Любой, у кого есть ключ, может разблокировать диск и прочитать всё, что на нём хранится,[^ms-recovery] поэтому ключ в безопасности, только если хранится отдельно от ноутбука. ICO, британское ведомство по защите персональных данных, приводит в пример украденный ноутбук, пароль от которого записан на бумажке в той же сумке.[^ico] Ubuntu советует менеджер паролей, а EFF — распечатку, которая хранится не у вас дома, например у человека, которому вы доверяете.[^ubuntu-tpm][^eff-encrypt]
+
+<Platforms>
+<Platform name="windows">
+Если вы настраивали компьютер с учётной записью Microsoft, ключ сохранён в ней, и посмотреть его можно с телефона на странице aka.ms/myrecoverykey.[^ms-find-key] Сделайте и собственную копию: откройте меню «Пуск», введите BitLocker, выберите «Управление BitLocker», затем «Создать резервную копию ключа восстановления» и распечатайте ключ или сохраните его на флешку, которая не лежит в сумке с ноутбуком.[^ms-backup-key] Подробнее об этом рассказано в [руководстве по приватности Windows](/ru/guides/windows-privacy/#recovery-key).
+</Platform>
+<Platform name="macos">
+Если включена Связка ключей iCloud, ключ появится в приложении «Пароли» на iPhone, iPad и Mac. На Mac его можно посмотреть и в разделе <Path>Системные настройки --> Конфиденциальность и безопасность --> FileVault</Path>: нажмите «Показать» рядом с пунктом «Ключ восстановления».[^apple-manage-filevault] Если вы включали FileVault сами и решили создать ключ восстановления, а не использовать учётную запись iCloud, хранить его в безопасности придётся вам самим.[^apple-filevault]
+</Platform>
+<Platform name="linux">
+Если вы выбрали «Использовать шифрование с паролем», ключом служит сама парольная фраза, так что запишите её и храните отдельно от компьютера.[^ubuntu-install] При аппаратном шифровании установщик Ubuntu один раз, в самом конце, показывает ключ восстановления, и его можно сохранить на другую флешку или в менеджер паролей. Потом посмотреть его снова уже нельзя, можно только заменить в разделе <Path>Центр безопасности --> Шифрование диска</Path>, и то лишь пока вы ещё можете войти в систему.[^ubuntu-tpm][^ubuntu-tpm-config]
+</Platform>
+</Platforms>
+</Tip>
+
+<Tip id="who-has-a-copy" priority="optional" effort={5} title="Узнайте, у кого ещё есть копия вашего ключа">
+Windows сохраняет ключ восстановления в вашей учётной записи Microsoft, чтобы вы всегда могли его достать,[^ms-device-encryption] а значит, он есть и у Microsoft. В январе 2026 года Forbes сообщил, что Microsoft передала ФБР ключи восстановления от трёх изъятых ноутбуков, а сама Microsoft рассказала Forbes, что получает в среднем 20 таких запросов в год.[^techcrunch] Эта копия может выручить, если вы потеряете свою, так что стоит ли из-за неё переживать, зависит от того, боитесь ли вы, что власти получат доступ к вашему ноутбуку.
+
+На Mac ключ восстановления хранится в связке ключей и синхронизируется через Связку ключей iCloud, если она включена,[^apple-fv-security] а Apple говорит, что сама не может расшифровать то, что синхронизируется таким образом.[^apple-keychain]
+
+<Region place="uk">
+Полиции не всегда нужна копия, которая хранится у компании. По Закону о регулировании следственных полномочий (RIPA) человек с соответствующими полномочиями может письменно потребовать у вас выдать ключ или пароль, если это необходимо и соразмерно, например в интересах национальной безопасности либо для предотвращения или раскрытия преступлений. Отказ — уголовное преступление, за которое грозит до двух лет лишения свободы, а в делах о национальной безопасности или о непристойных изображениях детей — до пяти.[^ripa-49][^ripa-53]
+</Region>
+</Tip>
+
+## От чего шифрование не защищает
+
+<Tip id="switch-it-off" priority="optional" effort={1} title="Выключайте устройство, а не просто переводите в спящий режим, когда оно не при вас">
+Лучше всего шифрование защищает данные, пока устройство выключено. Как только оно разблокировано, всё на диске доступно для чтения вам, а заодно и любому вредоносному приложению с нужными разрешениями.[^ico] Компьютер с Windows в спящем режиме держит открытые документы в памяти и просыпается, не спрашивая PIN-код шифрования, поэтому Microsoft советует завершать работу или переводить устройство в режим гибернации, прежде чем оно окажется вне вашего контроля. Но против опытных злоумышленников, по словам Microsoft, этого мало, если компьютер не запрашивает ещё и PIN-код при включении, а по умолчанию он этого не делает.[^ms-countermeasures] Тем, кто пересекает границу, EFF советует выключать ноутбук, а не просто закрывать крышку.[^eff-border]
+
+У телефонов тоже есть более защищённое состояние. Пока Android-телефон после перезагрузки ни разу не разблокировали, большая часть данных на нём остаётся зашифрованной,[^aosp-fbe] и iPhone в это время требует код-пароль, а не лицо или отпечаток пальца.[^apple-iphone-passcode] iPhone с iOS 18.1 и новее сам перезагружается, если долго остаётся заблокированным, чтобы вернуться в это состояние,[^apple-restart] а «Дополнительная защита» в Android делает то же самое через 72 часа.[^android-advanced] Перед пересечением границы и везде, где телефон может оказаться не у вас в руках, выключайте его.
+</Tip>
+
+<Tip id="backups-and-drives" priority="optional" effort={15} title="Зашифруйте и резервные копии, и флешки">
+Шифрование ноутбука не распространяется на копии. По словам Apple, любой, к кому попадёт незашифрованный диск Time Machine, сможет прочитать всё, что на нём сохранено,[^apple-tm-secure] а шифрование устройства в Windows не затрагивает внешние диски и флешки.[^ms-learn-bitlocker]
+
+<Platforms>
+<Platform name="windows">
+BitLocker To Go шифрует флешки, SD-карты и внешние диски. Откройте «Управление BitLocker» и в разделе «Съемные диски с данными» нажмите «Включить BitLocker» рядом с нужным диском.[^ms-bitlocker][^ms-faq] Чтобы зашифровать диск таким способом, нужна Windows Pro или выше,[^ms-specs] поэтому в Windows Домашняя лучше присмотритесь к VeraCrypt из списка ниже.
+</Platform>
+<Platform name="macos">
+Если вы уже пользуетесь диском Time Machine, нажмите значок Finder в Dock, нажмите диск для резервного копирования, удерживая клавишу Control, затем нажмите «Зашифровать» и задайте пароль. На внешнем диске уже сделанные резервные копии сохраняются, а на сетевом всё начинается заново.[^apple-tm-secure] Чтобы что-нибудь из них восстановить, понадобится этот пароль.[^apple-tm-password]
+</Platform>
+<Platform name="ios">
+Если вы делаете резервные копии iPhone на компьютер, установите флажок «Зашифровать локальную копию» в Finder или в приложении «Устройства Apple». По умолчанию он снят, а в зашифрованную копию к тому же попадают сохранённые пароли и данные о здоровье. Без пароля восстановить её не получится, так что его тоже храните в надёжном месте.[^apple-encrypted-backup][^apple-backup-password] О резервных копиях в iCloud рассказано в разделе про «Расширенную защиту данных» в [руководстве по приватности iPhone](/ru/guides/iphone-privacy/#advanced-data-protection).
+</Platform>
+<Platform name="android">
+По словам Google, резервная копия телефона частично защищена <Term slug="e2ee">сквозным шифрованием</Term> с помощью блокировки экрана, если это PIN-код, графический ключ или пароль, а не простое проведение по экрану. На фото и видео в Google Фото это не распространяется.[^android-backup]
+</Platform>
+</Platforms>
+
+Для отдельных файлов и папок или для диска, который должен открываться на компьютерах с разными системами, в нашем списке есть такие программы. Cryptomator создан для файлов, которые вы храните в облачном хранилище.
+
+<Picks section="File Encryption" skip={['age']} level={4} />
+</Tip>
+
+Сведения сверены в декабре 2026 года со справкой Apple по iOS 27 и macOS 26.4 и новее, справкой Google по Android, справкой Microsoft по Windows 11 версии 24H2 и новее, а также с Ubuntu 26.04 LTS.
+
+[^eff-data]: [EFF Surveillance Self-Defense: Обеспечение безопасности данных](https://ssd.eff.org/ru/module/keeping-your-data-safe)
+[^apple-iphone-passcode]: [Руководство пользователя iPhone: Установка код-пароля на iPhone](https://support.apple.com/ru-ru/guide/iphone/iph14a867ae/ios)
+[^aosp-fbe]: [Android Open Source Project: Шифрование на уровне файлов](https://source.android.com/docs/security/features/encryption/file-based?hl=ru)
+[^apple-passcodes]: [Безопасность платформы Apple: Код-пароли и пароли](https://support.apple.com/ru-ru/guide/security/sec20230a10d/web)
+[^android-lock]: [Справка Android: Как настроить блокировку экрана на устройстве Android](https://support.google.com/android/answer/9079129?hl=ru)
+[^ms-device-encryption]: [Служба поддержки Microsoft: Шифрование устройств в Windows](https://support.microsoft.com/ru-ru/windows/device-encryption-in-windows-cf7e2b6f-3e70-4882-9532-18633605b7df)
+[^ms-learn-bitlocker]: [Microsoft Learn: Шифрование устройства с помощью BitLocker](https://learn.microsoft.com/ru-ru/windows/security/operating-system-security/data-protection/bitlocker/)
+[^ms-bitlocker]: [Служба поддержки Microsoft: Шифрование диска BitLocker](https://support.microsoft.com/ru-ru/windows/security/encryption/bitlocker-drive-encryption)
+[^ms-operations]: [Microsoft Learn: Руководство по операциям BitLocker](https://learn.microsoft.com/ru-ru/windows/security/operating-system-security/data-protection/bitlocker/operations-guide)
+[^apple-manage-filevault]: [Apple Platform Support: Управление FileVault](https://support.apple.com/en-gb/guide/platform-support/supe5b6bc3d2/web)
+[^apple-filevault]: [Руководство пользователя Mac: Защита данных на Mac с помощью FileVault](https://support.apple.com/ru-ru/guide/mac-help/mh11785/mac)
+[^ubuntu-install]: [Документация Ubuntu Desktop: Установка Ubuntu Desktop](https://documentation.ubuntu.com/desktop/en/latest/tutorial/install-ubuntu-desktop/)
+[^ubuntu-tpm]: [Документация Ubuntu Desktop: Шифрование диска с помощью TPM](https://documentation.ubuntu.com/desktop/en/latest/how-to/encrypt-your-disk-with-tpm/)
+[^ubuntu-hw]: [Документация Ubuntu Desktop: Аппаратное шифрование диска](https://documentation.ubuntu.com/desktop/en/latest/explanation/hardware-backed-disk-encryption/)
+[^ubuntu-tpm-config]: [Документация Ubuntu Desktop: Настройка аппаратного шифрования диска](https://documentation.ubuntu.com/desktop/en/latest/how-to/configure-hardware-backed-disk-encryption/)
+[^cisa]: [CISA (агентство кибербезопасности США): Как защитить данные, которые хранятся на ваших устройствах](https://www.cisa.gov/resources-tools/training/how-protect-data-stored-your-devices)
+[^ms-overview]: [Служба поддержки Microsoft: Обзор BitLocker](https://support.microsoft.com/ru-ru/windows/security/encryption/bitlocker-overview)
+[^ms-recovery]: [Microsoft Learn: Обзор восстановления BitLocker](https://learn.microsoft.com/ru-ru/windows/security/operating-system-security/data-protection/bitlocker/recovery-overview)
+[^crowdstrike]: [Microsoft: Как мы помогаем клиентам справиться со сбоем CrowdStrike](https://blogs.microsoft.com/blog/2024/07/20/helping-our-customers-through-the-crowdstrike-outage/)
+[^kb5042429]: [Служба поддержки Microsoft: Новое средство восстановления для устранения проблемы CrowdStrike, затронувшей устройства с Windows](https://support.microsoft.com/ru-ru/help/5042429)
+[^ms-backup-key]: [Служба поддержки Microsoft: Резервное копирование ключа восстановления BitLocker](https://support.microsoft.com/ru-ru/windows/security/encryption/back-up-your-bitlocker-recovery-key)
+[^ico]: [ICO: Шифрование и хранение данных](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/security/encryption/encryption-and-data-storage/)
+[^eff-encrypt]: [EFF Surveillance Self-Defense: Руководство по шифрованию накопителя в Windows, Mac или Linux](https://ssd.eff.org/ru/module/how-encrypt-your-windows-device)
+[^ms-find-key]: [Служба поддержки Microsoft: Поиск ключа восстановления BitLocker](https://support.microsoft.com/ru-ru/windows/security/encryption/find-your-bitlocker-recovery-key)
+[^techcrunch]: [TechCrunch: Microsoft передала ФБР ключи шифрования BitLocker, чтобы разблокировать ноутбуки подозреваемых](https://techcrunch.com/2026/01/23/microsoft-gave-fbi-a-set-of-bitlocker-encryption-keys-to-unlock-suspects-laptops-reports/)
+[^apple-fv-security]: [Безопасность платформы Apple: Шифрование тома с помощью FileVault в macOS](https://support.apple.com/ru-ru/guide/security/sec4c6dc1b6e/web)
+[^apple-keychain]: [Безопасность платформы Apple: Безопасная синхронизация связки ключей](https://support.apple.com/ru-ru/guide/security/sec0a319b35f/web)
+[^ripa-49]: [legislation.gov.uk: Закон о регулировании следственных полномочий 2000 года, статья 49](https://www.legislation.gov.uk/ukpga/2000/23/section/49)
+[^ripa-53]: [legislation.gov.uk: Закон о регулировании следственных полномочий 2000 года, статья 53](https://www.legislation.gov.uk/ukpga/2000/23/section/53)
+[^ms-countermeasures]: [Microsoft Learn: Контрмеры BitLocker](https://learn.microsoft.com/ru-ru/windows/security/operating-system-security/data-protection/bitlocker/countermeasures)
+[^eff-border]: [EFF: Цифровая приватность на границе США](https://www.eff.org/wp/digital-privacy-us-border-2017)
+[^apple-restart]: [Безопасность платформы Apple: Защита пользовательских данных в условиях атаки](https://support.apple.com/ru-ru/guide/security/secf5549a4f5/web)
+[^android-advanced]: [Справка Android: Как повысить безопасность устройства с помощью Дополнительной защиты для Android](https://support.google.com/android/answer/16339980?hl=ru)
+[^apple-tm-secure]: [Руководство пользователя Mac: Защита диска резервного копирования Time Machine для Mac](https://support.apple.com/ru-ru/guide/mac-help/mh21241/mac)
+[^ms-faq]: [Microsoft Learn: Часто задаваемые вопросы о BitLocker](https://learn.microsoft.com/ru-ru/windows/security/operating-system-security/data-protection/bitlocker/faq)
+[^ms-specs]: [Microsoft: Характеристики и системные требования Windows 11](https://www.microsoft.com/en-us/windows/windows-11-specifications)
+[^apple-tm-password]: [Руководство пользователя Mac: О пароле для защиты резервной копии Time Machine на Mac](https://support.apple.com/ru-ru/guide/mac-help/mh35720/mac)
+[^apple-encrypted-backup]: [Служба поддержки Apple: Зашифрованные резервные копии на iPhone, iPad или iPod touch](https://support.apple.com/ru-ru/108353)
+[^apple-backup-password]: [Служба поддержки Apple: Не удается вспомнить пароль для зашифрованной резервной копии iPhone, iPad или iPod touch](https://support.apple.com/ru-ru/108313)
+[^android-backup]: [Справка Android: Как создать резервную копию данных или восстановить их на устройстве Android](https://support.google.com/android/answer/2819582?hl=ru)

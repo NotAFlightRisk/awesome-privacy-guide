@@ -26,11 +26,11 @@ An iPhone with a passcode, or an Android phone that came out with Android 10 or 
 <Tip id="passcode" priority="essential" effort={5} title="Use a longer passcode, since it protects the key">
 There's nothing to switch on. Setting a passcode on an iPhone turns on its encryption,[^apple-iphone-passcode] and every Android phone that came out with Android 10 or later has to encrypt your data, with the keys protected by your PIN, pattern or password.[^aosp-fbe]
 
-What you can change is the passcode. Apple says that the stronger the passcode, the stronger the encryption key.[^apple-passcodes] Google's own engineering docs say that a PIN is usually too short to add much on its own, and that what really protects it is the phone's security chip limiting how fast someone can guess.[^aosp-fbe] Every extra digit means ten times as many guesses, so six digits are far harder to guess than four, and a longer code is harder still.
+What you can change is the passcode. Apple says that the stronger the passcode, the stronger the encryption key.[^apple-passcodes] Google's own engineering docs say that screen lock codes are usually too short for the encryption maths to protect much on their own, and that what really protects them is the phone's secure hardware limiting how fast someone can guess.[^aosp-fbe] Every extra digit means ten times as many possible codes, so six digits are far harder to guess than four, and a longer code is harder still.
 
 <Platforms>
 <Platform name="ios">
-Go to <Path>Settings --> Face ID & Passcode</Path> (Touch ID & Passcode on iPhones with a Home button), tap Change Passcode, then tap Passcode Options and choose Custom Numeric Code or Custom Alphanumeric Code.[^apple-iphone-passcode] Apple says a longer number can be as secure as a short password, and it's easier to type.[^apple-passcodes]
+Go to <Path>Settings --> Face ID & Passcode</Path> (Touch ID & Passcode on iPhones with Touch ID), tap Change Passcode, then tap Passcode Options and choose Custom Numeric Code or Custom Alphanumeric Code.[^apple-iphone-passcode] Apple says a longer number can be as secure as a short password, and it's easier to type.[^apple-passcodes]
 </Platform>
 <Platform name="android">
 Go to <Path>Settings --> Security --> Screen lock</Path>. Google recommends a PIN of at least six digits and calls a password the most secure option, while Swipe and None give no protection at all.[^android-lock] Phones from makers other than Google may put Screen lock somewhere else in Settings.
@@ -49,7 +49,7 @@ Windows 11 turns on device encryption by itself when you set a PC up with a Micr
 
 With a local account, it's different. Device encryption doesn't finish turning itself on without a Microsoft account, and Microsoft says the drive stays unprotected even though it's encrypted, because the key is left sitting next to it.[^ms-learn-bitlocker] If Manage BitLocker says Waiting for Activation, or the drive has a yellow warning sign in File Explorer, that's what's happened, so turn encryption on properly and save the recovery key when it asks.[^ms-operations][^ms-learn-bitlocker]
 
-If there's no Device encryption page, your PC either can't do it or you're not signed in as an administrator. To find out, search for System Information in Start and run it as administrator, and the Device Encryption Support line says why it isn't available.[^ms-device-encryption] Manage BitLocker only exists on Windows Pro and up.[^ms-bitlocker]
+If there's no Device encryption page, your PC either can't do it or you're not signed in as an administrator. To find out, search for System Information in Start and run it as administrator, and the Device Encryption Support line (Automatic Device Encryption Support on some PCs) says why it isn't available.[^ms-device-encryption] Manage BitLocker only exists on Windows Pro and up.[^ms-bitlocker]
 </Platform>
 <Platform name="macos">
 Macs with Apple silicon or a T2 chip encrypt their drive automatically, but without FileVault the key is only protected by the Mac's own chip. FileVault ties it to your login password, which protects your data even if someone has the Mac in their hands.[^apple-manage-filevault] On macOS 26.4 or later, signing in to your Apple Account during setup turns FileVault on for you.[^apple-manage-filevault]
@@ -57,7 +57,7 @@ Macs with Apple silicon or a T2 chip encrypt their drive automatically, but with
 To check, choose <Path>Apple menu --> System Settings --> Privacy & Security --> FileVault</Path> (you may need to scroll down) and turn it on if it's off. Older Macs without Apple silicon or a T2 chip aren't encrypted at all until you do.[^apple-filevault]
 </Platform>
 <Platform name="linux">
-On Linux, encryption is something you choose when you install. In Ubuntu 26.04's installer, it's under Erase disk and install Ubuntu, which wipes the disk. Ubuntu recommends Encrypt with a passphrase, while Use hardware-backed encryption is more convenient but only works on recent PCs.[^ubuntu-install] The hardware-backed kind can't be turned on after installing, and without a passphrase of its own, your data is only as safe as the weakest user password on the PC.[^ubuntu-tpm] So on a laptop, Ubuntu suggests adding a PIN or passphrase to it in <Path>Security Center --> Disk Encryption</Path>.[^ubuntu-hw][^ubuntu-tpm-config]
+On Linux, encryption is something you choose when you install. In Ubuntu 26.04's installer, you can turn it on after choosing Erase disk and install Ubuntu, which wipes the disk. Ubuntu recommends Encrypt with a passphrase, while Use hardware-backed encryption is more convenient but only works on recent PCs.[^ubuntu-install] The hardware-backed kind can't be turned on after installing, and without a passphrase of its own, your data is only as safe as the weakest user password on the PC.[^ubuntu-tpm] So on a laptop, Ubuntu suggests adding a PIN or passphrase to it in <Path>Security Center --> Disk Encryption</Path>.[^ubuntu-hw][^ubuntu-tpm-config]
 </Platform>
 </Platforms>
 </Tip>
@@ -88,7 +88,7 @@ Windows saves your recovery key to your Microsoft account so you can get it back
 On a Mac, the recovery key is kept in your keychain and synced with iCloud Keychain if that's on,[^apple-fv-security] and Apple says items synced that way can't be decrypted by Apple.[^apple-keychain]
 
 <Region place="uk">
-The police don't always need a company's copy. Under the Regulation of Investigatory Powers Act, someone with the right permission can give you a written notice to hand over a key or password, if it's necessary and proportionate for national security, for preventing or detecting crime, or for the UK's economic well-being. Not doing it is a crime, with up to two years in prison, or five in national security and child indecency cases.[^ripa-49][^ripa-53]
+The police don't always need a company's copy. Under the Regulation of Investigatory Powers Act, someone with the right permission can give you a written notice to hand over a key or password, if it's necessary and proportionate, for reasons like national security or preventing or detecting crime. Not doing it is a crime, with up to two years in prison, or five in national security and child indecency cases.[^ripa-49][^ripa-53]
 </Region>
 </Tip>
 
@@ -108,7 +108,7 @@ Encrypting the laptop doesn't cover the copies. Apple says anyone who gets hold 
 BitLocker To Go encrypts USB sticks, SD cards and external drives. Open Manage BitLocker and choose Turn on BitLocker next to the drive under Removable data drives.[^ms-bitlocker][^ms-faq] You need Windows Pro or above to encrypt a drive this way,[^ms-specs] so on Windows Home, look at VeraCrypt below instead.
 </Platform>
 <Platform name="macos">
-For a Time Machine disk you already use, click the Finder icon in the Dock, Control-click the backup disk, click Encrypt and set a password. An external disk keeps its backups while it's encrypted, but a network disk starts again from scratch.[^apple-tm-secure] You'll need the password to restore anything from it.[^apple-tm-password]
+For a Time Machine disk you already use, click the Finder icon in the Dock, Control-click the backup disk, click Encrypt and set a password. An external disk keeps the backups already on it, but a network disk starts again from scratch.[^apple-tm-secure] You'll need the password to restore anything from it.[^apple-tm-password]
 </Platform>
 <Platform name="ios">
 If you back your iPhone up to a computer, select Encrypt local backup in the Finder or the Apple Devices app. It's off by default, and an encrypted backup also keeps your saved passwords and health data. You can't restore it without the password, so keep that somewhere safe as well.[^apple-encrypted-backup][^apple-backup-password] For iCloud backups, see Advanced Data Protection in the [iPhone privacy guide](/guides/iphone-privacy/#advanced-data-protection).
