@@ -135,6 +135,16 @@ Pick one from the list, move your browser's saved passwords in without leaving a
 <table>
 <tr>
 <td width="260" valign="top">
+<a href="https://awesomeprivacy.peng.ly/guides/encrypt-your-devices/"><img src="https://awesomeprivacy.peng.ly/og/d/encrypt-your-devices.jpg" width="260" alt="Encrypt your phone and laptop, and keep the key safe"></a>
+</td>
+<td valign="top">
+<a href="https://awesomeprivacy.peng.ly/guides/encrypt-your-devices/"><b>Encrypt your phone and laptop, and keep the key safe</b></a><br>
+Your phone's probably encrypted already. How to check your laptop is, where its recovery key lives, who else has a copy, and what encryption misses.<br>
+<sub>9 min read · 6 tips · devices · checked 8 Dec 2026</sub><br>
+</td>
+</tr>
+<tr>
+<td width="260" valign="top">
 <a href="https://awesomeprivacy.peng.ly/guides/router-security/"><img src="https://awesomeprivacy.peng.ly/og/d/router-security.jpg" width="260" alt="How to secure your Wi-Fi router, and what to skip"></a>
 </td>
 <td valign="top">
