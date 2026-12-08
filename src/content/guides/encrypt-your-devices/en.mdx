@@ -30,7 +30,7 @@ What you can change is the passcode. Apple says that the stronger the passcode, 
 
 <Platforms>
 <Platform name="ios">
-Go to <Path>Settings --> Face ID & Passcode</Path> (Touch ID & Passcode on iPhones with a Home button), tap Change Passcode, then tap Passcode Options and choose Custom Numeric Code or Custom Alphanumeric Code.[^apple-iphone-passcode] Apple says a longer number can be as secure as a short password, and it's easier to type.[^apple-passcodes]
+Go to <Path>Settings --> Face ID & Passcode</Path> (Touch ID & Passcode on iPhones with Touch ID), tap Change Passcode, then tap Passcode Options and choose Custom Numeric Code or Custom Alphanumeric Code.[^apple-iphone-passcode] Apple says a longer number can be as secure as a short password, and it's easier to type.[^apple-passcodes]
 </Platform>
 <Platform name="android">
 Go to <Path>Settings --> Security --> Screen lock</Path>. Google recommends a PIN of at least six digits and calls a password the most secure option, while Swipe and None give no protection at all.[^android-lock] Phones from makers other than Google may put Screen lock somewhere else in Settings.
@@ -108,7 +108,7 @@ Encrypting the laptop doesn't cover the copies. Apple says anyone who gets hold 
 BitLocker To Go encrypts USB sticks, SD cards and external drives. Open Manage BitLocker and choose Turn on BitLocker next to the drive under Removable data drives.[^ms-bitlocker][^ms-faq] You need Windows Pro or above to encrypt a drive this way,[^ms-specs] so on Windows Home, look at VeraCrypt below instead.
 </Platform>
 <Platform name="macos">
-For a Time Machine disk you already use, click the Finder icon in the Dock, Control-click the backup disk, click Encrypt and set a password. An external disk keeps its backups while it's encrypted, but a network disk starts again from scratch.[^apple-tm-secure] You'll need the password to restore anything from it.[^apple-tm-password]
+For a Time Machine disk you already use, click the Finder icon in the Dock, Control-click the backup disk, click Encrypt and set a password. An external disk keeps the backups already on it, but a network disk starts again from scratch.[^apple-tm-secure] You'll need the password to restore anything from it.[^apple-tm-password]
 </Platform>
 <Platform name="ios">
 If you back your iPhone up to a computer, select Encrypt local backup in the Finder or the Apple Devices app. It's off by default, and an encrypted backup also keeps your saved passwords and health data. You can't restore it without the password, so keep that somewhere safe as well.[^apple-encrypted-backup][^apple-backup-password] For iCloud backups, see Advanced Data Protection in the [iPhone privacy guide](/guides/iphone-privacy/#advanced-data-protection).
