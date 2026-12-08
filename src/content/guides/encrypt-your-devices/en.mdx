@@ -26,7 +26,7 @@ An iPhone with a passcode, or an Android phone that came out with Android 10 or 
 <Tip id="passcode" priority="essential" effort={5} title="Use a longer passcode, since it protects the key">
 There's nothing to switch on. Setting a passcode on an iPhone turns on its encryption,[^apple-iphone-passcode] and every Android phone that came out with Android 10 or later has to encrypt your data, with the keys protected by your PIN, pattern or password.[^aosp-fbe]
 
-What you can change is the passcode. Apple says that the stronger the passcode, the stronger the encryption key.[^apple-passcodes] Google's own engineering docs say that a PIN is usually too short for the encryption maths to protect much on its own, and that what really protects it is the phone's secure hardware limiting how fast someone can guess.[^aosp-fbe] Every extra digit means ten times as many guesses, so six digits are far harder to guess than four, and a longer code is harder still.
+What you can change is the passcode. Apple says that the stronger the passcode, the stronger the encryption key.[^apple-passcodes] Google's own engineering docs say that a PIN is usually too short for the encryption maths to protect much on its own, and that what really protects it is the phone's secure hardware limiting how fast someone can guess.[^aosp-fbe] Every extra digit means ten times as many possible codes, so six digits are far harder to guess than four, and a longer code is harder still.
 
 <Platforms>
 <Platform name="ios">
@@ -49,7 +49,7 @@ Windows 11 turns on device encryption by itself when you set a PC up with a Micr
 
 With a local account, it's different. Device encryption doesn't finish turning itself on without a Microsoft account, and Microsoft says the drive stays unprotected even though it's encrypted, because the key is left sitting next to it.[^ms-learn-bitlocker] If Manage BitLocker says Waiting for Activation, or the drive has a yellow warning sign in File Explorer, that's what's happened, so turn encryption on properly and save the recovery key when it asks.[^ms-operations][^ms-learn-bitlocker]
 
-If there's no Device encryption page, your PC either can't do it or you're not signed in as an administrator. To find out, search for System Information in Start and run it as administrator, and the Device Encryption Support line says why it isn't available.[^ms-device-encryption] Manage BitLocker only exists on Windows Pro and up.[^ms-bitlocker]
+If there's no Device encryption page, your PC either can't do it or you're not signed in as an administrator. To find out, search for System Information in Start and run it as administrator, and the Device Encryption Support line (Automatic Device Encryption Support on some PCs) says why it isn't available.[^ms-device-encryption] Manage BitLocker only exists on Windows Pro and up.[^ms-bitlocker]
 </Platform>
 <Platform name="macos">
 Macs with Apple silicon or a T2 chip encrypt their drive automatically, but without FileVault the key is only protected by the Mac's own chip. FileVault ties it to your login password, which protects your data even if someone has the Mac in their hands.[^apple-manage-filevault] On macOS 26.4 or later, signing in to your Apple Account during setup turns FileVault on for you.[^apple-manage-filevault]
@@ -57,7 +57,7 @@ Macs with Apple silicon or a T2 chip encrypt their drive automatically, but with
 To check, choose <Path>Apple menu --> System Settings --> Privacy & Security --> FileVault</Path> (you may need to scroll down) and turn it on if it's off. Older Macs without Apple silicon or a T2 chip aren't encrypted at all until you do.[^apple-filevault]
 </Platform>
 <Platform name="linux">
-On Linux, encryption is something you choose when you install. In Ubuntu 26.04's installer, it's under Erase disk and install Ubuntu, which wipes the disk. Ubuntu recommends Encrypt with a passphrase, while Use hardware-backed encryption is more convenient but only works on recent PCs.[^ubuntu-install] The hardware-backed kind can't be turned on after installing, and without a passphrase of its own, your data is only as safe as the weakest user password on the PC.[^ubuntu-tpm] So on a laptop, Ubuntu suggests adding a PIN or passphrase to it in <Path>Security Center --> Disk Encryption</Path>.[^ubuntu-hw][^ubuntu-tpm-config]
+On Linux, encryption is something you choose when you install. In Ubuntu 26.04's installer, you can turn it on after choosing Erase disk and install Ubuntu, which wipes the disk. Ubuntu recommends Encrypt with a passphrase, while Use hardware-backed encryption is more convenient but only works on recent PCs.[^ubuntu-install] The hardware-backed kind can't be turned on after installing, and without a passphrase of its own, your data is only as safe as the weakest user password on the PC.[^ubuntu-tpm] So on a laptop, Ubuntu suggests adding a PIN or passphrase to it in <Path>Security Center --> Disk Encryption</Path>.[^ubuntu-hw][^ubuntu-tpm-config]
 </Platform>
 </Platforms>
 </Tip>
