@@ -1,0 +1,156 @@
+---
+title: "Chaves de acesso: o que acontece se você perder o celular"
+description: "A maioria das chaves de acesso volta num celular novo se você conseguir entrar na conta que as guarda. Confira se as suas voltam e o que configurar agora."
+source: "9f6b7bfed3a4ab72"
+sha: "cb05b066b4a579eaf5f461d41f62d5f11262c5f5"
+---
+
+<Short>
+Normalmente, você não perde as suas chaves de acesso. O app Senhas da Apple, o Gerenciador de Senhas do Google e gerenciadores de senhas como o Bitwarden fazem backup das suas chaves de acesso na conta que você tem com eles, e elas voltam num celular novo assim que você entra de novo nessa conta.[^ncsc] Então o que importa é [conseguir entrar nessa conta sem o celular antigo](#sync-account), o que também pode exigir o código que desbloqueava o seu celular antigo, ou um PIN. Uma chave de acesso guardada numa chave de segurança, ou salva num PC com Windows pelo Windows Hello, não tem backup, então [tenha um segundo jeito de entrar nessas contas](#second-way-in). E [a sua senha antiga pode muito bem continuar funcionando](#password-still-there), por isso ela ainda precisa de cuidado.
+</Short>
+
+## Onde ficam as suas chaves de acesso
+
+Uma <Term slug="passkeys">chave de acesso</Term> é um jeito de entrar nas suas contas que substitui a senha. O seu celular ou gerenciador de senhas guarda um segredo para um site específico e o libera com o seu rosto, a sua digital, o seu PIN ou o seu padrão de desbloqueio quando você faz login.[^fido] Ela só funciona no site para o qual foi criada, então uma página de login falsa não consegue nada, e é por isso que o NCSC, o centro nacional de cibersegurança do Reino Unido, agora recomenda usar chaves de acesso sempre que um site oferecer essa opção.[^ncsc]
+
+Uma chave de acesso nova provavelmente vai parar no gerenciador de senhas que já vem no celular, como o app Senhas da Apple, o Gerenciador de Senhas do Google ou o Samsung Pass, a não ser que você tenha configurado outro. Esses gerenciadores copiam a chave para os seus outros aparelhos e guardam um backup dela.[^ncsc] É o que se chama de chave de acesso sincronizada. Já uma chave de acesso vinculada ao aparelho, como a que fica numa chave de segurança, nunca sai do aparelho em que foi criada.[^fido]
+
+<Tip id="find-yours" priority="optional" effort={5} title="Confira onde as suas estão salvas">
+Se você já usou um app gerenciador de senhas além do que vem no celular, procure nos dois. A conta que guarda as suas chaves de acesso é aquela em que você vai precisar entrar de novo num celular novo.
+
+<Platforms>
+<Platform name="ios">
+Abra o app Senhas e toque em “Chaves-senha”, que é como a Apple chama as chaves de acesso (iOS 18 ou posterior).[^apple-find] Elas ficam nas Chaves do iCloud, que têm criptografia de ponta a ponta, então nem a Apple consegue vê-las.[^apple-use]
+</Platform>
+<Platform name="android">
+Abra o Gerenciador de Senhas do Google, pelo app dele ou pelas configurações do celular, e toque em “Chaves de acesso”.[^chrome-android] Elas têm backup na sua Conta do Google, com criptografia de ponta a ponta.[^google-dev] Num celular Samsung, procure também no Samsung Pass.[^ncsc]
+</Platform>
+<Platform name="windows">
+Abra <Path>Configurações --> Contas --> Chaves de acesso</Path> (Windows 11) para ver as chaves de acesso salvas neste PC com o Windows Hello.[^ms-manage] As chaves de acesso do Gerenciador de Senhas da Microsoft ficam no Edge, em <Path>Configurações --> Senhas e preenchimento automático --> Gerenciador de Senhas da Microsoft</Path>.[^ms-mpm]
+</Platform>
+</Platforms>
+
+Num gerenciador de senhas como o <App name="Bitwarden" /> ou o <App name="ProtonPass" />, as chaves de acesso sincronizam junto com o resto do cofre.[^bw-passkeys][^proton-passkeys]
+</Tip>
+
+## O que acontece se você perder o celular?
+
+Se você tiver outro aparelho sincronizado com o mesmo gerenciador de senhas, as suas chaves de acesso continuam nele, e nada muda.[^ncsc-paper] Se você perder todos, veja o que cada gerenciador pede.
+
+<Platforms>
+<Platform name="ios">
+Num iPhone novo, você entra na sua Conta Apple com a sua senha e um código de verificação, que vai para o seu número de telefone de confiança quando você não tem outro aparelho Apple. Depois, para recuperar as suas Chaves do iCloud, você responde a um SMS enviado para esse número e digita o código de um dos seus aparelhos antigos, ou seja, o código que você usava para desbloqueá-lo. Não tente adivinhar. Após algumas tentativas erradas, o backup fica bloqueado até o Suporte da Apple liberar mais tentativas e, depois da décima, é destruído de vez. Um contato de recuperação também pode ajudar você a recuperar as Chaves do iCloud.[^apple-security][^apple-keychain]
+</Platform>
+<Platform name="android">
+Num celular novo, você entra na sua Conta do Google e informa o bloqueio de tela do celular que perdeu, ou seja, o PIN, o padrão ou a senha que você usava para desbloqueá-lo.[^chrome-android] Se você já criou chaves de acesso num computador, iPhone ou iPad, provavelmente tem um PIN do Gerenciador de Senhas do Google, que também funciona. Se você também não lembrar esse PIN e nenhum aparelho que você já usou conseguir redefini-lo, o último recurso do Google é redefinir as suas chaves de acesso. Isso apaga todas elas, e você precisa criar cada uma de novo, site por site.[^gpm-pin]
+</Platform>
+<Platform name="windows">
+Uma chave de acesso salva no PC com o Windows Hello não tem backup, então não dá para recuperá-la se você perder o PC ou se o Windows for reinstalado.[^chrome-passkeys] As chaves de acesso do Gerenciador de Senhas da Microsoft (no Edge 142 ou posterior, com uma conta Microsoft pessoal, em liberação gradual desde novembro de 2025) sincronizam entre PCs com Windows, e um PC novo pede o PIN do próprio gerenciador, com 10 tentativas.[^edge-sync]
+</Platform>
+</Platforms>
+
+As chaves de acesso guardadas numa chave de segurança não têm backup em lugar nenhum, então, se você perder ou redefinir a chave, elas somem.[^chrome-passkeys] Aí cada conta vai precisar de [outro jeito de entrar](#second-way-in), ou da recuperação de conta do próprio site.[^ncsc-paper]
+
+## Garanta que você volte a entrar
+
+<Tip id="sync-account" priority="essential" effort={15} title="Garanta que você consiga entrar nessa conta sem o celular">
+Recuperar as suas chaves de acesso depende de você ter preparado a recuperação dessa conta antes de precisar dela.[^ncsc-2025] A conta também precisa estar protegida contra phishing, de preferência com uma chave de acesso só dela, já que agora é ela que guarda todas as outras.[^ncsc-paper][^ncsc-blog]
+
+<Platforms>
+<Platform name="ios">
+Adicione um contato de recuperação em <Path>Ajustes --> [seu nome] --> Início de Sessão e Segurança --> Contatos de Recuperação</Path>. É uma pessoa de confiança que tenha um aparelho Apple e que pode passar para você um código para voltar a entrar, sem conseguir ver nada seu.[^apple-contact][^apple-adp]
+
+A Apple também oferece a Chave Reserva, que é como ela chama a chave de recuperação. Só que configurar uma desativa o processo normal de recuperação da conta, e, se você perder a chave, fica sem acesso de vez, enquanto um contato de recuperação não desativa nada, então comece por ele. Se você criar uma Chave Reserva mesmo assim, não a guarde no app Senhas, no Notas nem no iCloud Drive, porque você não vai conseguir abri-los justamente quando precisar dela.[^apple-key]
+</Platform>
+<Platform name="android">
+Um celular novo pede o bloqueio de tela do seu celular Android antigo ou o seu PIN do Gerenciador de Senhas do Google.[^gpm-blog] Se você configurou um PIN do Gerenciador de Senhas do Google e não lembra qual é, redefina-o agora num computador, Chromebook, iPhone ou iPad em que você já tenha usado o Gerenciador de Senhas do Google e feito login no Chrome com a sua Conta do Google, enquanto você ainda tem um desses aparelhos. Os celulares Android não conseguem fazer isso.[^gpm-pin] O [guia de verificação em duas etapas](/pt/guias/two-factor/#backup-codes) explica os códigos de backup da própria Conta do Google.
+</Platform>
+<Platform name="windows">
+Se você usa o Gerenciador de Senhas da Microsoft e não lembra o PIN dele, redefina-o agora num aparelho que já consiga usar as suas chaves de acesso, no Edge, em <Path>Configurações --> Senhas e preenchimento automático --> Gerenciador de Senhas da Microsoft --> Configurações</Path>. Quando você não tiver mais nenhum aparelho desses, já vai ser tarde.[^edge-sync]
+</Platform>
+</Platforms>
+
+Se você usa um gerenciador de senhas à parte, isso significa saber a sua senha mestra e guardar o código de recuperação dele fora do cofre. O [guia de gerenciadores de senhas](/pt/guias/password-manager/#lock-the-manager) explica como fazer isso.
+
+Quando você trocar de celular, confira se as suas chaves de acesso funcionam no novo antes de apagar os dados do antigo, já que qualquer chave que só existia no celular antigo vai embora junto com ele.[^which]
+</Tip>
+
+<Tip id="second-way-in" priority="essential" effort={10} title="Tenha outro jeito de entrar nas contas mais importantes">
+Uma chave de acesso que só existe num aparelho ou numa chave de segurança não pode ser recuperada depois que some, então você precisaria de outro jeito de entrar, configurado antes, ou da recuperação de conta do site.[^ncsc-paper] A Microsoft sugere criar chaves de acesso também nos seus outros aparelhos, para ter uma de reserva.[^ms-what]
+
+No mínimo no seu e-mail e no seu banco, adicione uma destas opções onde o site permitir: uma segunda chave de acesso salva em outro lugar, como outro gerenciador de senhas, uma [chave de segurança extra](/pt/guias/two-factor/#second-key) ou [códigos de backup no papel](/pt/guias/two-factor/#backup-codes). O NIST, que define as regras do governo dos EUA sobre isso, orienta os serviços a levar as pessoas a manter dois jeitos diferentes de entrar.[^nist]
+
+O e-mail vem primeiro porque o “esqueci minha senha” da maioria dos sites manda um código ou um link para ele, e isso deixa cada conta só tão segura quanto o seu e-mail.[^ncsc-paper]
+</Tip>
+
+## A sua senha antiga ainda pode funcionar
+
+<Tip id="password-still-there" priority="optional" effort={2} title="Desconfie quando um site pedir a senha do nada">
+Muitas vezes, a sua senha continua lá mesmo depois que você adiciona uma chave de acesso. Os sites que abandonam as senhas costumam esperar as pessoas migrarem primeiro.[^passkey-central-future] Numa Conta do Google, adicionar uma não muda nenhuma das suas outras formas de fazer login ou de recuperar o acesso,[^google-passkeys] e uma conta Microsoft que já existia mantém a senha, a não ser que você a exclua por conta própria.[^ms-blog]
+
+Essa senha que sobrou ainda pode ser roubada por phishing. O NCSC prevê que os invasores vão levar as pessoas a páginas falsas que fazem o site voltar a pedir uma senha ou um código de verificação, e diz que você só aproveita tudo o que as chaves de acesso oferecem quando essas opções mais fracas deixam de existir.[^ncsc-paper] Então, se um site onde você sempre usa uma chave de acesso de repente pedir a sua senha ou um código de verificação, trate isso como um sinal de alerta[^ncsc-paper] e [abra o site por conta própria](/pt/guias/phishing/#go-in-your-own-way).
+
+Mantenha essa senha longa e diferente de todas as outras, e é para isso que serve um [gerenciador de senhas](/pt/guias/password-manager/). Apagá-la só vale a pena onde o site permitir, e só depois que você tiver um [segundo jeito de entrar](#second-way-in).
+</Tip>
+
+<Tip id="check-the-list" priority="advanced" effort={5} title="Depois de um susto, procure chaves de acesso que você não adicionou">
+Quem entrar na sua conta pode adicionar uma chave de acesso própria e continuar entrando mesmo depois que você recuperar a conta.[^ncsc-paper] Veja a lista de chaves de acesso nas configurações de segurança da conta e remova as que você não reconhecer. Numa Conta do Google, ela fica em [myaccount.google.com/signinoptions/passkeys](https://myaccount.google.com/signinoptions/passkeys). O Google também recomenda remover ali uma chave de acesso se você perder o aparelho em que ela está.[^google-passkeys]
+
+Apagar uma chave de acesso do app Senhas da Apple não a tira do site, então remova-a também nas configurações da conta.[^apple-view]
+</Tip>
+
+## Num computador que não é seu
+
+<Tip id="someone-elses-computer" priority="optional" effort={2} title="Use o QR code em vez de salvar uma chave de acesso no computador">
+Num notebook emprestado ou num computador de biblioteca, escolha “Chave-senha de dispositivo por perto”, “Usar um celular ou tablet” ou algo parecido na página de login. Vai aparecer um QR code: escaneie com a câmera do celular e aprove o login no próprio celular. O Bluetooth precisa estar ativado.[^apple-use][^google-dev][^google-passkeys]
+
+Essa exigência do Bluetooth garante que o celular esteja bem ao lado do computador, para que ninguém à distância consiga convencer você a escanear um QR code e, com isso, liberar o login para quem está do outro lado.[^passkey-central][^ncsc-paper] A chave de acesso nunca sai do seu celular, mas o computador agora está conectado à sua conta, então saia dela antes de ir embora. Isso também não deixa o computador em si seguro, já que quem administra a máquina pode ter configurado o computador para gravar o que você faz.[^ncsc-paper]
+
+E não salve uma chave de acesso num aparelho que você divide com outras pessoas. Qualquer pessoa que consiga desbloqueá-lo pode usar a chave, e é por isso que o Google diz para só criar chaves de acesso em aparelhos que são seus e que você usa.[^google-passkeys][^ncsc]
+</Tip>
+
+## Como levar as chaves para outro app
+
+<Tip id="move" priority="optional" effort={15} title="Passe as chaves direto de um app para o outro, e não por um arquivo">
+Exportar para um arquivo muitas vezes significa ficar com um arquivo sem criptografia com os seus logins, que qualquer pessoa que puser as mãos nele consegue ler.[^wwdc] Num iPhone com iOS 26 ou posterior, o app Senhas consegue passar as suas senhas e chaves de acesso direto para outro app compatível, sem arquivo nenhum.[^wwdc] Comece pelo app Senhas, com a opção “Exportar Dados para Outro App” (Export Data to Another App).[^bw-import] No Android 14 ou posterior, com uma versão do Google Play Services de junho de 2026 ou mais recente, o Gerenciador de Senhas do Google faz o mesmo, mas ali você começa pela opção de importação do app novo.[^play-notes][^gpm-export][^bw-blog] Os dois apps precisam ter suporte a isso. O <App name="Bitwarden" /> tem, no iOS 26 ou posterior e no Android 14 ou posterior.[^bw-passkeys]
+
+As chaves de acesso em si não mudam, então continuam funcionando em cada site a partir do app novo.[^wwdc] Faça alguns logins com ele antes de apagar qualquer coisa do antigo.
+
+Se um dos apps não tiver suporte a isso, entre em cada site, adicione uma chave de acesso nova pelo app novo e só remova a antiga da conta depois que a nova funcionar.[^ms-manage]
+</Tip>
+
+[^fido]: [FIDO Alliance: Chaves de acesso](https://fidoalliance.org/passkeys/)
+[^ncsc]: [NCSC: Chaves de acesso, o que você precisa saber](https://www.ncsc.gov.uk/passkeys)
+[^apple-find]: [Suporte da Apple: Ver senhas e chaves-senha salvas no iPhone](https://support.apple.com/pt-br/104955)
+[^apple-use]: [Manual de Uso do iPhone: Use chaves-senha para iniciar uma sessão em sites e apps no iPhone](https://support.apple.com/pt-br/guide/iphone/iphf538ea8d0/ios)
+[^chrome-android]: [Ajuda do Google Chrome: Gerenciar chaves de acesso no Chrome no Android](https://support.google.com/chrome/answer/13168025?co=GENIE.Platform%3DAndroid&hl=pt-BR)
+[^google-dev]: [Google for Developers: Chaves de acesso](https://developers.google.com/identity/passkeys?hl=pt-BR)
+[^ms-manage]: [Suporte da Microsoft: Gerenciar suas chaves de acesso salvas](https://support.microsoft.com/pt-br/accounts-billing/security/manage-your-saved-passkeys)
+[^ms-mpm]: [Suporte da Microsoft: Visualize ou edite suas senhas no Gerenciador de Senhas da Microsoft](https://support.microsoft.com/pt-br/accounts-billing/manage/view-or-edit-your-passwords-in-microsoft-password-manager)
+[^bw-passkeys]: [Ajuda do Bitwarden: Preenchimento automático de chaves de acesso](https://bitwarden.com/help/storing-passkeys/)
+[^proton-passkeys]: [Proton: O Proton Pass aceita chaves de acesso em todos os dispositivos e plataformas](https://proton.me/pt-br/blog/proton-pass-passkeys)
+[^apple-security]: [Suporte da Apple: Sobre a segurança das chaves de acesso](https://support.apple.com/pt-br/102195)
+[^apple-keychain]: [Manual de Uso do iPhone: Disponibilize suas senhas ou chaves-senha em todos os seus dispositivos](https://support.apple.com/pt-br/guide/iphone/iph82d6721b2/ios)
+[^gpm-pin]: [Ajuda do Google Chrome: Gerenciar o PIN do Gerenciador de Senhas do Google](https://support.google.com/chrome/answer/16608973?hl=pt-BR)
+[^gpm-blog]: [Google: Sincronize as chaves de acesso com segurança entre os seus dispositivos](https://blog.google/innovation-and-ai/technology/safety-security/google-password-manager-passkeys-update-september-2024/)
+[^chrome-passkeys]: [Ajuda do Google Chrome: Gerenciar chaves de acesso no Chrome](https://support.google.com/chrome/answer/13168025?hl=pt-BR)
+[^edge-sync]: [Blog do Microsoft Edge: Salvamento e sincronização de chaves de acesso com o Gerenciador de Senhas da Microsoft](https://blogs.windows.com/msedgedev/2025/11/03/microsoft-edge-introduces-passkey-saving-and-syncing-with-microsoft-password-manager/)
+[^ncsc-2025]: [NCSC: As chaves de acesso não são perfeitas, mas estão melhorando](https://www.ncsc.gov.uk/blog-post/passkeys-not-perfect-getting-better)
+[^ncsc-blog]: [NCSC: As chaves de acesso são mais seguras que as formas tradicionais de login](https://www.ncsc.gov.uk/blogs/passkeys-are-more-secure-than-traditional-ways-to-log-in)
+[^apple-contact]: [Suporte da Apple: Configurar um contato de recuperação para a Conta Apple](https://support.apple.com/pt-br/102641)
+[^apple-adp]: [Suporte da Apple: Como ativar a Proteção Avançada de Dados do iCloud](https://support.apple.com/pt-br/108756)
+[^apple-key]: [Suporte da Apple: Configurar uma chave reserva para a Conta Apple](https://support.apple.com/pt-br/109345)
+[^which]: [Which?: Como funcionam as chaves de acesso](https://www.which.co.uk/news/article/passkeys-explained-the-easier-safer-way-to-log-in-on-your-computer-or-smartphone-aEN9P6e5BQ2N)
+[^ncsc-paper]: [NCSC: Comparação entre credenciais tradicionais e credenciais FIDO2 para uso pessoal](https://www.ncsc.gov.uk/paper/traditional-user-and-fido2-credentials-personal-use)
+[^nist]: [NIST SP 800-63B-4: Autenticação e gerenciamento de autenticadores](https://pages.nist.gov/800-63-4/sp800-63b.html)
+[^ms-what]: [Suporte da Microsoft: O que são chaves de acesso e por que elas são importantes](https://support.microsoft.com/en-us/accounts-billing/security/what-are-passkeys-why-they-matter)
+[^google-passkeys]: [Ajuda da Conta do Google: Fazer login com uma chave de acesso em vez de uma senha](https://support.google.com/accounts/answer/13548313?hl=pt-BR)
+[^ms-blog]: [Microsoft Security Blog: Os avanços da Microsoft nas chaves de acesso](https://www.microsoft.com/en-us/security/blog/2025/05/01/pushing-passkeys-forward-microsofts-latest-updates-for-simpler-safer-sign-ins/)
+[^apple-view]: [Manual de Uso do iPhone: Visualize suas senhas e informações relacionadas no iPhone](https://support.apple.com/pt-br/guide/iphone/iph3ee1dd6e7/ios)
+[^passkey-central]: [Passkey Central: A segurança das chaves de acesso](https://www.passkeycentral.org/introduction-to-passkeys/passkey-security)
+[^passkey-central-future]: [Passkey Central: O futuro das chaves de acesso](https://www.passkeycentral.org/launch-and-grow/the-future-of-passkeys)
+[^wwdc]: [Apple Developer: Novidades das chaves-senha (WWDC25)](https://developer.apple.com/br/videos/play/wwdc2025/279/)
+[^bw-import]: [Ajuda do Bitwarden: Importar dados](https://bitwarden.com/help/import-data/)
+[^play-notes]: [Ajuda do Google: Notas de lançamento dos serviços do sistema do Google](https://support.google.com/product-documentation/answer/14343500?hl=pt-BR)
+[^bw-blog]: [Bitwarden: Empresas de segurança se unem para facilitar a portabilidade das chaves de acesso](https://bitwarden.com/blog/security-vendors-join-forces-to-make-passkeys-more-portable-for-everyone/)
+[^gpm-export]: [Ajuda do Google Chrome: Importar ou exportar senhas e chaves de acesso no Android](https://support.google.com/chrome/answer/13068232?co=GENIE.Platform%3DAndroid&hl=pt-BR)

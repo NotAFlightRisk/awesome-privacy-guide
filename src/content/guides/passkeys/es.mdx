@@ -1,0 +1,156 @@
+---
+title: "Qué pasa con tus llaves de acceso si pierdes el teléfono"
+description: "La mayoría de las llaves de acceso (passkeys) se recuperan en un teléfono nuevo si puedes entrar en la cuenta que las guarda. Qué comprobar y qué hacer ya."
+source: "9f6b7bfed3a4ab72"
+sha: "cb05b066b4a579eaf5f461d41f62d5f11262c5f5"
+---
+
+<Short>
+Lo normal es que no las pierdas. La app Contraseñas de Apple, el Gestor de contraseñas de Google y gestores de contraseñas como Bitwarden guardan una copia de tus llaves de acceso en la cuenta que tienes con ellos, y en un teléfono nuevo vuelven a aparecer en cuanto entras otra vez en esa cuenta[^ncsc]. Así que lo que importa es [poder entrar en esa cuenta sin tu teléfono antiguo](#sync-account), y para eso también puede hacer falta el código de desbloqueo de ese teléfono o un PIN. Las llaves de acceso guardadas en una llave de seguridad, o en un PC con Windows Hello, no tienen copia de seguridad, así que [ten una segunda forma de entrar en esas cuentas](#second-way-in). Y [es muy posible que tu contraseña de siempre siga funcionando](#password-still-there), así que también hay que cuidarla.
+</Short>
+
+## Dónde se guardan tus llaves de acceso
+
+Una <Term slug="passkeys">llave de acceso</Term> es una forma de iniciar sesión que sustituye a la contraseña. Tu teléfono o tu gestor de contraseñas guarda un secreto para un sitio concreto y lo desbloquea con tu cara, tu huella, tu PIN o tu patrón cuando inicias sesión[^fido]. Solo funciona en el sitio para el que se creó, así que una página de inicio de sesión falsa no se lleva nada, y por eso el NCSC, la agencia británica de ciberseguridad, aconseja ahora usar llaves de acceso siempre que un sitio las ofrezca[^ncsc].
+
+Lo más probable es que una llave de acceso nueva acabe en el gestor de contraseñas que trae tu teléfono, como Contraseñas de Apple, el Gestor de contraseñas de Google o Samsung Pass, a menos que hayas configurado otro. Esos gestores la sincronizan con tus otros dispositivos y guardan una copia de seguridad[^ncsc]. Es lo que se llama una llave de acceso sincronizada. Una llave de acceso vinculada a un dispositivo, como la que se guarda en una llave de seguridad, no sale nunca del dispositivo en el que se creó[^fido].
+
+<Tip id="find-yours" priority="optional" effort={5} title="Comprueba dónde están guardadas las tuyas">
+Si alguna vez has usado otro gestor de contraseñas además del que trae tu teléfono, mira en los dos. En un teléfono nuevo, tendrás que volver a entrar en la cuenta que guarde tus llaves de acceso.
+
+<Platforms>
+<Platform name="ios">
+Abre la app Contraseñas y toca «Llaves de acceso» (iOS 18 o posterior)[^apple-find]. Están en el llavero de iCloud, que tiene cifrado de extremo a extremo, así que Apple no puede verlas[^apple-use].
+</Platform>
+<Platform name="android">
+Abre el Gestor de contraseñas de Google, desde su app o desde los ajustes del teléfono, y toca «Llaves de acceso»[^chrome-android]. Tienen una copia de seguridad en tu Cuenta de Google, con cifrado de extremo a extremo[^google-dev]. En un teléfono Samsung, mira también en Samsung Pass[^ncsc].
+</Platform>
+<Platform name="windows">
+Ve a <Path>Configuración --> Cuentas --> Llaves de acceso</Path> (Windows 11) para ver las llaves de acceso guardadas en este PC con Windows Hello[^ms-manage]. Las del Administrador de contraseñas de Microsoft están en Edge, en <Path>Configuración --> Contraseñas y autorrellenar --> Administrador de contraseñas de Microsoft</Path>[^ms-mpm].
+</Platform>
+</Platforms>
+
+En un gestor de contraseñas como <App name="Bitwarden" /> o <App name="ProtonPass" />, las llaves de acceso se sincronizan con el resto de tu bóveda[^bw-passkeys][^proton-passkeys].
+</Tip>
+
+## ¿Qué pasa si pierdes el teléfono?
+
+Si tienes otro dispositivo que se sincroniza con el mismo gestor de contraseñas, ese dispositivo sigue teniendo tus llaves de acceso y no cambia nada[^ncsc-paper]. Si los pierdes todos, esto es lo que te pide cada plataforma.
+
+<Platforms>
+<Platform name="ios">
+En un iPhone nuevo, inicias sesión en tu Cuenta de Apple con tu contraseña y un código de verificación, que te llega al número de teléfono de confianza si no tienes ningún otro dispositivo Apple. Para recuperar el llavero, después tienes que responder a un SMS que se envía a ese número e introducir el código de desbloqueo de uno de tus dispositivos antiguos. No intentes adivinarlo. Tras unos cuantos intentos fallidos, la copia de seguridad del llavero queda bloqueada hasta que el Soporte técnico de Apple te dé más intentos, y después del décimo, se destruye para siempre. Un contacto de recuperación también puede ayudarte a recuperar el llavero[^apple-security][^apple-keychain].
+</Platform>
+<Platform name="android">
+En un teléfono nuevo, inicias sesión en tu Cuenta de Google e introduces el bloqueo de pantalla (el PIN, el patrón o la contraseña) del teléfono que has perdido[^chrome-android]. Si has creado llaves de acceso en un ordenador, un iPhone o un iPad, seguramente tienes un PIN del Gestor de contraseñas de Google, que también sirve. Si tampoco recuerdas ese PIN y ninguno de los dispositivos que has usado puede restablecerlo, el último recurso de Google es restablecer tus llaves de acceso. Eso las borra todas, y tienes que volver a crearlas una a una, sitio por sitio[^gpm-pin].
+</Platform>
+<Platform name="windows">
+Una llave de acceso guardada en el PC con Windows Hello no tiene copia de seguridad, así que no se puede recuperar si el PC se pierde o se reinstala Windows[^chrome-passkeys]. Las llaves de acceso del Administrador de contraseñas de Microsoft (con Edge 142 o posterior y una cuenta personal de Microsoft; la función se está activando poco a poco desde noviembre de 2025) se sincronizan entre PC con Windows, y un PC nuevo te pide el PIN propio de ese administrador, con 10 intentos[^edge-sync].
+</Platform>
+</Platforms>
+
+Las llaves de acceso guardadas en una llave de seguridad no tienen copia de seguridad en ninguna parte, así que si pierdes o restableces la llave, desaparecen[^chrome-passkeys]. Entonces, cada cuenta necesita [otra forma de entrar](#second-way-in), o el proceso de recuperación de cuentas del propio sitio[^ncsc-paper].
+
+## Asegúrate de poder volver a entrar
+
+<Tip id="sync-account" priority="essential" effort={15} title="Asegúrate de poder entrar en esa cuenta sin tu teléfono">
+Para recuperar tus llaves de acceso, tienes que haber preparado la recuperación de esa cuenta antes de necesitarla[^ncsc-2025]. También hay que protegerla del phishing, a ser posible con una llave de acceso propia, porque ahora guarda todas las demás[^ncsc-paper][^ncsc-blog].
+
+<Platforms>
+<Platform name="ios">
+Añade un contacto de recuperación en <Path>Ajustes --> [tu nombre] --> Inicio de sesión y seguridad --> Contactos de recuperación</Path>. Es alguien de confianza que tiene un dispositivo Apple y que puede darte un código para volver a entrar, sin poder ver nada tuyo[^apple-contact][^apple-adp].
+
+Apple también ofrece una clave de recuperación, pero al configurarla se desactiva su proceso habitual de recuperación de cuentas, y si pierdes la clave te quedas fuera para siempre. Un contacto de recuperación no desactiva nada, así que empieza por ahí. Si al final creas una clave, no la guardes en Contraseñas, Notas ni iCloud Drive, porque no podrás abrirlos cuando la necesites[^apple-key].
+</Platform>
+<Platform name="android">
+Un teléfono nuevo te pide el bloqueo de pantalla de tu antiguo teléfono Android o el PIN del Gestor de contraseñas de Google[^gpm-blog]. Si has configurado un PIN del Gestor de contraseñas de Google y no lo recuerdas, restablécelo ahora en un ordenador, un Chromebook, un iPhone o un iPad en el que ya hayas usado el Gestor de contraseñas de Google y que tenga la sesión de tu Cuenta de Google iniciada en Chrome, mientras aún conserves alguno de esos dispositivos. Desde un teléfono Android no se puede[^gpm-pin]. La [guía de autenticación de dos factores](/es/guias/two-factor/#backup-codes) explica los códigos de recuperación de la propia Cuenta de Google.
+</Platform>
+<Platform name="windows">
+Si usas el Administrador de contraseñas de Microsoft y no recuerdas su PIN, restablécelo ahora desde un dispositivo que ya pueda usar tus llaves de acceso, en Edge, desde <Path>Configuración --> Contraseñas y autorrellenar --> Administrador de contraseñas de Microsoft --> Configuración</Path>. Cuando ya no te quede ningún dispositivo, será demasiado tarde[^edge-sync].
+</Platform>
+</Platforms>
+
+Con un gestor de contraseñas aparte, eso significa saberte la contraseña maestra y guardar su código de recuperación en algún lugar que no sea la bóveda. La [guía del gestor de contraseñas](/es/guias/password-manager/#lock-the-manager) lo explica.
+
+Cuando cambies de teléfono, comprueba que tus llaves de acceso funcionan en el nuevo antes de borrar el antiguo, porque las que solo estaban en el antiguo se van con él[^which].
+</Tip>
+
+<Tip id="second-way-in" priority="essential" effort={10} title="Ten una segunda forma de entrar en las cuentas que importan">
+Una llave de acceso que solo está en un dispositivo o en una llave de seguridad no se puede recuperar cuando desaparece, así que necesitarías otra forma de entrar que hayas preparado antes, o el proceso de recuperación de cuentas del sitio[^ncsc-paper]. Microsoft sugiere crear llaves de acceso también en tus otros dispositivos, para tener una de repuesto[^ms-what].
+
+Al menos para el correo y el banco, añade una de estas opciones si el sitio te lo permite: una segunda llave de acceso guardada en otro lugar, como otro gestor de contraseñas, una [llave de seguridad de repuesto](/es/guias/two-factor/#second-key) o [códigos de recuperación en papel](/es/guias/two-factor/#backup-codes). El NIST, que fija las normas del Gobierno de Estados Unidos en este tema, pide a los servicios que consigan que la gente tenga dos formas distintas de iniciar sesión[^nist].
+
+El correo va primero porque, en la mayoría de los sitios, «¿Has olvidado tu contraseña?» envía ahí un código o un enlace, así que una cuenta solo es tan segura como tu correo[^ncsc-paper].
+</Tip>
+
+## Puede que tu contraseña de siempre siga funcionando
+
+<Tip id="password-still-there" priority="optional" effort={2} title="Si de repente te piden la contraseña, tómalo como un aviso">
+Muchas veces, añadir una llave de acceso deja tu contraseña donde estaba. Los sitios que sí eliminan las contraseñas suelen esperar a que la gente se haya pasado a las llaves de acceso[^passkey-central-future]. En una Cuenta de Google, añadirla no cambia ninguna de tus otras formas de iniciar sesión o de recuperar la cuenta[^google-passkeys], y una cuenta de Microsoft que ya tenías conserva su contraseña a menos que la borres tú[^ms-blog].
+
+A esa contraseña que sigue ahí todavía te la pueden robar con phishing. El NCSC prevé que los atacantes lleven a la gente a páginas falsas que obliguen al sitio a recurrir a la contraseña o a un código, y dice que las llaves de acceso no dan todo lo que pueden dar hasta que esas opciones más débiles desaparezcan[^ncsc-paper]. Así que si un sitio en el que siempre usas una llave de acceso te pide de repente la contraseña o un código, tómalo como una señal de alarma[^ncsc-paper] y [abre tú directamente la app o el sitio web](/es/guias/phishing/#go-in-your-own-way).
+
+Que sea larga y distinta de todas las demás, que es justo para lo que sirve un [gestor de contraseñas](/es/guias/password-manager/). Borrarla solo merece la pena si el sitio te deja hacerlo, y solo cuando ya tengas una [segunda forma de entrar](#second-way-in).
+</Tip>
+
+<Tip id="check-the-list" priority="advanced" effort={5} title="Después de un susto, busca llaves de acceso que no hayas añadido tú">
+Quien entre en tu cuenta puede añadir una llave de acceso propia y seguir entrando incluso después de que la hayas recuperado[^ncsc-paper]. Mira la lista de llaves de acceso en los ajustes de seguridad de la cuenta y quita las que no reconozcas. En una Cuenta de Google, está en [myaccount.google.com/signinoptions/passkeys](https://myaccount.google.com/signinoptions/passkeys). Google también aconseja quitar ahí una llave de acceso si pierdes el dispositivo en el que está[^google-passkeys].
+
+Borrar una llave de acceso de la app Contraseñas de Apple no la quita del sitio, así que quítala en los ajustes de la cuenta[^apple-view].
+</Tip>
+
+## Iniciar sesión en un ordenador que no es tuyo
+
+<Tip id="someone-elses-computer" priority="optional" effort={2} title="Usa el código QR en lugar de guardar ahí una llave de acceso">
+En un portátil que te han prestado o en un ordenador de una biblioteca, elige «Usar la llave de acceso de un dispositivo cercano», «Usar un teléfono o tablet» o algo parecido en la página de inicio de sesión. Aparece un código QR, lo escaneas con la cámara del teléfono y apruebas el inicio de sesión en el teléfono. El Bluetooth tiene que estar activado[^apple-use][^google-dev][^google-passkeys].
+
+Esa comprobación por Bluetooth asegura que tu teléfono está justo al lado del ordenador, para que alguien que esté lejos no pueda hacerte escanear su código QR y entrar así en tu cuenta[^passkey-central][^ncsc-paper]. La llave de acceso no sale nunca de tu teléfono, pero el ordenador se queda con la sesión de tu cuenta iniciada, así que cierra la sesión antes de irte. Eso sí, esto no hace que el ordenador en sí sea seguro, porque quien lo gestione podría haberlo preparado para registrar lo que haces[^ncsc-paper].
+
+Tampoco guardes una llave de acceso en un dispositivo compartido. Cualquiera que pueda desbloquearlo puede usarla, y por eso Google dice que solo las crees en dispositivos que sean tuyos y que uses tú[^google-passkeys][^ncsc].
+</Tip>
+
+## Pasarlas a otra app
+
+<Tip id="move" priority="optional" effort={15} title="Pásalas de una app a otra, no mediante un archivo">
+Exportar a un archivo suele significar que tus datos de acceso acaban en un archivo sin cifrar que puede leer cualquiera que se haga con él[^wwdc]. En un iPhone con iOS 26 o posterior, la app Contraseñas puede pasar tus contraseñas y llaves de acceso directamente a otra app compatible, sin ningún archivo de por medio[^wwdc]. Se empieza desde la app Contraseñas, con «Exportar datos a otra app»[^bw-import]. En Android 14 o posterior, con los servicios de Google Play actualizados desde junio de 2026, el Gestor de contraseñas de Google puede hacer lo mismo, y ahí se empieza desde la opción de importar de la app nueva[^play-notes][^gpm-export][^bw-blog]. Las dos apps tienen que ser compatibles. <App name="Bitwarden" /> lo es, en iOS 26 o posterior y en Android 14 o posterior[^bw-passkeys].
+
+Las llaves de acceso en sí no cambian, así que siguen funcionando en cada sitio desde la app nueva[^wwdc]. Prueba a iniciar sesión con ella unas cuantas veces antes de borrar nada de la antigua.
+
+Si alguna de las dos apps no puede hacerlo, inicia sesión en cada sitio, añade una llave de acceso nueva desde la app nueva y quita la antigua de la cuenta solo cuando la nueva funcione[^ms-manage].
+</Tip>
+
+[^fido]: [FIDO Alliance: Llaves de acceso](https://fidoalliance.org/passkeys/)
+[^ncsc]: [NCSC: Llaves de acceso, lo que necesitas saber](https://www.ncsc.gov.uk/passkeys)
+[^apple-find]: [Soporte técnico de Apple: Encontrar contraseñas y llaves de acceso en el iPhone](https://support.apple.com/es-es/104955)
+[^apple-use]: [Manual de uso del iPhone: Usar llaves de acceso para iniciar sesión en sitios web y apps](https://support.apple.com/es-es/guide/iphone/iphf538ea8d0/ios)
+[^chrome-android]: [Ayuda de Google Chrome: Gestionar llaves de acceso en Chrome en Android](https://support.google.com/chrome/answer/13168025?co=GENIE.Platform%3DAndroid&hl=es)
+[^google-dev]: [Google for Developers: Llaves de acceso](https://developers.google.com/identity/passkeys?hl=es)
+[^ms-manage]: [Soporte técnico de Microsoft: Administrar las llaves de acceso guardadas](https://support.microsoft.com/es-es/accounts-billing/security/manage-your-saved-passkeys)
+[^ms-mpm]: [Soporte técnico de Microsoft: Ver o editar tus contraseñas en el Administrador de contraseñas de Microsoft](https://support.microsoft.com/es-es/accounts-billing/manage/view-or-edit-your-passwords-in-microsoft-password-manager)
+[^bw-passkeys]: [Ayuda de Bitwarden: Autocompletar llaves de acceso](https://bitwarden.com/help/storing-passkeys/)
+[^proton-passkeys]: [Proton: Proton Pass ya admite llaves de acceso en todos los dispositivos y planes](https://proton.me/blog/proton-pass-passkeys)
+[^apple-security]: [Soporte técnico de Apple: Acerca de la seguridad de las llaves de acceso](https://support.apple.com/es-es/102195)
+[^apple-keychain]: [Manual de uso del iPhone: Hacer que tus contraseñas y llaves de acceso estén disponibles en todos tus dispositivos](https://support.apple.com/es-es/guide/iphone/iph82d6721b2/ios)
+[^gpm-pin]: [Ayuda de Google Chrome: Gestionar tu PIN del Gestor de contraseñas de Google](https://support.google.com/chrome/answer/16608973?hl=es)
+[^gpm-blog]: [Google: Sincroniza tus llaves de acceso de forma segura entre tus dispositivos](https://blog.google/innovation-and-ai/technology/safety-security/google-password-manager-passkeys-update-september-2024/)
+[^chrome-passkeys]: [Ayuda de Google Chrome: Gestionar llaves de acceso en Chrome](https://support.google.com/chrome/answer/13168025?hl=es)
+[^edge-sync]: [Blog de Microsoft Edge: Guardar y sincronizar llaves de acceso con el Administrador de contraseñas de Microsoft](https://blogs.windows.com/msedgedev/2025/11/03/microsoft-edge-introduces-passkey-saving-and-syncing-with-microsoft-password-manager/)
+[^ncsc-2025]: [NCSC: Las llaves de acceso no son perfectas, pero van mejorando](https://www.ncsc.gov.uk/blog-post/passkeys-not-perfect-getting-better)
+[^ncsc-blog]: [NCSC: Las llaves de acceso son más seguras que las formas tradicionales de iniciar sesión](https://www.ncsc.gov.uk/blogs/passkeys-are-more-secure-than-traditional-ways-to-log-in)
+[^apple-contact]: [Soporte técnico de Apple: Configurar un contacto de recuperación para tu Cuenta de Apple](https://support.apple.com/es-es/102641)
+[^apple-adp]: [Soporte técnico de Apple: Cómo activar la protección de datos avanzada para iCloud](https://support.apple.com/es-es/108756)
+[^apple-key]: [Soporte técnico de Apple: Configurar una clave de recuperación para tu Cuenta de Apple](https://support.apple.com/es-es/109345)
+[^which]: [Which?: Las llaves de acceso, explicadas](https://www.which.co.uk/news/article/passkeys-explained-the-easier-safer-way-to-log-in-on-your-computer-or-smartphone-aEN9P6e5BQ2N)
+[^ncsc-paper]: [NCSC: Comparación entre las credenciales tradicionales y las credenciales FIDO2 para uso personal](https://www.ncsc.gov.uk/paper/traditional-user-and-fido2-credentials-personal-use)
+[^nist]: [NIST SP 800-63B-4: Autenticación y gestión de autenticadores](https://pages.nist.gov/800-63-4/sp800-63b.html)
+[^ms-what]: [Soporte técnico de Microsoft: Qué son las llaves de acceso y por qué importan](https://support.microsoft.com/en-us/accounts-billing/security/what-are-passkeys-why-they-matter)
+[^google-passkeys]: [Ayuda de Cuenta de Google: Iniciar sesión con una llave de acceso en lugar de con una contraseña](https://support.google.com/accounts/answer/13548313?hl=es)
+[^ms-blog]: [Blog de seguridad de Microsoft: Un impulso a las llaves de acceso](https://www.microsoft.com/en-us/security/blog/2025/05/01/pushing-passkeys-forward-microsofts-latest-updates-for-simpler-safer-sign-ins/)
+[^apple-view]: [Manual de uso del iPhone: Ver tus contraseñas y la información relacionada](https://support.apple.com/es-es/guide/iphone/iph3ee1dd6e7/ios)
+[^passkey-central]: [Passkey Central: La seguridad de las llaves de acceso](https://www.passkeycentral.org/introduction-to-passkeys/passkey-security)
+[^passkey-central-future]: [Passkey Central: El futuro de las llaves de acceso](https://www.passkeycentral.org/launch-and-grow/the-future-of-passkeys)
+[^wwdc]: [Apple Developer: Novedades de las llaves de acceso (WWDC25)](https://developer.apple.com/videos/play/wwdc2025/279/)
+[^bw-import]: [Ayuda de Bitwarden: Importar datos](https://bitwarden.com/help/import-data/)
+[^play-notes]: [Ayuda de Google: Notas de la versión de los servicios del sistema de Google](https://support.google.com/product-documentation/answer/14343500?hl=es)
+[^bw-blog]: [Bitwarden: Varias empresas de seguridad se unen para que las llaves de acceso se puedan llevar de un sitio a otro](https://bitwarden.com/blog/security-vendors-join-forces-to-make-passkeys-more-portable-for-everyone/)
+[^gpm-export]: [Ayuda de Google Chrome: Importar o exportar contraseñas y llaves de acceso en Android](https://support.google.com/chrome/answer/13068232?co=GENIE.Platform%3DAndroid&hl=es)

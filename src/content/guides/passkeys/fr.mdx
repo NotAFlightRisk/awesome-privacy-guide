@@ -1,0 +1,156 @@
+---
+title: "Téléphone perdu : que deviennent vos clés d’accès ?"
+description: "Vos clés d’accès reviennent en général sur un nouveau téléphone si vous pouvez accéder au compte qui les garde. Ce qu’il faut vérifier et préparer."
+source: "9f6b7bfed3a4ab72"
+sha: "cb05b066b4a579eaf5f461d41f62d5f11262c5f5"
+---
+
+<Short>
+En général, vous ne les perdez pas. L’app Mots de passe d’Apple, le Gestionnaire de mots de passe de Google et les gestionnaires de mots de passe comme Bitwarden sauvegardent vos clés d’accès dans le compte que vous avez chez eux, et elles reviennent sur un nouveau téléphone dès que vous avez retrouvé l’accès à ce compte.[^ncsc] Ce qui compte, c’est donc de [pouvoir accéder à ce compte sans votre ancien téléphone](#sync-account), ce qui peut aussi demander le code de déverrouillage de votre ancien téléphone, ou un code PIN. Une clé d’accès enregistrée sur une clé de sécurité, ou sur un PC Windows avec Windows Hello, n’est pas sauvegardée, alors [gardez un deuxième moyen d’accéder à ces comptes](#second-way-in). Et [il est fort possible que votre ancien mot de passe fonctionne encore](#password-still-there), donc il faut continuer à le protéger.
+</Short>
+
+## Où sont gardées vos clés d’accès
+
+Une <Term slug="passkeys">clé d’accès</Term> est un moyen de vous connecter qui remplace le mot de passe. Votre téléphone ou votre gestionnaire de mots de passe garde un secret propre à un site, et le déverrouille au moment de la connexion grâce à votre visage, à votre empreinte digitale, ou au code ou au schéma qui verrouille votre écran.[^fido] Une clé d’accès ne fonctionne que sur le site pour lequel elle a été créée, si bien qu’une fausse page de connexion ne récupère rien. C’est pour cette raison que le NCSC, l’agence britannique de cybersécurité, conseille désormais d’utiliser les clés d’accès partout où un site les propose.[^ncsc]
+
+Une nouvelle clé d’accès est très probablement enregistrée dans le gestionnaire de mots de passe intégré à votre téléphone, comme Mots de passe d’Apple, le Gestionnaire de mots de passe de Google ou Samsung Pass, sauf si vous en avez configuré un autre. Ces gestionnaires la copient sur vos autres appareils et en gardent une sauvegarde.[^ncsc] On parle alors de clé d’accès synchronisée. Une clé d’accès liée à un appareil, comme celle qui est enregistrée sur une clé de sécurité, ne quitte jamais l’appareil sur lequel elle a été créée.[^fido]
+
+<Tip id="find-yours" priority="optional" effort={5} title="Vérifiez où se trouvent vos clés d’accès">
+Si vous avez déjà utilisé une application de gestion de mots de passe en plus de celle de votre téléphone, regardez dans les deux. Le compte qui contient vos clés d’accès est celui auquel vous devrez pouvoir vous reconnecter sur un nouveau téléphone.
+
+<Platforms>
+<Platform name="ios">
+Ouvrez l’app Mots de passe et touchez Clés d’accès (iOS 18 ou version ultérieure).[^apple-find] Elles se trouvent dans le trousseau iCloud, qui est chiffré de bout en bout, donc Apple ne peut pas les voir.[^apple-use]
+</Platform>
+<Platform name="android">
+Ouvrez le Gestionnaire de mots de passe de Google, depuis son application ou depuis les paramètres de votre téléphone, et appuyez sur Clés d’accès.[^chrome-android] Elles sont sauvegardées dans votre compte Google, chiffrées de bout en bout.[^google-dev] Sur un téléphone Samsung, regardez aussi dans Samsung Pass.[^ncsc]
+</Platform>
+<Platform name="windows">
+Ouvrez <Path>Paramètres --> Comptes --> Clés d’accès</Path> (Windows 11) pour voir les clés d’accès enregistrées sur ce PC avec Windows Hello.[^ms-manage] Celles du Gestionnaire de mots de passe Microsoft se trouvent dans Edge, sous <Path>Paramètres --> Mots de passe et remplissage automatique --> Gestionnaire de mots de passe Microsoft</Path>.[^ms-mpm]
+</Platform>
+</Platforms>
+
+Dans un gestionnaire de mots de passe comme <App name="Bitwarden" /> ou <App name="ProtonPass" />, les clés d’accès se synchronisent avec le reste de votre coffre.[^bw-passkeys][^proton-passkeys]
+</Tip>
+
+## Et si vous perdez votre téléphone ?
+
+Si vous avez un autre appareil synchronisé avec le même gestionnaire de mots de passe, vos clés d’accès s’y trouvent toujours, et rien ne change.[^ncsc-paper] Si vous les perdez tous, voici ce que demande chaque plateforme.
+
+<Platforms>
+<Platform name="ios">
+Sur un nouvel iPhone, vous vous connectez à votre compte Apple avec votre mot de passe et un code de validation, qui est envoyé à votre numéro de téléphone de confiance si vous n’avez pas d’autre appareil Apple. Pour récupérer votre trousseau, vous répondez ensuite à un SMS envoyé à ce numéro, puis vous saisissez le code de déverrouillage de l’un de vos anciens appareils. N’essayez pas au hasard. Au bout de quelques erreurs, la sauvegarde est verrouillée jusqu’à ce que l’assistance Apple vous accorde de nouveaux essais, et à la dixième, elle est détruite pour de bon. Un contact de récupération peut aussi vous aider à récupérer votre trousseau.[^apple-security][^apple-keychain]
+</Platform>
+<Platform name="android">
+Sur un nouveau téléphone, vous vous connectez à votre compte Google, puis vous saisissez le code, le schéma ou le mot de passe qui verrouillait l’écran du téléphone perdu.[^chrome-android] Si vous avez créé des clés d’accès sur un ordinateur, un iPhone ou un iPad, vous avez sans doute aussi un code PIN pour le Gestionnaire de mots de passe de Google (que Google appelle son « code »), qui fonctionne également. Si vous avez aussi oublié ce code PIN et qu’aucun des appareils que vous avez utilisés ne permet de le réinitialiser, le dernier recours de Google consiste à réinitialiser vos clés d’accès. Elles sont alors toutes supprimées, et vous devez les recréer une à une, site par site.[^gpm-pin]
+</Platform>
+<Platform name="windows">
+Une clé d’accès enregistrée sur le PC avec Windows Hello n’est pas sauvegardée, donc vous ne pouvez pas la récupérer si le PC est perdu ou si Windows est réinstallé.[^chrome-passkeys] Les clés d’accès du Gestionnaire de mots de passe Microsoft (Edge 142 ou version ultérieure, avec un compte Microsoft personnel, en cours de déploiement depuis novembre 2025) se synchronisent entre PC Windows, et un nouveau PC demande le code PIN propre à ce gestionnaire, avec 10 essais.[^edge-sync]
+</Platform>
+</Platforms>
+
+Les clés d’accès enregistrées sur une clé de sécurité ne sont sauvegardées nulle part : si vous perdez ou réinitialisez la clé, elles disparaissent.[^chrome-passkeys] Chaque compte a alors besoin d’[un autre moyen d’accès](#second-way-in), ou de la procédure de récupération du site.[^ncsc-paper]
+
+## Assurez-vous de pouvoir récupérer l’accès
+
+<Tip id="sync-account" priority="essential" effort={15} title="Assurez-vous de pouvoir accéder à ce compte sans votre téléphone">
+Pour retrouver vos clés d’accès, il faut avoir préparé la récupération de ce compte avant d’en avoir besoin.[^ncsc-2025] Il doit aussi être protégé contre l’hameçonnage, idéalement par une clé d’accès bien à lui, puisqu’il contient désormais toutes les autres.[^ncsc-paper][^ncsc-blog]
+
+<Platforms>
+<Platform name="ios">
+Ajoutez un contact de récupération dans <Path>Réglages --> [votre nom] --> Connexion et sécurité --> Contacts de récupération</Path>. C’est une personne de confiance qui possède un appareil Apple et qui peut vous donner un code pour récupérer l’accès à votre compte, sans pouvoir rien voir de vos données.[^apple-contact][^apple-adp]
+
+Apple propose aussi une clé de secours, mais en configurer une désactive sa procédure habituelle de récupération de compte, et si vous perdez la clé, vous perdez l’accès à votre compte pour de bon. Un contact de récupération, lui, ne désactive rien, alors commencez par là. Si vous créez quand même une clé de secours, ne la gardez pas dans Mots de passe, Notes ou iCloud Drive, puisque vous ne pourrez pas les ouvrir le jour où vous en aurez besoin.[^apple-key]
+</Platform>
+<Platform name="android">
+Un nouveau téléphone vous demande le code, le schéma ou le mot de passe qui verrouillait l’écran de votre ancien téléphone Android, ou votre code PIN du Gestionnaire de mots de passe de Google.[^gpm-blog] Si vous avez configuré un code PIN pour le Gestionnaire de mots de passe de Google et que vous l’avez oublié, réinitialisez-le dès maintenant sur un ordinateur, un Chromebook, un iPhone ou un iPad sur lequel vous avez déjà utilisé le Gestionnaire de mots de passe de Google et qui est connecté à Chrome avec votre compte Google, tant que vous avez encore l’un de ces appareils. Les téléphones Android ne permettent pas de le faire.[^gpm-pin] Le [guide sur la double authentification](/fr/guides/two-factor/#backup-codes) explique comment gérer les codes de secours du compte Google lui-même.
+</Platform>
+<Platform name="windows">
+Si vous utilisez le Gestionnaire de mots de passe Microsoft et que vous avez oublié son code PIN, réinitialisez-le dès maintenant depuis un appareil sur lequel vous pouvez déjà utiliser vos clés d’accès, dans Edge, sous <Path>Paramètres --> Mots de passe et remplissage automatique --> Gestionnaire de mots de passe Microsoft --> Paramètres</Path>. Une fois votre dernier appareil perdu, il sera trop tard.[^edge-sync]
+</Platform>
+</Platforms>
+
+Avec un gestionnaire de mots de passe indépendant, il faut connaître votre mot de passe principal et garder son code de récupération ailleurs que dans le coffre. Le [guide sur les gestionnaires de mots de passe](/fr/guides/password-manager/#lock-the-manager) explique comment faire.
+
+Quand vous changez de téléphone, vérifiez que vos clés d’accès fonctionnent sur le nouveau avant d’effacer l’ancien, car celles qui n’existaient que sur l’ancien disparaîtront avec lui.[^which]
+</Tip>
+
+<Tip id="second-way-in" priority="essential" effort={10} title="Gardez un deuxième moyen d’accéder aux comptes importants">
+Une clé d’accès qui n’existe que sur un seul appareil ou une seule clé de sécurité ne peut pas être récupérée une fois perdue. Il vous faudrait alors un autre moyen d’accès, configuré à l’avance, ou la procédure de récupération du site.[^ncsc-paper] Microsoft conseille de créer aussi des clés d’accès sur vos autres appareils, comme on garde un double de ses clés.[^ms-what]
+
+Au moins pour votre messagerie et votre banque, ajoutez l’un de ces moyens quand le site le permet : une deuxième clé d’accès enregistrée ailleurs, par exemple dans un autre gestionnaire de mots de passe, une [clé de sécurité de rechange](/fr/guides/two-factor/#second-key) ou des [codes de secours sur papier](/fr/guides/two-factor/#backup-codes). Le NIST, l’organisme qui fixe les règles du gouvernement américain en la matière, demande aux services d’inciter les gens à garder deux moyens distincts de se connecter.[^nist]
+
+La messagerie passe en premier, car sur la plupart des sites, l’option « mot de passe oublié » y envoie un code ou un lien, si bien qu’un compte n’est pas plus sûr que votre messagerie.[^ncsc-paper]
+</Tip>
+
+## Votre ancien mot de passe fonctionne peut-être encore
+
+<Tip id="password-still-there" priority="optional" effort={2} title="Méfiez-vous d’une demande de mot de passe inattendue">
+Ajouter une clé d’accès laisse souvent votre mot de passe en place. Les sites qui abandonnent les mots de passe attendent en général que les gens soient d’abord passés aux clés d’accès.[^passkey-central-future] Sur un compte Google, ajouter une clé d’accès ne change aucun de vos autres moyens de vous connecter ou de récupérer votre compte,[^google-passkeys] et un compte Microsoft existant garde son mot de passe, sauf si vous le supprimez vous-même.[^ms-blog]
+
+Ce mot de passe resté en place peut toujours être volé par hameçonnage. Le NCSC s’attend à ce que des attaquants envoient les gens vers de fausses pages qui poussent le site à se rabattre sur un mot de passe ou un code, et estime que les clés d’accès ne protègent pleinement qu’une fois ces options plus faibles supprimées.[^ncsc-paper] Alors si un site où vous vous connectez systématiquement avec une clé d’accès vous demande soudain votre mot de passe ou un code à la place, prenez-le comme un signal d’alerte,[^ncsc-paper] et [ouvrez vous-même le site ou l’application](/fr/guides/phishing/#go-in-your-own-way).
+
+Il doit être long et différent de tous vos autres mots de passe : c’est justement à cela que sert un [gestionnaire de mots de passe](/fr/guides/password-manager/). Le supprimer ne vaut la peine que si le site le permet, et seulement une fois que vous avez un [deuxième moyen d’accès](#second-way-in).
+</Tip>
+
+<Tip id="check-the-list" priority="advanced" effort={5} title="Après une alerte, cherchez les clés d’accès que vous n’avez pas ajoutées">
+Quelqu’un qui s’introduit dans votre compte peut y ajouter sa propre clé d’accès, et continuer ainsi à y entrer même après que vous en avez repris le contrôle.[^ncsc-paper] Consultez la liste des clés d’accès dans les paramètres de sécurité du compte, et supprimez celles que vous ne reconnaissez pas. Pour un compte Google, elle se trouve sur [myaccount.google.com/signinoptions/passkeys](https://myaccount.google.com/signinoptions/passkeys). Google conseille aussi d’y supprimer une clé d’accès si vous perdez l’appareil sur lequel elle se trouve.[^google-passkeys]
+
+Supprimer une clé d’accès dans l’app Mots de passe d’Apple ne la retire pas du site, alors supprimez-la aussi dans les paramètres du compte.[^apple-view]
+</Tip>
+
+## Vous connecter sur un ordinateur qui n’est pas le vôtre
+
+<Tip id="someone-elses-computer" priority="optional" effort={2} title="Utilisez le QR code plutôt que d’enregistrer une clé d’accès sur place">
+Sur un ordinateur portable emprunté ou un ordinateur de bibliothèque, choisissez « Utiliser la clé d’accès d’un appareil à proximité », « Utiliser un téléphone ou une tablette » ou une option du même genre sur la page de connexion. Un QR code s’affiche : scannez-le avec l’appareil photo de votre téléphone, puis approuvez la connexion sur votre téléphone. Le Bluetooth doit être activé.[^apple-use][^google-dev][^google-passkeys]
+
+Cette vérification par Bluetooth garantit que votre téléphone est juste à côté de l’ordinateur, si bien qu’une personne à distance ne peut pas vous faire scanner son QR code pour se connecter à votre compte.[^passkey-central][^ncsc-paper] La clé d’accès ne quitte jamais votre téléphone, mais l’ordinateur est désormais connecté à votre compte, alors déconnectez-vous avant de partir. Cela ne rend pas pour autant l’ordinateur lui-même sûr, car la personne qui le gère a pu le configurer pour enregistrer ce que vous faites.[^ncsc-paper]
+
+N’enregistrez pas non plus de clé d’accès sur un appareil partagé. Toute personne capable de le déverrouiller peut s’en servir, et c’est pour cela que Google conseille de n’en créer que sur des appareils qui vous appartiennent et que vous utilisez vous-même.[^google-passkeys][^ncsc]
+</Tip>
+
+## Les transférer vers une autre application
+
+<Tip id="move" priority="optional" effort={15} title="Transférez-les d’une application à l’autre, sans passer par un fichier">
+Un export produit souvent un fichier non chiffré contenant vos identifiants, lisible par quiconque met la main dessus.[^wwdc] Sur un iPhone sous iOS 26 ou version ultérieure, l’app Mots de passe peut au contraire transmettre vos mots de passe et vos clés d’accès directement à une autre application compatible, sans aucun fichier.[^wwdc] Dans l’app Mots de passe, commencez par « Exporter les données vers une autre app ».[^bw-import] Sous Android 14 ou version ultérieure, avec une version des services Google Play de juin 2026 ou plus récente, le Gestionnaire de mots de passe de Google peut faire de même, mais il faut alors partir de l’option d’import de la nouvelle application.[^play-notes][^gpm-export][^bw-blog] Les deux applications doivent le prendre en charge. C’est le cas de <App name="Bitwarden" />, sous iOS 26 ou version ultérieure et sous Android 14 ou version ultérieure.[^bw-passkeys]
+
+Les clés d’accès elles-mêmes ne changent pas, donc elles continuent de fonctionner sur chaque site depuis la nouvelle application.[^wwdc] Essayez de vous connecter à quelques sites avec elle avant de supprimer quoi que ce soit dans l’ancienne.
+
+Si l’une des deux applications ne sait pas le faire, connectez-vous à chaque site, ajoutez une nouvelle clé d’accès depuis la nouvelle application, et ne retirez l’ancienne du compte qu’une fois que la nouvelle fonctionne.[^ms-manage]
+</Tip>
+
+[^fido]: [FIDO Alliance : Les clés d’accès](https://fidoalliance.org/passkeys/) (en anglais)
+[^ncsc]: [NCSC : Les clés d’accès, ce qu’il faut savoir](https://www.ncsc.gov.uk/passkeys) (en anglais)
+[^apple-find]: [Assistance Apple : Accéder aux mots de passe et clés d’accès enregistrés sur votre iPhone](https://support.apple.com/fr-fr/104955)
+[^apple-use]: [Guide d’utilisation de l’iPhone : Utiliser des clés d’accès pour se connecter à des sites web et des apps](https://support.apple.com/fr-fr/guide/iphone/iphf538ea8d0/ios)
+[^chrome-android]: [Aide Google Chrome : Gérer des clés d’accès dans Chrome sur Android](https://support.google.com/chrome/answer/13168025?hl=fr&co=GENIE.Platform%3DAndroid)
+[^google-dev]: [Google for Developers : Clés d’accès](https://developers.google.com/identity/passkeys?hl=fr)
+[^ms-manage]: [Support Microsoft : Gérer vos clés d’accès enregistrées](https://support.microsoft.com/fr-fr/accounts-billing/security/manage-your-saved-passkeys)
+[^ms-mpm]: [Support Microsoft : Afficher ou modifier vos mots de passe dans le Gestionnaire de mots de passe Microsoft](https://support.microsoft.com/fr-fr/accounts-billing/manage/view-or-edit-your-passwords-in-microsoft-password-manager)
+[^bw-passkeys]: [Aide Bitwarden : Remplir automatiquement les clés d’accès](https://bitwarden.com/help/storing-passkeys/) (en anglais)
+[^proton-passkeys]: [Proton : Proton Pass prend en charge les clés d’accès sur tous les appareils et plateformes](https://proton.me/fr/blog/proton-pass-passkeys)
+[^apple-security]: [Assistance Apple : À propos de la sécurité des clés d’accès](https://support.apple.com/fr-fr/102195)
+[^apple-keychain]: [Guide d’utilisation de l’iPhone : Rendre les mots de passe et les clés d’accès disponibles sur tous les appareils](https://support.apple.com/fr-fr/guide/iphone/iph82d6721b2/ios)
+[^gpm-pin]: [Aide Google Chrome : Gérer votre code du Gestionnaire de mots de passe de Google](https://support.google.com/chrome/answer/16608973?hl=fr)
+[^gpm-blog]: [Google : Synchroniser vos clés d’accès en toute sécurité sur vos appareils](https://blog.google/innovation-and-ai/technology/safety-security/google-password-manager-passkeys-update-september-2024/) (en anglais)
+[^chrome-passkeys]: [Aide Google Chrome : Gérer des clés d’accès dans Chrome](https://support.google.com/chrome/answer/13168025?hl=fr)
+[^edge-sync]: [Blog Microsoft Edge : L’enregistrement et la synchronisation des clés d’accès avec le Gestionnaire de mots de passe Microsoft](https://blogs.windows.com/msedgedev/2025/11/03/microsoft-edge-introduces-passkey-saving-and-syncing-with-microsoft-password-manager/) (en anglais)
+[^ncsc-2025]: [NCSC : Les clés d’accès ne sont pas parfaites, mais elles s’améliorent](https://www.ncsc.gov.uk/blog-post/passkeys-not-perfect-getting-better) (en anglais)
+[^ncsc-blog]: [NCSC : Les clés d’accès sont plus sûres que les méthodes de connexion traditionnelles](https://www.ncsc.gov.uk/blogs/passkeys-are-more-secure-than-traditional-ways-to-log-in) (en anglais)
+[^apple-contact]: [Assistance Apple : Configurer un contact de récupération pour votre compte Apple](https://support.apple.com/fr-fr/102641)
+[^apple-adp]: [Assistance Apple : Activer la protection avancée des données pour iCloud](https://support.apple.com/fr-fr/108756)
+[^apple-key]: [Assistance Apple : Configurer une clé de secours pour votre compte Apple](https://support.apple.com/fr-fr/109345)
+[^which]: [Which? : Les clés d’accès expliquées](https://www.which.co.uk/news/article/passkeys-explained-the-easier-safer-way-to-log-in-on-your-computer-or-smartphone-aEN9P6e5BQ2N) (en anglais)
+[^ncsc-paper]: [NCSC : Comparer les identifiants classiques et les identifiants FIDO2 pour un usage personnel](https://www.ncsc.gov.uk/paper/traditional-user-and-fido2-credentials-personal-use) (en anglais)
+[^nist]: [NIST SP 800-63B-4 : Authentification et gestion des authentificateurs](https://pages.nist.gov/800-63-4/sp800-63b.html) (en anglais)
+[^ms-what]: [Support Microsoft : Que sont les clés d’accès et pourquoi sont-elles importantes ?](https://support.microsoft.com/en-us/accounts-billing/security/what-are-passkeys-why-they-matter) (en anglais)
+[^google-passkeys]: [Aide Compte Google : Se connecter avec une clé d’accès au lieu d’un mot de passe](https://support.google.com/accounts/answer/13548313?hl=fr)
+[^ms-blog]: [Blog Microsoft Security : Faire avancer les clés d’accès](https://www.microsoft.com/en-us/security/blog/2025/05/01/pushing-passkeys-forward-microsofts-latest-updates-for-simpler-safer-sign-ins/) (en anglais)
+[^apple-view]: [Guide d’utilisation de l’iPhone : Afficher les mots de passe et les informations connexes](https://support.apple.com/fr-fr/guide/iphone/iph3ee1dd6e7/ios)
+[^passkey-central]: [Passkey Central : La sécurité des clés d’accès](https://www.passkeycentral.org/introduction-to-passkeys/passkey-security) (en anglais)
+[^passkey-central-future]: [Passkey Central : L’avenir des clés d’accès](https://www.passkeycentral.org/launch-and-grow/the-future-of-passkeys) (en anglais)
+[^wwdc]: [Apple Developer : Les nouveautés des clés d’accès (WWDC25)](https://developer.apple.com/videos/play/wwdc2025/279/) (en anglais)
+[^bw-import]: [Aide Bitwarden : Importer des données](https://bitwarden.com/help/import-data/) (en anglais)
+[^play-notes]: [Aide Google : Notes de version des services système de Google](https://support.google.com/product-documentation/answer/14343500?hl=fr)
+[^bw-blog]: [Bitwarden : Des éditeurs de sécurité s’associent pour rendre les clés d’accès plus faciles à transférer](https://bitwarden.com/blog/security-vendors-join-forces-to-make-passkeys-more-portable-for-everyone/) (en anglais)
+[^gpm-export]: [Aide Google Chrome : Importer ou exporter des mots de passe et des clés d’accès sur Android](https://support.google.com/chrome/answer/13068232?hl=fr&co=GENIE.Platform%3DAndroid)

@@ -1,0 +1,156 @@
+---
+title: "Handy verloren: Was passiert mit deinen Passkeys?"
+description: "Meist kommen Passkeys auf einem neuen Handy zurück, solange du in das Konto kommst, das sie sichert. So prüfst du das und richtest jetzt das Nötige ein."
+source: "9f6b7bfed3a4ab72"
+sha: "cb05b066b4a579eaf5f461d41f62d5f11262c5f5"
+---
+
+<Short>
+Meistens verlierst du sie nicht. Apples App „Passwörter“, der Google Passwortmanager und Passwort-Manager wie Bitwarden sichern deine Passkeys in deinem Konto beim jeweiligen Anbieter, und auf einem neuen Handy kommen sie zurück, sobald du wieder in dieses Konto kommst.[^ncsc] Entscheidend ist also, dass du [auch ohne dein altes Handy in dieses Konto kommst](#sync-account), und dafür brauchst du unter Umständen auch den Gerätecode deines alten Handys oder eine PIN. Ein Passkey auf einem Sicherheitsschlüssel oder einer, der mit Windows Hello auf einem Windows-PC gespeichert ist, wird nicht gesichert, also [richte für diese Konten einen zweiten Zugang ein](#second-way-in). Und es kann gut sein, dass [dein altes Passwort noch funktioniert](#password-still-there), also musst du dich weiterhin darum kümmern.
+</Short>
+
+## Wo deine Passkeys gespeichert sind
+
+Ein <Term slug="passkeys">Passkey</Term> ersetzt beim Anmelden das Passwort. Dein Handy oder dein Passwort-Manager speichert dafür einen geheimen Schlüssel für die jeweilige Website und gibt ihn bei der Anmeldung mit deinem Gesicht, deinem Fingerabdruck, deiner PIN oder deinem Muster frei.[^fido] Ein Passkey funktioniert nur auf der Website, für die er erstellt wurde, also bekommt eine gefälschte Anmeldeseite nichts. Deshalb rät das britische Cybersicherheitszentrum NCSC inzwischen, Passkeys überall zu nutzen, wo eine Website sie anbietet.[^ncsc]
+
+Ein neuer Passkey landet höchstwahrscheinlich im eingebauten Passwort-Manager deines Handys, also etwa in Apples App „Passwörter“, im Google Passwortmanager oder in Samsung Pass, außer du hast einen anderen eingerichtet. Diese kopieren ihn auf deine anderen Geräte und bewahren eine Sicherung auf.[^ncsc] Das ist ein synchronisierter Passkey. Ein gerätegebundener Passkey, etwa einer auf einem Sicherheitsschlüssel, verlässt dagegen nie das Gerät, auf dem er erstellt wurde.[^fido]
+
+<Tip id="find-yours" priority="optional" effort={5} title="Sieh nach, wo deine Passkeys gespeichert sind">
+Wenn du außer dem Passwort-Manager deines Handys schon mal eine Passwort-Manager-App benutzt hast, sieh in beiden nach. Das Konto, in dem deine Passkeys liegen, ist das, in das du auf einem neuen Handy wieder reinkommen musst.
+
+<Platforms>
+<Platform name="ios">
+Öffne die App „Passwörter“ und tippe auf „Passkeys“ (ab iOS 18).[^apple-find] Sie liegen im iCloud-Schlüsselbund, der Ende-zu-Ende-verschlüsselt ist, also kann Apple sie nicht sehen.[^apple-use]
+</Platform>
+<Platform name="android">
+Öffne den Google Passwortmanager, entweder über seine App oder über die Einstellungen deines Handys, und tippe auf „Passkeys“.[^chrome-android] Sie werden Ende-zu-Ende-verschlüsselt in deinem Google-Konto gesichert.[^google-dev] Auf einem Samsung-Handy sieh auch in Samsung Pass nach.[^ncsc]
+</Platform>
+<Platform name="windows">
+Unter <Path>Einstellungen --> Konten --> Passkeys</Path> (Windows 11) siehst du die Passkeys, die mit Windows Hello auf diesem PC gespeichert sind.[^ms-manage] Passkeys im Microsoft Kennwort-Manager findest du in Edge unter <Path>Einstellungen --> Kennwörter und automatisches Ausfüllen --> Microsoft Kennwort-Manager</Path>.[^ms-mpm]
+</Platform>
+</Platforms>
+
+In einem Passwort-Manager wie <App name="Bitwarden" /> oder <App name="ProtonPass" /> werden Passkeys zusammen mit dem Rest deines Tresors synchronisiert.[^bw-passkeys][^proton-passkeys]
+</Tip>
+
+## Was passiert, wenn du dein Handy verlierst?
+
+Wenn du noch ein anderes Gerät hast, das mit demselben Passwort-Manager synchronisiert wird, sind deine Passkeys dort noch da, und es ändert sich nichts.[^ncsc-paper] Wenn alle Geräte weg sind, verlangt jeder Anbieter Folgendes.
+
+<Platforms>
+<Platform name="ios">
+Auf einem neuen iPhone meldest du dich mit deinem Passwort und einem Bestätigungscode bei deinem Apple Account an. Wenn du kein anderes Apple-Gerät hast, geht dieser Code an deine vertrauenswürdige Telefonnummer. Um deinen Schlüsselbund zurückzubekommen, beantwortest du danach eine SMS an diese Nummer und gibst den Gerätecode eines deiner alten Geräte ein. Rate dabei nicht. Nach ein paar falschen Eingaben ist die Sicherung gesperrt, bis der Apple Support weitere Versuche freigibt, und nach der zehnten wird sie endgültig vernichtet. Auch ein Wiederherstellungskontakt kann dir helfen, wieder an deinen Schlüsselbund zu kommen.[^apple-security][^apple-keychain]
+</Platform>
+<Platform name="android">
+Auf einem neuen Handy meldest du dich bei deinem Google-Konto an und gibst die Displaysperre (die PIN, das Muster oder das Passwort) des verlorenen Handys ein.[^chrome-android] Wenn du Passkeys auf einem Computer, iPhone oder iPad erstellt hast, hast du wahrscheinlich eine PIN für den Google Passwortmanager, und die funktioniert auch. Wenn du dich auch an diese PIN nicht erinnerst und kein Gerät, das du benutzt hast, sie zurücksetzen kann, bleibt bei Google als letzter Ausweg, deine Passkeys zurückzusetzen. Dabei werden alle gelöscht, und du musst für jede Website einzeln einen neuen erstellen.[^gpm-pin]
+</Platform>
+<Platform name="windows">
+Ein Passkey, der mit Windows Hello auf dem PC gespeichert ist, wird nicht gesichert. Du bekommst ihn also nicht zurück, wenn der PC weg ist oder Windows neu installiert wird.[^chrome-passkeys] Passkeys im Microsoft Kennwort-Manager (ab Edge 142 mit einem privaten Microsoft-Konto, seit November 2025 nach und nach verfügbar) werden zwischen Windows-PCs synchronisiert, und ein neuer PC fragt nach der eigenen PIN dieses Passwort-Managers. Dafür hast du zehn Versuche.[^edge-sync]
+</Platform>
+</Platforms>
+
+Passkeys auf einem Sicherheitsschlüssel werden nirgends gesichert. Wenn du den Schlüssel verlierst oder zurücksetzt, sind sie weg.[^chrome-passkeys] Für jedes dieser Konten brauchst du dann [einen anderen Zugang](#second-way-in) oder die Kontowiederherstellung der Website.[^ncsc-paper]
+
+## Sorg dafür, dass du wieder reinkommst
+
+<Tip id="sync-account" priority="essential" effort={15} title="Sorg dafür, dass du auch ohne dein Handy in dieses Konto kommst">
+Ob du deine Passkeys zurückbekommst, hängt davon ab, ob du die Wiederherstellung für dieses Konto eingerichtet hast, bevor du sie brauchst.[^ncsc-2025] Außerdem muss das Konto vor Phishing geschützt sein, am besten mit einem eigenen Passkey, denn darin stecken jetzt alle anderen.[^ncsc-paper][^ncsc-blog]
+
+<Platforms>
+<Platform name="ios">
+Füg unter <Path>Einstellungen --> [dein Name] --> Anmeldung & Sicherheit --> Wiederherstellungskontakte</Path> einen Wiederherstellungskontakt hinzu. Das ist jemand, dem du vertraust und der ein Apple-Gerät hat. Diese Person kann dir einen Code geben, mit dem du wieder reinkommst, kann aber nichts von deinen Daten sehen.[^apple-contact][^apple-adp]
+
+Apple bietet auch einen Wiederherstellungsschlüssel an. Wenn du einen einrichtest, schaltet das aber Apples normale Accountwiederherstellung aus, und wenn du den Schlüssel verlierst, bist du für immer ausgesperrt. Ein Wiederherstellungskontakt schaltet dagegen nichts aus, also fang damit an. Falls du doch einen Schlüssel erstellst, bewahr ihn nicht in „Passwörter“, „Notizen“ oder iCloud Drive auf, denn da kommst du nicht ran, wenn du ihn brauchst.[^apple-key]
+</Platform>
+<Platform name="android">
+Ein neues Handy fragt nach der Displaysperre deines alten Android-Handys oder nach deiner PIN für den Google Passwortmanager.[^gpm-blog] Wenn du eine PIN für den Google Passwortmanager eingerichtet hast und dich nicht an sie erinnerst, setz sie jetzt zurück, solange du noch einen Computer, ein Chromebook, iPhone oder iPad hast, auf dem du den Google Passwortmanager schon benutzt hast und in Chrome mit deinem Google-Konto angemeldet bist. Auf Android-Handys geht das nicht.[^gpm-pin] Wie das mit Backup-Codes für das Google-Konto selbst funktioniert, steht im [Ratgeber zur Zwei-Faktor-Authentifizierung](/de/ratgeber/two-factor/#backup-codes).
+</Platform>
+<Platform name="windows">
+Wenn du den Microsoft Kennwort-Manager nutzt und dich nicht an seine PIN erinnerst, setz sie jetzt zurück, und zwar auf einem Gerät, das deine Passkeys schon nutzen kann, in Edge unter <Path>Einstellungen --> Kennwörter und automatisches Ausfüllen --> Microsoft Kennwort-Manager --> Einstellungen</Path>. Wenn dein letztes Gerät weg ist, ist es dafür zu spät.[^edge-sync]
+</Platform>
+</Platforms>
+
+Bei einem eigenständigen Passwort-Manager heißt das, dass du dein Master-Passwort kennst und seinen Wiederherstellungscode woanders als im Tresor aufbewahrst. Mehr dazu steht im [Ratgeber zum Passwort-Manager](/de/ratgeber/password-manager/#lock-the-manager).
+
+Wenn du ein neues Handy bekommst, prüf, ob deine Passkeys darauf funktionieren, bevor du das alte zurücksetzt, denn alle, die nur auf dem alten Handy lagen, sind danach weg.[^which]
+</Tip>
+
+<Tip id="second-way-in" priority="essential" effort={10} title="Richte für wichtige Konten einen zweiten Zugang ein">
+Ein Passkey, der nur auf einem Gerät oder einem Sicherheitsschlüssel liegt, lässt sich nicht wiederherstellen, wenn er weg ist. Du brauchst dann einen anderen Zugang, den du vorher eingerichtet hast, oder die Kontowiederherstellung der Website.[^ncsc-paper] Microsoft schlägt vor, auch auf deinen anderen Geräten Passkeys zu erstellen, als Ersatzschlüssel.[^ms-what]
+
+Füg zumindest für dein E-Mail-Konto und deine Bank eine dieser Möglichkeiten hinzu, wo die Website es zulässt: einen zweiten Passkey, der woanders gespeichert ist, etwa in einem anderen Passwort-Manager, einen [Ersatz-Sicherheitsschlüssel](/de/ratgeber/two-factor/#second-key) oder [Backup-Codes auf Papier](/de/ratgeber/two-factor/#backup-codes). Das NIST, das für die US-Regierung die Regeln dafür festlegt, fordert Dienste auf, dafür zu sorgen, dass man zwei voneinander unabhängige Anmeldewege behält.[^nist]
+
+Das E-Mail-Konto kommt zuerst, weil „Passwort vergessen“ bei den meisten Websites einen Code oder Link dorthin schickt. Ein Konto ist dadurch nur so sicher wie dein E-Mail-Konto.[^ncsc-paper]
+</Tip>
+
+## Dein altes Passwort funktioniert vielleicht noch
+
+<Tip id="password-still-there" priority="optional" effort={2} title="Nimm es als Warnung, wenn plötzlich nach dem Passwort gefragt wird">
+Wenn du einen Passkey hinzufügst, bleibt dein Passwort oft, wo es war. Websites, die Passwörter wirklich abschaffen, warten meist, bis die Leute umgestiegen sind.[^passkey-central-future] Wenn du bei einem Google-Konto einen Passkey hinzufügst, ändert das nichts an deinen anderen Möglichkeiten, dich anzumelden oder wieder ins Konto zu kommen,[^google-passkeys] und ein bestehendes Microsoft-Konto behält sein Passwort, solange du es nicht selbst löschst.[^ms-blog]
+
+Dieses übrig gebliebene Passwort lässt sich weiterhin per Phishing abgreifen. Das NCSC rechnet damit, dass Angreifer Leute auf gefälschte Seiten schicken, die die Website dazu bringen, auf ein Passwort oder einen Code auszuweichen, und sagt, dass du den vollen Nutzen von Passkeys erst hast, wenn diese schwächeren Optionen weg sind.[^ncsc-paper] Wenn also eine Website, auf der du dich immer mit einem Passkey anmeldest, plötzlich stattdessen nach deinem Passwort oder einem Code fragt, nimm das als Warnzeichen[^ncsc-paper] und [öffne die Website selbst](/de/ratgeber/phishing/#go-in-your-own-way).
+
+Mach das Passwort lang und benutz es nirgends sonst, und genau dafür ist ein [Passwort-Manager](/de/ratgeber/password-manager/) da. Löschen lohnt sich nur, wo die Website es zulässt, und erst, wenn du einen [zweiten Zugang](#second-way-in) hast.
+</Tip>
+
+<Tip id="check-the-list" priority="advanced" effort={5} title="Prüf nach einem Vorfall, ob fremde Passkeys dazugekommen sind">
+Wer in dein Konto kommt, kann dort einen eigenen Passkey hinzufügen und damit weiter reinkommen, auch nachdem du dir das Konto zurückgeholt hast.[^ncsc-paper] Sieh dir in den Sicherheitseinstellungen des Kontos die Liste der Passkeys an und entferne alle, die du nicht wiedererkennst. Bei einem Google-Konto findest du sie unter [myaccount.google.com/signinoptions/passkeys](https://myaccount.google.com/signinoptions/passkeys). Laut Google solltest du dort auch einen Passkey entfernen, wenn du das Gerät verlierst, auf dem er liegt.[^google-passkeys]
+
+Wenn du einen Passkey in Apples App „Passwörter“ löschst, verschwindet er dadurch nicht von der Website, also entferne ihn in den Einstellungen des Kontos.[^apple-view]
+</Tip>
+
+## Anmelden auf einem Computer, der nicht dir gehört
+
+<Tip id="someone-elses-computer" priority="optional" effort={2} title="Nimm den QR-Code, statt dort einen Passkey zu speichern">
+Wähl auf einem geliehenen Laptop oder einem Computer in der Bibliothek auf der Anmeldeseite „Passkey von einem anderen Gerät verwenden“, „Smartphone oder Tablet verwenden“ oder etwas Ähnliches. Dann erscheint ein QR-Code, den du mit der Kamera deines Handys scannst, und du bestätigst die Anmeldung auf dem Handy. Bluetooth muss dafür eingeschaltet sein.[^apple-use][^google-dev][^google-passkeys]
+
+Über Bluetooth wird geprüft, ob dein Handy direkt neben dem Computer liegt. So kann dich niemand aus der Ferne einen QR-Code scannen lassen und sich damit selbst anmelden.[^passkey-central][^ncsc-paper] Der Passkey verlässt dein Handy nie, aber der Computer ist danach in deinem Konto angemeldet, also meld dich ab, bevor du gehst. Sicher wird der Computer selbst dadurch allerdings nicht, denn wer ihn betreibt, könnte ihn so eingerichtet haben, dass er aufzeichnet, was du tust.[^ncsc-paper]
+
+Speicher auch keinen Passkey auf einem Gerät, das du mit anderen teilst. Wer es entsperren kann, kann ihn auch benutzen, und deshalb sagt Google, dass du Passkeys nur auf Geräten erstellen sollst, die dir gehören und die du selbst benutzt.[^google-passkeys][^ncsc]
+</Tip>
+
+## Passkeys in eine andere App umziehen
+
+<Tip id="move" priority="optional" effort={15} title="Zieh sie direkt von App zu App um, nicht über eine Datei">
+Ein Export in eine Datei bedeutet oft eine unverschlüsselte Datei mit deinen Zugangsdaten, und wer sie in die Finger bekommt, kann sie lesen.[^wwdc] Auf einem iPhone ab iOS 26 kann die App „Passwörter“ deine Passwörter und Passkeys stattdessen direkt an eine andere App übergeben, die das unterstützt, ganz ohne Datei.[^wwdc] Du fängst dafür in der App „Passwörter“ mit „Daten in eine andere App exportieren“ an.[^bw-import] Ab Android 14 und mit Google Play-Diensten, die seit Juni 2026 aktualisiert wurden, kann der Google Passwortmanager dasselbe, und dort startest du den Import in der neuen App.[^play-notes][^gpm-export][^bw-blog] Beide Apps müssen das unterstützen. <App name="Bitwarden" /> kann das, ab iOS 26 und ab Android 14.[^bw-passkeys]
+
+Die Passkeys selbst ändern sich dabei nicht, also funktionieren sie aus der neuen App heraus weiter auf jeder Website.[^wwdc] Probier ein paar Anmeldungen damit aus, bevor du in der alten App etwas löschst.
+
+Wenn eine der beiden Apps das nicht kann, meld dich auf jeder Website an, leg mit der neuen App einen neuen Passkey an und entferne den alten erst dann aus dem Konto, wenn der neue funktioniert.[^ms-manage]
+</Tip>
+
+[^fido]: [FIDO Alliance: Passkeys](https://fidoalliance.org/passkeys/)
+[^ncsc]: [NCSC: Passkeys, was du wissen musst](https://www.ncsc.gov.uk/passkeys)
+[^apple-find]: [Apple Support: Gespeicherte Passwörter und Passkeys auf dem iPhone finden](https://support.apple.com/de-de/104955)
+[^apple-use]: [iPhone-Benutzerhandbuch: Mit Passkeys bei Websites und Apps anmelden](https://support.apple.com/de-de/guide/iphone/iphf538ea8d0/ios)
+[^chrome-android]: [Google Chrome-Hilfe: Passkeys in Chrome unter Android verwalten](https://support.google.com/chrome/answer/13168025?co=GENIE.Platform%3DAndroid&hl=de)
+[^google-dev]: [Google for Developers: Passkeys](https://developers.google.com/identity/passkeys?hl=de)
+[^ms-manage]: [Microsoft Support: Verwalten Ihrer gespeicherten Passkeys](https://support.microsoft.com/de-de/accounts-billing/security/manage-your-saved-passkeys)
+[^ms-mpm]: [Microsoft Support: Anzeigen oder Bearbeiten Ihrer Kennwörter im Microsoft Kennwort-Manager](https://support.microsoft.com/de-de/accounts-billing/manage/view-or-edit-your-passwords-in-microsoft-password-manager)
+[^bw-passkeys]: [Bitwarden-Hilfe: Passkeys automatisch ausfüllen](https://bitwarden.com/help/storing-passkeys/)
+[^proton-passkeys]: [Proton: Proton Pass unterstützt jetzt Passkeys auf allen Geräten und in allen Tarifen](https://proton.me/blog/proton-pass-passkeys)
+[^apple-security]: [Apple Support: Informationen zur Sicherheit von Passkeys](https://support.apple.com/de-de/102195)
+[^apple-keychain]: [iPhone-Benutzerhandbuch: Passwörter und Passkeys auf allen deinen Geräten verfügbar machen](https://support.apple.com/de-de/guide/iphone/iph82d6721b2/ios)
+[^gpm-pin]: [Google Chrome-Hilfe: PIN für den Google Passwortmanager verwalten](https://support.google.com/chrome/answer/16608973?hl=de)
+[^gpm-blog]: [Google: Passkeys sicher zwischen deinen Geräten synchronisieren](https://blog.google/innovation-and-ai/technology/safety-security/google-password-manager-passkeys-update-september-2024/)
+[^chrome-passkeys]: [Google Chrome-Hilfe: Passkeys in Chrome verwalten](https://support.google.com/chrome/answer/13168025?hl=de)
+[^edge-sync]: [Microsoft Edge Blog: Passkeys mit dem Microsoft Kennwort-Manager speichern und synchronisieren](https://blogs.windows.com/msedgedev/2025/11/03/microsoft-edge-introduces-passkey-saving-and-syncing-with-microsoft-password-manager/)
+[^ncsc-2025]: [NCSC: Passkeys sind nicht perfekt, aber sie werden besser](https://www.ncsc.gov.uk/blog-post/passkeys-not-perfect-getting-better)
+[^ncsc-blog]: [NCSC: Passkeys sind sicherer als herkömmliche Anmeldemethoden](https://www.ncsc.gov.uk/blogs/passkeys-are-more-secure-than-traditional-ways-to-log-in)
+[^apple-contact]: [Apple Support: Einen Wiederherstellungskontakt für deinen Apple Account einrichten](https://support.apple.com/de-de/102641)
+[^apple-adp]: [Apple Support: Erweiterten Datenschutz für iCloud aktivieren](https://support.apple.com/de-de/108756)
+[^apple-key]: [Apple Support: Einen Wiederherstellungsschlüssel für deinen Apple Account einrichten](https://support.apple.com/de-de/109345)
+[^which]: [Which?: Passkeys erklärt](https://www.which.co.uk/news/article/passkeys-explained-the-easier-safer-way-to-log-in-on-your-computer-or-smartphone-aEN9P6e5BQ2N)
+[^ncsc-paper]: [NCSC: Herkömmliche Anmeldedaten und FIDO2-Anmeldedaten im privaten Gebrauch im Vergleich](https://www.ncsc.gov.uk/paper/traditional-user-and-fido2-credentials-personal-use)
+[^nist]: [NIST SP 800-63B-4: Authentifizierung und Verwaltung von Authentifikatoren](https://pages.nist.gov/800-63-4/sp800-63b.html)
+[^ms-what]: [Microsoft Support: Was Passkeys sind und warum sie wichtig sind](https://support.microsoft.com/en-us/accounts-billing/security/what-are-passkeys-why-they-matter)
+[^google-passkeys]: [Google-Konto-Hilfe: Für die Anmeldung Passkeys statt Passwörter verwenden](https://support.google.com/accounts/answer/13548313?hl=de)
+[^ms-blog]: [Microsoft Security Blog: Passkeys voranbringen](https://www.microsoft.com/en-us/security/blog/2025/05/01/pushing-passkeys-forward-microsofts-latest-updates-for-simpler-safer-sign-ins/)
+[^apple-view]: [iPhone-Benutzerhandbuch: Deine Passwörter und zugehörige Informationen ansehen](https://support.apple.com/de-de/guide/iphone/iph3ee1dd6e7/ios)
+[^passkey-central]: [Passkey Central: Sicherheit von Passkeys](https://www.passkeycentral.org/introduction-to-passkeys/passkey-security)
+[^passkey-central-future]: [Passkey Central: Die Zukunft der Passkeys](https://www.passkeycentral.org/launch-and-grow/the-future-of-passkeys)
+[^wwdc]: [Apple Developer: Neues bei Passkeys (WWDC25)](https://developer.apple.com/videos/play/wwdc2025/279/)
+[^bw-import]: [Bitwarden-Hilfe: Daten importieren](https://bitwarden.com/help/import-data/)
+[^play-notes]: [Google-Hilfe: Versionshinweise zu den Google-Systemdiensten](https://support.google.com/product-documentation/answer/14343500?hl=de)
+[^bw-blog]: [Bitwarden: Sicherheitsanbieter tun sich zusammen, damit sich Passkeys leichter mitnehmen lassen](https://bitwarden.com/blog/security-vendors-join-forces-to-make-passkeys-more-portable-for-everyone/)
+[^gpm-export]: [Google Chrome-Hilfe: Passwörter und Passkeys unter Android importieren oder exportieren](https://support.google.com/chrome/answer/13068232?co=GENIE.Platform%3DAndroid&hl=de)
