@@ -1,0 +1,107 @@
+---
+title: How to remove the location from photos before you share them
+description: Your phone can save where each photo was taken, and send it along when you share. How to leave it out, take it off, or stop the camera saving it.
+type: tips
+topic: devices
+sections: [Metadata Removal]
+terms: [metadata]
+related: [iphone-privacy, android-privacy, data-brokers]
+published: 2026-12-09
+checked: 2026-12-09
+---
+
+<Short>
+If your camera's allowed your location, it saves the spot inside every photo, and on an iPhone that goes along when you share it unless you [turn it off in the share options](#share-without-it). On Android it depends on the phone, since Samsung's Gallery can drop it as it shares but Google Photos can't remove a location your camera saved. If you don't need your photos on a map, [stop the camera saving it](#camera-off), and for photos you've already got, [take it off](#remove-it) or [clean the file on a computer](#on-a-computer). The picture can give the place away too, so [check what's in it](#whats-in-the-picture).
+</Short>
+
+## What a photo carries
+
+A photo from your phone carries <Term slug="metadata">metadata</Term> as well as the picture: when it was taken, what took it, and, if the camera's allowed your location, the coordinates of where you were standing.[^apple-safety][^exifremove] Apple says sharing a photo or video shares that too by default, and that the people you send it to may be able to see where it was taken.[^apple-share][^apple-safety]
+
+Apple saves it so you can search Photos by place,[^apple-safety] but on a photo taken in your garden, that place is your house.
+
+## Share without the location
+
+<Tip id="share-without-it" priority="essential" effort={1} title="Leave the location out when you share">
+<Platforms>
+<Platform name="ios">
+In Photos, pick the photos, tap the Share button, then <Path>Options --> Location</Path> and turn it off. "Location Not Included" shows above Options when it's off.[^apple-safety] Leave All Photos Data off as well, since that sends the original file with all its metadata.[^apple-share]
+
+That's how Apple's Personal Safety guide puts it, but the iOS 27 iPhone User Guide doesn't list the Location switch any more.[^apple-share] If you can't see it, [take the location off the photo](#remove-it) before you share it.
+</Platform>
+<Platform name="android">
+It depends on the phone. On a Samsung, select the photos in Gallery, tap Share and tick "Remove Location data" before you pick the app. Samsung documents that for One UI 3 and later on its New Zealand phones, so the wording may differ a little on yours.[^samsung-share]
+
+In Google Photos, new links, albums and conversations you share leave the location out unless you turn it on, but partner sharing always includes it.[^gphotos-protect] That only covers sharing inside Google Photos, though. A photo you download and send another way, like by email, still has the location the phone saved, and Google Photos can't remove a location your camera added.[^gphotos-loc] So on a Pixel, [stop the camera saving it](#camera-off) or [clean the file on a computer](#on-a-computer).
+</Platform>
+</Platforms>
+
+Take care sending a photo "as a file" in a chat app, too. Telegram says that option sends "the original photo with no compression at all" and doesn't mention the location, so assume that goes too.[^telegram]
+</Tip>
+
+## Stop the camera saving it
+
+<Tip id="camera-off" priority="optional" effort={2} title="Stop your camera saving where you were">
+A photo can only get your location if the camera app's allowed to use it.[^apple-safety] Turning it off is a trade, since the location is what lets Photos find your pictures by place.[^apple-safety] Apple treats it as two separate jobs, stopping it for new photos and taking it off the ones you've got, so [do both](#remove-it) if it matters.[^apple-safety]
+
+<Platforms>
+<Platform name="ios">
+Go to <Path>Settings --> Privacy & Security --> Location Services --> Camera</Path>, then tap Never.[^apple-safety]
+</Platform>
+<Platform name="android">
+On a Pixel, open the Camera app, go to <Path>Settings --> More settings</Path> and turn off Save location.[^pixel] On a Samsung it's Location tags, in the Camera app's settings. Other phones call it something different (Location tag, Geo-tag photos, Store location data), and Google keeps a list of what each brand calls it.[^gphotos-camera]
+</Platform>
+<Platform name="windows">
+If your PC supports it, the Windows Camera app can add your location, but only if it's allowed to use it. Go to <Path>Settings --> Privacy & security --> Location</Path> and turn Camera off in the list under "Let apps access your location".[^ms-camera]
+</Platform>
+</Platforms>
+</Tip>
+
+## Take it off photos you've already got
+
+<Tip id="remove-it" priority="optional" effort={2} title="Remove the location from a photo">
+<Platforms>
+<Platform name="ios">
+Open the photo, tap the More button, then <Path>Adjust Info --> Adjust Location --> No Location</Path>.[^apple-safety]
+</Platform>
+<Platform name="android">
+On a Samsung, open the photo in Gallery, tap <Path>More options --> Details --> Edit</Path>, tap the red minus next to the location, then Save.[^samsung-gallery] Google Photos can only remove a location it estimated or that you added yourself, not one the camera saved.[^gphotos-loc]
+</Platform>
+<Platform name="macos">
+In Photos, select the photos and choose <Path>Image --> Location --> Hide Location</Path>.[^apple-safety] To leave the location out of everything you share or export from Photos, turn off "Include location information" in its settings.[^apple-mac-settings]
+</Platform>
+</Platforms>
+</Tip>
+
+<Tip id="on-a-computer" priority="optional" effort={5} title="Clean the file itself before it goes anywhere public">
+On a computer you can clean the file itself, and do lots of photos at once.[^exifcleaner-gh]
+
+<App name="ExifCleaner" /> is free and open source, for Mac, Windows and Linux. Drop photos on it and it strips their metadata without going online, though it says a bit can stay behind in a few formats, like TIFF.[^exifcleaner][^exifcleaner-gh] It isn't code-signed, so your computer will warn you the first time you open it.[^exifcleaner-gh] <App name="ExifTool" /> does it from the command line with `exiftool -all= photo.jpg`, which effectively removes all of it from a JPEG.[^exiftool-home] Don't use that on RAW files other than DNG, which need some of what it removes.[^exiftool]
+
+If you can't install anything, <App name="EXIF Remove" /> cleans JPEGs in your browser and says they never leave your computer, though that's its word you're taking.[^exifremove]
+
+<Picks section="Metadata Removal" level={4} />
+</Tip>
+
+## The picture can give it away too
+
+<Tip id="whats-in-the-picture" priority="essential" effort={1} title="Check what's in the photo, not just the file">
+Taking the location out of the file doesn't hide where you are. Google points out that people can still guess a place from landmarks in the picture, and EXIF Remove says the same about faces, addresses and number plates.[^gphotos-protect][^exifremove] So look for landmarks, addresses, number plates and faces before you post it. The file's name can give something away too, so rename it if it has your name in it.[^exifremove]
+</Tip>
+
+[^apple-safety]: [Apple Personal Safety User Guide: Manage location metadata in Photos](https://support.apple.com/guide/personal-safety/manage-location-metadata-in-photos-ips0d7a5df82/web)
+[^exifremove]: [ExifRemove](https://www.exifremove.com/)
+[^apple-share]: [Apple iPhone User Guide: Share photos and videos on iPhone](https://support.apple.com/guide/iphone/share-photos-and-videos-iphf28f17237/ios)
+[^samsung-share]: [Samsung: Removing location data from photos in the Gallery](https://www.samsung.com/nz/support/mobile-devices/removing-location-data-from-photos-in-the-gallery/)
+[^gphotos-protect]: [Google Photos Help: How Google Photos protects your location data](https://support.google.com/photos/answer/11190100?hl=en)
+[^gphotos-loc]: [Google Photos Help: Understand, find & edit your photos' locations](https://support.google.com/photos/answer/6153599?hl=en&co=GENIE.Platform%3DAndroid)
+[^telegram]: [Telegram FAQ: How do I send photos in full quality?](https://telegram.org/faq)
+[^pixel]: [Pixel Camera Help: Change your Camera app settings](https://support.google.com/pixelcamera/answer/2838995?hl=en)
+[^gphotos-camera]: [Google Photos Help: Change your camera location settings](https://support.google.com/photos/answer/9921876?hl=en)
+[^ms-camera]: [Microsoft Support: How to use the Windows Camera app](https://support.microsoft.com/en-us/windows/hardware/camera/how-to-use-the-windows-camera-app)
+[^samsung-gallery]: [Samsung: Use the Gallery app on your Galaxy phone or tablet](https://www.samsung.com/us/support/answer/ANS10002535/)
+[^apple-mac-settings]: [Apple Photos User Guide: Photos settings on Mac](https://support.apple.com/guide/photos/photos-settings-pht5156cc968/mac)
+[^exifcleaner]: [ExifCleaner](https://exifcleaner.com/)
+[^exifcleaner-gh]: [ExifCleaner on GitHub](https://github.com/szTheory/exifcleaner)
+[^exiftool]: [ExifTool: application documentation](https://exiftool.org/exiftool_pod.html)
+[^exiftool-home]: [ExifTool](https://exiftool.org/)
