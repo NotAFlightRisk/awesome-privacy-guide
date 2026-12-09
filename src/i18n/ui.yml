@@ -169,6 +169,11 @@ platform.desktop: Desktop
 platform.chrome: Chrome
 platform.edge: Edge
 platform.firefox: Firefox
+platform.chatgpt: ChatGPT
+platform.gemini: Gemini
+platform.claude: Claude
+platform.meta-ai: Meta AI
+platform.copilot: Copilot
 
 compare.title: "{a} vs {b}: privacy compared"
 compare.description: "{a} or {b}? Both are {section} picks on the Awesome Privacy list. Here's how they compare on source code, audits, terms and platforms."

@@ -1,6 +1,11 @@
 # Hand fixes for short names machine translation gets wrong out of context, by language
 de:
   Edge: Edge
+  ChatGPT: ChatGPT
+  Gemini: Gemini
+  Claude: Claude
+  Meta AI: Meta AI
+  Copilot: Copilot
   Essentials: Grundlagen
   Utilities: Dienstprogramme
   Social: Soziales
@@ -1199,6 +1204,11 @@ de:
 
 es:
   Edge: Edge
+  ChatGPT: ChatGPT
+  Gemini: Gemini
+  Claude: Claude
+  Meta AI: Meta AI
+  Copilot: Copilot
   Utilities: Utilidades
   Media: Multimedia
   File Drop: Envío de archivos
@@ -2380,6 +2390,11 @@ es:
 
 fr:
   Edge: Edge
+  ChatGPT: ChatGPT
+  Gemini: Gemini
+  Claude: Claude
+  Meta AI: Meta AI
+  Copilot: Copilot
   Utilities: Utilitaires
   Networking: Réseau
   Music Players: Lecteurs de musique
@@ -3560,6 +3575,11 @@ fr:
 
 pt:
   Edge: Edge
+  ChatGPT: ChatGPT
+  Gemini: Gemini
+  Claude: Claude
+  Meta AI: Meta AI
+  Copilot: Copilot
   File Drop: Envio de arquivos
   Music Players: Reprodutores de música
   # The guide pages, translated by hand
@@ -4728,6 +4748,11 @@ pt:
 
 it:
   Edge: Edge
+  ChatGPT: ChatGPT
+  Gemini: Gemini
+  Claude: Claude
+  Meta AI: Meta AI
+  Copilot: Copilot
   Utilities: Utilità
   Office Suites: Suite per ufficio
   Scheduling: Pianificazione
@@ -5909,6 +5934,11 @@ it:
 
 ru:
   Edge: Edge
+  ChatGPT: ChatGPT
+  Gemini: Gemini
+  Claude: Claude
+  Meta AI: Meta AI
+  Copilot: Copilot
   Utilities: Утилиты
   Networking: Сеть
   Social: Соцсети
@@ -7122,6 +7152,11 @@ ru:
 
 ja:
   Edge: Edge
+  ChatGPT: ChatGPT
+  Gemini: Gemini
+  Claude: Claude
+  Meta AI: Meta AI
+  Copilot: Copilot
   Essentials: 必須ツール
   Smart Home & IoT: スマートホームとIoT
   Social: ソーシャル
