@@ -23,7 +23,7 @@ Usually you don't lose them. Apple Passwords, Google Password Manager and passwo
 
 A <Term slug="passkeys">passkey</Term> is a login that replaces a password. Your phone or password manager keeps a secret for one site, and unlocks it with your face, fingerprint, PIN or pattern when you sign in.[^fido] It only works on the site it was made for, so a fake login page gets nothing, which is why the NCSC now tells people to use passkeys wherever a site offers them.[^ncsc]
 
-A new passkey most likely goes into your phone's built-in password manager, like Apple Passwords, Google Password Manager or Samsung Pass, unless you've set up another one. Those copy it to your other devices and keep a backup.[^ncsc] That's a synced passkey. A device-bound one never leaves the device it was made on, like a security key.[^fido]
+A new passkey most likely goes into your phone's built-in password manager, like Apple Passwords, Google Password Manager or Samsung Pass, unless you've set up another one. Those copy it to your other devices and keep a backup.[^ncsc] That's a synced passkey. A device-bound one, like a passkey on a security key, never leaves the device it was made on.[^fido]
 
 <Tip id="find-yours" priority="optional" effort={5} title="Check where yours are saved">
 If you've ever used a password manager app as well as your phone's own, look in both. Whichever account holds your passkeys is the one you'll need to get back into on a new phone.
@@ -96,7 +96,7 @@ Email comes first because most sites' "forgot password" sends a code or link the
 ## Your old password may still work
 
 <Tip id="password-still-there" priority="optional" effort={2} title="Treat a sudden password prompt as a warning">
-Adding a passkey often leaves your password where it was. Sites that do drop passwords usually wait until people have moved over first.[^passkey-central-future] On a Google Account, it doesn't change any of your other ways to sign in or get back in,[^google-passkeys] and an existing Microsoft account keeps its password unless you delete it yourself.[^ms-blog]
+Adding a passkey often leaves your password where it was. Sites that do drop passwords usually wait until people have moved over first.[^passkey-central-future] On a Google Account, adding one doesn't change any of your other ways to sign in or get back in,[^google-passkeys] and an existing Microsoft account keeps its password unless you delete it yourself.[^ms-blog]
 
 That leftover password can still be phished. The NCSC expects attackers to send people to fake pages that make the site fall back to a password or a code, and says you don't get the full benefit of passkeys until those weaker options are gone.[^ncsc-paper] So if a site where you always use a passkey suddenly asks for your password or a code instead, treat it as a warning sign,[^ncsc-paper] and [go in your own way](/guides/phishing/#go-in-your-own-way).
 
