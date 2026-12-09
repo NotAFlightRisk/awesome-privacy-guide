@@ -265,6 +265,13 @@ Start with three changes. What each browser setting actually blocks, where to fi
 <a href="https://awesomeprivacy.peng.ly/guides/passkeys/"><b>What happens to your passkeys if you lose your phone</b></a><br>
 Most passkeys come back on a new phone, as long as you can get into the account that keeps them. How to check yours will, and what to set up now.<br>
 <sub>8 min read · 7 tips · accounts · checked 9 Dec 2026</sub><br>
+<a href="https://awesomeprivacy.peng.ly/de/ratgeber/passkeys/" title="Deutsch: Handy verloren: Was passiert mit deinen Passkeys?"><img src="https://flagcdn.com/40x30/de.png" width="20" alt="Deutsch"></a>
+<a href="https://awesomeprivacy.peng.ly/es/guias/passkeys/" title="Español: Qué pasa con tus llaves de acceso si pierdes el teléfono"><img src="https://flagcdn.com/40x30/es.png" width="20" alt="Español"></a>
+<a href="https://awesomeprivacy.peng.ly/fr/guides/passkeys/" title="Français: Téléphone perdu : que deviennent vos clés d’accès ?"><img src="https://flagcdn.com/40x30/fr.png" width="20" alt="Français"></a>
+<a href="https://awesomeprivacy.peng.ly/pt/guias/passkeys/" title="Português: Chaves de acesso: o que acontece se você perder o celular"><img src="https://flagcdn.com/40x30/br.png" width="20" alt="Português"></a>
+<a href="https://awesomeprivacy.peng.ly/it/guide/passkeys/" title="Italiano: Passkey: cosa succede se perdi il telefono"><img src="https://flagcdn.com/40x30/it.png" width="20" alt="Italiano"></a>
+<a href="https://awesomeprivacy.peng.ly/ru/guides/passkeys/" title="Русский: Что будет с ключами доступа, если потерять телефон"><img src="https://flagcdn.com/40x30/ru.png" width="20" alt="Русский"></a>
+<a href="https://awesomeprivacy.peng.ly/ja/guides/passkeys/" title="日本語: スマホ紛失でも、パスキーは戻る？"><img src="https://flagcdn.com/40x30/jp.png" width="20" alt="日本語"></a>
 </td>
 </tr>
 <tr>
