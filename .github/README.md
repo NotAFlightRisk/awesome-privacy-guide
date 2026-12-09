@@ -259,6 +259,16 @@ Start with three changes. What each browser setting actually blocks, where to fi
 <table>
 <tr>
 <td width="260" valign="top">
+<a href="https://awesomeprivacy.peng.ly/guides/passkeys/"><img src="https://awesomeprivacy.peng.ly/og/d/passkeys.jpg" width="260" alt="What happens to your passkeys if you lose your phone"></a>
+</td>
+<td valign="top">
+<a href="https://awesomeprivacy.peng.ly/guides/passkeys/"><b>What happens to your passkeys if you lose your phone</b></a><br>
+Most passkeys come back on a new phone, as long as you can get into the account that keeps them. How to check yours will, and what to set up now.<br>
+<sub>8 min read · 7 tips · accounts · checked 9 Dec 2026</sub><br>
+</td>
+</tr>
+<tr>
+<td width="260" valign="top">
 <a href="https://awesomeprivacy.peng.ly/guides/smart-cameras/"><img src="https://awesomeprivacy.peng.ly/og/d/smart-cameras.jpg" width="260" alt="Who else can watch your camera and doorbell videos"></a>
 </td>
 <td valign="top">
