@@ -16,7 +16,7 @@ checked: 2026-12-09
 ---
 
 <Short>
-Usually you don't lose them. Apple Passwords, Google Password Manager and password managers like Bitwarden back your passkeys up to your account with them, and they come back on a new phone once you're back into that account.[^ncsc] So what matters is [getting into that account without your old phone](#sync-account), which can take an old passcode or PIN as well. A passkey on a security key, or saved to a Windows PC with Windows Hello, isn't backed up, so [keep a second way into those accounts](#second-way-in). And [your old password may well still work](#password-still-there), so it still needs looking after.
+Usually you don't lose them. Apple Passwords, Google Password Manager and password managers like Bitwarden back your passkeys up to your account with them, and they come back on a new phone once you're back into that account.[^ncsc] So what matters is [getting into that account without your old phone](#sync-account), which can also need your old phone's passcode or a PIN. A passkey on a security key, or saved to a Windows PC with Windows Hello, isn't backed up, so [keep a second way into those accounts](#second-way-in). And [your old password may well still work](#password-still-there), so it still needs looking after.
 </Short>
 
 ## Where your passkeys are kept
@@ -73,7 +73,7 @@ Add a recovery contact in <Path>Settings --> [your name] --> Sign-In & Security 
 Apple also offers a recovery key, but setting one up turns off its usual account recovery, and if you lose the key you're locked out for good, while a recovery contact doesn't switch anything off, so start with that. If you do make one, don't keep it in Passwords, Notes or iCloud Drive, since you won't be able to open them when you need it.[^apple-key]
 </Platform>
 <Platform name="android">
-A new phone asks for your old Android phone's screen lock or your Google Password Manager PIN.[^gpm-blog] If you've got a PIN and can't remember it, reset it now on a computer, Chromebook, iPhone or iPad signed in to Chrome with your Google Account, while you've still got one. Android phones can't do it.[^gpm-pin] The [two-factor guide](/guides/two-factor/#backup-codes) covers backup codes for the Google Account itself.
+A new phone asks for your old Android phone's screen lock or your Google Password Manager PIN.[^gpm-blog] If you've got a PIN and can't remember it, reset it now on a computer, Chromebook, iPhone or iPad where you've used Google Password Manager before, signed in to Chrome with your Google Account, while you've still got one. Android phones can't do it.[^gpm-pin] The [two-factor guide](/guides/two-factor/#backup-codes) covers backup codes for the Google Account itself.
 </Platform>
 <Platform name="windows">
 If you use Microsoft Password Manager and can't remember its PIN, reset it now from a device that can already use your passkeys, in Edge under <Path>Settings --> Passwords and autofill --> Microsoft Password Manager --> Settings</Path>. Once your last device has gone, it's too late.[^edge-sync]
