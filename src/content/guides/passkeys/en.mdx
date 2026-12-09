@@ -16,14 +16,14 @@ checked: 2026-12-09
 ---
 
 <Short>
-Usually you don't lose them. Apple Passwords, Google Password Manager and password managers like Bitwarden back your passkeys up to your account with them, and they come back on a new phone once you're back into that account.[^ncsc] So what matters is [getting into that account without your old phone](#sync-account), which can take an old passcode or PIN as well. A passkey on a security key, or saved to a Windows PC with Windows Hello, isn't backed up, so [keep a second way into those accounts](#second-way-in). And [your old password may well still work](#password-still-there), so it still needs looking after.
+Usually you don't lose them. Apple Passwords, Google Password Manager and password managers like Bitwarden back your passkeys up to your account with them, and they come back on a new phone once you're back into that account.[^ncsc] So what matters is [getting into that account without your old phone](#sync-account), which can also need your old phone's passcode or a PIN. A passkey on a security key, or saved to a Windows PC with Windows Hello, isn't backed up, so [keep a second way into those accounts](#second-way-in). And [your old password may well still work](#password-still-there), so it still needs looking after.
 </Short>
 
 ## Where your passkeys are kept
 
 A <Term slug="passkeys">passkey</Term> is a login that replaces a password. Your phone or password manager keeps a secret for one site, and unlocks it with your face, fingerprint, PIN or pattern when you sign in.[^fido] It only works on the site it was made for, so a fake login page gets nothing, which is why the NCSC now tells people to use passkeys wherever a site offers them.[^ncsc]
 
-A new passkey most likely goes into your phone's built-in password manager, like Apple Passwords, Google Password Manager or Samsung Pass, unless you've set up another one. Those copy it to your other devices and keep a backup.[^ncsc] That's a synced passkey. A device-bound one never leaves the device it was made on, like a security key.[^fido]
+A new passkey most likely goes into your phone's built-in password manager, like Apple Passwords, Google Password Manager or Samsung Pass, unless you've set up another one. Those copy it to your other devices and keep a backup.[^ncsc] That's a synced passkey. A device-bound one, like a passkey on a security key, never leaves the device it was made on.[^fido]
 
 <Tip id="find-yours" priority="optional" effort={5} title="Check where yours are saved">
 If you've ever used a password manager app as well as your phone's own, look in both. Whichever account holds your passkeys is the one you'll need to get back into on a new phone.
@@ -49,10 +49,10 @@ If you've got another device that syncs with the same password manager, it still
 
 <Platforms>
 <Platform name="ios">
-On a new iPhone, you sign in to your Apple Account with your password and a code, which goes to your trusted phone number when you've no other Apple device. To get your keychain back, you then answer a text sent to that number and type in the passcode of one of your old devices. Don't guess at it. After a few wrong ones it's locked until Apple Support gives you more tries, and after the tenth, the backup is destroyed for good. A recovery contact can help you get it back too.[^apple-security][^apple-keychain]
+On a new iPhone, you sign in to your Apple Account with your password and a code, which goes to your trusted phone number when you've no other Apple device. To get your keychain back, you then answer a text sent to that number and type in the passcode of one of your old devices. Don't guess at it. After a few wrong ones, the backup is locked until Apple Support gives you more tries, and after the tenth, it's destroyed for good. A recovery contact can also help you get your keychain back.[^apple-security][^apple-keychain]
 </Platform>
 <Platform name="android">
-On a new phone, you sign in to your Google Account and type in the screen lock (the PIN, pattern or password) of the phone you lost.[^chrome-android] If you've made passkeys on a computer, iPhone or iPad, you've probably got a Google Password Manager PIN, which works too. If you can't remember the PIN and no device you've used can reset it, Google's last resort is to reset your passkeys. That deletes every one of them, and you make each one again, site by site.[^gpm-pin]
+On a new phone, you sign in to your Google Account and type in the screen lock (the PIN, pattern or password) of the phone you lost.[^chrome-android] If you've made passkeys on a computer, iPhone or iPad, you've probably got a Google Password Manager PIN, which works too. If you can't remember that PIN either and no device you've used can reset it, Google's last resort is to reset your passkeys. That deletes every one of them, and you make each one again, site by site.[^gpm-pin]
 </Platform>
 <Platform name="windows">
 A passkey saved to the PC with Windows Hello isn't backed up, so you can't get it back if the PC's lost or Windows gets reinstalled.[^chrome-passkeys] Passkeys in Microsoft Password Manager (Edge 142 or later, with a personal Microsoft account, rolling out since November 2025) sync between Windows PCs, and a new PC asks for that manager's own PIN, with 10 tries.[^edge-sync]
@@ -73,7 +73,7 @@ Add a recovery contact in <Path>Settings --> [your name] --> Sign-In & Security 
 Apple also offers a recovery key, but setting one up turns off its usual account recovery, and if you lose the key you're locked out for good, while a recovery contact doesn't switch anything off, so start with that. If you do make one, don't keep it in Passwords, Notes or iCloud Drive, since you won't be able to open them when you need it.[^apple-key]
 </Platform>
 <Platform name="android">
-A new phone asks for your old Android phone's screen lock or your Google Password Manager PIN.[^gpm-blog] If you've got a PIN and can't remember it, reset it now on a computer, Chromebook, iPhone or iPad signed in to Chrome with your Google Account, while you've still got one. Android phones can't do it.[^gpm-pin] The [two-factor guide](/guides/two-factor/#backup-codes) covers backup codes for the Google Account itself.
+A new phone asks for your old Android phone's screen lock or your Google Password Manager PIN.[^gpm-blog] If you've set up a Google Password Manager PIN and can't remember it, reset it now on a computer, Chromebook, iPhone or iPad where you've used Google Password Manager before, signed in to Chrome with your Google Account, while you've still got one of those devices. Android phones can't do it.[^gpm-pin] The [two-factor guide](/guides/two-factor/#backup-codes) covers backup codes for the Google Account itself.
 </Platform>
 <Platform name="windows">
 If you use Microsoft Password Manager and can't remember its PIN, reset it now from a device that can already use your passkeys, in Edge under <Path>Settings --> Passwords and autofill --> Microsoft Password Manager --> Settings</Path>. Once your last device has gone, it's too late.[^edge-sync]
@@ -96,7 +96,7 @@ Email comes first because most sites' "forgot password" sends a code or link the
 ## Your old password may still work
 
 <Tip id="password-still-there" priority="optional" effort={2} title="Treat a sudden password prompt as a warning">
-Adding a passkey often leaves your password where it was. Sites that do drop passwords usually wait until people have moved over first.[^passkey-central-future] On a Google Account, it doesn't change any of your other ways to sign in or get back in,[^google-passkeys] and an existing Microsoft account keeps its password unless you delete it yourself.[^ms-blog]
+Adding a passkey often leaves your password where it was. Sites that do drop passwords usually wait until people have moved over first.[^passkey-central-future] On a Google Account, adding one doesn't change any of your other ways to sign in or get back in,[^google-passkeys] and an existing Microsoft account keeps its password unless you delete it yourself.[^ms-blog]
 
 That leftover password can still be phished. The NCSC expects attackers to send people to fake pages that make the site fall back to a password or a code, and says you don't get the full benefit of passkeys until those weaker options are gone.[^ncsc-paper] So if a site where you always use a passkey suddenly asks for your password or a code instead, treat it as a warning sign,[^ncsc-paper] and [go in your own way](/guides/phishing/#go-in-your-own-way).
 
@@ -122,7 +122,7 @@ Don't save a passkey on a device you share, either. Anyone who can unlock it can
 ## Moving them to another app
 
 <Tip id="move" priority="optional" effort={15} title="Move them app to app, not through a file">
-Exporting to a file often means an unencrypted file of your logins that anyone who gets hold of it can read.[^wwdc] On an iPhone with iOS 26 or later, the Passwords app can hand your passwords and passkeys straight to another app that supports it instead, with no file at all.[^wwdc] Start in the Passwords app, with Export Data to Another App.[^bw-import] On Android 14 or later, with Google Play services updated since June 2026, Google Password Manager can do the same, and there you start from the new app's import option.[^play-notes][^gpm-export][^bw-blog] Both apps have to support it. <App name="Bitwarden" /> does, on iOS 26 and Android 14 or later.[^bw-passkeys]
+Exporting to a file often means an unencrypted file of your logins that anyone who gets hold of it can read.[^wwdc] On an iPhone with iOS 26 or later, the Passwords app can hand your passwords and passkeys straight to another app that supports it instead, with no file at all.[^wwdc] Start in the Passwords app, with Export Data to Another App.[^bw-import] On Android 14 or later, with Google Play services updated since June 2026, Google Password Manager can do the same, and there you start from the new app's import option.[^play-notes][^gpm-export][^bw-blog] Both apps have to support it. <App name="Bitwarden" /> does, on iOS 26 or later and Android 14 or later.[^bw-passkeys]
 
 The passkeys themselves don't change, so they keep working on each site from the new app.[^wwdc] Try a few sign-ins with it before you delete anything from the old one.
 
@@ -138,7 +138,7 @@ If one of the apps can't do it, sign in to each site, add a new passkey from the
 [^ms-manage]: [Microsoft Support: Manage your saved passkeys](https://support.microsoft.com/en-us/accounts-billing/security/manage-your-saved-passkeys)
 [^ms-mpm]: [Microsoft Support: View or edit your passwords in Microsoft Password Manager](https://support.microsoft.com/en-us/accounts-billing/manage/view-or-edit-your-passwords-in-microsoft-password-manager)
 [^bw-passkeys]: [Bitwarden Help: Autofill passkeys](https://bitwarden.com/help/storing-passkeys/)
-[^proton-passkeys]: [Proton: Proton Pass now supports passkeys on all devices and plans](https://proton.me/blog/proton-pass-passkeys)
+[^proton-passkeys]: [Proton: Proton Pass supports passkeys on all devices and platforms](https://proton.me/blog/proton-pass-passkeys)
 [^apple-security]: [Apple Support: About the security of passkeys](https://support.apple.com/en-gb/102195)
 [^apple-keychain]: [iPhone User Guide: Make your passwords and passkeys available across devices](https://support.apple.com/en-gb/guide/iphone/iph82d6721b2/ios)
 [^gpm-pin]: [Google Chrome Help: Manage your Google Password Manager PIN](https://support.google.com/chrome/answer/16608973)

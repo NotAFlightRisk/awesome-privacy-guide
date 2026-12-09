@@ -1,0 +1,156 @@
+---
+title: "Passkey: cosa succede se perdi il telefono"
+description: "La maggior parte delle passkey torna su un telefono nuovo, se rientri nell'account che le custodisce. Come controllare le tue e cosa preparare adesso."
+source: "9f6b7bfed3a4ab72"
+sha: "cb05b066b4a579eaf5f461d41f62d5f11262c5f5"
+---
+
+<Short>
+Di solito non le perdi. L'app Password di Apple, il Gestore delle password di Google e password manager come Bitwarden fanno il backup delle passkey sull'account che hai con loro, e le ritrovi su un telefono nuovo appena rientri in quell'account.[^ncsc] Quello che conta, quindi, è [riuscire a entrare in quell'account senza il vecchio telefono](#sync-account), e per farlo può servire anche il codice di sblocco del vecchio telefono o un PIN. Una passkey salvata su una chiave di sicurezza, o su un PC Windows con Windows Hello, non ha un backup, quindi [tieni un secondo modo per entrare in quegli account](#second-way-in). E [la vecchia password potrebbe benissimo funzionare ancora](#password-still-there), quindi va protetta anche quella.
+</Short>
+
+## Dove sono salvate le passkey
+
+Una <Term slug="passkeys">passkey</Term> è un modo di accedere che sostituisce la password. Il telefono o il password manager custodisce un segreto valido per un solo sito e, quando accedi, lo sblocca con il tuo volto, la tua impronta, un PIN o una sequenza.[^fido] Funziona solo sul sito per cui è stata creata, quindi una pagina di accesso falsa non ottiene niente, ed è per questo che ora l'NCSC, il centro nazionale britannico per la cybersicurezza, consiglia di usare le passkey ovunque un sito le offra.[^ncsc]
+
+Una passkey nuova molto probabilmente finisce nel password manager integrato nel telefono, come l'app Password di Apple, il Gestore delle password di Google o Samsung Pass, a meno che tu non ne abbia configurato un altro. Questi la copiano sugli altri tuoi dispositivi e ne tengono un backup.[^ncsc] Questa si chiama passkey sincronizzata. Una passkey legata al dispositivo, come una passkey su una chiave di sicurezza, non lascia mai il dispositivo su cui è stata creata.[^fido]
+
+<Tip id="find-yours" priority="optional" effort={5} title="Controlla dove sono salvate le tue passkey">
+Se oltre al password manager del telefono usi, o hai usato, anche un'app per le password, controlla in entrambi. L'account che contiene le tue passkey è quello in cui dovrai rientrare su un telefono nuovo.
+
+<Platforms>
+<Platform name="ios">
+Apri l'app Password e tocca Passkey (iOS 18 o versioni successive).[^apple-find] Sono nel portachiavi iCloud, che è protetto dalla crittografia end-to-end, quindi Apple non può vederle.[^apple-use]
+</Platform>
+<Platform name="android">
+Apri il Gestore delle password di Google, dalla sua app o dalle impostazioni del telefono, e tocca Passkey.[^chrome-android] Il backup finisce nel tuo Account Google, con la crittografia end-to-end.[^google-dev] Su un telefono Samsung, guarda anche in Samsung Pass.[^ncsc]
+</Platform>
+<Platform name="windows">
+Vai in <Path>Impostazioni --> Account --> Passkey</Path> (Windows 11) per vedere le passkey salvate su questo PC con Windows Hello.[^ms-manage] Le passkey di Gestione password Microsoft sono in Edge, in <Path>Impostazioni --> Password e riempimento automatico --> Microsoft Password Manager</Path>.[^ms-mpm]
+</Platform>
+</Platforms>
+
+In un password manager come <App name="Bitwarden" /> o <App name="ProtonPass" />, le passkey si sincronizzano insieme al resto della cassaforte.[^bw-passkeys][^proton-passkeys]
+</Tip>
+
+## Cosa succede se perdi il telefono?
+
+Se hai un altro dispositivo sincronizzato con lo stesso password manager, le passkey ci sono ancora e non cambia niente.[^ncsc-paper] Se li perdi tutti, ecco cosa ti chiede ciascun sistema per restituirtele.
+
+<Platforms>
+<Platform name="ios">
+Su un iPhone nuovo accedi al tuo Apple Account con la password e un codice di verifica, che arriva al tuo numero di telefono registrato se non hai altri dispositivi Apple. Per recuperare il portachiavi, poi rispondi a un SMS inviato a quel numero e inserisci il codice di sblocco di uno dei tuoi vecchi dispositivi. Non andare a tentativi. Dopo qualche errore il backup si blocca finché il supporto Apple non ti concede altri tentativi, e dopo il decimo errore viene distrutto per sempre. Anche un contatto di recupero può aiutarti a riavere il portachiavi.[^apple-security][^apple-keychain]
+</Platform>
+<Platform name="android">
+Su un telefono nuovo accedi al tuo Account Google e inserisci il blocco schermo del telefono che hai perso, cioè il PIN, la sequenza o la password.[^chrome-android] Se hai creato delle passkey su un computer, un iPhone o un iPad, probabilmente hai anche un PIN del Gestore delle password di Google, che funziona allo stesso modo. Se non ricordi nemmeno quel PIN e nessun dispositivo che hai usato può reimpostarlo, l'ultima risorsa di Google è reimpostare le passkey. Così vengono eliminate tutte, e devi ricrearle una per una, sito per sito.[^gpm-pin]
+</Platform>
+<Platform name="windows">
+Una passkey salvata sul PC con Windows Hello non ha un backup, quindi non puoi recuperarla se il PC va perso o Windows viene reinstallato.[^chrome-passkeys] Le passkey di Gestione password Microsoft (Edge 142 o versioni successive, con un account Microsoft personale, in distribuzione da novembre 2025) si sincronizzano tra i PC Windows, e un PC nuovo ti chiede il PIN di quel password manager, con 10 tentativi a disposizione.[^edge-sync]
+</Platform>
+</Platforms>
+
+Le passkey su una chiave di sicurezza non hanno un backup da nessuna parte, quindi se perdi o reimposti la chiave, sono perse.[^chrome-passkeys] A quel punto per ogni account ti serve [un altro modo per entrare](#second-way-in), oppure la procedura di recupero del sito stesso.[^ncsc-paper]
+
+## Assicurati di poter rientrare
+
+<Tip id="sync-account" priority="essential" effort={15} title="Assicurati di poter entrare in quell'account senza il telefono">
+Per riavere le passkey devi aver impostato le opzioni di recupero di quell'account prima che ti servano.[^ncsc-2025] L'account va protetto anche dal phishing, possibilmente con una passkey tutta sua, visto che ormai contiene tutte le altre.[^ncsc-paper][^ncsc-blog]
+
+<Platforms>
+<Platform name="ios">
+Aggiungi un contatto di recupero in <Path>Impostazioni --> [il tuo nome] --> Accesso e sicurezza --> Contatti di recupero</Path>. È una persona di fiducia con un dispositivo Apple, che può darti un codice per rientrare e non può vedere niente di tuo.[^apple-contact][^apple-adp]
+
+Apple offre anche una chiave di recupero, ma configurarla disattiva la procedura standard di recupero dell'account, e se perdi la chiave perdi l'accesso per sempre. Un contatto di recupero invece non disattiva niente, quindi parti da quello. Se crei comunque una chiave, non tenerla nell'app Password, in Note o in iCloud Drive, perché quando ti servirà non potrai aprirli.[^apple-key]
+</Platform>
+<Platform name="android">
+Un telefono nuovo ti chiede il blocco schermo del vecchio telefono Android o il PIN del Gestore delle password di Google.[^gpm-blog] Se hai impostato un PIN del Gestore delle password di Google e non lo ricordi, reimpostalo adesso su un computer, un Chromebook, un iPhone o un iPad in cui hai già usato il Gestore delle password di Google e hai fatto l'accesso a Chrome con il tuo Account Google, finché hai ancora uno di quei dispositivi. Dai telefoni Android non si può fare.[^gpm-pin] La [guida all'autenticazione a due fattori](/it/guide/two-factor/#backup-codes) parla dei codici di backup per l'Account Google stesso.
+</Platform>
+<Platform name="windows">
+Se usi Gestione password Microsoft e non ricordi il suo PIN, reimpostalo adesso da un dispositivo che può già usare le tue passkey, in Edge, da <Path>Impostazioni --> Password e riempimento automatico --> Microsoft Password Manager --> Impostazioni</Path>. Quando non ti resta più nessun dispositivo, è troppo tardi.[^edge-sync]
+</Platform>
+</Platforms>
+
+Con un password manager separato, vuol dire ricordare la password principale e tenere il codice di recupero da qualche parte che non sia la cassaforte. Ne parla la [guida al password manager](/it/guide/password-manager/#lock-the-manager).
+
+Quando prendi un telefono nuovo, controlla che le passkey funzionino lì prima di inizializzare quello vecchio, perché quelle che stavano solo sul vecchio telefono spariscono con lui.[^which]
+</Tip>
+
+<Tip id="second-way-in" priority="essential" effort={10} title="Tieni un secondo modo per entrare negli account importanti">
+Una passkey che sta solo su un dispositivo o su una chiave di sicurezza non si può recuperare una volta persa, quindi ti servirebbe un altro modo per entrare, preparato in anticipo, oppure la procedura di recupero del sito.[^ncsc-paper] Microsoft suggerisce di creare passkey anche sugli altri tuoi dispositivi, come chiave di scorta.[^ms-what]
+
+Almeno per l'email e la banca, aggiungi una di queste cose, se il sito lo permette: una seconda passkey salvata altrove, per esempio in un altro password manager, una [chiave di sicurezza di scorta](/it/guide/two-factor/#second-key) o dei [codici di backup su carta](/it/guide/two-factor/#backup-codes). Il NIST, l'ente che fissa le regole del governo statunitense in materia, chiede ai servizi di spingere le persone a tenere due modi distinti per accedere.[^nist]
+
+L'email viene prima di tutto perché sulla maggior parte dei siti l'opzione «Password dimenticata?» manda lì un codice o un link, quindi un account è sicuro solo quanto la tua email.[^ncsc-paper]
+</Tip>
+
+## La vecchia password potrebbe funzionare ancora
+
+<Tip id="password-still-there" priority="optional" effort={2} title="Diffida di una richiesta improvvisa della password">
+Spesso aggiungere una passkey lascia la password dov'era. I siti che eliminano davvero le password di solito aspettano che le persone siano passate alle passkey.[^passkey-central-future] Su un Account Google, aggiungere una passkey non cambia nessuno degli altri modi per accedere o per recuperare l'account,[^google-passkeys] e un account Microsoft già esistente mantiene la password, a meno che non la elimini tu.[^ms-blog]
+
+Quella password rimasta si può ancora rubare con il phishing. L'NCSC si aspetta che i criminali mandino le persone su pagine false che fanno ripiegare il sito su una password o su un codice, e dice che le passkey non danno tutti i loro vantaggi finché quelle opzioni più deboli non spariscono.[^ncsc-paper] Quindi, se un sito in cui usi sempre una passkey all'improvviso ti chiede invece la password o un codice, prendilo come un segnale d'allarme,[^ncsc-paper] e [apri tu il sito](/it/guide/phishing/#go-in-your-own-way).
+
+Tienila lunga e diversa da tutte le altre, ed è proprio a questo che serve un [password manager](/it/guide/password-manager/). Eliminarla ha senso solo dove il sito te lo permette, e solo quando hai già un [secondo modo per entrare](#second-way-in).
+</Tip>
+
+<Tip id="check-the-list" priority="advanced" effort={5} title="Dopo un accesso sospetto, cerca le passkey che non hai aggiunto tu">
+Chi riesce a entrare nel tuo account può aggiungere una passkey sua, così può continuare a entrare anche dopo che te lo sei ripreso.[^ncsc-paper] Guarda l'elenco delle passkey nelle impostazioni di sicurezza dell'account e rimuovi quelle che non riconosci. Per un Account Google lo trovi su [myaccount.google.com/signinoptions/passkeys](https://myaccount.google.com/signinoptions/passkeys). Google dice anche di rimuovere da lì una passkey se perdi il dispositivo su cui si trova.[^google-passkeys]
+
+Eliminare una passkey dall'app Password di Apple non la toglie dal sito, quindi rimuovila dalle impostazioni dell'account.[^apple-view]
+</Tip>
+
+## Su un computer che non è tuo
+
+<Tip id="someone-elses-computer" priority="optional" effort={2} title="Usa il codice QR invece di salvare una passkey sul computer">
+Su un portatile preso in prestito o su un computer della biblioteca, nella pagina di accesso scegli «Passkey da un dispositivo nelle vicinanze», «Usa uno smartphone o un tablet» o un'opzione simile. Compare un codice QR: lo inquadri con la fotocamera del telefono e approvi l'accesso sul telefono. Il Bluetooth deve essere attivo.[^apple-use][^google-dev][^google-passkeys]
+
+Il controllo via Bluetooth verifica che il telefono sia proprio accanto al computer, così chi è lontano non può farti inquadrare un suo codice QR per entrare nel tuo account.[^passkey-central][^ncsc-paper] La passkey non lascia mai il telefono, ma adesso il computer ha accesso al tuo account, quindi esci dall'account prima di andartene. Questo però non rende sicuro il computer in sé, perché chi lo gestisce potrebbe averlo configurato per registrare quello che fai.[^ncsc-paper]
+
+E non salvare una passkey su un dispositivo che condividi con altri. Chiunque riesca a sbloccarlo può usarla, ed è per questo che Google dice di crearle solo sui dispositivi che sono tuoi e che usi personalmente.[^google-passkeys][^ncsc]
+</Tip>
+
+## Spostarle in un'altra app
+
+<Tip id="move" priority="optional" effort={15} title="Spostale da un'app all'altra, non tramite un file">
+Esportarle in un file spesso vuol dire ritrovarsi con un file non cifrato con i tuoi dati di accesso, leggibile da chiunque ci metta le mani sopra.[^wwdc] Su un iPhone con iOS 26 o versioni successive, invece, l'app Password può passare password e passkey direttamente a un'altra app che lo supporta, senza nessun file.[^wwdc] Si parte dall'app Password, con «Esporta i dati su un'altra app».[^bw-import] Su Android 14 o versioni successive, con una versione di Google Play Services di giugno 2026 o successiva, il Gestore delle password di Google può fare lo stesso, ma lì si parte dall'opzione di importazione della nuova app.[^play-notes][^gpm-export][^bw-blog] Entrambe le app devono supportarlo. <App name="Bitwarden" /> lo fa, su iOS 26 o versioni successive e su Android 14 o versioni successive.[^bw-passkeys]
+
+Le passkey in sé non cambiano, quindi continuano a funzionare su ogni sito anche dalla nuova app.[^wwdc] Prova qualche accesso con la nuova app prima di eliminare qualcosa da quella vecchia.
+
+Se una delle due app non lo supporta, accedi a ogni sito, aggiungi una nuova passkey dalla nuova app e rimuovi quella vecchia dall'account solo quando la nuova funziona.[^ms-manage]
+</Tip>
+
+[^fido]: [FIDO Alliance: le passkey](https://fidoalliance.org/passkeys/)
+[^ncsc]: [NCSC: le passkey, cosa devi sapere](https://www.ncsc.gov.uk/passkeys)
+[^apple-find]: [Supporto Apple: trovare password e passkey salvate su iPhone](https://support.apple.com/it-it/104955)
+[^apple-use]: [Manuale utente di iPhone: utilizzare le passkey per accedere ai siti web e alle app su iPhone](https://support.apple.com/it-it/guide/iphone/iphf538ea8d0/ios)
+[^chrome-android]: [Guida di Google Chrome: gestisci le passkey in Chrome su Android](https://support.google.com/chrome/answer/13168025?co=GENIE.Platform%3DAndroid&hl=it)
+[^google-dev]: [Google for Developers: passkey](https://developers.google.com/identity/passkeys?hl=it)
+[^ms-manage]: [Supporto Microsoft: gestisci le passkey salvate](https://support.microsoft.com/it-it/accounts-billing/security/manage-your-saved-passkeys)
+[^ms-mpm]: [Supporto Microsoft: visualizzare o modificare le password in Gestione password Microsoft](https://support.microsoft.com/it-it/accounts-billing/manage/view-or-edit-your-passwords-in-microsoft-password-manager)
+[^bw-passkeys]: [Bitwarden: compilare automaticamente le passkey](https://bitwarden.com/help/storing-passkeys/)
+[^proton-passkeys]: [Proton: Proton Pass ora supporta le passkey su tutti i dispositivi e in tutti i piani](https://proton.me/it/blog/proton-pass-passkeys)
+[^apple-security]: [Supporto Apple: informazioni sulla sicurezza delle passkey](https://support.apple.com/it-it/102195)
+[^apple-keychain]: [Manuale utente di iPhone: rendere disponibili le password e le passkey su tutti i dispositivi con iPhone e il portachiavi iCloud](https://support.apple.com/it-it/guide/iphone/iph82d6721b2/ios)
+[^gpm-pin]: [Guida di Google Chrome: gestisci il PIN del Gestore delle password di Google](https://support.google.com/chrome/answer/16608973?hl=it)
+[^gpm-blog]: [Google: sincronizzare le passkey in sicurezza tra i tuoi dispositivi](https://blog.google/innovation-and-ai/technology/safety-security/google-password-manager-passkeys-update-september-2024/)
+[^chrome-passkeys]: [Guida di Google Chrome: gestisci le passkey in Chrome](https://support.google.com/chrome/answer/13168025?hl=it)
+[^edge-sync]: [Blog di Microsoft Edge: salvare e sincronizzare le passkey con Gestione password Microsoft](https://blogs.windows.com/msedgedev/2025/11/03/microsoft-edge-introduces-passkey-saving-and-syncing-with-microsoft-password-manager/)
+[^ncsc-2025]: [NCSC: le passkey non sono perfette, ma stanno migliorando](https://www.ncsc.gov.uk/blog-post/passkeys-not-perfect-getting-better)
+[^ncsc-blog]: [NCSC: le passkey sono più sicure dei metodi di accesso tradizionali](https://www.ncsc.gov.uk/blogs/passkeys-are-more-secure-than-traditional-ways-to-log-in)
+[^apple-contact]: [Supporto Apple: configurare un contatto di recupero per l'Apple Account](https://support.apple.com/it-it/102641)
+[^apple-adp]: [Supporto Apple: come attivare la protezione avanzata dei dati per iCloud](https://support.apple.com/it-it/108756)
+[^apple-key]: [Supporto Apple: configurare una chiave di recupero per l'Apple Account](https://support.apple.com/it-it/109345)
+[^which]: [Which?: le passkey spiegate](https://www.which.co.uk/news/article/passkeys-explained-the-easier-safer-way-to-log-in-on-your-computer-or-smartphone-aEN9P6e5BQ2N)
+[^ncsc-paper]: [NCSC: confronto tra le credenziali tradizionali e le credenziali FIDO2 per uso personale](https://www.ncsc.gov.uk/paper/traditional-user-and-fido2-credentials-personal-use)
+[^nist]: [NIST SP 800-63B-4: l'autenticazione e la gestione degli autenticatori](https://pages.nist.gov/800-63-4/sp800-63b.html)
+[^ms-what]: [Supporto Microsoft: cosa sono le passkey e perché sono importanti](https://support.microsoft.com/en-us/accounts-billing/security/what-are-passkeys-why-they-matter)
+[^google-passkeys]: [Guida di Account Google: accedere con una passkey invece che con una password](https://support.google.com/accounts/answer/13548313?hl=it)
+[^ms-blog]: [Blog di Microsoft Security: le passkey fanno un passo avanti](https://www.microsoft.com/en-us/security/blog/2025/05/01/pushing-passkeys-forward-microsofts-latest-updates-for-simpler-safer-sign-ins/)
+[^apple-view]: [Manuale utente di iPhone: visualizzare le password e le relative informazioni su iPhone](https://support.apple.com/it-it/guide/iphone/iph3ee1dd6e7/ios)
+[^passkey-central]: [Passkey Central: la sicurezza delle passkey](https://www.passkeycentral.org/introduction-to-passkeys/passkey-security)
+[^passkey-central-future]: [Passkey Central: il futuro delle passkey](https://www.passkeycentral.org/launch-and-grow/the-future-of-passkeys)
+[^wwdc]: [Apple Developer: le novità sulle passkey (WWDC25)](https://developer.apple.com/videos/play/wwdc2025/279/)
+[^bw-import]: [Bitwarden: importare i dati](https://bitwarden.com/help/import-data/)
+[^play-notes]: [Guida di Google: note di rilascio dei servizi di sistema Google](https://support.google.com/product-documentation/answer/14343500?hl=it)
+[^bw-blog]: [Bitwarden: i fornitori di sicurezza si alleano per rendere le passkey più portabili](https://bitwarden.com/blog/security-vendors-join-forces-to-make-passkeys-more-portable-for-everyone/)
+[^gpm-export]: [Guida di Google Chrome: importare o esportare password e passkey con Gestore delle password di Google](https://support.google.com/chrome/answer/13068232?co=GENIE.Platform%3DAndroid&hl=it)

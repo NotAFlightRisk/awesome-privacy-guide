@@ -1,0 +1,156 @@
+---
+title: "スマホ紛失でも、パスキーは戻る？"
+description: "パスキーの多くは、保存先のアカウントにログインできれば、新しいスマホでもそのまま使えます。自分のパスキーが戻ってくるかどうかの確かめ方と、今のうちに準備しておくことを説明します。"
+source: "9f6b7bfed3a4ab72"
+sha: "cb05b066b4a579eaf5f461d41f62d5f11262c5f5"
+---
+
+<Short>
+たいていは消えません。Appleのパスワードアプリ、Google パスワード マネージャー、Bitwardenのようなパスワードマネージャーは、パスキーをそれぞれのアカウントにバックアップしているので、新しいスマホでそのアカウントにログインし直せば、パスキーも戻ってきます[^ncsc]。ですから大事なのは、[古いスマホがなくてもそのアカウントにログインできること](#sync-account)で、そのために、古いスマホのパスコード（画面ロック）か、別に設定したPINが必要になることもあります。セキュリティキーに入っているパスキーや、Windows HelloでWindowsのPCに保存したパスキーはバックアップされないので、[そうしたアカウントには別のログイン手段を用意しておきましょう](#second-way-in)。また、[古いパスワードがまだ使える可能性が高い](#password-still-there)ので、そちらにも引き続き気を配る必要があります。
+</Short>
+
+## パスキーの保存場所
+
+<Term slug="passkeys">パスキー</Term>は、パスワードの代わりになるログイン方法です。スマホやパスワードマネージャーがサイトごとに秘密の情報を1つ保管していて、サインインするときに、顔や指紋、画面ロックのPINやパターンでロックを解除して使います[^fido]。パスキーは作ったサイトでしか使えないので、偽のログインページには盗めるものがありません。英国のNCSC（国家サイバーセキュリティセンター）が、サイトが対応していればどこでもパスキーを使うよう今では勧めているのも、そのためです[^ncsc]。
+
+ほかのパスワードマネージャーを設定していなければ、新しく作ったパスキーはたいてい、Appleのパスワードアプリ、Google パスワード マネージャー、Samsung Passのような、スマホに最初から入っているパスワードマネージャーに保存されます。こうしたマネージャーは、パスキーをほかのデバイスにコピーし、バックアップも取っています[^ncsc]。これが「同期パスキー」です。これに対して、セキュリティキーに入っているパスキーのような「デバイス固定パスキー」は、作られたデバイスから外に出ることがありません[^fido]。
+
+<Tip id="find-yours" priority="optional" effort={5} title="パスキーの保存先を確かめる">
+スマホに最初から入っているもののほかに、パスワードマネージャーのアプリも使ったことがあるなら、両方を確認してください。パスキーが入っているアカウントこそが、新しいスマホでログインし直す必要のあるアカウントです。
+
+<Platforms>
+<Platform name="ios">
+パスワードアプリを開き、「パスキー」をタップします（iOS 18以降）[^apple-find]。パスキーはiCloudキーチェーンに入っていて、エンドツーエンドで暗号化されているので、Appleには中身が見えません[^apple-use]。
+</Platform>
+<Platform name="android">
+Google パスワード マネージャーをアプリかスマホの設定から開き、「パスキー」をタップします[^chrome-android]。パスキーはエンドツーエンドで暗号化されたうえで、Google アカウントにバックアップされています[^google-dev]。Samsungのスマホなら、Samsung Passも確認してください[^ncsc]。
+</Platform>
+<Platform name="windows">
+Windows 11では、<Path>設定 --> アカウント --> パスキー</Path>を開くと、Windows HelloでこのPCに保存したパスキーが表示されます[^ms-manage]。Microsoft パスワード マネージャーに入っているパスキーは、Edgeの<Path>設定 --> パスワードとオートフィル --> Microsoft パスワード マネージャー</Path>にあります[^ms-mpm]。
+</Platform>
+</Platforms>
+
+<App name="Bitwarden" />や<App name="ProtonPass" />のようなパスワードマネージャーでは、パスキーは保管庫のほかのデータと一緒に同期されます[^bw-passkeys][^proton-passkeys]。
+</Tip>
+
+## 紛失したらどうなる？
+
+同じパスワードマネージャーと同期しているデバイスがほかにもあれば、そこにパスキーが残っているので、何も変わりません[^ncsc-paper]。すべてなくしてしまった場合に、それぞれ何が必要になるかは次のとおりです。
+
+<Platforms>
+<Platform name="ios">
+新しいiPhoneでは、パスワードと確認コードでApple Accountにサインインします。ほかにAppleのデバイスがなければ、コードは信頼できる電話番号に届きます。そのあとキーチェーンを取り戻すには、その番号に届くSMSに応答し、以前使っていたデバイスのどれかのパスコードを入力します。当てずっぽうで入力するのはやめましょう。何回か間違えるとバックアップがロックされ、Appleサポートに試行回数を追加してもらうまで使えなくなります。10回目を間違えると、バックアップは完全に破棄されます。復旧用連絡先に手伝ってもらって、キーチェーンを取り戻すこともできます[^apple-security][^apple-keychain]。
+</Platform>
+<Platform name="android">
+新しいスマホでGoogle アカウントにログインし、なくしたスマホの画面ロック（PIN、パターン、パスワード）を入力します[^chrome-android]。パソコンやiPhone、iPadでパスキーを作ったことがあるなら、おそらくGoogle パスワード マネージャーのPINも設定されていて、そちらでも取り戻せます。そのPINも思い出せず、これまで使ったどのデバイスでもリセットできない場合、Googleが最後の手段として用意しているのはパスキーのリセットです。そうするとパスキーはすべて削除され、サイトごとに1つずつ作り直すことになります[^gpm-pin]。
+</Platform>
+<Platform name="windows">
+Windows HelloでPCに保存したパスキーはバックアップされないので、PCをなくしたり、Windowsを再インストールしたりすると取り戻せません[^chrome-passkeys]。Microsoft パスワード マネージャーに入っているパスキーは、WindowsのPC間で同期されます（Edge 142以降、個人用のMicrosoft アカウントが対象で、2025年11月から順次提供）。新しいPCでは、このマネージャー専用のPINを求められます。入力できるのは10回までです[^edge-sync]。
+</Platform>
+</Platforms>
+
+セキュリティキーに入っているパスキーはどこにもバックアップされないので、キーをなくしたりリセットしたりすると、パスキーも消えてしまいます[^chrome-passkeys]。そうなると、アカウントごとに[別のログイン手段](#second-way-in)か、サイトが用意しているアカウント復旧の手続きが必要になります[^ncsc-paper]。
+
+## 締め出されないために
+
+<Tip id="sync-account" priority="essential" effort={15} title="スマホなしでログインできるようにする">
+パスキーを取り戻せるかどうかは、必要になる前に、そのアカウントを復旧できるよう設定しておいたかどうかで決まります[^ncsc-2025]。このアカウントにはほかのパスキーがすべて入っているので、フィッシングからも守る必要があります。できれば、そのアカウント自体にもパスキーを使いましょう[^ncsc-paper][^ncsc-blog]。
+
+<Platforms>
+<Platform name="ios">
+<Path>設定 --> [自分の名前] --> サインインとセキュリティ --> 復旧用連絡先</Path>で、復旧用連絡先を追加します。Appleのデバイスを持っている信頼できる人を選んでください。その人にできるのは、あなたがアカウントに戻るためのコードを渡すことだけで、あなたのデータは何も見えません[^apple-contact][^apple-adp]。
+
+Appleには復旧キーもありますが、設定するとAppleの通常のアカウント復旧が使えなくなり、キーをなくすと二度とアカウントにログインできなくなります。復旧用連絡先なら何もオフにならないので、まずはこちらから始めましょう。復旧キーを作る場合は、パスワードアプリ、「メモ」アプリ、iCloud Driveには保管しないでください。必要になったときには、どれも開けないからです[^apple-key]。
+</Platform>
+<Platform name="android">
+新しいスマホでは、前のAndroidスマホの画面ロックか、Google パスワード マネージャーのPINを求められます[^gpm-blog]。Google パスワード マネージャーのPINを設定していて思い出せないなら、このマネージャーを使ったことがあって、Google アカウントでChromeにログインしているパソコン、Chromebook、iPhone、iPadから、手元にあるうちにリセットしておきましょう。Androidスマホではリセットできません[^gpm-pin]。Google アカウント自体のバックアップコードについては、[2段階認証のガイド](/ja/guides/two-factor/#backup-codes)で説明しています。
+</Platform>
+<Platform name="windows">
+Microsoft パスワード マネージャーを使っていて、そのPINを思い出せないなら、パスキーをすでに使えるデバイスで、今のうちにリセットしておきましょう。Edgeの<Path>設定 --> パスワードとオートフィル --> Microsoft パスワード マネージャー --> 設定</Path>から行えます。最後のデバイスがなくなってからでは手遅れです[^edge-sync]。
+</Platform>
+</Platforms>
+
+別のパスワードマネージャーの場合は、マスターパスワードを覚えておき、リカバリーコードを保管庫の外にしまっておくことです。詳しくは[パスワードマネージャーのガイド](/ja/guides/password-manager/#lock-the-manager)で説明しています。
+
+新しいスマホにしたら、古いスマホを初期化する前に、新しいスマホでパスキーが使えるか確かめてください。古いスマホにしか入っていなかったパスキーは、一緒に消えてしまうからです[^which]。
+</Tip>
+
+<Tip id="second-way-in" priority="essential" effort={10} title="大事なアカウントにはログイン手段をもう1つ">
+1つのデバイスやセキュリティキーにしか入っていないパスキーは、なくしたら取り戻せません。そのため、前もって用意しておいた別のログイン手段か、サイトのアカウント復旧が必要になります[^ncsc-paper]。Microsoftは、予備の鍵として、ほかのデバイスでもパスキーを作っておくよう勧めています[^ms-what]。
+
+少なくともメールと銀行には、サイトが対応していれば、次のどれかを追加しておきましょう。ほかのパスワードマネージャーなど、別の場所に保存した2つ目のパスキー、[予備のセキュリティキー](/ja/guides/two-factor/#second-key)、[紙で保管するバックアップコード](/ja/guides/two-factor/#backup-codes)です。この分野で米国政府の基準を定めているNIST（米国国立標準技術研究所）も、利用者が別々のログイン手段を2つ持っておくよう、サービスの側から促すことを求めています[^nist]。
+
+メールを最優先にするのは、ほとんどのサイトの「パスワードをお忘れの方」がメールにコードやリンクを送るからです。そのため、アカウントの安全はメールの安全で決まってしまいます[^ncsc-paper]。
+</Tip>
+
+## 残ったパスワードに注意
+
+<Tip id="password-still-there" priority="optional" effort={2} title="急にパスワードを求められたら要注意">
+パスキーを追加しても、パスワードはそのまま残っていることがよくあります。パスワードを廃止するサイトも、たいていは利用者の移行が進むのを待ってからです[^passkey-central-future]。Google アカウントでは、パスキーを追加しても、ほかのログイン方法やアカウントを復元する方法は何も変わりませんし[^google-passkeys]、既存のMicrosoft アカウントも、自分で削除しない限りパスワードが残ります[^ms-blog]。
+
+この残ったパスワードは、今でもフィッシングで盗まれるおそれがあります。NCSCは、攻撃者が偽のページに誘い込み、サイトがパスワードやコードでのログインに切り替わるよう仕向けてくると見ていて、そうした弱い方法がなくならない限り、パスキーの効果は十分には得られないとしています[^ncsc-paper]。ですから、いつもパスキーでサインインしているサイトで急にパスワードやコードを求められたら、危険信号と考えて[^ncsc-paper]、[いったん閉じて、アプリやサイトを自分で開いてください](/ja/guides/phishing/#go-in-your-own-way)。
+
+残っているパスワードは、長く、ほかのどれとも違うものにしておきましょう。そのためにあるのが[パスワードマネージャー](/ja/guides/password-manager/)です。パスワードを削除する意味があるのは、サイトが削除できるようにしている場合だけで、それも[別のログイン手段](#second-way-in)を用意してからにしてください。
+</Tip>
+
+<Tip id="check-the-list" priority="advanced" effort={5} title="不審なときは覚えのないパスキーを探す">
+アカウントに入り込んだ人は、自分のパスキーを追加しておくことで、あなたがアカウントを取り戻したあとも入り続けられます[^ncsc-paper]。アカウントのセキュリティ設定でパスキーの一覧を見て、覚えのないものは削除してください。Google アカウントの場合は[myaccount.google.com/signinoptions/passkeys](https://myaccount.google.com/signinoptions/passkeys)にあります。Googleは、パスキーが入っているデバイスをなくしたときも、ここからそのパスキーを削除するよう勧めています[^google-passkeys]。
+
+Appleのパスワードアプリからパスキーを削除しても、サイトからは消えないので、サイトのアカウント設定で削除してください[^apple-view]。
+</Tip>
+
+## 人のパソコンを使うとき
+
+<Tip id="someone-elses-computer" priority="optional" effort={2} title="パスキーは保存せず、QRコードでサインイン">
+友だちのノートパソコンや図書館のパソコンでは、サインイン画面で「近くのデバイスからのパスキー」「スマートフォンまたはタブレットを使用する」など、似た名前の項目を選びます。QRコードが表示されるので、スマホのカメラで読み取り、スマホでサインインを承認します。Bluetoothをオンにしておく必要があります[^apple-use][^google-dev][^google-passkeys]。
+
+Bluetoothを使うのは、スマホがパソコンのすぐそばにあるかを確かめるためです。そのため、離れた場所にいる誰かが、用意したQRコードをあなたに読み取らせて、あなたのアカウントにサインインすることはできません[^passkey-central][^ncsc-paper]。パスキーがスマホから出ることはありませんが、そのパソコンはあなたのアカウントにサインインした状態になるので、離れる前にサインアウトしてください。ただし、パソコン自体が安全になるわけではありません。管理している人が、あなたの操作を記録するよう設定しているかもしれないからです[^ncsc-paper]。
+
+共有しているデバイスにパスキーを保存するのもやめましょう。ロックを解除できる人なら誰でも使えてしまうからです。Googleが、自分が所有し、自分で使っているデバイスでのみパスキーを作るよう勧めているのも、そのためです[^google-passkeys][^ncsc]。
+</Tip>
+
+## ほかのアプリに移す
+
+<Tip id="move" priority="optional" effort={15} title="ファイルを使わず、アプリからアプリへ移す">
+ファイルにエクスポートすると、多くの場合、ログイン情報が暗号化されないままのファイルができ、そのファイルを手にした人なら誰でも読めてしまいます[^wwdc]。iOS 26以降のiPhoneなら、パスワードアプリが、パスワードとパスキーを対応しているほかのアプリに直接渡せるので、ファイルはまったく作られません[^wwdc]。パスワードアプリの「データを別のアプリに書き出す」から始めます[^bw-import]。Android 14以降で、Google Play 開発者サービスが2026年6月以降にアップデートされていれば、Google パスワード マネージャーでも同じことができます。こちらは、移行先のアプリのインポート機能から始めます[^play-notes][^gpm-export][^bw-blog]。どちらの場合も、両方のアプリが対応している必要があります。<App name="Bitwarden" />は、iOS 26以降とAndroid 14以降で対応しています[^bw-passkeys]。
+
+パスキーそのものは変わらないので、新しいアプリからでも、それぞれのサイトでそのまま使えます[^wwdc]。古いアプリから何かを削除する前に、新しいアプリでいくつかのサイトにサインインしてみてください。
+
+どちらかのアプリが対応していない場合は、サイトごとにサインインして新しいアプリでパスキーを追加し、新しいパスキーが使えることを確かめてから、古いパスキーをアカウントから削除してください[^ms-manage]。
+</Tip>
+
+[^fido]: [FIDO Alliance：パスキー](https://fidoalliance.org/passkeys/)
+[^ncsc]: [NCSC：パスキーについて知っておきたいこと](https://www.ncsc.gov.uk/passkeys)
+[^apple-find]: [Apple サポート：iPhoneで保存済みのパスワードやパスキーを調べる](https://support.apple.com/ja-jp/104955)
+[^apple-use]: [iPhoneユーザガイド：iPhoneでパスキーを使ってウェブサイトやアプリにサインインする](https://support.apple.com/ja-jp/guide/iphone/iphf538ea8d0/ios)
+[^chrome-android]: [Google Chrome ヘルプ：Android版Chromeでパスキーを管理する](https://support.google.com/chrome/answer/13168025?co=GENIE.Platform%3DAndroid&hl=ja)
+[^google-dev]: [Google for Developers：パスキー](https://developers.google.com/identity/passkeys?hl=ja)
+[^ms-manage]: [Microsoft サポート：保存したパスキーを管理する](https://support.microsoft.com/ja-jp/accounts-billing/security/manage-your-saved-passkeys)
+[^ms-mpm]: [Microsoft サポート：Microsoft パスワード マネージャーでパスワードを表示または編集する](https://support.microsoft.com/ja-jp/accounts-billing/manage/view-or-edit-your-passwords-in-microsoft-password-manager)
+[^bw-passkeys]: [Bitwarden ヘルプ：パスキーの自動入力](https://bitwarden.com/help/storing-passkeys/)
+[^proton-passkeys]: [Proton：Proton Passがすべてのデバイスとプランでパスキーに対応](https://proton.me/blog/proton-pass-passkeys)
+[^apple-security]: [Apple サポート：パスキーのセキュリティについて](https://support.apple.com/ja-jp/102195)
+[^apple-keychain]: [iPhoneユーザガイド：iPhoneとiCloudキーチェーンを使ってデバイス間でパスワードおよびパスキーを利用できるようにする](https://support.apple.com/ja-jp/guide/iphone/iph82d6721b2/ios)
+[^gpm-pin]: [Google Chrome ヘルプ：Google パスワード マネージャーの PIN を管理する](https://support.google.com/chrome/answer/16608973?hl=ja)
+[^gpm-blog]: [Google：デバイス間でパスキーを安全に同期](https://blog.google/innovation-and-ai/technology/safety-security/google-password-manager-passkeys-update-september-2024/)
+[^chrome-passkeys]: [Google Chrome ヘルプ：Chrome でパスキーを管理する](https://support.google.com/chrome/answer/13168025?hl=ja)
+[^edge-sync]: [Microsoft Edge Blog：Microsoft パスワード マネージャーでのパスキーの保存と同期](https://blogs.windows.com/msedgedev/2025/11/03/microsoft-edge-introduces-passkey-saving-and-syncing-with-microsoft-password-manager/)
+[^ncsc-2025]: [NCSC：パスキーは完璧ではないが、良くなってきている](https://www.ncsc.gov.uk/blog-post/passkeys-not-perfect-getting-better)
+[^ncsc-blog]: [NCSC：パスキーは従来のログイン方法より安全](https://www.ncsc.gov.uk/blogs/passkeys-are-more-secure-than-traditional-ways-to-log-in)
+[^apple-contact]: [Apple サポート：Apple Accountの復旧用連絡先を設定する](https://support.apple.com/ja-jp/102641)
+[^apple-adp]: [Apple サポート：iCloudの高度なデータ保護を有効にする方法](https://support.apple.com/ja-jp/108756)
+[^apple-key]: [Apple サポート：Apple Accountの復旧キーを設定する](https://support.apple.com/ja-jp/109345)
+[^which]: [Which?：パスキーを解説](https://www.which.co.uk/news/article/passkeys-explained-the-easier-safer-way-to-log-in-on-your-computer-or-smartphone-aEN9P6e5BQ2N)
+[^ncsc-paper]: [NCSC：個人利用における従来の認証情報とFIDO2認証情報の比較](https://www.ncsc.gov.uk/paper/traditional-user-and-fido2-credentials-personal-use)
+[^nist]: [NIST SP 800-63B-4：認証と認証器の管理](https://pages.nist.gov/800-63-4/sp800-63b.html)
+[^ms-what]: [Microsoft サポート：パスキーとは何か、なぜ重要なのか](https://support.microsoft.com/en-us/accounts-billing/security/what-are-passkeys-why-they-matter)
+[^google-passkeys]: [Google アカウント ヘルプ：パスワードの代わりにパスキーでログインする](https://support.google.com/accounts/answer/13548313?hl=ja)
+[^ms-blog]: [Microsoft セキュリティ ブログ：パスキーをさらに前へ](https://www.microsoft.com/en-us/security/blog/2025/05/01/pushing-passkeys-forward-microsofts-latest-updates-for-simpler-safer-sign-ins/)
+[^apple-view]: [iPhoneユーザガイド：iPhoneでパスワードと関連情報を表示する](https://support.apple.com/ja-jp/guide/iphone/iph3ee1dd6e7/ios)
+[^passkey-central]: [Passkey Central：パスキーのセキュリティ](https://www.passkeycentral.org/introduction-to-passkeys/passkey-security)
+[^passkey-central-future]: [Passkey Central：パスキーのこれから](https://www.passkeycentral.org/launch-and-grow/the-future-of-passkeys)
+[^wwdc]: [Apple Developer：パスキーの新機能（WWDC25）](https://developer.apple.com/videos/play/wwdc2025/279/)
+[^bw-import]: [Bitwarden ヘルプ：データをインポートする](https://bitwarden.com/help/import-data/)
+[^play-notes]: [Google ヘルプ：Google システム サービス リリースノート](https://support.google.com/product-documentation/answer/14343500?hl=ja)
+[^bw-blog]: [Bitwarden：セキュリティ企業が手を組み、パスキーをもっと移しやすく](https://bitwarden.com/blog/security-vendors-join-forces-to-make-passkeys-more-portable-for-everyone/)
+[^gpm-export]: [Google Chrome ヘルプ：Google パスワード マネージャーでパスワードとパスキーをインポートまたはエクスポートする](https://support.google.com/chrome/answer/13068232?co=GENIE.Platform%3DAndroid&hl=ja)
