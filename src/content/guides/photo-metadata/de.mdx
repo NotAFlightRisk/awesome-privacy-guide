@@ -1,0 +1,102 @@
+---
+title: "Standort aus Fotos entfernen, bevor du sie teilst"
+description: "Dein Handy kann in jedem Foto den Aufnahmeort speichern und beim Teilen mitschicken. So lässt du ihn weg, entfernst ihn oder verhinderst das Speichern."
+source: "e6aa710bc9ddb29d"
+sha: "71c7c7028ce2a415625881c879784a51f01b99a9"
+---
+
+<Short>
+Wenn deine Kamera deinen Standort nutzen darf, speichert sie den Ort in jedem Foto, und auf dem iPhone geht er beim Teilen mit, solange du ihn nicht [in den Optionen zum Teilen ausschaltest](#share-without-it). Auf Android hängt es vom Handy ab: Die Galerie von Samsung kann ihn beim Teilen weglassen, aber Google Fotos kann einen Standort, den deine Kamera gespeichert hat, nicht entfernen. Wenn du deine Fotos nicht auf einer Karte brauchst, [sorg dafür, dass die Kamera ihn gar nicht erst speichert](#camera-off), und bei Fotos, die du schon hast, [entfern ihn](#remove-it) oder [bereinige die Datei am Computer](#on-a-computer). Auch das Bild selbst kann den Ort verraten, also [schau dir an, was darauf zu sehen ist](#whats-in-the-picture).
+</Short>
+
+## Was in einem Foto steckt
+
+Ein Foto von deinem Handy enthält neben dem Bild auch <Term slug="metadata">Metadaten</Term>: wann es aufgenommen wurde, womit, und, wenn die Kamera deinen Standort nutzen darf, die Koordinaten der Stelle, an der du gestanden hast.[^apple-safety][^exifremove] Laut Apple wird das beim Teilen eines Fotos oder Videos standardmäßig mitgeschickt, und wer es von dir bekommt, kann unter Umständen sehen, wo es aufgenommen wurde.[^apple-share][^apple-safety]
+
+Apple speichert den Ort, damit du in der App „Fotos“ nach Orten suchen kannst,[^apple-safety] aber bei einem Foto aus deinem Garten ist dieser Ort dein Zuhause.
+
+## Fotos ohne Standort teilen
+
+<Tip id="share-without-it" priority="essential" effort={1} title="Lass den Standort beim Teilen weg">
+<Platforms>
+<Platform name="ios">
+Wähl in der App „Fotos“ die Fotos aus, tippe auf die Taste „Teilen“, dann auf <Path>Optionen --> Standort</Path> und schalte ihn aus. Wenn er aus ist, steht über „Optionen“ der Hinweis „Standort nicht eingeschlossen“.[^apple-safety] Lass auch „Alle Fotodaten“ ausgeschaltet, denn damit wird die Originaldatei mit all ihren Metadaten verschickt.[^apple-share]
+
+So steht es in Apples Handbuch zur persönlichen Sicherheit, aber im iPhone-Benutzerhandbuch für iOS 27 taucht der Schalter „Standort“ nicht mehr auf.[^apple-share] Wenn du ihn nicht siehst, [entfern den Standort aus dem Foto](#remove-it), bevor du es teilst.
+</Platform>
+<Platform name="android">
+Das hängt vom Handy ab. Auf einem Samsung wählst du die Fotos in der Galerie aus, tippst auf „Teilen“ und setzt den Haken bei „Standortdaten entfernen“, bevor du die App auswählst. Samsung beschreibt das auf seiner neuseeländischen Website für One UI 3 und neuer, also kann der Wortlaut auf deinem Handy etwas anders sein.[^samsung-share]
+
+In Google Fotos lassen neue Links, Alben und Unterhaltungen, die du teilst, den Standort weg, solange du ihn nicht einschaltest, aber bei der Partnerfreigabe ist er immer dabei.[^gphotos-protect] Das gilt allerdings nur fürs Teilen innerhalb von Google Fotos. Ein Foto, das du herunterlädst und auf anderem Weg verschickst, etwa per E-Mail, hat immer noch den Standort, den das Handy gespeichert hat, und Google Fotos kann einen Standort, den deine Kamera hinzugefügt hat, nicht entfernen.[^gphotos-loc] Auf einem Pixel solltest du also [die Kamera den Standort gar nicht erst speichern lassen](#camera-off) oder [die Datei am Computer bereinigen](#on-a-computer).
+</Platform>
+</Platforms>
+
+Vorsicht auch, wenn du in einer Chat-App ein Foto „als Datei“ schickst. Laut Telegram geht damit „das Originalfoto ganz ohne Komprimierung“ raus, und vom Standort steht da nichts, also geh davon aus, dass er mitgeht.[^telegram]
+</Tip>
+
+## Den Standort gar nicht erst speichern
+
+<Tip id="camera-off" priority="optional" effort={2} title="Lass deine Kamera nicht speichern, wo du warst">
+Ein Foto kann deinen Standort nur bekommen, wenn die Kamera-App ihn nutzen darf.[^apple-safety] Wenn du das abschaltest, gibst du dafür etwas auf, denn über den Standort findet „Fotos“ deine Bilder nach Ort.[^apple-safety] Apple behandelt das als zwei getrennte Aufgaben, nämlich den Standort für neue Fotos abzuschalten und ihn aus den Fotos zu entfernen, die du schon hast. Wenn es dir wichtig ist, [mach also beides](#remove-it).[^apple-safety]
+
+<Platforms>
+<Platform name="ios">
+Öffne <Path>Einstellungen --> Datenschutz & Sicherheit --> Ortungsdienste --> Kamera</Path> und tippe auf „Nie“.[^apple-safety]
+</Platform>
+<Platform name="android">
+Auf einem Pixel öffnest du die Kamera-App, gehst zu <Path>Einstellungen --> Weitere Einstellungen</Path> und schaltest „Standort speichern“ aus.[^pixel] Auf einem Samsung heißt die Einstellung „Standort-Tags“ und steht in den Einstellungen der Kamera-App. Andere Handys nennen sie anders („Standort-Tag“, „Fotos Geo-Tags hinzufügen“, „Standortdaten speichern“), und Google führt eine Liste, wie sie bei welcher Marke heißt.[^gphotos-camera]
+</Platform>
+<Platform name="windows">
+Wenn dein PC das unterstützt, kann die Kamera-App von Windows deinen Standort hinzufügen, aber nur, wenn sie ihn nutzen darf. Öffne <Path>Einstellungen --> Datenschutz und Sicherheit --> Standort</Path> und schalte in der Liste unter „Apps den Zugriff auf Ihren Standort erlauben“ die Kamera aus.[^ms-camera]
+</Platform>
+</Platforms>
+</Tip>
+
+## Den Standort aus vorhandenen Fotos entfernen
+
+<Tip id="remove-it" priority="optional" effort={2} title="Entfern den Standort aus einem Foto">
+<Platforms>
+<Platform name="ios">
+Öffne das Foto, tippe auf die Taste „Mehr“ und dann auf <Path>Informationen anpassen --> Ort anpassen --> Kein Standort</Path>.[^apple-safety]
+</Platform>
+<Platform name="android">
+Auf einem Samsung öffnest du das Foto in der Galerie, tippst auf <Path>Weitere Optionen --> Details --> Bearbeiten</Path>, dann auf das rote Minus neben dem Standort und zum Schluss auf „Speichern“.[^samsung-gallery] Google Fotos kann nur einen Standort entfernen, den es selbst geschätzt oder den du von Hand hinzugefügt hast, aber keinen, den die Kamera gespeichert hat.[^gphotos-loc]
+</Platform>
+<Platform name="macos">
+Wähl in „Fotos“ die Fotos aus und dann <Path>Bild --> Standort --> Standort ausblenden</Path>.[^apple-safety] Damit der Standort bei allem wegbleibt, was du aus „Fotos“ teilst oder exportierst, schalte in den Einstellungen der App „Ortsinformationen einschließen“ aus.[^apple-mac-settings]
+</Platform>
+</Platforms>
+</Tip>
+
+<Tip id="on-a-computer" priority="optional" effort={5} title="Bereinige die Datei selbst, bevor sie irgendwo öffentlich landet">
+Am Computer kannst du die Datei selbst bereinigen, und das gleich für viele Fotos auf einmal.[^exifcleaner-gh]
+
+<App name="ExifCleaner" /> ist kostenlos und Open Source, für Mac, Windows und Linux. Du ziehst Fotos darauf, und es entfernt ihre Metadaten, ohne dafür ins Internet zu gehen. Bei ein paar Formaten wie TIFF kann laut ExifCleaner allerdings ein Rest übrig bleiben.[^exifcleaner][^exifcleaner-gh] Die App ist nicht signiert, deshalb warnt dein Computer dich, wenn du sie zum ersten Mal öffnest.[^exifcleaner-gh] <App name="ExifTool" /> erledigt das auf der Kommandozeile mit `exiftool -all= photo.jpg`, und das entfernt bei einem JPEG praktisch alles.[^exiftool-home] Nutz das nicht für RAW-Dateien außer DNG, denn die brauchen einen Teil dessen, was dabei entfernt wird.[^exiftool]
+
+Wenn du nichts installieren kannst, bereinigt <App name="EXIF Remove" /> JPEGs direkt im Browser und sagt, dass sie deinen Computer nie verlassen. Das musst du ihm allerdings einfach glauben.[^exifremove]
+
+<Picks section="Metadata Removal" level={4} />
+</Tip>
+
+## Auch das Bild selbst kann den Ort verraten
+
+<Tip id="whats-in-the-picture" priority="essential" effort={1} title="Prüf, was auf dem Foto zu sehen ist, nicht nur die Datei">
+Auch wenn der Standort nicht mehr in der Datei steckt, kann man noch sehen, wo du bist. Google weist darauf hin, dass andere trotzdem an Sehenswürdigkeiten auf dem Bild erraten können, wo es entstanden ist, und EXIF Remove sagt dasselbe über Gesichter, Adressen und Nummernschilder.[^gphotos-protect][^exifremove] Achte also auf Sehenswürdigkeiten, Adressen, Nummernschilder und Gesichter, bevor du ein Foto postest. Auch der Dateiname kann etwas verraten, also benenn die Datei um, wenn dein Name darin steht.[^exifremove]
+</Tip>
+
+[^apple-safety]: [Apple-Benutzerhandbuch „Persönliche Sicherheit“: Standortmetadaten in der App „Fotos“ verwalten](https://support.apple.com/de-de/guide/personal-safety/ips0d7a5df82/web)
+[^exifremove]: [ExifRemove](https://www.exifremove.com/)
+[^apple-share]: [Apple iPhone-Benutzerhandbuch: Fotos und Videos auf dem iPhone teilen](https://support.apple.com/de-de/guide/iphone/iphf28f17237/ios)
+[^samsung-share]: [Samsung: Standortdaten aus Fotos in der Galerie entfernen](https://www.samsung.com/nz/support/mobile-devices/removing-location-data-from-photos-in-the-gallery/)
+[^gphotos-protect]: [Google Fotos-Hilfe: So schützt Google Fotos Daten zum Aufnahmeort](https://support.google.com/photos/answer/11190100?hl=de)
+[^gphotos-loc]: [Google Fotos-Hilfe: Standorte bei Fotos](https://support.google.com/photos/answer/6153599?hl=de&co=GENIE.Platform%3DAndroid)
+[^telegram]: [Telegram-FAQ: Wie verschicke ich Fotos in voller Qualität?](https://telegram.org/faq)
+[^pixel]: [Hilfe für Pixel-Kamera: Einstellungen der Kamera-App ändern](https://support.google.com/pixelcamera/answer/2838995?hl=de)
+[^gphotos-camera]: [Google Fotos-Hilfe: Standorteinstellungen der Kamera ändern](https://support.google.com/photos/answer/9921876?hl=de)
+[^ms-camera]: [Microsoft Support: So verwenden Sie die Windows Kamera-App](https://support.microsoft.com/de-de/windows/hardware/camera/how-to-use-the-windows-camera-app)
+[^samsung-gallery]: [Samsung: Die App „Galerie“ auf deinem Galaxy-Smartphone oder -Tablet nutzen](https://www.samsung.com/us/support/answer/ANS10002535/)
+[^apple-mac-settings]: [Apple Fotos-Benutzerhandbuch: Einstellungen der App „Fotos“ auf dem Mac](https://support.apple.com/de-de/guide/photos/pht5156cc968/mac)
+[^exifcleaner]: [ExifCleaner](https://exifcleaner.com/)
+[^exifcleaner-gh]: [ExifCleaner auf GitHub](https://github.com/szTheory/exifcleaner)
+[^exiftool]: [ExifTool: Dokumentation der Anwendung](https://exiftool.org/exiftool_pod.html)
+[^exiftool-home]: [ExifTool](https://exiftool.org/)
