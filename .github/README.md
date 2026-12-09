@@ -135,6 +135,16 @@ Pick one from the list, move your browser's saved passwords in without leaving a
 <table>
 <tr>
 <td width="260" valign="top">
+<a href="https://awesomeprivacy.peng.ly/guides/ai-chatbots/"><img src="https://awesomeprivacy.peng.ly/og/d/ai-chatbots.jpg" width="260" alt="How to stop AI chatbots training on your chats"></a>
+</td>
+<td valign="top">
+<a href="https://awesomeprivacy.peng.ly/guides/ai-chatbots/"><b>How to stop AI chatbots training on your chats</b></a><br>
+ChatGPT, Gemini, Claude and Meta AI learn from your chats unless you say no. Where the switch is, and what still gets kept, read or shared once it's off.<br>
+<sub>10 min read · 8 tips · basics · checked 9 Dec 2026</sub><br>
+</td>
+</tr>
+<tr>
+<td width="260" valign="top">
 <a href="https://awesomeprivacy.peng.ly/guides/photo-metadata/"><img src="https://awesomeprivacy.peng.ly/og/d/photo-metadata.jpg" width="260" alt="How to remove the location from photos before you share them"></a>
 </td>
 <td valign="top">
