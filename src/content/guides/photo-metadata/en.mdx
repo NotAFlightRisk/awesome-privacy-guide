@@ -18,7 +18,7 @@ If your camera's allowed your location, it saves the spot inside every photo, an
 
 A photo from your phone carries <Term slug="metadata">metadata</Term> as well as the picture: when it was taken, what took it, and, if the camera's allowed your location, the coordinates of where you were standing.[^apple-safety][^exifremove] Apple says sharing a photo or video shares that too by default, and that the people you send it to may be able to see where it was taken.[^apple-share][^apple-safety]
 
-That's how Photos can find your pictures by place.[^apple-safety] It also means a photo of your kids in the garden can point straight at your house.
+Apple saves it so you can search Photos by place,[^apple-safety] but on a photo taken in your garden, that place is your house.
 
 ## Share without the location
 
@@ -30,9 +30,9 @@ In Photos, pick the photos, tap the Share button, then <Path>Options --> Locatio
 That's how Apple's Personal Safety guide puts it, but the iOS 27 iPhone User Guide doesn't list the Location switch any more.[^apple-share] If you can't see it, [take the location off the photo](#remove-it) before you share it.
 </Platform>
 <Platform name="android">
-It depends on the phone. On a Samsung with One UI 3 or later, select the photos in Gallery, tap Share and tick "Remove Location data" before you pick the app.[^samsung-share]
+It depends on the phone. On a Samsung, select the photos in Gallery, tap Share and tick "Remove Location data" before you pick the app. Samsung documents that for One UI 3 and later on its New Zealand phones, so the wording may differ a little on yours.[^samsung-share]
 
-Google Photos works differently. New links, albums and conversations you share there leave the location out unless you turn it on, but partner sharing always includes it.[^gphotos-protect] That only covers sharing inside Google Photos, though. A photo you download and send another way, like by email, still has the location the phone saved, and Google Photos can't remove a location your camera added.[^gphotos-loc] So on a Pixel, [stop the camera saving it](#camera-off) or [clean the file on a computer](#on-a-computer).
+In Google Photos, new links, albums and conversations you share leave the location out unless you turn it on, but partner sharing always includes it.[^gphotos-protect] That only covers sharing inside Google Photos, though. A photo you download and send another way, like by email, still has the location the phone saved, and Google Photos can't remove a location your camera added.[^gphotos-loc] So on a Pixel, [stop the camera saving it](#camera-off) or [clean the file on a computer](#on-a-computer).
 </Platform>
 </Platforms>
 
@@ -42,7 +42,7 @@ Take care sending a photo "as a file" in a chat app, too. Telegram says that opt
 ## Stop the camera saving it
 
 <Tip id="camera-off" priority="optional" effort={2} title="Stop your camera saving where you were">
-A photo can only get your location if the camera app's allowed to use it.[^apple-safety] Turning that off means new photos won't have a place to search by. Apple treats it as two separate jobs, stopping it for new photos and taking it off the ones you've got, so [do both](#remove-it) if it matters.[^apple-safety]
+A photo can only get your location if the camera app's allowed to use it.[^apple-safety] Turning it off is a trade, since the location is what lets Photos find your pictures by place.[^apple-safety] Apple treats it as two separate jobs, stopping it for new photos and taking it off the ones you've got, so [do both](#remove-it) if it matters.[^apple-safety]
 
 <Platforms>
 <Platform name="ios">
@@ -74,9 +74,9 @@ In Photos, select the photos and choose <Path>Image --> Location --> Hide Locati
 </Tip>
 
 <Tip id="on-a-computer" priority="optional" effort={5} title="Clean the file itself before it goes anywhere public">
-For a batch of photos, or ones going somewhere you can't take back, like a listing or a forum, clean the file itself.
+On a computer you can clean the file itself, a whole folder at a time if you like.[^exifcleaner-gh]
 
-<App name="ExifCleaner" /> is free and open source, for Mac, Windows and Linux. Drop photos on it and it strips their metadata without going online, though it says a bit can stay behind in a few formats, like TIFF.[^exifcleaner][^exifcleaner-gh] It isn't code-signed, so your computer will warn you the first time you open it.[^exifcleaner-gh] <App name="ExifTool" /> does it from the command line with `exiftool -all= photo.jpg`, which clears everything from a JPEG.[^exiftool-home] Don't use that on RAW files other than DNG, which need some of what it removes.[^exiftool]
+<App name="ExifCleaner" /> is free and open source, for Mac, Windows and Linux. Drop photos on it and it strips their metadata without going online, though it says a bit can stay behind in a few formats, like TIFF.[^exifcleaner][^exifcleaner-gh] It isn't code-signed, so your computer will warn you the first time you open it.[^exifcleaner-gh] <App name="ExifTool" /> does it from the command line with `exiftool -all= photo.jpg`, which effectively removes all of it from a JPEG.[^exiftool-home] Don't use that on RAW files other than DNG, which need some of what it removes.[^exiftool]
 
 If you can't install anything, <App name="EXIF Remove" /> cleans JPEGs in your browser and says they never leave your computer, though that's its word you're taking.[^exifremove]
 
