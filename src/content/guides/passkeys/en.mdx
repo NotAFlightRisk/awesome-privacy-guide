@@ -49,7 +49,7 @@ If you've got another device that syncs with the same password manager, it still
 
 <Platforms>
 <Platform name="ios">
-On a new iPhone, you sign in to your Apple Account with your password and a code, which goes to your trusted phone number when you've no other Apple device. To get your keychain back, you then answer a text sent to that number and type in the passcode of one of your old devices. Don't guess at it. After a few wrong ones it's locked until Apple Support gives you more tries, and after the tenth, the backup is destroyed for good. A recovery contact can help you get it back too.[^apple-security][^apple-keychain]
+On a new iPhone, you sign in to your Apple Account with your password and a code, which goes to your trusted phone number when you've no other Apple device. To get your keychain back, you then answer a text sent to that number and type in the passcode of one of your old devices. Don't guess at it. After a few wrong ones, the backup is locked until Apple Support gives you more tries, and after the tenth, it's destroyed for good. A recovery contact can help you get it back too.[^apple-security][^apple-keychain]
 </Platform>
 <Platform name="android">
 On a new phone, you sign in to your Google Account and type in the screen lock (the PIN, pattern or password) of the phone you lost.[^chrome-android] If you've made passkeys on a computer, iPhone or iPad, you've probably got a Google Password Manager PIN, which works too. If you can't remember the PIN and no device you've used can reset it, Google's last resort is to reset your passkeys. That deletes every one of them, and you make each one again, site by site.[^gpm-pin]
@@ -122,7 +122,7 @@ Don't save a passkey on a device you share, either. Anyone who can unlock it can
 ## Moving them to another app
 
 <Tip id="move" priority="optional" effort={15} title="Move them app to app, not through a file">
-Exporting to a file often means an unencrypted file of your logins that anyone who gets hold of it can read.[^wwdc] On an iPhone with iOS 26 or later, the Passwords app can hand your passwords and passkeys straight to another app that supports it instead, with no file at all.[^wwdc] Start in the Passwords app, with Export Data to Another App.[^bw-import] On Android 14 or later, with Google Play services updated since June 2026, Google Password Manager can do the same, and there you start from the new app's import option.[^play-notes][^gpm-export][^bw-blog] Both apps have to support it. <App name="Bitwarden" /> does, on iOS 26 and Android 14 or later.[^bw-passkeys]
+Exporting to a file often means an unencrypted file of your logins that anyone who gets hold of it can read.[^wwdc] On an iPhone with iOS 26 or later, the Passwords app can hand your passwords and passkeys straight to another app that supports it instead, with no file at all.[^wwdc] Start in the Passwords app, with Export Data to Another App.[^bw-import] On Android 14 or later, with Google Play services updated since June 2026, Google Password Manager can do the same, and there you start from the new app's import option.[^play-notes][^gpm-export][^bw-blog] Both apps have to support it. <App name="Bitwarden" /> does, on iOS 26 or later and Android 14 or later.[^bw-passkeys]
 
 The passkeys themselves don't change, so they keep working on each site from the new app.[^wwdc] Try a few sign-ins with it before you delete anything from the old one.
 
