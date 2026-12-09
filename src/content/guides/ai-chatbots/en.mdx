@@ -19,16 +19,16 @@ ChatGPT, Gemini and Claude all train on your chats unless you tell them not to, 
 
 When Stanford researchers read the privacy policies of six big US AI companies (Amazon, Anthropic, Google, Meta, Microsoft and OpenAI), they found that all six appear to use people's chats to train their models by default, and that some keep them indefinitely.[^stanford] Two of them have changed since. Microsoft's new Copilot app doesn't train on chats,[^copilot-history] and Gemini's training switch is now separate from your chat history.[^gemini-history]
 
-Once a chat has been used for training, you can't take it back out. Anthropic says chats already used to train a model stay in that model,[^claude-retention] and Europe's data protection regulators don't accept that a trained model is automatically anonymous, since personal data can sometimes be pulled back out of one.[^edpb]
+Anthropic says chats already used to train a model stay in that model, even if you turn training off later,[^claude-retention] and Europe's data protection regulators don't accept that a trained model is automatically anonymous, since personal data can sometimes be pulled back out of one.[^edpb]
 
 ## Turn off training
 
 <Tip id="training-off" priority="essential" effort={3} title="Turn off training in every chatbot you use">
-The switch only covers your chats from then on. OpenAI only promises to leave out new chats,[^openai-training] and Google says the same for Gemini.[^gemini-hub] Claude's is the exception: turning it off stops Anthropic using your old chats in future training too, though not in models it's already trained.[^claude-retention]
+In ChatGPT and Gemini, the switch only covers your chats from then on. OpenAI only promises to leave out new chats,[^openai-training] and Google says the same for Gemini.[^gemini-hub] Claude's is the exception: turning it off stops Anthropic using your old chats in future training too, though not in models it's already trained.[^claude-retention]
 
 <Platforms>
 <Platform name="chatgpt">
-In the app, open the sidebar and tap your profile icon to get to Settings. Then go to Data controls and turn off Improve the model for everyone. It's an account setting, so it covers the web and your other devices too, and your chat history stays as it is.[^openai-controls] Voice mode has its own separate switch for this.[^openai-controls]
+In the app, open the sidebar and tap your profile icon to get to Settings. Then go to Data controls and turn off Improve the model for everyone. It's an account setting, so it covers the web and your other devices too, and your chat history stays as it is.[^openai-controls] Voice mode has its own training switch, separate from this one.[^openai-controls]
 
 On the Free and Go plans, ChatGPT may also show you ads, picked using what you're chatting about. Turning off ads personalisation in <Path>Settings --> Ad Controls</Path> stops it using your other chats to pick them, but the chat you're in still counts.[^openai-ads]
 </Platform>
@@ -45,7 +45,7 @@ With it on, Anthropic can keep your chats, with your name taken off, for up to f
 <Platform name="meta-ai">
 Meta says your chats with Meta AI are used to train its models,[^meta-eu] and we couldn't find any way to stop that. Since 16 December 2025, Meta has also used them to pick the ads and posts you see,[^meta-ads] everywhere except the UK, the EU and South Korea, with no way to opt out.[^tc-meta-ads] It says it doesn't use chats about your health, religion, sexuality, politics or ethnicity for ads.[^meta-ads]
 
-So keep Meta AI for things you don't mind Meta knowing, and use an [incognito chat](#temporary-chat) for the rest. Meta's newer agent, Muse, is different: it has a training switch under <Path>Settings --> Data controls</Path>, and Meta says your Muse chats don't go to its ad systems.[^muse]
+So only use Meta AI for things you don't mind Meta knowing, or use an [incognito chat](#temporary-chat). Meta's newer agent, Muse, is different: it has a training switch under <Path>Settings --> Data controls</Path>, and Meta says your Muse chats don't go to its ad systems.[^muse]
 </Platform>
 <Platform name="copilot">
 Microsoft says the new Copilot app, out since 18 August 2026, doesn't use your chats or files to train the AI models Copilot is built on, so there's nothing to turn off.[^copilot-history] If you're still on the older app, turn off Training on conversation activity and Training on voice conversations. On a phone, they're under Menu, then your profile icon, then <Path>Account --> Privacy</Path>.[^copilot-old]
@@ -54,9 +54,9 @@ The new app can still use your chats for other things. Go to <Path>Settings --> 
 </Platform>
 </Platforms>
 
-Perplexity trains on chats by default too. Turn off AI data retention in <Path>Settings --> Preferences</Path>.[^perplexity] In the Grok app the switch is Improve the model, under <Path>Settings --> Data Controls</Path>,[^grok-faq] and Grok inside X has a separate one, in X's privacy settings.[^x-grok]
+Perplexity trains on chats by default too. Turn off AI data retention in <Path>Settings --> Preferences</Path>.[^perplexity] In the Grok app the switch is Improve the model, under <Path>Settings --> Data Controls</Path>,[^grok-faq] and Grok inside X has a separate one, in X's settings under <Path>Privacy and safety --> Data sharing and personalization --> Grok & Third-party Collaborators</Path>.[^x-grok]
 
-These switches move around. Claude started training on chats in 2025 and Copilot stopped in 2026,[^claude-terms][^copilot-history] so it's worth checking yours every few months.
+Claude started training on chats in 2025 and Copilot stopped in 2026,[^claude-terms][^copilot-history] so check your settings again every few months.
 </Tip>
 
 ## What the switch doesn't cover
@@ -70,7 +70,7 @@ So if a chat's about anything personal, leave the thumbs alone, however good or 
 <Tip id="what-not-to-type" priority="essential" effort={1} title="Keep out anything you'd mind a stranger reading">
 At OpenAI and Google, people can read what you type. OpenAI's staff and contractors can look at chats to investigate abuse, help with support, deal with legal matters and, unless you've turned training off, improve its models.[^openai-access] Google has human reviewers read some Gemini chats whatever your settings, and keeps the ones they've read for up to three years, even after you delete your history.[^gemini-hub] Both tell you not to type anything you wouldn't want a reviewer to see.[^openai-access][^gemini-hub]
 
-Chats can also get out by accident. In 2023 a bug showed some ChatGPT users the titles of other people's chats,[^openai-bug] and the UK's NCSC points out that anything stored online can be hacked or leaked, so it says not to ask a chatbot anything that would cause you trouble if it were made public.[^ncsc]
+Chats can leak, too. In 2023 a bug showed some ChatGPT users the titles of other people's chats,[^openai-bug] and the UK's NCSC points out that anything stored online can be hacked or leaked, so it says not to ask a chatbot anything that would cause you trouble if it were made public.[^ncsc]
 
 That means passwords and codes, bank and ID numbers, other people's private details, and anything about your health or money with your name on it. You can usually ask the same thing without them: a question about a blood test result doesn't need your name or date of birth in it.
 </Tip>
@@ -86,13 +86,13 @@ ChatGPT, Gemini and Claude have a mode that keeps a chat out of your history and
 
 <Platforms>
 <Platform name="chatgpt">
-Start a new chat and select Temporary (or Temporary chat). It isn't used for training and doesn't create memories, but OpenAI can keep it for up to 30 days for safety reasons.[^openai-temp] If you're asked, pick Unpersonalized, so it doesn't use what ChatGPT already remembers about you either. If you save it, it becomes a normal chat.[^openai-temp]
+Start a new chat and select Temporary (or Temporary chat). It isn't used for training and doesn't create memories, but OpenAI can keep it for up to 30 days for safety reasons.[^openai-temp] If it offers Personalized or Unpersonalized before your first message, pick Unpersonalized, so it doesn't use what ChatGPT already remembers about you either. If you save a temporary chat, it becomes a normal one.[^openai-temp]
 </Platform>
 <Platform name="gemini">
-Tap Menu at the top, then Temporary chat, next to New chat. It won't show in your history or be used for training, but Google keeps it with your account for around two months.[^gemini-temp][^gemini-hub]
+Tap Menu at the top, then Temporary chat, next to New chat. It won't show in your history or be used for training, but Google still keeps it for around two months.[^gemini-temp][^gemini-hub]
 </Platform>
 <Platform name="claude">
-On a new chat outside a project, tap the ghost icon at the top right. Incognito chats aren't saved to your history or to Claude's memory, they aren't used for training, and they're kept for 30 days.[^claude-incognito]
+On a new chat outside a project, select the ghost icon at the top right. Incognito chats aren't saved to your history or to Claude's memory, they aren't used for training, and they're kept for 30 days.[^claude-incognito]
 </Platform>
 <Platform name="meta-ai">
 In the Meta AI app, tap Menu at the top left, then Incognito chat. Meta says it can't see these chats, and they aren't saved once you leave.[^meta-incognito]
@@ -103,9 +103,9 @@ Grok calls it Private Chat, behind the ghost icon at the top right, and deletes 
 </Tip>
 
 <Tip id="shared-links" priority="optional" effort={3} title="Delete the chats you've shared">
-Sharing a chat makes a public page that anyone with the link can read, without an account,[^claude-public] and ChatGPT's links never expire.[^openai-share] In 2025 a "Make this chat discoverable" tick box put thousands of ChatGPT chats into search results until OpenAI removed it,[^register] over 370,000 Grok chats were indexed by search engines after people pressed Share,[^fortune] and people posted Meta AI chats to the app's public feed without realising.[^tc-meta-app]
+Sharing a chat makes a public page that anyone with the link can read,[^openai-share][^gemini-share][^claude-public] and ChatGPT's links never expire.[^openai-share] In 2025 a "Make this chat discoverable" tick box put thousands of ChatGPT chats into search results until OpenAI removed it,[^register] over 370,000 Grok chats were indexed by search engines after people pressed Share,[^fortune] and people posted Meta AI chats to the app's public feed without realising.[^tc-meta-app]
 
-Claude now asks search engines not to list them, and OpenAI says ChatGPT's aren't meant to show up in search either, but anyone with the link can still forward it, and archive sites can keep their own copy.[^openai-share][^claude-public] So delete the links you don't need any more.
+Claude now asks search engines not to list shared chats, and OpenAI says ChatGPT's aren't meant to show up in search either, but anyone with the link can still forward it, and archive sites can keep their own copy.[^openai-share][^claude-public] So delete the links you don't need any more.
 
 <Platforms>
 <Platform name="chatgpt">
@@ -119,15 +119,15 @@ Go to <Path>Settings --> Privacy</Path>, choose Manage next to Shared chats, the
 </Platform>
 </Platforms>
 
-Grok keeps yours on the web at grok.com/share-links, where you can remove them.[^grok-faq]
+For Grok, go to grok.com/share-links in a browser and remove them there.[^grok-faq]
 </Tip>
 
 <Tip id="memory" priority="optional" effort={5} title="Check what it remembers about you">
-ChatGPT, Gemini, Claude and Copilot can all remember things about you from one chat to the next, and Claude's memory is on by default.[^claude-memory] Deleting a chat doesn't always delete what was remembered from it, so look at the memory itself.
+ChatGPT, Gemini, Claude and Copilot can all remember things about you from one chat to the next,[^openai-memory][^gemini-memory][^claude-memory][^copilot-controls] and Claude's memory is on by default.[^claude-memory] Deleting a chat doesn't always delete what was remembered from it, so look at the memory itself.
 
 <Platforms>
 <Platform name="chatgpt">
-Go to <Path>Settings --> Personalization --> Memory</Path>. A memory made from a chat can outlive the chat, so delete both.[^openai-memory] Delete and turn off memory, in the more options menu, clears everything it remembers but leaves your chats alone.[^openai-memory]
+Go to <Path>Settings --> Personalization --> Memory</Path>. A memory made from a chat can outlive the chat, so delete both.[^openai-memory] The Delete and turn off memory option, in the more options menu, deletes what's in its memory summary and turns memory off, but leaves your chats alone.[^openai-memory]
 </Platform>
 <Platform name="gemini">
 Ask it "What do you know about me?" to see its summary, and fix or delete what's wrong there.[^gemini-summary] To make it forget something it picked up in a past chat, delete that chat, or turn Memory off in Gemini's settings.[^gemini-memory][^gemini-summary]
@@ -142,7 +142,7 @@ Go to <Path>Settings --> Personalization</Path>, select Manage next to Saved mem
 </Tip>
 
 <Tip id="delete" priority="optional" effort={5} title="Clear out your chat history">
-A deleted chat usually takes up to 30 days to leave the company's systems, as ChatGPT and Claude both say.[^openai-retention][^claude-delete] Some copies last longer. OpenAI can keep a copy it had already de-identified for training,[^openai-retention] and it's still holding some chats from April to September 2025 because of The New York Times' lawsuit.[^openai-nyt] Gemini keeps chats its reviewers have read for three years,[^gemini-hub] and Claude keeps chats its safety systems flag for two.[^claude-retention]
+A deleted chat usually takes up to 30 days to leave the company's systems, as ChatGPT and Claude both say.[^openai-retention][^claude-delete] A few copies are kept longer. OpenAI can keep a copy it had already de-identified for training,[^openai-retention] and it's still holding some user data from April to September 2025 because of The New York Times' lawsuit.[^openai-nyt] Gemini keeps chats its reviewers have read for three years,[^gemini-hub] and Claude keeps chats its safety systems flag for two.[^claude-retention]
 
 <Platforms>
 <Platform name="chatgpt">
