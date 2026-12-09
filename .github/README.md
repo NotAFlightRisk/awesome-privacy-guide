@@ -135,6 +135,16 @@ Pick one from the list, move your browser's saved passwords in without leaving a
 <table>
 <tr>
 <td width="260" valign="top">
+<a href="https://awesomeprivacy.peng.ly/guides/photo-metadata/"><img src="https://awesomeprivacy.peng.ly/og/d/photo-metadata.jpg" width="260" alt="How to remove the location from photos before you share them"></a>
+</td>
+<td valign="top">
+<a href="https://awesomeprivacy.peng.ly/guides/photo-metadata/"><b>How to remove the location from photos before you share them</b></a><br>
+Your phone can save where each photo was taken, and send it along when you share. How to leave it out, take it off, or stop the camera saving it.<br>
+<sub>4 min read · 5 tips · devices · checked 9 Dec 2026</sub><br>
+</td>
+</tr>
+<tr>
+<td width="260" valign="top">
 <a href="https://awesomeprivacy.peng.ly/guides/encrypt-your-devices/"><img src="https://awesomeprivacy.peng.ly/og/d/encrypt-your-devices.jpg" width="260" alt="Encrypt your phone and laptop, and keep the key safe"></a>
 </td>
 <td valign="top">
