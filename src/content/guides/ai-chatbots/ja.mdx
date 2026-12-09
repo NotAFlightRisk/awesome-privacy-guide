@@ -1,0 +1,206 @@
+---
+title: "ChatGPTなどに学習させない設定"
+description: "ChatGPT、Gemini、Claude、Meta AIは、初期設定のままだとチャットを学習に使います。オフにする方法と、オフにしたあとも保存されたり、人に読まれたり、共有されたりするものを説明します。"
+source: "2e30d957826f52e9"
+sha: "27da9c90f4c439c81b4411af31c7cb6d59e069f6"
+---
+
+<Short>
+ChatGPT、Gemini、Claudeは、オフにしない限りチャットを学習に使いますが、どれにも[学習を止めるスイッチが1つずつ](#training-off)あります。Meta AIには、私たちが探した限りそうしたスイッチはありませんでした。Copilotの新しいアプリは、そもそもチャットを学習に使いません。ただし、このスイッチですべてが防げるわけではありません。回答に高評価や低評価を付けると、学習をオフにしていても、そのチャット全体が会社に送られてしまうので、個人的な内容のチャットでは[評価ボタンに触れないでください](#ratings)。また、OpenAIやGoogleではスタッフがチャットを読むこともあり、Googleはレビュアーが読んだチャットを、何を削除しても最大3年間保存します。ですから、[知らない人に読まれて困ることは入力しないでください](#what-not-to-type)。
+</Short>
+
+## チャットを学習に使う会社
+
+Stanford大学の研究者たちが、米国の大手AI企業6社（Amazon、Anthropic、Google、Meta、Microsoft、OpenAI）のプライバシーポリシーを読んだところ、6社すべてが初期設定で利用者のチャットをモデルの学習に使っているとみられ、なかには無期限に保存している会社もあることがわかりました[^stanford]。そのうち2社は、その後やり方を変えています。Microsoftの新しいCopilotアプリはチャットを学習に使わず[^copilot-history]、Geminiは、学習をオフにしたままチャット履歴を残せるようになりました[^gemini-history]。
+
+Anthropicによれば、すでにモデルの学習に使われたチャットは、あとから学習をオフにしても、そのモデルの中に残ります[^claude-retention]。また、欧州のデータ保護当局は、学習済みのモデルだからといって自動的に匿名になるとは認めていません。モデルから個人データを取り出せてしまう場合があるからです[^edpb]。
+
+## 学習をオフにする
+
+<Tip id="training-off" priority="essential" effort={3} title="使うAIチャットすべてで学習をオフに">
+ChatGPTとGeminiでは、スイッチが効くのはオフにしたあとのチャットだけです。OpenAIが学習に使わないと約束しているのは新しいチャットだけで[^openai-training]、GoogleもGeminiについて同じことを言っています[^gemini-hub]。例外はClaudeで、オフにすると、Anthropicは過去のチャットも今後の学習には使わなくなります。ただし、すでに学習を終えたモデルからは取り除かれません[^claude-retention]。
+
+<Platforms>
+<Platform name="chatgpt">
+アプリでは、サイドバーを開いてプロフィールアイコンをタップし、「設定」を開きます。次に「データコントロール」を開いて、「モデル改善に協力する」をオフにします。アカウント全体の設定なので、ウェブ版やほかの端末にも適用され、チャット履歴はそのまま残ります[^openai-controls]。音声モードには、これとは別に学習のスイッチがあります[^openai-controls]。
+
+無料版とGoプランでは、ChatGPTに広告が表示されることもあり、話している内容をもとに選ばれます。<Path>設定 --> 広告設定</Path>で「広告をパーソナライズ」をオフにすると、ほかのチャットは広告選びに使われなくなりますが、今話しているチャットの内容は引き続き使われます[^openai-ads]。
+</Platform>
+<Platform name="gemini">
+アプリでは、メニュー、設定の順にタップし、「データとプライバシー」の下にある「履歴」をタップします。ウェブ版では、設定の中の「Gemini の履歴」です。「テキストやアップロードを含むチャット コンテンツ」のチェックを外し、「オフにする」で確定します[^gemini-history]。18歳以上なら最初からチェックが入っていて、この設定は「履歴」がオンのときにしか使えません[^gemini-history]。
+
+ただし、オフにしても、人がチャットを読むことは止められません。Googleは、今後のチャットも引き続きレビューし、ほかの形でサービスの改善に使うとしています[^gemini-hub]。履歴は初期設定で18か月保存されますが、同じ画面で3か月に短縮できます[^gemini-history]。
+</Platform>
+<Platform name="claude">
+<Path>設定 --> プライバシー</Path>を開き、「AIモデルの改善を支援する」をオフにします[^claude-settings]。Anthropicは2025年にチャットを学習に使い始めたとき、新規の利用者にも既存の利用者にも選択を求めたので[^claude-terms]、自分がどちらを選んだか確認してください。
+
+オンのままだと、Anthropicはチャットを、名前を外した形で最大5年間保存することがあります。オフなら、削除したチャットは30日以内にAnthropicのシステムから消えます[^claude-retention]。
+</Platform>
+<Platform name="meta-ai">
+Metaは、Meta AIとのチャットをモデルの学習に使うとしていて[^meta-eu]、私たちはそれを止める方法を見つけられませんでした。2025年12月16日からは、表示する広告や投稿を選ぶのにもチャットを使っています[^meta-ads]。対象は英国、EU、韓国を除くすべての地域で、オプトアウトする方法はありません[^tc-meta-ads]。健康、宗教、性的指向、政治、民族についてのチャットは広告に使わないとしています[^meta-ads]。
+
+Meta AIは、Metaに知られてもかまわないことにだけ使うか、[シークレットチャット](#temporary-chat)を使ってください。Metaの新しいエージェントのMuseは事情が違い、<Path>設定 --> データコントロール（Data controls）</Path>に学習のスイッチがあります。Museとのチャットは広告システムには送られないと、Metaは説明しています[^muse]。
+</Platform>
+<Platform name="copilot">
+Microsoftによれば、2026年8月18日から提供されている新しいCopilotアプリは、CopilotのもとになっているAIモデルの学習に、チャットやファイルを使いません。オフにする設定はそもそもありません[^copilot-history]。古いアプリのままなら、「会話アクティビティのトレーニング」と「音声会話のトレーニング」をオフにします。スマホでは、メニュー、プロフィールアイコンの順に開いた先の<Path>アカウント --> プライバシー</Path>にあります[^copilot-old]。
+
+ただし、新しいアプリでも、チャットがほかの目的に使われることはあります。<Path>設定 --> 個人用設定</Path>を開いて、次の2つをオフにしてください。1つは「One Shared Experience（共有エクスペリエンス）」で、チャットをBing、Edge、MSNのパーソナライズに使います。もう1つは「広告の個人用設定を許可する」で、チャット履歴やメモリをもとに、表示する広告を選びます[^copilot-controls]。
+</Platform>
+</Platforms>
+
+Perplexityも初期設定でチャットを学習に使います。<Path>設定 --> 環境設定（Preferences）</Path>で「AIデータ保持（AI data retention）」をオフにしてください[^perplexity]。Grokアプリでは、<Path>設定 --> データコントロール（Data Controls）</Path>にある「モデルを改善する（Improve the model）」がそのスイッチです[^grok-faq]。X内のGrokには別のスイッチがあり、Xの設定の<Path>プライバシーと安全 --> データ共有とカスタマイズ --> Grokとサードパーティコラボレーター（Grok & Third-party Collaborators）</Path>にあります[^x-grok]。
+
+Claudeは2025年にチャットを学習に使い始め、Copilotは2026年にやめました[^claude-terms][^copilot-history]。このように方針は変わるので、数か月ごとに設定を確かめ直してください。
+</Tip>
+
+## スイッチでは防げないこと
+
+<Tip id="ratings" priority="essential" effort={1} title="人に見せたくないチャットは評価しない">
+ChatGPT、Claude、Geminiでは、親指のアイコンで高評価や低評価を付けると、学習をオフにしていても、その会話全体が会社に送られます。OpenAIもAnthropicも、それを学習に使うことがあるとしていて[^openai-training][^claude-privacy]、Anthropicは5年間保存します[^claude-training]。Grokも、フィードバックを学習に使うことがあるとしています[^grok-faq]。Geminiでは、最大で直近24時間分のチャットと一緒に人間のレビュアーに送られ、最大3年間保存されます[^gemini-hub]。Copilotの新しいアプリは、フィードバックをモデルの学習には使わないとしています[^copilot-history]。
+
+個人的な内容のチャットでは、回答の良し悪しにかかわらず、親指のアイコンには触れないでください。
+</Tip>
+
+<Tip id="what-not-to-type" priority="essential" effort={1} title="他人に読まれて困ることは書かない">
+OpenAIとGoogleでは、入力した内容を人が読むことがあります。OpenAIの社員や委託先のスタッフは、不正利用の調査、サポート対応、法的な問題への対処のほか、学習をオフにしていなければモデルの改善のために、チャットを見ることがあります[^openai-access]。Googleでは、設定にかかわらず一部のGeminiのチャットを人間のレビュアーが読んでいて、読まれたチャットは、履歴を削除したあとも最大3年間保存されます[^gemini-hub]。どちらも、レビュアーに見られたくないことは入力しないよう呼びかけています[^openai-access][^gemini-hub]。
+
+チャットが漏れることもあります。2023年には、不具合のせいで一部のChatGPT利用者に、ほかの人のチャットのタイトルが表示されました[^openai-bug]。英国のNCSC（国家サイバーセキュリティセンター）は、ネット上に保存されたものはハッキングされたり漏れたりするおそれがあると指摘し、公開されたら困るようなことはチャットボットに聞かないよう勧めています[^ncsc]。
+
+具体的には、パスワードやログイン時の認証コード、口座番号や身分証の番号、ほかの人の個人的な情報、それに名前と結びついた健康やお金の話です。たいていは、そうした情報を抜きにしても同じことを聞けます。血液検査の結果について質問するのに、名前や生年月日は必要ありません。
+</Tip>
+
+<Tip id="official-app" priority="essential" effort={1} title="そっくりアプリより公式アプリを">
+アプリストアにある「AIチャット」アプリのなかには、チャットボットを作っている会社が出しているわけではないものがあります。そうしたアプリはメッセージをChatGPTやClaude、Geminiに中継するので、チャットはそのアプリの会社にも残ります。2026年2月には、そのひとつのChat & Ask AIが、データベースを誰でも見られる状態にしていました。ある研究者によれば、そこには2,500万人の利用者の3億件のメッセージが入っていました[^wrapper-leak]。
+
+チャットボットのアプリをインストールする前に、ストアのページで開発元の名前を確かめてください。ChatGPTならOpenAI、GeminiならGoogleのように、そのチャットボットを作っている会社になっているはずです。
+</Tip>
+
+<Tip id="temporary-chat" priority="optional" effort={1} title="個人的な話には一時チャットを使う">
+ChatGPT、Gemini、Claudeには、チャットを履歴に残さず、学習にも使わないモードがあります。ただし、会社側では30日から2か月ほど保存されます。
+
+<Platforms>
+<Platform name="chatgpt">
+新しいチャットを開いて、「一時」（または「一時チャット」）を選びます。学習には使われず、メモリも作られませんが、OpenAIは安全上の理由で最大30日間保存することがあります[^openai-temp]。最初のメッセージを送る前に「パーソナライズ」か「パーソナライズなし」かを選べる場合は、「パーソナライズなし」を選んでください。そうすれば、ChatGPTがすでに覚えている情報も使われません。一時チャットを保存すると、通常のチャットになります[^openai-temp]。
+</Platform>
+<Platform name="gemini">
+上部のメニューをタップし、「チャットを新規作成」の横にある一時チャットのアイコンをタップします。履歴には表示されず、学習にも使われませんが、Googleは2か月ほど保存します[^gemini-temp][^gemini-hub]。
+</Platform>
+<Platform name="claude">
+プロジェクトの外で新しいチャットを開き、右上のゴーストアイコンを選びます。シークレットチャットは履歴にもClaudeのメモリにも保存されず、学習にも使われません。保存期間は30日です[^claude-incognito]。
+</Platform>
+<Platform name="meta-ai">
+Meta AIアプリで左上のメニューをタップし、「シークレットチャット（Incognito chat）」をタップします。Metaによれば、Meta側はこのチャットを見ることができず、チャットを離れると保存されません[^meta-incognito]。
+</Platform>
+</Platforms>
+
+Grokでは「プライベートチャット（Private Chat）」と呼ばれていて、右上のゴーストアイコンから使えます。30日以内に削除されます[^grok-faq]。
+</Tip>
+
+<Tip id="shared-links" priority="optional" effort={3} title="共有したリンクを削除する">
+チャットを共有すると、リンクを知っている人なら誰でも読める公開ページが作られます[^openai-share][^gemini-share][^claude-public]。ChatGPTのリンクには有効期限がありません[^openai-share]。2025年には、「このチャットを見つけられるようにする（Make this chat discoverable）」というチェックボックスのせいで、何千件ものChatGPTのチャットが検索結果に載り、OpenAIがこの機能をなくすまで続きました[^register]。Grokでは、共有ボタンを押したチャットが37万件以上も検索エンジンに登録され[^fortune]、Meta AIでは、利用者がそうと気づかずにチャットをアプリの公開フィードに投稿していました[^tc-meta-app]。
+
+今では、Claudeは共有チャットを検索結果に載せないよう検索エンジンに求めていて、OpenAIもChatGPTの共有チャットは検索に表示される想定ではないとしています。それでも、リンクを持っている人は誰でもそれを転送できますし、アーカイブサイトが独自にコピーを保存することもあります[^openai-share][^claude-public]。もう使わないリンクは削除しておいてください。
+
+<Platforms>
+<Platform name="chatgpt">
+<Path>設定 --> データコントロール --> 共有リンク --> 管理</Path>を開き、1つずつ、またはまとめて削除します。チャットそのものや、誰かがすでに保存したコピーは削除されません[^openai-share]。
+</Platform>
+<Platform name="gemini">
+ウェブ版で<Path>設定 --> 公開リンク</Path>を開き、「公開リンクを削除」か「すべてのリンクを削除」を選びます。チャットを削除するとリンクも消えるのかどうかは、Googleのヘルプの中でも説明が食い違っているので、リンクそのものを削除してください[^gemini-share][^gemini-history]。
+</Platform>
+<Platform name="claude">
+<Path>設定 --> プライバシー</Path>を開き、「共有チャット」の横にある「管理」を選んでから、「共有解除」を選びます[^claude-share]。
+</Platform>
+</Platforms>
+
+Grokの場合は、ブラウザでgrok.com/share-linksを開いて、そこで削除します[^grok-faq]。
+</Tip>
+
+<Tip id="memory" priority="optional" effort={5} title="AIが覚えていることを確かめる">
+ChatGPT、Gemini、Claude、Copilotはどれも、あなたについての情報をチャットをまたいで覚えておくことができ[^openai-memory][^gemini-memory][^claude-memory][^copilot-controls]、Claudeのメモリは初期設定でオンになっています[^claude-memory]。チャットを削除しても、そこから覚えた内容まで消えるとは限らないので、メモリそのものを確認してください。
+
+<Platforms>
+<Platform name="chatgpt">
+<Path>設定 --> パーソナライズ --> メモリ</Path>を開きます。チャットから作られたメモリは、そのチャットを削除しても残ることがあるので、両方とも削除してください[^openai-memory]。「その他のオプション」メニューにある「削除してメモリをオフにする」を選ぶと、メモリの概要にある内容が削除されてメモリがオフになりますが、チャットはそのまま残ります[^openai-memory]。
+</Platform>
+<Platform name="gemini">
+「私について知っていることは？」と聞いて要約を表示させ、間違っているところを直したり削除したりします[^gemini-hub][^gemini-summary]。過去のチャットから覚えたことを忘れさせるには、そのチャットを削除するか、Geminiの設定で「メモリー」をオフにします[^gemini-memory][^gemini-summary]。
+</Platform>
+<Platform name="claude">
+<Path>設定 --> あなたのClaude（Your Claude）</Path>（古いバージョンでは<Path>設定 --> メモリ</Path>）を開きます。「チャットからメモリを生成」は、一時停止することも、リセットして覚えていることをすべて削除することもできます。同じページには「チャットを検索して参照」もあります[^claude-memory]。初期設定では、健康、宗教、政治などの話題はメモリに保存されません[^claude-memory]。
+</Platform>
+<Platform name="copilot">
+<Path>設定 --> 個人用設定</Path>を開き、「保存されたメモリ」の横にある「管理」を選んでから、「すべてのメモリを削除」を選びます。「保存されたメモリ」をオフにしても、すでに保存されている内容は削除されません[^copilot-controls]。
+</Platform>
+</Platforms>
+</Tip>
+
+<Tip id="delete" priority="optional" effort={5} title="チャット履歴を削除する">
+ChatGPTとClaudeがどちらも説明しているように、削除したチャットが会社のシステムから消えるまでには、ふつう最大30日かかります[^openai-retention][^claude-delete]。もっと長く残るコピーもあります。OpenAIは、学習用にすでに個人と結びつかない形にしたコピーを保存しておけますし[^openai-retention]、The New York Timesの訴訟のため、2025年4月から9月までの一部の利用者データを今も保管しています[^openai-nyt]。Geminiはレビュアーが読んだチャットを最大3年間[^gemini-hub]、Claudeは安全システムが問題ありとしたチャットを最大2年間保存します[^claude-retention]。
+
+<Platforms>
+<Platform name="chatgpt">
+<Path>設定 --> データコントロール</Path>を開き、「すべて削除」（iPhoneでは「すべてのチャットを削除する」、Androidでは「チャット履歴を消去する」）をタップします。削除したチャットは元に戻せません。また、アーカイブはチャットを見えなくするだけです[^openai-delete]。
+</Platform>
+<Platform name="gemini">
+「Gemini の履歴」で「削除」、「全期間」の順にタップします。ついでに自動削除を「3 か月」にしておけば、今後保存される量も減らせます[^gemini-history]。
+</Platform>
+<Platform name="claude">
+一度で全部消すボタンはありません。ウェブ版でclaude.ai/recentsを開き、「選択」、「すべて選択」、「削除」の順にクリックします。Androidアプリでは、複数のチャットを選んでまとめて削除できます[^claude-delete]。
+</Platform>
+<Platform name="meta-ai">
+WhatsAppでMeta AIとのチャットを削除しても、消えるのは自分の側のコピーだけです。Meta AI側のコピーも削除するには、そのチャットで/reset-aiを送信します。Meta AIと話したすべてのチャットから削除するなら、/reset-all-aisを送信します[^whatsapp-delete]。
+</Platform>
+<Platform name="copilot">
+「チャット」の一覧でチャットを選び、<Path>その他 --> 削除</Path>を選びます。すべて消すには、Microsoftのプライバシー ダッシュボードを開いて<Path>プライバシー --> 生産性の向上 --> Copilot --> Copilot アプリのアクティビティ履歴 --> Copilot アプリ</Path>に進み、「すべてのアクティビティ履歴を削除する」、「クリア」の順に選びます[^copilot-dashboard]。
+</Platform>
+</Platforms>
+</Tip>
+
+[^stanford]: [Stanford HAI：AIチャットボットに話す内容には気をつけて](https://hai.stanford.edu/news/be-careful-what-you-tell-your-ai-chatbot)
+[^copilot-history]: [Microsoft サポート：個人向け Microsoft Copilot: アクティビティの履歴](https://support.microsoft.com/ja-jp/privacy/microsoft-copilot/activity-history)
+[^gemini-history]: [Gemini アプリ ヘルプ：Gemini アプリの履歴を管理、削除する](https://support.google.com/gemini/answer/13278892?hl=ja)
+[^claude-retention]: [Anthropic プライバシーセンター：あなたのデータはどのくらいの期間保存されますか？](https://privacy.claude.com/ja/articles/10023548)
+[^edpb]: [EDPB：AIモデルに関する意見、GDPRの原則は責任あるAIを支える](https://www.edpb.europa.eu/news/edpb-opinion-on-ai-models-gdpr-principles-support-responsible-ai_en)
+[^openai-training]: [OpenAI ヘルプ：モデルのパフォーマンスを向上させるためのデータの使用方法](https://help.openai.com/ja-jp/articles/5722486-how-your-data-is-used-to-improve-model-performance)
+[^gemini-hub]: [Gemini アプリ ヘルプ：Gemini アプリのプライバシー ハブ](https://support.google.com/gemini/answer/13594961?hl=ja)
+[^openai-controls]: [OpenAI ヘルプ：ChatGPT のデータ管理](https://help.openai.com/ja-jp/articles/7730893-data-controls-in-chatgpt)
+[^openai-ads]: [OpenAI ヘルプ：ChatGPT での広告](https://help.openai.com/ja-jp/articles/20001047-ads-and-privacy-controls-in-chatgpt)
+[^claude-settings]: [Anthropic プライバシーセンター：モデル改善のプライバシー設定を変更するにはどうすればよいですか？](https://privacy.claude.com/ja/articles/12109829)
+[^claude-terms]: [Anthropic：一般向け利用規約とプライバシーポリシーの更新](https://www.anthropic.com/news/updates-to-our-consumer-terms)
+[^meta-eu]: [Meta：ヨーロッパの人々のためにAIをもっと役立てる](https://about.fb.com/news/2025/04/making-ai-work-harder-for-europeans/)
+[^meta-ads]: [Meta：Metaのアプリのおすすめを、MetaのAIで改善](https://about.fb.com/news/2025/10/improving-your-recommendations-apps-ai-meta/)
+[^tc-meta-ads]: [TechCrunch：Meta、AIチャットのデータを使ったターゲティング広告を計画](https://techcrunch.com/2025/10/01/meta-plans-to-sell-targeted-ads-based-on-data-in-your-ai-chats/)
+[^muse]: [Meta：Museを世界のより多くの人に提供](https://about.fb.com/news/2026/11/muse-is-rolling-out-to-more-people-around-the-world-muse-does-the-work-you-stay-in-control/)
+[^copilot-old]: [Microsoft サポート：Microsoft Copilot のプライバシー コントロール（以前のアプリ）](https://support.microsoft.com/ja-jp/microsoft-copilot/microsoft-copilot-privacy-controls)
+[^copilot-controls]: [Microsoft サポート：個人向けの Microsoft Copilot: プライバシー コントロールと選択](https://support.microsoft.com/ja-jp/privacy/microsoft-copilot/privacy-controls)
+[^perplexity]: [Perplexity ヘルプセンター：Perplexityのデータ収集](https://www.perplexity.ai/help-center/en/articles/11564572-data-collection-at-perplexity)
+[^grok-faq]: [SpaceX Super Intelligence（xAI）：一般ユーザー向けFAQ](https://spacexsi.com/legal/faq)
+[^x-grok]: [X ヘルプ：Grokについて](https://help.x.com/en/using-x/about-grok)
+[^claude-privacy]: [Anthropic：プライバシーポリシー](https://www.anthropic.com/legal/privacy)
+[^claude-training]: [Anthropic プライバシーセンター：私のデータはモデルトレーニングに使用されていますか？](https://privacy.claude.com/ja/articles/10023580)
+[^openai-access]: [OpenAI ヘルプ：個人向けサービスにおける OpenAI のデータの取り扱い](https://help.openai.com/ja-jp/articles/7039943-how-openai-handles-data-in-consumer-services)
+[^openai-bug]: [OpenAI：3月20日のChatGPTの障害について](https://openai.com/index/march-20-chatgpt-outage/)
+[^ncsc]: [NCSC：ChatGPTと大規模言語モデルのリスクとは](https://www.ncsc.gov.uk/blog-post/chatgpt-and-large-language-models-whats-the-risk)
+[^wrapper-leak]: [Malwarebytes：AIチャットアプリから、2,500万人の利用者にひも付く3億件のメッセージが流出](https://www.malwarebytes.com/blog/news/2026/02/ai-chat-app-leak-exposes-300-million-messages-tied-to-25-million-users)
+[^openai-temp]: [OpenAI ヘルプ：ChatGPT の一時チャット](https://help.openai.com/ja-jp/articles/8914046-temporary-chat-in-chatgpt)
+[^gemini-temp]: [Gemini アプリ ヘルプ：Gemini アプリを使用する](https://support.google.com/gemini/answer/13275745?hl=ja)
+[^claude-incognito]: [Claude ヘルプセンター：シークレットチャットを使用する](https://support.claude.com/ja/articles/12260368)
+[^meta-incognito]: [Meta ヘルプセンター：Meta AIのシークレットチャット](https://www.meta.com/help/artificial-intelligence/1152563063682644/)
+[^claude-public]: [Claude ヘルプセンター：共有チャットの公開リンク](https://support.claude.com/ja/articles/16762437)
+[^openai-share]: [OpenAI ヘルプ：ChatGPT での会話とスケジュール済みタスクの共有](https://help.openai.com/ja-jp/articles/7925741-sharing-conversations-and-scheduled-tasks-in-chatgpt)
+[^register]: [The Register：OpenAI、自分の情報をさらしかねないChatGPTのオプションを削除](https://www.theregister.com/software/2025/08/01/openai-removes-chatgpt-self-doxing-option/678388)
+[^fortune]: [Fortune：Grokとの非公開の会話数千件がGoogle検索で丸見えに](https://fortune.com/2025/08/22/xai-grok-chats-public-on-google-search-elon-musk/)
+[^tc-meta-app]: [TechCrunch：Meta AIアプリはプライバシーの大惨事](https://techcrunch.com/2025/06/12/the-meta-ai-app-is-a-privacy-disaster/)
+[^gemini-share]: [Gemini アプリ ヘルプ：Gemini アプリでのチャットを共有する](https://support.google.com/gemini/answer/13743730?hl=ja)
+[^claude-share]: [Claude ヘルプセンター：チャットの共有と共有解除](https://support.claude.com/ja/articles/10593882)
+[^claude-memory]: [Claude ヘルプセンター：Claudeのチャット検索とメモリを使用して以前のコンテキストを構築する](https://support.claude.com/ja/articles/11817273)
+[^openai-memory]: [OpenAI ヘルプ：ChatGPT のメモリ](https://help.openai.com/ja-jp/articles/8590148-memory-in-chatgpt)
+[^gemini-summary]: [Gemini アプリ ヘルプ：Gemini アプリでメモリーの要約を表示、管理する](https://support.google.com/gemini/answer/18617127?hl=ja)
+[^gemini-memory]: [Gemini アプリ ヘルプ：Gemini との過去のチャットのメモリーを使用してパーソナライズする](https://support.google.com/gemini/answer/16598469?hl=ja)
+[^copilot-dashboard]: [Microsoft サポート：プライバシー ダッシュボードで Copilot アクティビティ履歴を管理する](https://support.microsoft.com/ja-jp/privacy/manage-your-copilot-activity-history-in-the-privacy-dashboard)
+[^openai-retention]: [OpenAI ヘルプ：ChatGPT でのチャットとファイルの保持](https://help.openai.com/ja-jp/articles/8983778-chat-and-file-retention-in-chatgpt)
+[^claude-delete]: [Claude ヘルプセンター：会話を削除または名前変更する](https://support.claude.com/ja/articles/8230524)
+[^openai-nyt]: [OpenAI：The New York Timesのデータ要求への対応について](https://openai.com/index/response-to-nyt-data-demands/)
+[^whatsapp-delete]: [WhatsApp ヘルプセンター：Meta AIとのチャットを削除する方法](https://faq.whatsapp.com/688464770796037/)
+[^openai-delete]: [OpenAI ヘルプ：ChatGPT でのチャットの削除とアーカイブ](https://help.openai.com/ja-jp/articles/8809935-deleting-and-archiving-chats-in-chatgpt)

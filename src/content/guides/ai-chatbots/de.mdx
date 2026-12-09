@@ -1,0 +1,206 @@
+---
+title: "KI-Training mit deinen Chats deaktivieren"
+description: "ChatGPT, Gemini, Claude und Meta AI lernen standardmäßig aus deinen Chats. Wo du das abschaltest und was danach trotzdem gespeichert, gelesen oder geteilt wird."
+source: "2e30d957826f52e9"
+sha: "27da9c90f4c439c81b4411af31c7cb6d59e069f6"
+---
+
+<Short>
+ChatGPT, Gemini und Claude trainieren alle mit deinen Chats, solange du es nicht abschaltest, und jeder hat dafür [einen Schalter](#training-off). Für Meta AI haben wir keinen gefunden, und die neue Copilot-App trainiert gar nicht mit deinen Chats. Der Schalter deckt aber nicht alles ab. Ein Daumen hoch oder runter bei einer Antwort schickt trotzdem den ganzen Chat an die Firma, also [lass die Bewertungen in Ruhe](#ratings), wenn es um etwas Persönliches geht. Auch Beschäftigte von OpenAI und Google können Chats lesen, und Google bewahrt Chats, die von Menschen geprüft wurden, bis zu drei Jahre lang auf, egal was du löschst. Also [schreib nichts hinein, was Fremde nicht lesen sollen](#what-not-to-type).
+</Short>
+
+## Wer mit deinen Chats trainiert
+
+Als Forschende aus Stanford die Datenschutzerklärungen von sechs großen US-KI-Firmen lasen (Amazon, Anthropic, Google, Meta, Microsoft und OpenAI), stellten sie fest, dass alle sechs die Chats der Leute offenbar standardmäßig zum Training ihrer Modelle nutzen und manche sie unbegrenzt aufbewahren.[^stanford] Bei zweien hat sich das seitdem geändert. Die neue Copilot-App von Microsoft trainiert nicht mit Chats,[^copilot-history] und bei Gemini kannst du inzwischen deinen Chatverlauf behalten und trotzdem das Training abschalten.[^gemini-history]
+
+Laut Anthropic bleiben Chats, mit denen ein Modell schon trainiert wurde, in diesem Modell, auch wenn du das Training später abschaltest,[^claude-retention] und die europäischen Datenschutzbehörden halten ein trainiertes Modell nicht automatisch für anonym, weil sich personenbezogene Daten manchmal wieder herausholen lassen.[^edpb]
+
+## Training abschalten
+
+<Tip id="training-off" priority="essential" effort={3} title="Schalte das Training in jedem Chatbot aus, den du nutzt">
+Bei ChatGPT und Gemini gilt der Schalter nur für deine Chats ab diesem Zeitpunkt. OpenAI verspricht nur, neue Chats außen vor zu lassen,[^openai-training] und Google sagt dasselbe für Gemini.[^gemini-hub] Claude ist die Ausnahme: Wenn du das Training dort abschaltest, verwendet Anthropic auch deine alten Chats nicht mehr für künftiges Training. Aus Modellen, die schon trainiert sind, verschwinden sie dadurch aber nicht.[^claude-retention]
+
+<Platforms>
+<Platform name="chatgpt">
+Öffne in der App die Seitenleiste und tipp auf dein Profilsymbol, um zu den „Einstellungen“ zu kommen. Geh dann zu „Datenkontrollen“ und schalte „Das Modell für alle verbessern“ aus. Das ist eine Kontoeinstellung, sie gilt also auch im Web und auf deinen anderen Geräten, und dein Chatverlauf bleibt, wie er ist.[^openai-controls] Der Sprachmodus hat einen eigenen Trainingsschalter.[^openai-controls]
+
+In den Tarifen Free und Go kann ChatGPT dir außerdem Werbung zeigen, die danach ausgewählt wird, worüber du gerade chattest. Wenn du unter <Path>Einstellungen --> Werbeeinstellungen</Path> die Anzeigenpersonalisierung ausschaltest, nutzt ChatGPT deine anderen Chats nicht mehr für die Auswahl, aber der Chat, in dem du gerade bist, zählt weiterhin.[^openai-ads]
+</Platform>
+<Platform name="gemini">
+Tippe in der App auf „Menü“, dann auf „Einstellungen“ und unter „Daten und Datenschutz“ auf „Verlauf“. Im Web findest du das unter „Gemini-Verlauf“ in den Einstellungen. Entferne das Häkchen bei dem Kästchen, das mit „Chatinhalte“ beginnt, und bestätige mit „Deaktivieren“.[^gemini-history] Wenn du 18 oder älter bist, ist das Häkchen anfangs gesetzt, und die Einstellung wirkt nur, solange „Verlauf“ aktiviert ist.[^gemini-history]
+
+Dass Menschen deine Chats lesen, verhinderst du damit aber nicht. Laut Google werden künftige Chats weiterhin geprüft und auf andere Weise genutzt, um Googles Dienste zu verbessern.[^gemini-hub] Dein Verlauf wird standardmäßig 18 Monate lang aufbewahrt, und an derselben Stelle kannst du das auf 3 Monate verkürzen.[^gemini-history]
+</Platform>
+<Platform name="claude">
+Geh zu <Path>Einstellungen --> Datenschutz</Path> und schalte „Helfen Sie uns, unsere KI-Modelle zu verbessern“ aus.[^claude-settings] Als Anthropic 2025 anfing, mit Chats zu trainieren, hat es alle, die Claude schon nutzten oder neu dazukamen, um eine Entscheidung gebeten,[^claude-terms] also schau nach, wie du dich entschieden hast.
+
+Ist der Schalter an, kann Anthropic deine Chats ohne deinen Namen bis zu fünf Jahre lang aufbewahren. Ist er aus, ist ein Chat, den du löschst, innerhalb von 30 Tagen aus den Systemen von Anthropic verschwunden.[^claude-retention]
+</Platform>
+<Platform name="meta-ai">
+Laut Meta werden deine Chats mit Meta AI zum Training seiner Modelle verwendet,[^meta-eu] und wir haben keine Möglichkeit gefunden, das zu verhindern. Seit dem 16. Dezember 2025 nutzt Meta sie außerdem, um die Werbung und Beiträge auszuwählen, die du siehst,[^meta-ads] und zwar überall außer im Vereinigten Königreich, in der EU und in Südkorea, ohne dass du widersprechen kannst.[^tc-meta-ads] Chats über deine Gesundheit, Religion, Sexualität, politische Einstellung oder ethnische Herkunft verwendet Meta nach eigener Aussage nicht für Werbung.[^meta-ads]
+
+Nutz Meta AI also nur für Dinge, die Meta ruhig wissen darf, oder nimm einen [Inkognito-Chat](#temporary-chat). Bei Metas neuerem Agenten Muse ist das anders: Er hat einen Trainingsschalter unter <Path>Einstellungen --> Datenkontrollen (Data controls)</Path>, und laut Meta landen deine Chats mit Muse nicht in Metas Werbesystemen.[^muse]
+</Platform>
+<Platform name="copilot">
+Laut Microsoft verwendet die neue Copilot-App, die es seit dem 18. August 2026 gibt, deine Chats und Dateien nicht zum Training der KI-Modelle, auf denen Copilot aufbaut. Du musst also nichts ausschalten.[^copilot-history] Wenn du noch die ältere App hast, schalte „Training mit Unterhaltungsaktivitäten“ (Training on conversation activity) und „Training mit Sprachunterhaltungen“ (Training on voice conversations) aus. Auf dem Handy findest du beide unter „Menü“, dann deinem Profilsymbol und dann <Path>Konto --> Datenschutz</Path>.[^copilot-old]
+
+Für andere Zwecke kann auch die neue App deine Chats nutzen. Geh zu <Path>Einstellungen --> Personalisierung</Path> und schalte zwei Dinge aus: „One shared experience“ nutzt deine Chats, um Bing, Edge und MSN zu personalisieren, und mit „Personalisierung von Werbung zulassen“ bestimmen dein Chatverlauf und deine Erinnerungen, welche Werbung du siehst.[^copilot-controls]
+</Platform>
+</Platforms>
+
+Auch Perplexity trainiert standardmäßig mit Chats. Schalte unter <Path>Einstellungen --> Präferenzen (Preferences)</Path> die „KI-Datenspeicherung“ (AI data retention) aus.[^perplexity] In der Grok-App heißt der Schalter „Modell verbessern“ (Improve the model) und steht unter <Path>Einstellungen --> Datenkontrollen (Data Controls)</Path>,[^grok-faq] und Grok in X hat einen eigenen, in den Einstellungen von X unter <Path>Datenschutz und Sicherheit --> Datenfreigabe und Personalisierung (Data sharing and personalization) --> Grok und Drittanbieter (Grok & Third-party Collaborators)</Path>.[^x-grok]
+
+Claude hat 2025 angefangen, mit Chats zu trainieren, und Copilot hat 2026 damit aufgehört,[^claude-terms][^copilot-history] also schau alle paar Monate wieder in deine Einstellungen.
+</Tip>
+
+## Was der Schalter nicht abdeckt
+
+<Tip id="ratings" priority="essential" effort={1} title="Bewerte keine Antworten in Chats, die privat bleiben sollen">
+Bei ChatGPT, Claude und Gemini schickt ein Daumen hoch oder runter die ganze Unterhaltung an die Firma, auch wenn das Training ausgeschaltet ist. OpenAI und Anthropic sagen beide, dass sie damit trainieren können,[^openai-training][^claude-privacy] und Anthropic bewahrt die Unterhaltung dann fünf Jahre lang auf.[^claude-training] Auch Grok sagt, dass es mit Feedback trainieren kann.[^grok-faq] Gemini gibt die Unterhaltung samt bis zu 24 Stunden deines vorherigen Chatverlaufs an Prüferinnen und Prüfer weiter und bewahrt das alles bis zu drei Jahre lang auf.[^gemini-hub] Die neue Copilot-App trainiert laut Microsoft ihre Modelle nicht mit Feedback.[^copilot-history]
+
+Wenn es in einem Chat um etwas Persönliches geht, lass die Daumen also in Ruhe, egal wie gut oder schlecht die Antwort war.
+</Tip>
+
+<Tip id="what-not-to-type" priority="essential" effort={1} title="Schreib nichts, was Fremde nicht lesen sollen">
+Bei OpenAI und Google können Menschen lesen, was du eingibst. Beschäftigte und externe Dienstleister von OpenAI können sich Chats ansehen, um Missbrauch nachzugehen, beim Support zu helfen, rechtliche Angelegenheiten zu klären und, sofern du das Training nicht ausgeschaltet hast, die Modelle zu verbessern.[^openai-access] Google lässt manche Gemini-Chats unabhängig von deinen Einstellungen von Menschen prüfen und bewahrt die geprüften bis zu drei Jahre lang auf, auch nachdem du deinen Verlauf gelöscht hast.[^gemini-hub] Beide raten dir, nichts einzugeben, was Prüferinnen und Prüfer nicht sehen sollen.[^openai-access][^gemini-hub]
+
+Chats können auch nach außen gelangen. 2023 hat ein Fehler manchen Leuten bei ChatGPT die Titel fremder Chats angezeigt,[^openai-bug] und das NCSC, die britische Behörde für Cybersicherheit, weist darauf hin, dass alles, was online gespeichert ist, gehackt werden oder an die Öffentlichkeit gelangen kann. Deshalb rät es, einen Chatbot nichts zu fragen, was dir Ärger machen würde, wenn es öffentlich würde.[^ncsc]
+
+Gib also keine Passwörter oder Anmeldecodes ein, keine Konto- und Ausweisnummern, keine privaten Angaben über andere und nichts zu deiner Gesundheit oder deinen Finanzen, auf dem dein Name steht. Meist kannst du dieselbe Frage auch ohne diese Angaben stellen: In einer Frage zu einem Blutwert müssen weder dein Name noch dein Geburtsdatum stehen.
+</Tip>
+
+<Tip id="official-app" priority="essential" effort={1} title="Nutz die echte App des Chatbots, keine Nachahmung">
+Manche „KI-Chat“-Apps in den App-Stores stammen gar nicht von den Firmen hinter den Chatbots. Sie reichen deine Nachrichten an ChatGPT, Claude oder Gemini weiter, deine Chats liegen also zusätzlich bei der Firma hinter der App. Im Februar 2026 ließ eine davon, Chat & Ask AI, eine Datenbank offen im Netz, die nach Angaben aus der Sicherheitsforschung 300 Millionen Nachrichten von 25 Millionen Menschen enthielt.[^wrapper-leak]
+
+Bevor du einen Chatbot installierst, schau auf der Store-Seite nach, wer die App anbietet. Das sollte die Firma sein, die den Chatbot entwickelt, also etwa OpenAI bei ChatGPT oder Google bei Gemini.
+</Tip>
+
+<Tip id="temporary-chat" priority="optional" effort={1} title="Nimm für Persönliches einen temporären Chat">
+ChatGPT, Gemini und Claude haben einen Modus, in dem ein Chat weder in deinem Verlauf landet noch fürs Training genutzt wird. Die Firma bewahrt ihn aber trotzdem auf, je nach Anbieter zwischen 30 Tagen und etwa zwei Monaten.
+
+<Platforms>
+<Platform name="chatgpt">
+Starte einen neuen Chat und wähl „Temporär“ (oder „Temporärer Chat“). Er wird nicht fürs Training verwendet und erzeugt keine Erinnerungen, aber OpenAI kann ihn aus Sicherheitsgründen bis zu 30 Tage lang aufbewahren.[^openai-temp] Wenn dir vor deiner ersten Nachricht „Personalisiert“ oder „Nicht personalisiert“ angeboten wird, nimm „Nicht personalisiert“, damit der Chat auch nicht verwendet, was ChatGPT sich schon über dich gemerkt hat. Wenn du einen temporären Chat speicherst, wird er zu einem normalen Chat.[^openai-temp]
+</Platform>
+<Platform name="gemini">
+Tippe oben auf „Menü“ und dann neben „Neuer Chat“ auf „Temporärer Chat“. Er taucht nicht in deinem Verlauf auf und wird nicht fürs Training verwendet, aber Google bewahrt ihn trotzdem etwa zwei Monate lang auf.[^gemini-temp][^gemini-hub]
+</Platform>
+<Platform name="claude">
+Klick oder tipp in einem neuen Chat außerhalb eines Projekts oben rechts auf das Geistersymbol. Inkognito-Chats landen weder in deinem Verlauf noch in Claudes Speicher und werden nicht fürs Training verwendet. Anthropic bewahrt sie aber 30 Tage lang auf.[^claude-incognito]
+</Platform>
+<Platform name="meta-ai">
+Tippe in der App von Meta AI oben links auf „Menü“ und dann auf „Inkognito-Chat“. Laut Meta kann das Unternehmen diese Chats nicht sehen, und sie werden nicht gespeichert, sobald du sie verlässt.[^meta-incognito]
+</Platform>
+</Platforms>
+
+Bei Grok heißt das „Privater Chat“ (Private Chat). Du findest ihn hinter dem Geistersymbol oben rechts, und er wird innerhalb von 30 Tagen gelöscht.[^grok-faq]
+</Tip>
+
+<Tip id="shared-links" priority="optional" effort={3} title="Lösch die Links, die du geteilt hast">
+Wenn du einen Chat teilst, entsteht eine öffentliche Seite, die alle lesen können, die den Link haben,[^openai-share][^gemini-share][^claude-public] und die Links von ChatGPT laufen nie ab.[^openai-share] 2025 brachte das Kästchen „Diesen Chat auffindbar machen“ (Make this chat discoverable) Tausende ChatGPT-Chats in die Suchergebnisse, bis OpenAI es entfernte.[^register] Über 370.000 Grok-Chats landeten im Index von Suchmaschinen, nachdem Leute auf „Teilen“ getippt hatten,[^fortune] und manche stellten Chats mit Meta AI in den öffentlichen Feed der App, ohne es zu merken.[^tc-meta-app]
+
+Claude bittet Suchmaschinen inzwischen, geteilte Chats nicht aufzunehmen, und laut OpenAI sollen auch die von ChatGPT nicht in Suchergebnissen auftauchen. Wer den Link hat, kann ihn aber trotzdem weiterschicken, und Archivseiten können eine eigene Kopie behalten.[^openai-share][^claude-public] Lösch also die Links, die du nicht mehr brauchst.
+
+<Platforms>
+<Platform name="chatgpt">
+Geh zu <Path>Einstellungen --> Datenkontrollen --> Geteilte Links --> Verwalten</Path> und lösch sie einzeln oder alle auf einmal. Der Chat selbst wird dadurch nicht gelöscht, und auch keine Kopie, die jemand schon gespeichert hat.[^openai-share]
+</Platform>
+<Platform name="gemini">
+Öffne im Web <Path>Einstellungen --> Meine öffentlichen Links</Path> und klick auf „Öffentlichen Link löschen“ oder „Alle Links löschen“. Googles Hilfe widerspricht sich selbst bei der Frage, ob das Löschen eines Chats auch seinen Link entfernt, also lösch lieber den Link selbst.[^gemini-share][^gemini-history]
+</Platform>
+<Platform name="claude">
+Geh zu <Path>Einstellungen --> Datenschutz</Path>, wähl „Verwalten“ neben „Geteilte Chats“ und dann „Freigabe aufheben“.[^claude-share]
+</Platform>
+</Platforms>
+
+Bei Grok rufst du im Browser grok.com/share-links auf und entfernst sie dort.[^grok-faq]
+</Tip>
+
+<Tip id="memory" priority="optional" effort={5} title="Schau nach, was sich der Chatbot über dich merkt">
+ChatGPT, Gemini, Claude und Copilot können sich alle von einem Chat zum nächsten Dinge über dich merken,[^openai-memory][^gemini-memory][^claude-memory][^copilot-controls] und bei Claude ist diese Funktion standardmäßig an.[^claude-memory] Wenn du einen Chat löschst, ist nicht immer auch weg, was sich der Chatbot daraus gemerkt hat, also schau dir direkt an, was er gespeichert hat.
+
+<Platforms>
+<Platform name="chatgpt">
+Geh zu <Path>Einstellungen --> Personalisierung --> Erinnerung</Path>. Eine Erinnerung aus einem Chat kann den Chat überdauern, also lösch beides.[^openai-memory] Die Option „Löschen und Erinnerung deaktivieren“ im Menü „Weitere Optionen“ löscht, was in der Erinnerungsübersicht steht, und schaltet die Erinnerung aus, lässt deine Chats aber in Ruhe.[^openai-memory]
+</Platform>
+<Platform name="gemini">
+Frag Gemini „Was weißt du über mich?“, um die Zusammenfassung zu sehen, und korrigier oder lösch, was dort falsch ist.[^gemini-hub][^gemini-summary] Damit Gemini etwas vergisst, das es aus einem früheren Chat aufgeschnappt hat, löschst du diesen Chat oder schaltest in den Gemini-Einstellungen „Gemerkte Informationen“ aus.[^gemini-memory][^gemini-summary]
+</Platform>
+<Platform name="claude">
+Geh zu <Path>Einstellungen --> Ihr Claude</Path> (in älteren Versionen <Path>Einstellungen --> Speicher</Path>). „Speicher aus Chats generieren“ kannst du pausieren, oder du setzt es zurück und löschst damit alles, was Claude sich gemerkt hat. „Chats durchsuchen und referenzieren“ findest du auf derselben Seite.[^claude-memory] Gesundheit, Religion, Politik und ähnliche Themen lässt Claude standardmäßig aus dem Speicher heraus.[^claude-memory]
+</Platform>
+<Platform name="copilot">
+Geh zu <Path>Einstellungen --> Personalisierung</Path>, wähl „Verwalten“ neben „Gespeicherte Erinnerungen“ und dann „Alle Erinnerungen löschen“. Wenn du „Gespeicherte Erinnerungen“ ausschaltest, wird nicht gelöscht, was schon gespeichert ist.[^copilot-controls]
+</Platform>
+</Platforms>
+</Tip>
+
+<Tip id="delete" priority="optional" effort={5} title="Lösch deinen Chatverlauf">
+Bis ein gelöschter Chat aus den Systemen der Firma verschwunden ist, dauert es meist bis zu 30 Tage, das sagen ChatGPT und Claude beide.[^openai-retention][^claude-delete] Ein paar Kopien bleiben länger. OpenAI kann eine Kopie behalten, die es fürs Training schon anonymisiert hatte,[^openai-retention] und wegen der Klage der New York Times bewahrt es immer noch einen Teil der Nutzerdaten aus der Zeit von April bis September 2025 auf.[^openai-nyt] Gemini speichert Chats, die Prüferinnen und Prüfer gelesen haben, bis zu drei Jahre lang,[^gemini-hub] und Claude solche, die seine Sicherheitssysteme markieren, bis zu zwei Jahre.[^claude-retention]
+
+<Platforms>
+<Platform name="chatgpt">
+Geh zu <Path>Einstellungen --> Datenkontrollen</Path> und tipp auf „Alle löschen“ (auf dem iPhone „Alle Chats löschen“, unter Android „Chatverlauf löschen“). Zurückholen kannst du sie danach nicht, und wenn du einen Chat archivierst, wird er nur ausgeblendet.[^openai-delete]
+</Platform>
+<Platform name="gemini">
+Tippe im „Gemini-Verlauf“ auf „Löschen“ und dann auf „Gesamter Zeitraum“. Wenn du schon dort bist, stell das automatische Löschen auf 3 Monate, damit ab jetzt weniger aufbewahrt wird.[^gemini-history]
+</Platform>
+<Platform name="claude">
+Einen einzelnen Knopf dafür gibt es nicht. Ruf im Web claude.ai/recents auf und klick auf „Auswählen“, dann auf „Alle auswählen“ und dann auf „Löschen“. In der Android-App kannst du mehrere Chats auswählen und zusammen löschen.[^claude-delete]
+</Platform>
+<Platform name="meta-ai">
+Wenn du in WhatsApp deinen Chat mit Meta AI löschst, ist nur deine eigene Kopie weg. Schick /reset-ai in den Chat, um auch die Kopie bei Meta AI zu löschen, oder /reset-all-ais, um sie aus all deinen Chats mit Meta AI zu löschen.[^whatsapp-delete]
+</Platform>
+<Platform name="copilot">
+Wähl in der Chatliste einen Chat aus und dann <Path>Weitere --> Löschen</Path>. Um alles zu löschen, öffne das Datenschutz-Dashboard von Microsoft und geh zu <Path>Datenschutz --> Steigern Sie Ihre Produktivität --> Copilot --> Ihr Copilot-App-Aktivitätsverlauf --> Copilot-Apps</Path>. Wähl dort „Gesamten Aktivitätsverlauf löschen“ und dann „Löschen“.[^copilot-dashboard]
+</Platform>
+</Platforms>
+</Tip>
+
+[^stanford]: [Stanford HAI: Pass auf, was du deinem KI-Chatbot erzählst](https://hai.stanford.edu/news/be-careful-what-you-tell-your-ai-chatbot)
+[^copilot-history]: [Microsoft Support: Microsoft Copilot für Einzelpersonen, Ihr Aktivitätsverlauf](https://support.microsoft.com/de-de/privacy/microsoft-copilot/activity-history)
+[^gemini-history]: [Gemini-Apps-Hilfe: Verlauf in Gemini-Apps verwalten und löschen](https://support.google.com/gemini/answer/13278892?hl=de)
+[^claude-retention]: [Anthropic Privacy Center: Wie lange speichern Sie meine Daten?](https://privacy.claude.com/de/articles/10023548-wie-lange-speichern-sie-meine-daten)
+[^edpb]: [Europäischer Datenschutzausschuss: Stellungnahme zu KI-Modellen: DSGVO-Grundsätze stützen verantwortungsvolle KI](https://www.edpb.europa.eu/news/edpb-opinion-on-ai-models-gdpr-principles-support-responsible-ai_en)
+[^openai-training]: [OpenAI-Hilfe: Wie deine Daten zur Verbesserung der Leistung unserer Modelle verwendet werden](https://help.openai.com/de-de/articles/5722486-how-your-data-is-used-to-improve-model-performance)
+[^gemini-hub]: [Gemini-Apps-Hilfe: Privacy Hub für Gemini-Apps](https://support.google.com/gemini/answer/13594961?hl=de)
+[^openai-controls]: [OpenAI-Hilfe: Datenkontrollen in ChatGPT](https://help.openai.com/de-de/articles/7730893-data-controls-in-chatgpt)
+[^openai-ads]: [OpenAI-Hilfe: Anzeigen in ChatGPT](https://help.openai.com/de-de/articles/20001047-ads-and-privacy-controls-in-chatgpt)
+[^claude-settings]: [Anthropic Privacy Center: Wie ändere ich meine Datenschutzeinstellungen zur Modellverbesserung?](https://privacy.claude.com/de/articles/12109829-wie-andere-ich-meine-datenschutzeinstellungen-zur-modellverbesserung)
+[^claude-terms]: [Anthropic: Änderungen an den Verbraucherbedingungen und der Datenschutzrichtlinie](https://www.anthropic.com/news/updates-to-our-consumer-terms)
+[^meta-eu]: [Meta: KI soll für Menschen in Europa mehr leisten](https://about.fb.com/news/2025/04/making-ai-work-harder-for-europeans/)
+[^meta-ads]: [Meta: Bessere Empfehlungen in unseren Apps mit KI bei Meta](https://about.fb.com/news/2025/10/improving-your-recommendations-apps-ai-meta/)
+[^tc-meta-ads]: [TechCrunch: Meta will gezielte Werbung auf Basis deiner KI-Chats verkaufen](https://techcrunch.com/2025/10/01/meta-plans-to-sell-targeted-ads-based-on-data-in-your-ai-chats/)
+[^muse]: [Meta: Muse kommt zu mehr Menschen auf der ganzen Welt](https://about.fb.com/news/2026/11/muse-is-rolling-out-to-more-people-around-the-world-muse-does-the-work-you-stay-in-control/)
+[^copilot-old]: [Microsoft Support: Microsoft Copilot Datenschutzkontrollen (ältere App)](https://support.microsoft.com/de-de/microsoft-copilot/microsoft-copilot-privacy-controls)
+[^copilot-controls]: [Microsoft Support: Microsoft Copilot für Einzelpersonen, Ihre Datenschutzkontrollen und -optionen](https://support.microsoft.com/de-de/privacy/microsoft-copilot/privacy-controls)
+[^perplexity]: [Perplexity-Hilfe: Datenerfassung bei Perplexity](https://www.perplexity.ai/help-center/en/articles/11564572-data-collection-at-perplexity)
+[^grok-faq]: [SpaceX Super Intelligence (xAI): Häufige Fragen für Privatkunden](https://spacexsi.com/legal/faq)
+[^x-grok]: [X-Hilfe: Über Grok](https://help.x.com/en/using-x/about-grok)
+[^claude-privacy]: [Anthropic: Datenschutzrichtlinie](https://www.anthropic.com/legal/privacy)
+[^claude-training]: [Anthropic Privacy Center: Werden meine Daten für das Modelltraining verwendet?](https://privacy.claude.com/de/articles/10023580-werden-meine-daten-fur-das-modelltraining-verwendet)
+[^openai-access]: [OpenAI-Hilfe: Wie OpenAI Daten in Verbraucherdiensten verarbeitet](https://help.openai.com/de-de/articles/7039943-how-openai-handles-data-in-consumer-services)
+[^openai-bug]: [OpenAI: Der ChatGPT-Ausfall vom 20. März und was dabei passiert ist](https://openai.com/index/march-20-chatgpt-outage/)
+[^ncsc]: [NCSC: ChatGPT und große Sprachmodelle, wie groß ist das Risiko?](https://www.ncsc.gov.uk/blog-post/chatgpt-and-large-language-models-whats-the-risk)
+[^wrapper-leak]: [Malwarebytes: Datenleck bei KI-Chat-App legt 300 Millionen Nachrichten von 25 Millionen Menschen offen](https://www.malwarebytes.com/blog/news/2026/02/ai-chat-app-leak-exposes-300-million-messages-tied-to-25-million-users)
+[^openai-temp]: [OpenAI-Hilfe: Temporäre Chats in ChatGPT](https://help.openai.com/de-de/articles/8914046-temporary-chat-in-chatgpt)
+[^gemini-temp]: [Gemini-Apps-Hilfe: Gemini-Apps verwenden](https://support.google.com/gemini/answer/13275745?hl=de)
+[^claude-incognito]: [Claude-Hilfe: Verwenden Sie Inkognito-Chats](https://support.claude.com/de/articles/12260368-verwenden-sie-inkognito-chats)
+[^meta-incognito]: [Meta-Hilfebereich: Inkognito-Chat mit Meta AI führen](https://www.meta.com/de-de/help/artificial-intelligence/1152563063682644/)
+[^claude-public]: [Claude-Hilfe: Öffentliche Links für gemeinsame Chats](https://support.claude.com/de/articles/16762437-offentliche-links-fur-gemeinsame-chats)
+[^openai-share]: [OpenAI-Hilfe: Unterhaltungen und geplante Aufgaben in ChatGPT teilen](https://help.openai.com/de-de/articles/7925741-sharing-conversations-and-scheduled-tasks-in-chatgpt)
+[^register]: [The Register: OpenAI entfernt Option, mit der man sich in ChatGPT selbst bloßstellen konnte](https://www.theregister.com/software/2025/08/01/openai-removes-chatgpt-self-doxing-option/678388)
+[^fortune]: [Fortune: Tausende private Unterhaltungen mit Grok in der Google-Suche aufgetaucht](https://fortune.com/2025/08/22/xai-grok-chats-public-on-google-search-elon-musk/)
+[^tc-meta-app]: [TechCrunch: Die App von Meta AI ist ein Datenschutz-Desaster](https://techcrunch.com/2025/06/12/the-meta-ai-app-is-a-privacy-disaster/)
+[^gemini-share]: [Gemini-Apps-Hilfe: Chats aus Gemini-Apps teilen](https://support.google.com/gemini/answer/13743730?hl=de)
+[^claude-share]: [Claude-Hilfe: Chats teilen und Freigabe aufheben](https://support.claude.com/de/articles/10593882-chats-teilen-und-freigabe-aufheben)
+[^claude-memory]: [Claude-Hilfe: Nutzen Sie Claudes Chat-Suche und Speicher, um auf vorherigen Kontext aufzubauen](https://support.claude.com/de/articles/11817273-nutzen-sie-claudes-chat-suche-und-speicher-um-auf-vorherigen-kontext-aufzubauen)
+[^openai-memory]: [OpenAI-Hilfe: Erinnerung in ChatGPT](https://help.openai.com/de-de/articles/8590148-memory-in-chatgpt)
+[^gemini-summary]: [Gemini-Apps-Hilfe: Zusammenfassung der gemerkten Informationen in Gemini-Apps ansehen und verwalten](https://support.google.com/gemini/answer/18617127?hl=de)
+[^gemini-memory]: [Gemini-Apps-Hilfe: Personalisierung auf Grundlage der gemerkten Informationen aus früheren Gemini-Chats](https://support.google.com/gemini/answer/16598469?hl=de)
+[^copilot-dashboard]: [Microsoft Support: Verwalten Sie Ihren Copilot-Aktivitätsverlauf im Datenschutz-Dashboard](https://support.microsoft.com/de-de/privacy/manage-your-copilot-activity-history-in-the-privacy-dashboard)
+[^openai-retention]: [OpenAI-Hilfe: Aufbewahrung von Chats und Dateien in ChatGPT](https://help.openai.com/de-de/articles/8983778-chat-and-file-retention-in-chatgpt)
+[^claude-delete]: [Claude-Hilfe: Eine Unterhaltung löschen oder umbenennen](https://support.claude.com/de/articles/8230524-eine-unterhaltung-loschen-oder-umbenennen)
+[^openai-nyt]: [OpenAI: Wie wir auf die Datenforderungen der New York Times reagieren](https://openai.com/index/response-to-nyt-data-demands/)
+[^whatsapp-delete]: [WhatsApp-Hilfebereich: So löschst du deine Chats mit Meta AI](https://faq.whatsapp.com/688464770796037/?locale=de_DE)
+[^openai-delete]: [OpenAI-Hilfe: Chats in ChatGPT löschen und archivieren](https://help.openai.com/de-de/articles/8809935-deleting-and-archiving-chats-in-chatgpt)

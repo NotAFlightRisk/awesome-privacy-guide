@@ -1,6 +1,6 @@
 ---
 title: How to stop AI chatbots training on your chats
-description: ChatGPT, Gemini, Claude and Meta AI learn from your chats unless you say no. Where the switch is, and what still gets kept, read or shared once it's off.
+description: ChatGPT, Gemini, Claude and Meta AI all learn from your chats by default. Where to turn that off, and what still gets kept, read or shared once you have.
 type: tips
 topic: basics
 related: [start-here, phishing, windows-privacy]
@@ -12,12 +12,12 @@ checked: 2026-12-09
 ---
 
 <Short>
-ChatGPT, Gemini and Claude all train on your chats unless you tell them not to, and each has [one switch for it](#training-off). We couldn't find one for Meta AI, and Copilot's new app doesn't train on your chats at all. The switch doesn't cover everything, though. A thumbs up or down on a reply sends that whole chat in anyway, so [leave the ratings alone](#ratings) in anything personal. Staff at OpenAI and Google can read chats too, and Google keeps the ones its reviewers read for three years whatever you delete, so [keep out anything you'd mind a stranger reading](#what-not-to-type).
+ChatGPT, Gemini and Claude all train on your chats unless you tell them not to, and each has [one switch for it](#training-off). We couldn't find one for Meta AI, and Copilot's new app doesn't train on your chats at all. The switch doesn't cover everything, though. A thumbs up or down on a reply sends that whole chat in anyway, so [leave the ratings alone](#ratings) in anything personal. Staff at OpenAI and Google can read chats too, and Google keeps the ones its reviewers read for up to three years whatever you delete, so [keep out anything you'd mind a stranger reading](#what-not-to-type).
 </Short>
 
 ## Who trains on your chats
 
-When Stanford researchers read the privacy policies of six big US AI companies (Amazon, Anthropic, Google, Meta, Microsoft and OpenAI), they found that all six appear to use people's chats to train their models by default, and that some keep them indefinitely.[^stanford] Two of them have changed since. Microsoft's new Copilot app doesn't train on chats,[^copilot-history] and Gemini's training switch is now separate from your chat history.[^gemini-history]
+When Stanford researchers read the privacy policies of six big US AI companies (Amazon, Anthropic, Google, Meta, Microsoft and OpenAI), they found that all six appear to use people's chats to train their models by default, and that some keep them indefinitely.[^stanford] Two of them have changed since. Microsoft's new Copilot app doesn't train on chats,[^copilot-history] and Gemini now lets you keep your chat history with training turned off.[^gemini-history]
 
 Anthropic says chats already used to train a model stay in that model, even if you turn training off later,[^claude-retention] and Europe's data protection regulators don't accept that a trained model is automatically anonymous, since personal data can sometimes be pulled back out of one.[^edpb]
 
@@ -33,7 +33,7 @@ In the app, open the sidebar and tap your profile icon to get to Settings. Then 
 On the Free and Go plans, ChatGPT may also show you ads, picked using what you're chatting about. Turning off ads personalisation in <Path>Settings --> Ad Controls</Path> stops it using your other chats to pick them, but the chat you're in still counts.[^openai-ads]
 </Platform>
 <Platform name="gemini">
-In the app, tap Menu, then Settings, and under "Data and privacy" tap History. On the web, it's Gemini history in Settings. Untick the box that starts "Chat content", then confirm with Turn off.[^gemini-history] If you're over 18, it's ticked to begin with, and it only works while History is on.[^gemini-history]
+In the app, tap Menu, then Settings, and under "Data and privacy" tap History. On the web, it's Gemini history in Settings. Untick the box that starts "Chat content", then confirm with Turn off.[^gemini-history] If you're 18 or over, it's ticked to begin with, and it only works while History is on.[^gemini-history]
 
 Turning it off doesn't stop people reading your chats, though. Google says it'll still review future chats and use them to improve its services in other ways.[^gemini-hub] Your history is kept for 18 months by default, and you can cut that to 3 months in the same place.[^gemini-history]
 </Platform>
@@ -62,7 +62,7 @@ Claude started training on chats in 2025 and Copilot stopped in 2026,[^claude-te
 ## What the switch doesn't cover
 
 <Tip id="ratings" priority="essential" effort={1} title="Don't rate replies in a chat you'd rather keep private">
-In ChatGPT, Claude and Gemini, a thumbs up or down sends the whole conversation to the company, even with training turned off. OpenAI and Anthropic both say they may train on it,[^openai-training][^claude-privacy] and Anthropic keeps it for five years.[^claude-training] Grok says the same about feedback.[^grok-faq] Gemini sends it to human reviewers, along with up to the last 24 hours of your chats, and keeps it for three years.[^gemini-hub] Copilot's new app says it doesn't train its models on feedback.[^copilot-history]
+In ChatGPT, Claude and Gemini, a thumbs up or down sends the whole conversation to the company, even with training turned off. OpenAI and Anthropic both say they may train on it,[^openai-training][^claude-privacy] and Anthropic keeps it for five years.[^claude-training] Grok says it may train on feedback too.[^grok-faq] Gemini sends it to human reviewers, along with up to the last 24 hours of your chats, and keeps it for up to three years.[^gemini-hub] Copilot's new app says it doesn't train its models on feedback.[^copilot-history]
 
 So if a chat's about anything personal, leave the thumbs alone, however good or bad the answer was.
 </Tip>
@@ -72,7 +72,7 @@ At OpenAI and Google, people can read what you type. OpenAI's staff and contract
 
 Chats can leak, too. In 2023 a bug showed some ChatGPT users the titles of other people's chats,[^openai-bug] and the UK's NCSC points out that anything stored online can be hacked or leaked, so it says not to ask a chatbot anything that would cause you trouble if it were made public.[^ncsc]
 
-That means passwords and codes, bank and ID numbers, other people's private details, and anything about your health or money with your name on it. You can usually ask the same thing without them: a question about a blood test result doesn't need your name or date of birth in it.
+That means passwords and login codes, bank and ID numbers, other people's private details, and anything about your health or money with your name on it. You can usually ask the same thing without them: a question about a blood test result doesn't need your name or date of birth in it.
 </Tip>
 
 <Tip id="official-app" priority="essential" effort={1} title="Use the chatbot's own app, not a lookalike">
@@ -102,7 +102,7 @@ In the Meta AI app, tap Menu at the top left, then Incognito chat. Meta says it 
 Grok calls it Private Chat, behind the ghost icon at the top right, and deletes it within 30 days.[^grok-faq]
 </Tip>
 
-<Tip id="shared-links" priority="optional" effort={3} title="Delete the chats you've shared">
+<Tip id="shared-links" priority="optional" effort={3} title="Delete the links you've shared">
 Sharing a chat makes a public page that anyone with the link can read,[^openai-share][^gemini-share][^claude-public] and ChatGPT's links never expire.[^openai-share] In 2025 a "Make this chat discoverable" tick box put thousands of ChatGPT chats into search results until OpenAI removed it,[^register] over 370,000 Grok chats were indexed by search engines after people pressed Share,[^fortune] and people posted Meta AI chats to the app's public feed without realising.[^tc-meta-app]
 
 Claude now asks search engines not to list shared chats, and OpenAI says ChatGPT's aren't meant to show up in search either, but anyone with the link can still forward it, and archive sites can keep their own copy.[^openai-share][^claude-public] So delete the links you don't need any more.
@@ -130,7 +130,7 @@ ChatGPT, Gemini, Claude and Copilot can all remember things about you from one c
 Go to <Path>Settings --> Personalization --> Memory</Path>. A memory made from a chat can outlive the chat, so delete both.[^openai-memory] The Delete and turn off memory option, in the more options menu, deletes what's in its memory summary and turns memory off, but leaves your chats alone.[^openai-memory]
 </Platform>
 <Platform name="gemini">
-Ask it "What do you know about me?" to see its summary, and fix or delete what's wrong there.[^gemini-summary] To make it forget something it picked up in a past chat, delete that chat, or turn Memory off in Gemini's settings.[^gemini-memory][^gemini-summary]
+Ask it "What do you know about me?" to see its summary, and fix or delete what's wrong there.[^gemini-hub][^gemini-summary] To make it forget something it picked up in a past chat, delete that chat, or turn Memory off in Gemini's settings.[^gemini-memory][^gemini-summary]
 </Platform>
 <Platform name="claude">
 Go to <Path>Settings --> Your Claude</Path> (or <Path>Settings --> Memory</Path> in older versions). Generate memory from chats can be paused, or reset to delete everything it remembers, and Search and reference chats is on the same page.[^claude-memory] By default it leaves health, religion, politics and similar topics out of memory.[^claude-memory]
@@ -142,7 +142,7 @@ Go to <Path>Settings --> Personalization</Path>, select Manage next to Saved mem
 </Tip>
 
 <Tip id="delete" priority="optional" effort={5} title="Clear out your chat history">
-A deleted chat usually takes up to 30 days to leave the company's systems, as ChatGPT and Claude both say.[^openai-retention][^claude-delete] A few copies are kept longer. OpenAI can keep a copy it had already de-identified for training,[^openai-retention] and it's still holding some user data from April to September 2025 because of The New York Times' lawsuit.[^openai-nyt] Gemini keeps chats its reviewers have read for three years,[^gemini-hub] and Claude keeps chats its safety systems flag for two.[^claude-retention]
+A deleted chat usually takes up to 30 days to leave the company's systems, as ChatGPT and Claude both say.[^openai-retention][^claude-delete] A few copies are kept longer. OpenAI can keep a copy it had already de-identified for training,[^openai-retention] and it's still holding some user data from April to September 2025 because of The New York Times' lawsuit.[^openai-nyt] Gemini keeps chats its reviewers have read for up to three years,[^gemini-hub] and Claude keeps chats its safety systems flag for up to two.[^claude-retention]
 
 <Platforms>
 <Platform name="chatgpt">
