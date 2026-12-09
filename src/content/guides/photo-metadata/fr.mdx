@@ -1,0 +1,102 @@
+---
+title: "Supprimer la géolocalisation de vos photos"
+description: "Votre téléphone peut enregistrer le lieu de chaque photo et le transmettre quand vous la partagez. Comment l’exclure, l’effacer ou ne plus l’enregistrer."
+source: "e6aa710bc9ddb29d"
+sha: "71c7c7028ce2a415625881c879784a51f01b99a9"
+---
+
+<Short>
+Si votre appareil photo a accès à votre position, il enregistre l’endroit dans chaque photo, et sur un iPhone, cette information part avec la photo quand vous la partagez, sauf si vous [la retirez dans les options de partage](#share-without-it). Sur Android, tout dépend du téléphone : la Galerie de Samsung peut la retirer au moment du partage, mais Google Photos ne peut pas supprimer une position enregistrée par l’appareil photo. Si vous n’avez pas besoin de voir vos photos sur une carte, [empêchez l’appareil photo de l’enregistrer](#camera-off), et pour les photos que vous avez déjà, [retirez-la](#remove-it) ou [nettoyez le fichier sur un ordinateur](#on-a-computer). L’image elle-même peut aussi trahir l’endroit, alors [vérifiez ce qu’on y voit](#whats-in-the-picture).
+</Short>
+
+## Ce que contient une photo
+
+Une photo prise avec votre téléphone contient, en plus de l’image, des <Term slug="metadata">métadonnées</Term> : la date et l’heure de la prise de vue, l’appareil qui l’a prise et, si l’appareil photo a accès à votre position, les coordonnées de l’endroit où vous vous trouviez.[^apple-safety][^exifremove] Selon Apple, quand vous partagez une photo ou une vidéo, ces informations sont partagées aussi par défaut, et les personnes à qui vous l’envoyez pourront peut-être voir où elle a été prise.[^apple-share][^apple-safety]
+
+Apple enregistre la position pour que vous puissiez rechercher vos photos par lieu dans Photos,[^apple-safety] mais sur une photo prise dans votre jardin, ce lieu, c’est votre maison.
+
+## Partager sans la localisation
+
+<Tip id="share-without-it" priority="essential" effort={1} title="Ne partagez pas la localisation avec vos photos">
+<Platforms>
+<Platform name="ios">
+Dans Photos, sélectionnez les photos, touchez le bouton Partager, puis <Path>Options --> Localisation</Path> et désactivez l’option. Quand elle est désactivée, « Lieu non inclus » s’affiche au-dessus d’Options.[^apple-safety] Laissez aussi « Toutes les données Photos » désactivé, car cette option envoie le fichier d’origine avec toutes ses métadonnées.[^apple-share]
+
+C’est ce qu’indique le guide de sécurité personnelle d’Apple, mais le guide d’utilisation de l’iPhone pour iOS 27 ne mentionne plus l’option Localisation.[^apple-share] Si vous ne voyez pas cette option, [retirez la localisation de la photo](#remove-it) avant de la partager.
+</Platform>
+<Platform name="android">
+Tout dépend du téléphone. Sur un Samsung, sélectionnez les photos dans l’app Galerie, appuyez sur Partager et cochez « Supprimer les données de localisation » avant de choisir l’application. Samsung le documente pour One UI 3 et les versions ultérieures sur ses téléphones vendus en Nouvelle-Zélande, donc l’intitulé peut être un peu différent sur le vôtre.[^samsung-share]
+
+Dans Google Photos, les nouveaux liens, albums et conversations que vous partagez n’incluent pas la localisation, sauf si vous l’activez, mais le partage avec un partenaire l’inclut systématiquement.[^gphotos-protect] Cela ne concerne toutefois que le partage dans Google Photos. Une photo que vous téléchargez puis envoyez autrement, par exemple par e-mail, contient encore la position enregistrée par le téléphone, et Google Photos ne peut pas supprimer une position ajoutée par votre appareil photo.[^gphotos-loc] Sur un Pixel, [empêchez donc l’appareil photo de l’enregistrer](#camera-off) ou [nettoyez le fichier sur un ordinateur](#on-a-computer).
+</Platform>
+</Platforms>
+
+Faites aussi attention quand vous envoyez une photo « en tant que fichier » dans une messagerie. Telegram indique que cette option envoie « la photo d’origine, sans aucune compression », sans parler de la localisation, alors considérez qu’elle est envoyée aussi.[^telegram]
+</Tip>
+
+## Couper la localisation de l’appareil photo
+
+<Tip id="camera-off" priority="optional" effort={2} title="Empêchez votre appareil photo d’enregistrer l’endroit où vous étiez">
+Une photo ne peut contenir votre position que si l’app Appareil photo a le droit de l’utiliser.[^apple-safety] La lui retirer a un prix, puisque c’est grâce à la position que Photos peut retrouver vos photos par lieu.[^apple-safety] Apple en fait deux opérations distinctes : ne plus l’enregistrer sur les nouvelles photos et la retirer de celles que vous avez déjà, alors [faites les deux](#remove-it) si c’est important pour vous.[^apple-safety]
+
+<Platforms>
+<Platform name="ios">
+Ouvrez <Path>Réglages --> Confidentialité et sécurité --> Service de localisation --> Appareil photo</Path>, puis touchez Jamais.[^apple-safety]
+</Platform>
+<Platform name="android">
+Sur un Pixel, ouvrez l’app Appareil photo, allez dans <Path>Paramètres --> Plus de paramètres</Path> et désactivez « Enregistrer le lieu ».[^pixel] Sur un Samsung, l’option s’appelle « Tags de lieu », dans les paramètres de l’app Appareil photo. Sur d’autres téléphones, elle porte un autre nom (« Tag de lieu », « Géolocaliser les photos », « Stocker les données de géolocalisation »), et Google tient une liste des noms utilisés par chaque marque.[^gphotos-camera]
+</Platform>
+<Platform name="windows">
+Si votre PC le permet, l’application Caméra de Windows peut ajouter votre position, mais seulement si elle a le droit de l’utiliser. Ouvrez <Path>Paramètres --> Confidentialité et sécurité --> Emplacement</Path> et désactivez Caméra dans la liste sous « Autoriser les applications à accéder à votre emplacement ».[^ms-camera]
+</Platform>
+</Platforms>
+</Tip>
+
+## Retirer le lieu des photos que vous avez déjà
+
+<Tip id="remove-it" priority="optional" effort={2} title="Retirez le lieu d’une photo">
+<Platforms>
+<Platform name="ios">
+Ouvrez la photo, touchez le bouton Plus, puis <Path>Ajuster les infos --> Ajuster le lieu --> Aucun lieu</Path>.[^apple-safety]
+</Platform>
+<Platform name="android">
+Sur un Samsung, ouvrez la photo dans l’app Galerie, appuyez sur <Path>Plus d’options --> Détails --> Modifier</Path>, appuyez sur le signe moins rouge à côté du lieu, puis sur Enregistrer.[^samsung-gallery] Google Photos ne peut supprimer qu’un lieu qu’il a estimé ou que vous avez ajouté vous-même, pas un lieu enregistré par l’appareil photo.[^gphotos-loc]
+</Platform>
+<Platform name="macos">
+Dans Photos, sélectionnez les photos et choisissez <Path>Image --> Lieu --> Masquer l’emplacement</Path>.[^apple-safety] Pour ne plus inclure la localisation dans tout ce que vous partagez ou exportez depuis Photos, désactivez « Inclure les données de localisation » dans ses réglages.[^apple-mac-settings]
+</Platform>
+</Platforms>
+</Tip>
+
+<Tip id="on-a-computer" priority="optional" effort={5} title="Nettoyez le fichier lui-même avant de le rendre public">
+Sur un ordinateur, vous pouvez nettoyer le fichier lui-même, et traiter beaucoup de photos d’un coup.[^exifcleaner-gh]
+
+<App name="ExifCleaner" /> est gratuit et open source, pour Mac, Windows et Linux. Faites glisser des photos dessus et il supprime leurs métadonnées sans passer par Internet, même s’il précise qu’une partie peut rester dans quelques formats, comme TIFF.[^exifcleaner][^exifcleaner-gh] Il n’est pas signé, donc votre ordinateur affichera un avertissement la première fois que vous l’ouvrirez.[^exifcleaner-gh] <App name="ExifTool" /> fait la même chose en ligne de commande avec `exiftool -all= photo.jpg`, qui retire en pratique toutes les métadonnées d’un fichier JPEG.[^exiftool-home] Ne l’utilisez pas sur les fichiers RAW autres que DNG, qui ont besoin d’une partie de ce que la commande supprime.[^exiftool]
+
+Si vous ne pouvez rien installer, <App name="EXIF Remove" /> nettoie les JPEG dans votre navigateur et affirme qu’ils ne quittent jamais votre ordinateur, mais c’est à vous de le croire sur parole.[^exifremove]
+
+<Picks section="Metadata Removal" level={4} />
+</Tip>
+
+## L’image peut aussi vous trahir
+
+<Tip id="whats-in-the-picture" priority="essential" effort={1} title="Vérifiez ce qu’on voit sur la photo, pas seulement le fichier">
+Retirer la localisation du fichier ne cache pas l’endroit où vous êtes. Google rappelle qu’on peut encore deviner un lieu grâce aux monuments et aux points de repère visibles sur l’image, et EXIF Remove dit la même chose des visages, des adresses et des plaques d’immatriculation.[^gphotos-protect][^exifremove] Avant de publier une photo, cherchez donc les points de repère, les adresses, les plaques d’immatriculation et les visages. Le nom du fichier peut aussi en dire trop, alors renommez-le s’il contient votre nom.[^exifremove]
+</Tip>
+
+[^apple-safety]: [Guide d’utilisation de la sécurité personnelle d’Apple : Gérer les métadonnées de positions dans Photos](https://support.apple.com/fr-fr/guide/personal-safety/manage-location-metadata-in-photos-ips0d7a5df82/web)
+[^exifremove]: [ExifRemove](https://www.exifremove.com/) (en anglais)
+[^apple-share]: [Guide d’utilisation de l’iPhone d’Apple : Partager des photos et des vidéos sur l’iPhone](https://support.apple.com/fr-fr/guide/iphone/share-photos-and-videos-iphf28f17237/ios)
+[^samsung-share]: [Samsung : Supprimer les données de localisation des photos dans la Galerie](https://www.samsung.com/nz/support/mobile-devices/removing-location-data-from-photos-in-the-gallery/) (en anglais)
+[^gphotos-protect]: [Aide Google Photos : Comment Google Photos protège vos données de localisation](https://support.google.com/photos/answer/11190100?hl=fr)
+[^gphotos-loc]: [Aide Google Photos : Comprendre, trouver et modifier le lieu de prise de vue de vos photos](https://support.google.com/photos/answer/6153599?hl=fr&co=GENIE.Platform%3DAndroid)
+[^telegram]: [FAQ Telegram : Comment envoyer des photos en qualité maximale ?](https://telegram.org/faq) (en anglais)
+[^pixel]: [Aide Module photo Pixel : Modifier les paramètres de l’application Appareil photo](https://support.google.com/pixelcamera/answer/2838995?hl=fr)
+[^gphotos-camera]: [Aide Google Photos : Modifier les paramètres de localisation de votre appareil photo](https://support.google.com/photos/answer/9921876?hl=fr)
+[^ms-camera]: [Support Microsoft : Comment utiliser l’application Caméra de Windows](https://support.microsoft.com/fr-fr/windows/hardware/camera/how-to-use-the-windows-camera-app)
+[^samsung-gallery]: [Samsung : Utiliser l’app Galerie sur votre téléphone ou votre tablette Galaxy](https://www.samsung.com/us/support/answer/ANS10002535/) (en anglais)
+[^apple-mac-settings]: [Guide d’utilisation de Photos d’Apple : Réglages Photos sur Mac](https://support.apple.com/fr-fr/guide/photos/photos-settings-pht5156cc968/mac)
+[^exifcleaner]: [ExifCleaner](https://exifcleaner.com/) (en anglais)
+[^exifcleaner-gh]: [ExifCleaner sur GitHub](https://github.com/szTheory/exifcleaner) (en anglais)
+[^exiftool]: [ExifTool : documentation de l’application](https://exiftool.org/exiftool_pod.html) (en anglais)
+[^exiftool-home]: [ExifTool](https://exiftool.org/) (en anglais)

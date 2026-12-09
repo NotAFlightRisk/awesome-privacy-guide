@@ -1,0 +1,102 @@
+---
+title: "写真の位置情報を共有前に消す方法"
+description: "スマホで撮った写真には撮影場所が保存されていることがあり、共有すると一緒に送られてしまいます。共有するときに外す方法、写真から消す方法、カメラに保存させない方法を説明します。"
+source: "e6aa710bc9ddb29d"
+sha: "71c7c7028ce2a415625881c879784a51f01b99a9"
+---
+
+<Short>
+カメラに位置情報の利用を許可していると、写真を撮るたびにその場所がファイルの中に保存されます。iPhoneでは、[共有オプションでオフにしない](#share-without-it)かぎり、共有するときにそれも一緒に送られます。Androidでは機種によって違い、Samsungの「ギャラリー」なら共有するときに外せますが、カメラが保存した位置情報はGoogle フォトでは削除できません。写真を地図で見る必要がないなら、[カメラに保存させないようにしましょう](#camera-off)。すでにある写真は、[位置情報を削除する](#remove-it)か、[パソコンでファイルから取り除いてください](#on-a-computer)。写っているものから場所がわかることもあるので、[何が写っているかも確かめましょう](#whats-in-the-picture)。
+</Short>
+
+## 写真に含まれている情報
+
+スマホで撮った写真には、画像そのもののほかに<Term slug="metadata">メタデータ</Term>も含まれています。撮影日時や撮影した機器、そしてカメラに位置情報の利用を許可していれば、撮影したときにいた場所の座標などです[^apple-safety][^exifremove]。Appleによれば、写真やビデオを共有すると、初期設定ではこの情報も一緒に共有され、送った相手が撮影場所を知ることができる場合があります[^apple-share][^apple-safety]。
+
+Appleがこの情報を保存するのは、「写真」で場所から写真を検索できるようにするためです[^apple-safety]。ただ、庭で撮った写真なら、その場所はつまり自宅です。
+
+## 位置情報を付けずに共有する
+
+<Tip id="share-without-it" priority="essential" effort={1} title="共有するときは位置情報を外す">
+<Platforms>
+<Platform name="ios">
+「写真」で写真を選び、共有ボタンをタップしてから、<Path>オプション --> 位置情報</Path>と進んでオフにします。オフになると、「オプション」の上に「位置情報なし」と表示されます[^apple-safety]。「すべての写真データ」もオフのままにしておきましょう。オンにすると、元のファイルがメタデータごと送られるからです[^apple-share]。
+
+これはAppleの「個人の安全ユーザガイド」に書かれている方法ですが、iOS 27の「iPhoneユーザガイド」には、もう「位置情報」のスイッチが載っていません[^apple-share]。見つからない場合は、共有する前に[写真から位置情報を削除しましょう](#remove-it)。
+</Platform>
+<Platform name="android">
+機種によって違います。Samsungなら、「ギャラリー」で写真を選んで「共有」をタップし、送り先のアプリを選ぶ前に「位置情報データを削除」にチェックを入れます。Samsungはこれを、ニュージーランドで売られているOne UI 3以降のスマホ向けに説明しているので、お使いの機種では表記が少し違うかもしれません[^samsung-share]。
+
+Google フォトでは、新しく共有するリンク、アルバム、会話には、自分でオンにしないかぎり位置情報は含まれません。ただし、パートナー共有では常に含まれます[^gphotos-protect]。とはいえ、これはGoogle フォトの中で共有する場合に限った話です。ダウンロードしてメールなど別の方法で送った写真には、スマホが保存した位置情報が残っていますし、カメラが付けた位置情報はGoogle フォトでは削除できません[^gphotos-loc]。そのためPixelでは、[カメラに保存させないようにするか](#camera-off)、[パソコンでファイルから取り除いてください](#on-a-computer)。
+</Platform>
+</Platforms>
+
+チャットアプリで写真を「ファイルとして」送るときも気をつけてください。Telegramによれば、この方法では「まったく圧縮していない元の写真」が送られます。位置情報については何も書かれていないので、それも一緒に送られると考えておきましょう[^telegram]。
+</Tip>
+
+## カメラに保存させない
+
+<Tip id="camera-off" priority="optional" effort={2} title="カメラに撮影場所を保存させない">
+写真に位置情報が付くのは、カメラアプリが位置情報を使えるようになっている場合だけです[^apple-safety]。ただ、オフにすると引き換えに失うものもあります。「写真」で場所から写真を探せるのは、この位置情報があるからです[^apple-safety]。Appleは、これから撮る写真に保存させないことと、すでにある写真から削除することを別々の作業として扱っているので、気になるなら[両方やっておきましょう](#remove-it)[^apple-safety]。
+
+<Platforms>
+<Platform name="ios">
+<Path>設定 --> プライバシーとセキュリティ --> 位置情報サービス --> カメラ</Path>と進み、「しない」をタップします[^apple-safety]。
+</Platform>
+<Platform name="android">
+Pixelでは、カメラアプリを開いて<Path>設定 --> その他の設定</Path>と進み、「位置情報を保存」をオフにします[^pixel]。Samsungでは、カメラアプリの設定で「位置タグ」をオフにします。ほかのスマホでは呼び方が違い（Location tag、Geo-tag photos、Store location dataなど）、メーカーごとの名前はGoogleが一覧にしています[^gphotos-camera]。
+</Platform>
+<Platform name="windows">
+PCが対応していれば、Windowsの「カメラ」アプリは写真に位置情報を付けられますが、それは「カメラ」に位置情報の利用が許可されている場合だけです。<Path>設定 --> プライバシーとセキュリティ --> 位置情報</Path>を開き、「アプリに位置情報へのアクセスを許可する」の下にある一覧で「カメラ」をオフにします[^ms-camera]。
+</Platform>
+</Platforms>
+</Tip>
+
+## すでにある写真から削除する
+
+<Tip id="remove-it" priority="optional" effort={2} title="写真から位置情報を削除する">
+<Platforms>
+<Platform name="ios">
+写真を開いてその他ボタンをタップし、<Path>情報を調整 --> 位置情報を調整 --> 位置情報なし</Path>と進みます[^apple-safety]。
+</Platform>
+<Platform name="android">
+Samsungでは、「ギャラリー」で写真を開き、<Path>その他のオプション --> 詳細 --> 編集</Path>とタップします。位置情報の横にある赤いマイナスをタップしてから、「保存」をタップします[^samsung-gallery]。Google フォトで削除できるのは、推定された撮影場所か自分で追加した撮影場所だけで、カメラが保存したものは削除できません[^gphotos-loc]。
+</Platform>
+<Platform name="macos">
+「写真」で写真を選び、<Path>画像 --> 位置情報 --> 位置情報を非表示</Path>を選びます[^apple-safety]。「写真」から共有したり書き出したりするものすべてで位置情報を外したいなら、「写真」の設定で「位置情報を含める」をオフにします[^apple-mac-settings]。
+</Platform>
+</Platforms>
+</Tip>
+
+<Tip id="on-a-computer" priority="optional" effort={5} title="公開前にファイルのメタデータを消す">
+パソコンなら、ファイルそのものからメタデータを取り除けますし、たくさんの写真をまとめて処理することもできます[^exifcleaner-gh]。
+
+<App name="ExifCleaner" />は無料のオープンソースで、Mac、Windows、Linuxで使えます。写真をドラッグ＆ドロップするだけで、インターネットに接続せずにメタデータを取り除いてくれます。ただし、TIFFなど一部の形式では少し残ることがあると、ExifCleaner自身が書いています[^exifcleaner][^exifcleaner-gh]。コード署名されていないので、初めて開くときにはパソコンに警告が表示されます[^exifcleaner-gh]。<App name="ExifTool" />なら、コマンドラインで`exiftool -all= photo.jpg`と入力すれば、JPEGからメタデータを事実上すべて削除できます[^exiftool-home]。DNG以外のRAWファイルには使わないでください。RAWファイルには、このコマンドで削除される情報の一部が必要だからです[^exiftool]。
+
+何もインストールできないなら、<App name="EXIF Remove" />を使えば、ブラウザ上でJPEGのメタデータを取り除けます。ファイルがパソコンの外に出ることはないと説明していますが、それはEXIF Removeの説明を信じての話です[^exifremove]。
+
+<Picks section="Metadata Removal" level={4} />
+</Tip>
+
+## 写っているものでもわかる
+
+<Tip id="whats-in-the-picture" priority="essential" effort={1} title="写真に何が写っているかも確かめる">
+ファイルから位置情報を取り除いても、居場所が隠せるわけではありません。Googleは、写真に写っているランドマークから場所を推測される可能性があると指摘していて、EXIF Removeも、顔や住所、ナンバープレートについて同じことを書いています[^gphotos-protect][^exifremove]。投稿する前に、ランドマーク、住所、ナンバープレート、顔が写っていないか確かめましょう。ファイル名から何かがわかることもあるので、自分の名前が入っていたら変えておきましょう[^exifremove]。
+</Tip>
+
+[^apple-safety]: [Apple個人の安全ユーザガイド：「写真」で位置情報メタデータを管理する](https://support.apple.com/ja-jp/guide/personal-safety/ips0d7a5df82/web)
+[^exifremove]: [ExifRemove](https://www.exifremove.com/)
+[^apple-share]: [Apple iPhoneユーザガイド：iPhoneで写真やビデオを共有する](https://support.apple.com/ja-jp/guide/iphone/iphf28f17237/ios)
+[^samsung-share]: [Samsung：ギャラリーの写真から位置情報を削除する](https://www.samsung.com/nz/support/mobile-devices/removing-location-data-from-photos-in-the-gallery/)
+[^gphotos-protect]: [Google フォト ヘルプ：Google フォトでの位置情報の保護の仕組み](https://support.google.com/photos/answer/11190100?hl=ja)
+[^gphotos-loc]: [Google フォト ヘルプ：写真の撮影場所の情報を確認、編集する](https://support.google.com/photos/answer/6153599?hl=ja&co=GENIE.Platform%3DAndroid)
+[^telegram]: [Telegram FAQ：写真を元の画質のまま送るには](https://telegram.org/faq)
+[^pixel]: [Pixel カメラ ヘルプ：カメラ アプリの設定を変更する](https://support.google.com/pixelcamera/answer/2838995?hl=ja)
+[^gphotos-camera]: [Google フォト ヘルプ：カメラの位置情報の設定を変更する](https://support.google.com/photos/answer/9921876?hl=ja)
+[^ms-camera]: [Microsoft サポート：Windows カメラ アプリの使用方法](https://support.microsoft.com/ja-jp/windows/hardware/camera/how-to-use-the-windows-camera-app)
+[^samsung-gallery]: [Samsung：Galaxyのスマホやタブレットでギャラリーアプリを使う](https://www.samsung.com/us/support/answer/ANS10002535/)
+[^apple-mac-settings]: [Apple 写真ユーザガイド：Macの「写真」設定](https://support.apple.com/ja-jp/guide/photos/pht5156cc968/mac)
+[^exifcleaner]: [ExifCleaner](https://exifcleaner.com/)
+[^exifcleaner-gh]: [GitHubのExifCleaner](https://github.com/szTheory/exifcleaner)
+[^exiftool]: [ExifTool：アプリケーションのドキュメント](https://exiftool.org/exiftool_pod.html)
+[^exiftool-home]: [ExifTool](https://exiftool.org/)

@@ -1,0 +1,102 @@
+---
+title: "Come togliere la posizione dalle foto"
+description: "Il telefono può salvare dove hai scattato ogni foto e inviarlo a chi la riceve. Come escluderlo, toglierlo o impedire alla fotocamera di salvarlo."
+source: "e6aa710bc9ddb29d"
+sha: "71c7c7028ce2a415625881c879784a51f01b99a9"
+---
+
+<Short>
+Se la fotocamera ha accesso alla tua posizione, salva il luogo in ogni foto, e su iPhone quel dato parte insieme alla foto quando la condividi, a meno che tu non [lo disattivi nelle opzioni di condivisione](#share-without-it). Su Android dipende dal telefono: la Galleria di Samsung può toglierlo mentre condividi, ma Google Foto non può rimuovere una posizione salvata dalla fotocamera. Se non ti serve vedere le foto su una mappa, [impedisci alla fotocamera di salvarla](#camera-off), e per le foto che hai già, [toglila](#remove-it) oppure [pulisci il file su un computer](#on-a-computer). Anche quello che si vede nella foto può rivelare il posto, quindi [controlla cosa si vede nell'immagine](#whats-in-the-picture).
+</Short>
+
+## Cosa contiene una foto
+
+Oltre all'immagine, una foto scattata con il telefono contiene dei <Term slug="metadata">metadati</Term>: quando è stata scattata, con quale dispositivo e, se la fotocamera ha accesso alla tua posizione, le coordinate del punto in cui ti trovavi.[^apple-safety][^exifremove] Apple spiega che, quando condividi una foto o un video, per impostazione predefinita condividi anche quelle, e che le persone a cui li mandi potrebbero riuscire a vedere dove sono stati scattati.[^apple-share][^apple-safety]
+
+Apple salva la posizione per permetterti di cercare le foto per luogo nell'app Foto,[^apple-safety] ma se la foto l'hai scattata in giardino, quel luogo è casa tua.
+
+## Condividere senza la posizione
+
+<Tip id="share-without-it" priority="essential" effort={1} title="Escludi la posizione quando condividi">
+<Platforms>
+<Platform name="ios">
+Nell'app Foto, seleziona le foto, tocca il pulsante Condividi, poi <Path>Opzioni --> Posizione</Path> e disattivala. Quando è disattivata, sopra Opzioni compare «Posizione non inclusa».[^apple-safety] Lascia disattivato anche Tutti i dati di Foto, perché invia il file originale con tutti i suoi metadati.[^apple-share]
+
+Così lo descrive il Manuale alla sicurezza personale di Apple, ma il Manuale utente di iPhone per iOS 27 non cita più l'interruttore Posizione.[^apple-share] Se non lo vedi, [togli la posizione dalla foto](#remove-it) prima di condividerla.
+</Platform>
+<Platform name="android">
+Dipende dal telefono. Su un Samsung, seleziona le foto nella Galleria, tocca Condividi e spunta «Rimuovi dati sulla posizione» prima di scegliere l'app. Samsung lo documenta per One UI 3 e versioni successive sui telefoni venduti in Nuova Zelanda, quindi sul tuo la dicitura potrebbe essere un po' diversa.[^samsung-share]
+
+In Google Foto, i nuovi link, album e conversazioni che condividi non includono la posizione a meno che tu non la attivi, ma la condivisione con un contatto speciale la include sempre.[^gphotos-protect] Questo però vale solo per quello che condividi dentro Google Foto. Una foto che scarichi e mandi in un altro modo, per esempio via email, contiene ancora la posizione salvata dal telefono, e Google Foto non può rimuovere una posizione aggiunta dalla fotocamera.[^gphotos-loc] Quindi su un Pixel [impedisci alla fotocamera di salvarla](#camera-off) oppure [pulisci il file su un computer](#on-a-computer).
+</Platform>
+</Platforms>
+
+Fai attenzione anche quando mandi una foto «come file» in un'app di messaggistica. Telegram dice che quell'opzione invia «la foto originale senza alcuna compressione» e non parla della posizione, quindi dai per scontato che parta anche quella.[^telegram]
+</Tip>
+
+## Non farla salvare alla fotocamera
+
+<Tip id="camera-off" priority="optional" effort={2} title="Impedisci alla fotocamera di salvare dove ti trovavi">
+Una foto può contenere la tua posizione solo se l'app della fotocamera ha il permesso di usarla.[^apple-safety] Togliere quel permesso ha un prezzo, perché è proprio la posizione salvata nelle foto che permette a Foto di trovarle in base al luogo.[^apple-safety] Per Apple sono due operazioni separate, smettere di salvarla nelle foto nuove e toglierla da quelle che hai già, quindi, se ci tieni, [fai entrambe le cose](#remove-it).[^apple-safety]
+
+<Platforms>
+<Platform name="ios">
+Vai in <Path>Impostazioni --> Privacy e sicurezza --> Localizzazione --> Fotocamera</Path> e tocca Mai.[^apple-safety]
+</Platform>
+<Platform name="android">
+Su un Pixel, apri l'app Fotocamera, vai in <Path>Impostazioni --> Altre impostazioni</Path> e disattiva Salva posizione.[^pixel] Su un Samsung l'opzione si chiama Tag posizione e la trovi nelle impostazioni dell'app Fotocamera. Su altri telefoni ha un nome diverso (per esempio Geolocalizza le foto o Memorizza dati sulla posizione), e Google tiene un elenco di come la chiama ogni marca.[^gphotos-camera]
+</Platform>
+<Platform name="windows">
+Se il PC lo supporta, l'app Fotocamera di Windows può aggiungere la tua posizione, ma solo se ha il permesso di usarla. Vai in <Path>Impostazioni --> Privacy e sicurezza --> Posizione</Path> e, nell'elenco sotto «Consenti alle app di accedere alla tua posizione», disattiva Fotocamera.[^ms-camera]
+</Platform>
+</Platforms>
+</Tip>
+
+## Togliere la posizione dalle foto che hai già
+
+<Tip id="remove-it" priority="optional" effort={2} title="Togli la posizione da una foto">
+<Platforms>
+<Platform name="ios">
+Apri la foto, tocca il pulsante Altro, poi <Path>Regola le informazioni --> Regola posizione --> Posizione: no</Path>.[^apple-safety]
+</Platform>
+<Platform name="android">
+Su un Samsung, apri la foto nella Galleria, tocca <Path>Altre opzioni --> Dettagli --> Modifica</Path>, tocca il segno meno rosso accanto alla posizione e poi Salva.[^samsung-gallery] Google Foto può rimuovere solo una posizione che ha stimato da sé o che hai aggiunto tu, non quella salvata dalla fotocamera.[^gphotos-loc]
+</Platform>
+<Platform name="macos">
+In Foto, seleziona le foto e scegli <Path>Immagine --> Posizione --> Nascondi posizione</Path>.[^apple-safety] Per escludere la posizione da tutto quello che condividi o esporti da Foto, disattiva «Includi le informazioni relative alla posizione» nelle sue impostazioni.[^apple-mac-settings]
+</Platform>
+</Platforms>
+</Tip>
+
+<Tip id="on-a-computer" priority="optional" effort={5} title="Pulisci il file prima che finisca in pubblico">
+Su un computer puoi pulire il file vero e proprio, e sistemare tante foto in una volta sola.[^exifcleaner-gh]
+
+<App name="ExifCleaner" /> è gratuito e open source, per Mac, Windows e Linux. Trascini le foto nella sua finestra e il programma ne rimuove i metadati senza collegarsi a internet, anche se avverte che con alcuni formati, come TIFF, qualche dato può rimanere.[^exifcleaner][^exifcleaner-gh] Non è firmato digitalmente, quindi la prima volta che lo apri il computer ti mostrerà un avviso.[^exifcleaner-gh] <App name="ExifTool" /> fa lo stesso dalla riga di comando con `exiftool -all= photo.jpg`, che in pratica toglie tutto da un JPEG.[^exiftool-home] Non usarlo sui file RAW diversi da DNG, perché a quei file serve una parte di quello che rimuove.[^exiftool]
+
+Se non puoi installare niente, <App name="EXIF Remove" /> pulisce i JPEG nel browser e dice che i file non escono mai dal tuo computer, ma devi crederci sulla parola.[^exifremove]
+
+<Picks section="Metadata Removal" level={4} />
+</Tip>
+
+## Anche l'immagine può rivelarlo
+
+<Tip id="whats-in-the-picture" priority="essential" effort={1} title="Controlla cosa si vede nella foto, non solo il file">
+Togliere la posizione dal file non nasconde dove ti trovi. Google fa notare che si può comunque indovinare un luogo dai punti di riferimento visibili nella foto, ed EXIF Remove dice lo stesso di volti, indirizzi e targhe.[^gphotos-protect][^exifremove] Quindi, prima di pubblicarla, controlla che non si vedano punti di riferimento, indirizzi, targhe o volti. Anche il nome del file può rivelare qualcosa, quindi rinominalo se contiene il tuo nome.[^exifremove]
+</Tip>
+
+[^apple-safety]: [Manuale alla sicurezza personale di Apple: Gestire i metadati relativi alle posizioni in Foto](https://support.apple.com/it-it/guide/personal-safety/ips0d7a5df82/web)
+[^exifremove]: [ExifRemove](https://www.exifremove.com/)
+[^apple-share]: [Manuale utente di iPhone: Condividere foto e video su iPhone](https://support.apple.com/it-it/guide/iphone/iphf28f17237/ios)
+[^samsung-share]: [Samsung: Rimuovere i dati sulla posizione dalle foto nella Galleria](https://www.samsung.com/nz/support/mobile-devices/removing-location-data-from-photos-in-the-gallery/)
+[^gphotos-protect]: [Guida di Google Foto: In che modo Google Foto protegge i dati sulla posizione](https://support.google.com/photos/answer/11190100?hl=it)
+[^gphotos-loc]: [Guida di Google Foto: Comprendere, trovare e modificare le posizioni delle tue foto](https://support.google.com/photos/answer/6153599?hl=it&co=GENIE.Platform%3DAndroid)
+[^telegram]: [Domande frequenti di Telegram: Come invio le foto in qualità originale?](https://telegram.org/faq?setln=it)
+[^pixel]: [Guida di Fotocamera Pixel: Modifica le impostazioni dell'app Fotocamera](https://support.google.com/pixelcamera/answer/2838995?hl=it)
+[^gphotos-camera]: [Guida di Google Foto: Modificare le impostazioni di geolocalizzazione della fotocamera](https://support.google.com/photos/answer/9921876?hl=it)
+[^ms-camera]: [Supporto Microsoft: Come usare l'app Fotocamera di Windows](https://support.microsoft.com/it-it/windows/hardware/camera/how-to-use-the-windows-camera-app)
+[^samsung-gallery]: [Samsung: Usare l'app Galleria su telefono o tablet Galaxy](https://www.samsung.com/us/support/answer/ANS10002535/)
+[^apple-mac-settings]: [Manuale utente di Foto: Impostazioni di Foto sul Mac](https://support.apple.com/it-it/guide/photos/pht5156cc968/mac)
+[^exifcleaner]: [ExifCleaner](https://exifcleaner.com/)
+[^exifcleaner-gh]: [ExifCleaner su GitHub](https://github.com/szTheory/exifcleaner)
+[^exiftool]: [ExifTool: Documentazione dell'applicazione](https://exiftool.org/exiftool_pod.html)
+[^exiftool-home]: [ExifTool](https://exiftool.org/)
