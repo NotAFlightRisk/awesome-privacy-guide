@@ -1,6 +1,6 @@
 ---
 title: How to stop AI chatbots training on your chats
-description: ChatGPT, Gemini, Claude and Meta AI learn from your chats unless you say no. Where the switch is, and what still gets kept, read or shared once it's off.
+description: ChatGPT, Gemini, Claude and Meta AI all learn from your chats by default. Where to turn that off, and what still gets kept, read or shared once you have.
 type: tips
 topic: basics
 related: [start-here, phishing, windows-privacy]
@@ -17,7 +17,7 @@ ChatGPT, Gemini and Claude all train on your chats unless you tell them not to, 
 
 ## Who trains on your chats
 
-When Stanford researchers read the privacy policies of six big US AI companies (Amazon, Anthropic, Google, Meta, Microsoft and OpenAI), they found that all six appear to use people's chats to train their models by default, and that some keep them indefinitely.[^stanford] Two of them have changed since. Microsoft's new Copilot app doesn't train on chats,[^copilot-history] and Gemini's training switch is now separate from your chat history.[^gemini-history]
+When Stanford researchers read the privacy policies of six big US AI companies (Amazon, Anthropic, Google, Meta, Microsoft and OpenAI), they found that all six appear to use people's chats to train their models by default, and that some keep them indefinitely.[^stanford] Two of them have changed since. Microsoft's new Copilot app doesn't train on chats,[^copilot-history] and Gemini now lets you keep your chat history with training turned off.[^gemini-history]
 
 Anthropic says chats already used to train a model stay in that model, even if you turn training off later,[^claude-retention] and Europe's data protection regulators don't accept that a trained model is automatically anonymous, since personal data can sometimes be pulled back out of one.[^edpb]
 
@@ -102,7 +102,7 @@ In the Meta AI app, tap Menu at the top left, then Incognito chat. Meta says it 
 Grok calls it Private Chat, behind the ghost icon at the top right, and deletes it within 30 days.[^grok-faq]
 </Tip>
 
-<Tip id="shared-links" priority="optional" effort={3} title="Delete the chats you've shared">
+<Tip id="shared-links" priority="optional" effort={3} title="Delete the links you've shared">
 Sharing a chat makes a public page that anyone with the link can read,[^openai-share][^gemini-share][^claude-public] and ChatGPT's links never expire.[^openai-share] In 2025 a "Make this chat discoverable" tick box put thousands of ChatGPT chats into search results until OpenAI removed it,[^register] over 370,000 Grok chats were indexed by search engines after people pressed Share,[^fortune] and people posted Meta AI chats to the app's public feed without realising.[^tc-meta-app]
 
 Claude now asks search engines not to list shared chats, and OpenAI says ChatGPT's aren't meant to show up in search either, but anyone with the link can still forward it, and archive sites can keep their own copy.[^openai-share][^claude-public] So delete the links you don't need any more.
@@ -130,7 +130,7 @@ ChatGPT, Gemini, Claude and Copilot can all remember things about you from one c
 Go to <Path>Settings --> Personalization --> Memory</Path>. A memory made from a chat can outlive the chat, so delete both.[^openai-memory] The Delete and turn off memory option, in the more options menu, deletes what's in its memory summary and turns memory off, but leaves your chats alone.[^openai-memory]
 </Platform>
 <Platform name="gemini">
-Ask it "What do you know about me?" to see its summary, and fix or delete what's wrong there.[^gemini-summary] To make it forget something it picked up in a past chat, delete that chat, or turn Memory off in Gemini's settings.[^gemini-memory][^gemini-summary]
+Ask it "What do you know about me?" to see its summary, and fix or delete what's wrong there.[^gemini-hub][^gemini-summary] To make it forget something it picked up in a past chat, delete that chat, or turn Memory off in Gemini's settings.[^gemini-memory][^gemini-summary]
 </Platform>
 <Platform name="claude">
 Go to <Path>Settings --> Your Claude</Path> (or <Path>Settings --> Memory</Path> in older versions). Generate memory from chats can be paused, or reset to delete everything it remembers, and Search and reference chats is on the same page.[^claude-memory] By default it leaves health, religion, politics and similar topics out of memory.[^claude-memory]
