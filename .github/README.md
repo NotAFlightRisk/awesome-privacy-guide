@@ -68,6 +68,13 @@ Find out what leaked, change any password you reused, and watch for the scam tha
 <a href="https://awesomeprivacy.peng.ly/guides/cloud-storage/"><b>How to move your files to encrypted cloud storage</b></a><br>
 Leave Dropbox, Google Drive, OneDrive or iCloud without losing files. Get every file onto your computer, sort out shared folders and stop the old uploads.<br>
 <sub>9 min read · 10 tips · accounts · checked 10 Dec 2026</sub><br>
+<a href="https://awesomeprivacy.peng.ly/de/ratgeber/cloud-storage/" title="Deutsch: In eine verschlüsselte Cloud umziehen"><img src="https://flagcdn.com/40x30/de.png" width="20" alt="Deutsch"></a>
+<a href="https://awesomeprivacy.peng.ly/es/guias/cloud-storage/" title="Español: Cómo pasar tus archivos a una nube cifrada sin perder nada"><img src="https://flagcdn.com/40x30/es.png" width="20" alt="Español"></a>
+<a href="https://awesomeprivacy.peng.ly/fr/guides/cloud-storage/" title="Français: Migrer ses fichiers vers un stockage cloud chiffré"><img src="https://flagcdn.com/40x30/fr.png" width="20" alt="Français"></a>
+<a href="https://awesomeprivacy.peng.ly/pt/guias/cloud-storage/" title="Português: Como migrar seus arquivos para uma nuvem criptografada"><img src="https://flagcdn.com/40x30/br.png" width="20" alt="Português"></a>
+<a href="https://awesomeprivacy.peng.ly/it/guide/cloud-storage/" title="Italiano: Passare a un cloud cifrato senza perdere i file"><img src="https://flagcdn.com/40x30/it.png" width="20" alt="Italiano"></a>
+<a href="https://awesomeprivacy.peng.ly/ru/guides/cloud-storage/" title="Русский: Как перенести файлы в облако с шифрованием"><img src="https://flagcdn.com/40x30/ru.png" width="20" alt="Русский"></a>
+<a href="https://awesomeprivacy.peng.ly/ja/guides/cloud-storage/" title="日本語: 暗号化クラウドへの乗り換え方"><img src="https://flagcdn.com/40x30/jp.png" width="20" alt="日本語"></a>
 </td>
 </tr>
 <tr>
