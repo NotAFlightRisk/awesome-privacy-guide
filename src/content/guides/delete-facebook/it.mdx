@@ -1,0 +1,128 @@
+---
+title: "Come eliminare l'account Facebook senza perdere le foto"
+description: "Salva le foto e le chat di Messenger, recupera quello che l'esportazione salta e sistema gli accessi con Facebook e le Pagine prima di eliminare l'account."
+source: "9298b4cdd4752bee"
+sha: "8ab23c972068b4cb0f4f76e381423fbc294edc70"
+---
+
+<Short>
+Prima di eliminare qualsiasi cosa, [prepara un altro modo per accedere alle app che usi con Facebook](#facebook-login) e [affida le tue Pagine e i tuoi gruppi a qualcun altro](#pages-and-groups). Poi [esporta le tue informazioni](#export) in alta qualità, [scarica da un computer le chat crittografate di Messenger](#encrypted-chats) e [salva le foto che gli amici hanno pubblicato di te](#tagged-photos), perché l'esportazione non le include. [Controlla cosa hai scaricato](#check-the-download) prima di [eliminare l'account](#delete), e poi non accedere più finché l'eliminazione non è definitiva, perché se rientri su Facebook l'eliminazione viene annullata.
+</Short>
+
+## Perché non basta un pulsante
+
+La <Swap product="facebook">pagina delle alternative a Facebook</Swap> spiega cosa fa Meta con i tuoi dati, e l'[Enshittification Index](https://enshittification.peng.ly/facebook) ha una cronologia, con le date, di come è cambiato Facebook, quindi questa guida parla di come andarsene senza perdere niente. Meta dice che, una volta completata l'eliminazione, non potrai recuperare niente di quello che hai aggiunto.[^delete] E le tue foto non stanno nemmeno tutte nello stesso posto. L'esportazione di Meta contiene quello che hai caricato tu, le chat crittografate di Messenger si scaricano a parte e le foto che altri hanno pubblicato di te nell'esportazione non ci sono proprio.[^export-cats][^e2ee-download]
+
+Meta sta spostando le impostazioni degli account dal «Centro gestione account» a una sezione che chiama «Account Meta», quindi in «Impostazioni» vedrai l'una o l'altra voce.[^export] Le voci al loro interno non sono proprio le stesse, quindi, dove serve, i passaggi indicano entrambi i percorsi.
+
+## Prima di eliminare qualsiasi cosa
+
+<Tip id="facebook-login" priority="essential" effort={20} title="Prepara un altro modo per accedere alle app che usi con Facebook">
+Quando l'account non c'è più, Facebook Login smette di funzionare su tutte le app e i siti in cui lo usavi, e Meta dice che potresti dover contattare ogni app per riavere il tuo account.[^delete] Per vedere quali lo usano, da un computer apri <Path>Impostazioni e privacy --> Impostazioni --> App e siti web</Path>.[^apps] Per ognuna che vuoi tenere, aggiungi una password o un altro modo di accedere dalle impostazioni dell'app stessa, poi controlla che funzioni in una finestra di navigazione privata. Il posto giusto per le nuove password è un [password manager](/it/guide/password-manager/).
+
+Se accedi a un visore Meta Quest con Facebook, eliminando Facebook elimini anche i tuoi acquisti, i traguardi e il credito dello store di Quest.[^delete]
+</Tip>
+
+<Tip id="pages-and-groups" priority="essential" effort={10} title="Affida le tue Pagine e i tuoi gruppi a qualcun altro">
+Una Pagina che controlli solo tu viene eliminata insieme al tuo account. Se vuoi che resti attiva, dai prima il controllo completo a un'altra persona. Potrà fare tutto quello che puoi fare tu, compreso rimuoverti, quindi scegli qualcuno di cui ti fidi.[^delete][^page-access]
+
+Se un gruppo non ha altri amministratori oltre a te, quando esci Meta lo mette in pausa, a meno che qualcuno non accetti entro sette giorni l'invito a diventare amministratore.[^groups] Quindi, prima di andartene, nomina amministratore un'altra persona e controlla che abbia accettato.
+</Tip>
+
+<Tip id="keep-in-touch" priority="optional" effort={20} title="Salva i numeri e i compleanni da non perdere">
+Se elimini Facebook, perdi anche Messenger.[^delete] Non abbiamo trovato nessuna pagina di Meta secondo cui l'esportazione includa i numeri di telefono o gli indirizzi email dei tuoi amici, quindi chiedili alle persone con cui ti scrivi, e segnati i compleanni che ti dispiacerebbe dimenticare. Se la chat di famiglia è su Messenger, il trucco della guida su WhatsApp, cioè [mandare nel vecchio gruppo il link di un gruppo Signal](/it/guide/leave-whatsapp/#group-link), funziona altrettanto bene anche lì.
+
+Se stai vendendo qualcosa su Marketplace, prima concludi la vendita o scambia i numeri con chi compra.
+</Tip>
+
+<Tip id="what-else" priority="optional" effort={5} title="Controlla cos'altro è collegato all'account">
+Con il profilo Facebook se ne va anche quello di Facebook Dating.[^dating] Meta dice che gli altri profili del tuo account Meta non vengono toccati. Non nomina Instagram, ma un account Instagram collegato allo stesso account Meta dovrebbe restare attivo.[^delete] Se hai intenzione di eliminare anche quello, esportalo prima: Instagram ha una sua esportazione, che non si può più usare una volta eliminato l'account Instagram.[^instagram-export][^instagram-delete]
+
+Se paghi Meta Verified, annulla tu l'abbonamento prima di andartene. Meta dice che disconnetterti o eliminare l'app non annulla l'abbonamento, e non dice cosa succede se elimini l'account. Non fa nemmeno rimborsi parziali.[^verified]
+</Tip>
+
+## Metti in salvo le foto
+
+<Tip id="export" priority="essential" effort={15} title="Esporta le informazioni in alta qualità">
+Lo strumento di esportazione di Meta prima si chiamava «Scarica le tue informazioni». Ti dà un file zip con quello che hai condiviso su Facebook, foto e video compresi.[^export]
+
+<Steps>
+1. Da un computer, clicca sulla tua immagine del profilo in alto a destra, poi apri <Path>Impostazioni e privacy --> Impostazioni</Path>. Nell'app, tocca prima «Menu».
+2. Apri «Centro gestione account» o «Account Meta», a seconda di quale vedi, poi <Path>Le tue informazioni e autorizzazioni --> Esporta le tue informazioni --> Crea esportazione</Path>.
+3. Scegli il profilo Facebook che vuoi esportare, poi seleziona «Esporta sul dispositivo».
+4. Imposta l'intervallo di date in modo che copra tutto, e la qualità dei contenuti multimediali su alta. Quanto al formato, HTML si apre come una pagina web nel browser, mentre JSON è un formato che altre app sanno leggere, e secondo Meta rende più facile spostare le tue informazioni su un altro servizio. Se li vuoi entrambi, fai due esportazioni.
+5. Clicca su «Avvia esportazione». Meta ti avvisa per email e su Facebook quando l'esportazione è pronta, e da quel momento hai 4 giorni per scaricarla.[^export]
+</Steps>
+
+L'alta qualità rende il file più grande, quindi controlla di avere abbastanza spazio. Se hai più di un profilo Facebook, esportali tutti, uno per uno.[^export] L'esportazione non include niente di quello che hai già eliminato.[^export-cats] Fallo prima di eliminare l'account, perché un profilo in attesa di eliminazione non si può esportare finché non annulli la richiesta.[^export]
+</Tip>
+
+<Tip id="encrypted-chats" priority="essential" effort={10} title="Scarica dal computer le chat crittografate di Messenger">
+A dicembre 2023 Meta ha cominciato ad attivare per impostazione predefinita la <Term slug="e2ee">crittografia end-to-end</Term> nelle chat personali di Messenger, e queste chat si scaricano a parte.[^e2ee-default][^e2ee-download] Il download contiene i messaggi che hai inviato e ricevuto, insieme alle foto e ai file che c'erano dentro, compresi quelli che ti hanno mandato gli altri. Funziona solo da computer:
+
+<Steps>
+1. Vai su facebook.com e clicca su «Messenger» in alto a destra.
+2. Clicca su «Opzioni» accanto a «Chat», poi su <Path>Cronologia chat --> Ultimo backup --> Scarica il backup delle chat</Path>.[^e2ee-download]
+</Steps>
+
+Così ottieni il backup più recente delle tue chat. Meta dice che ora i messaggi crittografati vengono salvati automaticamente in quel backup, ma prima di eliminare qualsiasi cosa apri il file e controlla che ci siano anche le chat più vecchie.[^secure-storage]
+</Tip>
+
+<Tip id="tagged-photos" priority="optional" effort={15} title="Salva le foto che altri hanno pubblicato di te">
+Le foto pubblicate da qualcun altro non sono nella tua esportazione, nemmeno quelle in cui ti hanno taggato.[^export-cats] Se ce ne sono alcune a cui tieni, chiedi a chi le ha pubblicate di mandarti gli originali.
+</Tip>
+
+<Tip id="check-the-download" priority="essential" effort={10} title="Controlla cosa hai scaricato prima di eliminare l'account">
+Decomprimi l'esportazione e apri una foto del tuo primo anno su Facebook, una del mese scorso e un video. Meta non dice se le foto scaricate conservino la data in cui sono state scattate, quindi se le sposterai in un'app per le foto, importane prima qualcuna e controlla che risultino con la data giusta.
+
+Poi tieni due copie, e mettine una in un posto diverso dal computer, come una chiavetta USB. Una volta completata l'eliminazione, non potrai più scaricarle.
+</Tip>
+
+<Tip id="new-home" priority="optional" effort={30} title="Trova una nuova casa per le foto">
+Una cartella sul computer va benissimo. Se le vuoi di nuovo sul telefono, o condivise con la famiglia come lo erano gli album di Facebook, queste sono le app per le foto della lista:
+
+<Picks section="Photo Management" level={4} />
+</Tip>
+
+## Elimina l'account
+
+<Tip id="deactivate-first" priority="optional" effort={5} title="Se hai ancora dubbi, disattiva prima l'account">
+Disattivando l'account nascondi il tuo profilo senza eliminare niente, e puoi tornare quando vuoi. Messenger continua a funzionare, quindi intanto puoi ancora chattare. Finché l'account è disattivato non puoi accedere a un Meta Quest con Facebook, e se accedi a un'altra app con Facebook l'account si riattiva, quindi sistema prima queste cose.[^deactivate][^messenger-deactivated] La disattivazione è nello stesso menu «Disattivazione o eliminazione» dei passaggi qui sotto.
+</Tip>
+
+<Tip id="delete" priority="essential" effort={10} title="Elimina l'account e poi non accedere più">
+Prima esci da Facebook e da Messenger su tutti i dispositivi e rimuovi le app dal telefono, così niente ti fa rientrare per sbaglio. Poi:
+
+<Steps>
+1. Da un computer, clicca sulla tua immagine del profilo, poi apri <Path>Impostazioni e privacy --> Impostazioni</Path>. Nell'app, tocca prima «Menu».
+2. Apri «Account Meta» o «Centro gestione account». Se vedi «Gestisci account», aprilo e poi scegli «Gestisci». Altrimenti, apri <Path>Dettagli personali --> Proprietà e controllo dell'account</Path>.
+3. Apri «Disattivazione o eliminazione», seleziona il tuo profilo Facebook, scegli di eliminarlo e segui i passaggi per confermare.[^delete]
+</Steps>
+
+Meta ti dà 30 giorni per cambiare idea, anche se dice che il periodo varia in base all'area geografica, e se rientri su Facebook in quel periodo l'eliminazione viene annullata.[^delete][^deact-vs-del] Per eliminare tutto quello che hai pubblicato possono servire fino a 90 giorni dalla richiesta, alcune copie possono restare più a lungo nei backup di Meta, e Meta può conservare alcune informazioni per motivi legali. I messaggi che hai mandato restano nelle chat dei tuoi amici.[^delete]
+</Tip>
+
+## Quando l'account non c'è più
+
+<Tip id="still-tracked" priority="optional" effort={10} title="Meta riceve comunque alcuni dati su di te">
+Eliminare l'account non impedisce a siti e app di mandare a Meta informazioni su di te. La sua informativa sulla privacy dice che riceve informazioni dai partner «anche se non hai eseguito l'accesso o se non possiedi un account sui nostri Prodotti», e gli amici che caricano la loro rubrica consegnano a Meta anche il tuo numero e la tua email.[^policy][^non-users] Uno strumento che blocca i <Term slug="tracker">tracker</Term> impedisce a quelli presenti nelle sue liste di caricarsi nel browser, e la [guida alla privacy del browser](/it/guide/browser-privacy/) te ne indica uno da cui partire.
+</Tip>
+
+[^delete]: [Centro assistenza di Facebook: Eliminazione permanente del profilo Facebook](https://www.facebook.com/help/224562897555674?locale=it_IT)
+[^deact-vs-del]: [Centro assistenza di Facebook: Informazioni sulla differenza tra disattivazione ed eliminazione del profilo](https://www.facebook.com/help/125338004213029?locale=it_IT)
+[^deactivate]: [Centro assistenza di Facebook: Disattivazione temporanea del profilo Facebook](https://www.facebook.com/help/214376678584711?locale=it_IT)
+[^messenger-deactivated]: [Centro assistenza di Messenger: Come usare Messenger con un account Facebook disattivato](https://www.messenger.com/help/1526848634305688?locale=it_IT)
+[^export]: [Centro assistenza di Facebook: Esportazione di una copia delle tue informazioni di Facebook](https://www.facebook.com/help/212802592074644?locale=it_IT)
+[^export-cats]: [Centro assistenza di Facebook: Scopri quali categorie di informazioni sono disponibili per l'esportazione dal tuo profilo Facebook](https://www.facebook.com/help/930396167085762?locale=it_IT)
+[^e2ee-download]: [Centro assistenza di Messenger: Come scaricare i dati dalle chat con crittografia end-to-end di Messenger](https://www.facebook.com/help/messenger-app/677912386869109?locale=it_IT)
+[^secure-storage]: [Centro assistenza di Messenger: Backup per i messaggi con crittografia end-to-end su Messenger](https://www.facebook.com/help/messenger-app/440669631343608?locale=it_IT)
+[^e2ee-default]: [Meta: Al via la crittografia end-to-end predefinita su Messenger](https://about.fb.com/news/2023/12/default-end-to-end-encryption-on-messenger/)
+[^apps]: [Centro assistenza di Facebook: Come trovare le app e i giochi aggiunti su Facebook](https://www.facebook.com/help/100754513412802?locale=it_IT)
+[^page-access]: [Centro assistenza di Facebook: Informazioni sull'accesso alla Pagina Facebook](https://www.facebook.com/help/289207354498410?locale=it_IT)
+[^groups]: [Centro assistenza di Facebook: Cosa succede se un gruppo Facebook non ha amministratori](https://www.facebook.com/help/1869148786729750?locale=it_IT)
+[^dating]: [Centro assistenza di Facebook: Come eliminare il tuo profilo di Facebook Dating](https://www.facebook.com/help/678721782921391?locale=it_IT)
+[^verified]: [Centro assistenza di Facebook: Come annullare l'abbonamento Meta Verified per i creator](https://www.facebook.com/help/947706246155091?locale=it_IT)
+[^instagram-export]: [Centro assistenza di Instagram: Controllo ed esportazione di una copia delle tue informazioni di Instagram](https://help.instagram.com/181231772500920)
+[^instagram-delete]: [Centro assistenza di Instagram: Disattivazione o eliminazione definitiva del profilo Instagram](https://www.facebook.com/help/instagram/139886812848894?locale=it_IT)
+[^policy]: [Informativa sulla privacy di Meta](https://www.facebook.com/privacy/policy/?locale=it_IT)
+[^non-users]: [Centro assistenza di Facebook: Informazioni per le persone che non usano i Prodotti di Meta](https://www.facebook.com/help/637205020878504?locale=it_IT)

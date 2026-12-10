@@ -1,0 +1,128 @@
+---
+title: "写真を保存してFacebookを退会する"
+description: "Facebookを退会する前に、写真とMessengerの暗号化チャットを保存しておきましょう。Facebook Loginを使うアプリに別のログイン方法を追加する手順や、ページの引き継ぎも紹介します。"
+source: "9298b4cdd4752bee"
+sha: "8ab23c972068b4cb0f4f76e381423fbc294edc70"
+---
+
+<Short>
+アカウントを削除する前に、まず[Facebookでログインしているアプリに別のログイン方法を用意して](#facebook-login)、[ページとグループをほかの人に引き継いでおきます](#pages-and-groups)。それから[メディアの画質を高く設定して情報をエクスポートし](#export)、パソコンで[Messengerの暗号化チャットをダウンロードして](#encrypted-chats)、[友達が投稿した、あなたが写っている写真はエクスポートに入らないので、別に保存します](#tagged-photos)。[ダウンロードした中身を確かめてから](#check-the-download)、[アカウントを削除します](#delete)。削除が完了するまではログインしないでください。Facebookにログインし直すと、削除がキャンセルされてしまいます。
+</Short>
+
+## ボタン1つでは済まない理由
+
+Metaがあなたのデータをどう扱っているかは<Swap product="facebook">Facebookの代わりになるサービスのページ</Swap>で説明しています。また、Facebookがどう変わってきたかは[Enshittification Index](https://enshittification.peng.ly/facebook)に日付つきでまとめてあります。そこでこのガイドでは、何もなくさずにやめる方法に絞ります。Metaによると、削除が完了すると、自分で追加したものは何も取り戻せなくなります[^delete]。しかも、写真は1か所にまとまっているわけではありません。自分でアップロードしたものはMetaのエクスポートに入っていますが、Messengerの暗号化チャットは別にダウンロードする必要があり、ほかの人が投稿した、あなたが写っている写真はエクスポートにまったく入りません[^export-cats][^e2ee-download]。
+
+Metaはアカウント設定を「アカウントセンター」から「Metaアカウント」に移している最中なので、「設定」にはどちらか一方が表示されます[^export]。中のメニューも少し違うため、手順が変わるところでは両方を載せています。
+
+## 削除する前に
+
+<Tip id="facebook-login" priority="essential" effort={20} title="Facebook Loginを使うアプリのログイン方法を変える">
+アカウントがなくなると、Facebook Loginは、使っていたすべてのアプリとサイトで使えなくなります。そのアプリのアカウントを取り戻すには、アプリごとに問い合わせが必要になる場合もあるとMetaは説明しています[^delete]。どのアプリで使っているかは、パソコンで<Path>設定とプライバシー --> 設定 --> アプリとウェブサイト</Path>を開くと確認できます[^apps]。使い続けたいアプリでは、そのアプリ自体の設定からパスワードなど別のログイン方法を追加し、プライベートウィンドウでログインできるか確かめてください。新しいパスワードの保存先には[パスワードマネージャー](/ja/guides/password-manager/)が向いています。
+
+Meta QuestのヘッドセットにFacebookでログインしている場合は、Facebookのアカウントを削除すると、Questで購入したコンテンツや実績、ストアクレジットも消えてしまいます[^delete]。
+</Tip>
+
+<Tip id="pages-and-groups" priority="essential" effort={10} title="ページとグループを誰かに引き継ぐ">
+あなた1人で管理しているページは、アカウントと一緒に削除されます。ページを残したいなら、先にほかの人に「全権限のあるFacebookへのアクセス許可」を付与しておきます。全権限を持つ人はあなたと同じことが何でもでき、あなたを外すこともできるので、信頼できる人を選んでください[^delete][^page-access]。
+
+グループの管理者があなた1人だけなら、抜けたあと7日以内に誰かが管理者への招待を承諾しない限り、Metaはそのグループを一時停止します[^groups]。抜ける前にほかの人を管理者にして、その人が招待を承諾したかも確かめておくと安心です。
+</Tip>
+
+<Tip id="keep-in-touch" priority="optional" effort={20} title="電話番号と誕生日を控えておく">
+Facebookを削除すると、Messengerも使えなくなります[^delete]。私たちが調べた限りでは、エクスポートに友達の電話番号やメールアドレスが入るというMetaの説明は見つかりませんでした。メッセージをやりとりしている人には連絡先を聞いておき、忘れたくない誕生日はメモしておきましょう。家族のグループチャットがMessengerにあるなら、WhatsAppのガイドで紹介している[元のグループにSignalのグループリンクを投稿するやり方](/ja/guides/leave-whatsapp/#group-link)が、Messengerでも同じように使えます。
+
+Marketplaceでの取引が途中なら、先に済ませるか、買い手と電話番号を交換しておいてください。
+</Tip>
+
+<Tip id="what-else" priority="optional" effort={5} title="ほかに連携しているものを確認する">
+Facebookのプロフィールを削除すると、Facebook Dating（日本語の画面では「Facebookデート」）のプロフィールも削除されます[^dating]。Metaアカウントにあるほかのプロフィールには影響しないとMetaは説明しています。Instagramとは明記していませんが、そこにリンクしているInstagramのアカウントは、そのまま使い続けられるはずです[^delete]。Instagramも削除するつもりなら、先にエクスポートしておきましょう。Instagramには専用のエクスポートがあり、Instagramのアカウントを削除したあとは使えません[^instagram-export][^instagram-delete]。
+
+Meta Verified（日本語の画面では「Meta認証」）を契約しているなら、Facebookをやめる前に自分で解約してください。Metaによると、ログアウトしてもアプリを削除しても解約にはなりません。アカウントを削除した場合にどうなるかは書かれていません。また、日割りの返金もありません[^verified]。
+</Tip>
+
+## 写真を手元に残す
+
+<Tip id="export" priority="essential" effort={15} title="画質を高く設定してエクスポートする">
+Metaのエクスポートは、以前は「個人データをダウンロード」という名前でした。Facebookでシェアしたものをまとめたzipファイルで、写真や動画も入っています[^export]。
+
+<Steps>
+1. パソコンでは、右上のプロフィール写真をクリックしてから<Path>設定とプライバシー --> 設定</Path>を開きます。アプリでは、先に「メニュー」をタップします。
+2. 「アカウントセンター」か「Metaアカウント」の表示されているほうを開き、<Path>あなたの情報とアクセス許可 --> あなたの情報をエクスポート --> エクスポートを作成</Path>と進みます。
+3. エクスポートするFacebookのプロフィールを選んでから、「デバイスにエクスポート」を選びます。
+4. 期間はすべてが入るように設定し、メディアの画質は高い設定を選びます。フォーマットはHTMLとJSONから選べます。HTMLはブラウザでウェブページのように開けて、JSONはほかのアプリが読み込める形式です。Metaによると、JSONのほうが情報を別のサービスに移しやすくなります。両方ほしいなら、2回エクスポートしてください。
+5. 「エクスポートを開始」をクリックします。準備ができるとMetaからメールとFacebookで知らせが届き、そこから4日以内にダウンロードする必要があります[^export]。
+</Steps>
+
+画質を高く設定するとファイルが大きくなるので、保存先の空き容量を確かめてください。Facebookのプロフィールが複数あるなら、それぞれエクスポートします[^export]。すでに削除したものは、エクスポートには入りません[^export-cats]。削除を申請したプロフィールは、削除をキャンセルするまでエクスポートできないので、アカウントを削除する前に済ませてください[^export]。
+</Tip>
+
+<Tip id="encrypted-chats" priority="essential" effort={10} title="パソコンでMessengerの暗号化チャットを保存する">
+Metaは2023年12月から、Messengerの個人間のチャットを標準で<Term slug="e2ee">エンドツーエンド暗号化</Term>するようになりました。こうしたチャットは、ダウンロードの方法が別になっています[^e2ee-default][^e2ee-download]。このダウンロードには、送受信したメッセージと、その中の写真やファイルが入っています。相手から届いたものも含まれます。ダウンロードはパソコンでしかできません。
+
+<Steps>
+1. facebook.comを開き、右上の「Messenger」をクリックします。
+2. 「チャット」の横にある「オプション」をクリックしてから、<Path>チャット履歴 --> 前回のバックアップ --> チャットのバックアップをダウンロード</Path>と進みます[^e2ee-download]。
+</Steps>
+
+これでダウンロードできるのは、いちばん新しいチャットのバックアップです。Metaによると、暗号化されたメッセージは現在、このバックアップに自動で保存されるようになっています。それでも、アカウントを削除する前にファイルを開いて、古いチャットまで入っているか確かめてください[^secure-storage]。
+</Tip>
+
+<Tip id="tagged-photos" priority="optional" effort={15} title="ほかの人が投稿した写真で、あなたが写ったものを保存する">
+ほかの人が投稿した写真は、あなたがタグ付けされているものも含めて、エクスポートには入りません[^export-cats]。なくしたくない写真があるなら、投稿した人に頼んで元の写真を送ってもらうのがいちばんです。
+</Tip>
+
+<Tip id="check-the-download" priority="essential" effort={10} title="削除する前に中身を確かめる">
+エクスポートを解凍して、Facebookを使い始めた年の写真と先月の写真を1枚ずつ、それに動画を1本開いてみてください。ダウンロードした写真に撮影日が残るかどうかはMetaが説明していないので、写真アプリに取り込むつもりなら、まず何枚か読み込んで、正しい日付に並ぶか確かめましょう。
+
+そのうえでコピーを2つ作り、1つはUSBメモリなど、パソコン以外の場所に保存しておきます。削除が完了したあとは、もうダウンロードし直せません。
+</Tip>
+
+<Tip id="new-home" priority="optional" effort={30} title="写真の新しい置き場所を決める">
+パソコンのフォルダでも十分です。もう一度スマホで見たい、Facebookのアルバムのように家族と共有したいという場合、リストのおすすめは次のとおりです。
+
+<Picks section="Photo Management" level={4} />
+</Tip>
+
+## アカウントを削除する
+
+<Tip id="deactivate-first" priority="optional" effort={5} title="迷うなら、まず利用解除する">
+利用解除なら、何も削除せずにプロフィールを非表示にでき、いつでも好きなときに再開できます。Messengerは使い続けられるので、考えているあいだもチャットはできます。ただし、利用解除しているあいだはMeta QuestにFacebookでログインできません。また、ほかのアプリにFacebookでログインするとアカウントの利用が再開されてしまうので、先にそちらのログイン方法を変えておきましょう[^deactivate][^messenger-deactivated]。利用解除は、下の削除と同じ「利用解除または削除」のメニューから行えます。
+</Tip>
+
+<Tip id="delete" priority="essential" effort={10} title="削除したら、もうログインしない">
+うっかりログインし直さないように、まずすべてのデバイスでFacebookとMessengerからログアウトし、スマホのアプリもアンインストールしておきます。それから、次のように進めます。
+
+<Steps>
+1. パソコンでは、プロフィール写真をクリックしてから<Path>設定とプライバシー --> 設定</Path>を開きます。アプリでは、先に「メニュー」をタップします。
+2. 「Metaアカウント」か「アカウントセンター」を開きます。「アカウントを管理」があればそれを開き、続けて「管理」を開きます。ない場合は、<Path>個人の情報 --> アカウントの所有権とコントロール</Path>を開きます。
+3. 「利用解除または削除」を開いてFacebookのプロフィールを選び、削除を選んでから、画面の手順に沿って確定します[^delete]。
+</Steps>
+
+Metaは考え直す期間として30日間を設けていますが、この日数は地域によって違うとしています。この期間中にFacebookにログインし直すと、削除はキャンセルされます[^delete][^deact-vs-del]。投稿したものがすべて削除されるまでには申請から最大90日かかることがあり、Metaのバックアップにはそれより長くコピーが残ることもあります。法的な理由で一部の情報が保持される場合もあります。自分が送ったメッセージは、友達の受信箱に残ります[^delete]。
+</Tip>
+
+## 削除したあと
+
+<Tip id="still-tracked" priority="optional" effort={10} title="それでもMetaに届くデータがある">
+アカウントを削除しても、ウェブサイトやアプリからMetaに情報が送られるのは止まりません。Metaのプライバシーポリシーには、ログインしているかどうか、アカウントを持っているかどうかにかかわらず、パートナーから情報を受け取ると書かれています。また、友達がアドレス帳をアップロードすれば、あなたの電話番号やメールアドレスもMetaに渡ります[^policy][^non-users]。<Term slug="tracker">トラッカー</Term>ブロッカーを使えば、そのリストに載っているトラッカーはブラウザで読み込まれなくなります。手始めに使えるものを[ブラウザのプライバシーガイド](/ja/guides/browser-privacy/)で紹介しています。
+</Tip>
+
+[^delete]: [Facebookヘルプ：Facebookプロフィールを完全に削除する](https://www.facebook.com/help/224562897555674?locale=ja_JP)
+[^deact-vs-del]: [Facebookヘルプ：プロフィールの利用解除と削除の違いについて](https://www.facebook.com/help/125338004213029?locale=ja_JP)
+[^deactivate]: [Facebookヘルプ：Facebookプロフィールを一時的に利用解除する](https://www.facebook.com/help/214376678584711?locale=ja_JP)
+[^messenger-deactivated]: [Messengerヘルプ：Facebookアカウントを利用解除した場合にMessengerを使用する方法](https://www.messenger.com/help/1526848634305688?locale=ja_JP)
+[^export]: [Facebookヘルプ：自分のFacebook情報のコピーをエクスポートする](https://www.facebook.com/help/212802592074644?locale=ja_JP)
+[^export-cats]: [Facebookヘルプ：Facebookプロフィールからエクスポートできる情報のカテゴリ](https://www.facebook.com/help/930396167085762?locale=ja_JP)
+[^e2ee-download]: [Messengerヘルプ：Messengerのエンドツーエンド暗号化チャットのデータをダウンロードする方法](https://www.facebook.com/help/messenger-app/677912386869109?locale=ja_JP)
+[^secure-storage]: [Messengerヘルプ：Messengerのエンドツーエンド暗号化メッセージのバックアップ](https://www.facebook.com/help/messenger-app/440669631343608?locale=ja_JP)
+[^e2ee-default]: [Meta：Messengerでエンドツーエンド暗号化を標準に（英語）](https://about.fb.com/news/2023/12/default-end-to-end-encryption-on-messenger/)
+[^apps]: [Facebookヘルプ：Facebookに追加したアプリとゲームを確認する](https://www.facebook.com/help/100754513412802?locale=ja_JP)
+[^page-access]: [Facebookヘルプ：Facebookページへのアクセスについて](https://www.facebook.com/help/289207354498410?locale=ja_JP)
+[^groups]: [Facebookヘルプ：Facebookグループに管理者がいない場合はどうなりますか](https://www.facebook.com/help/1869148786729750?locale=ja_JP)
+[^dating]: [Facebookヘルプ：Facebookデートプロフィールを削除する方法](https://www.facebook.com/help/678721782921391?locale=ja_JP)
+[^verified]: [Facebookヘルプ：Meta認証クリエイターサブスクリプションをキャンセルする](https://www.facebook.com/help/947706246155091?locale=ja_JP)
+[^instagram-export]: [Instagramヘルプ：Instagramの情報のコピーをエクスポートする（英語）](https://help.instagram.com/181231772500920)
+[^instagram-delete]: [Instagramヘルプ：Instagramプロフィールを完全に削除または利用解除する](https://www.facebook.com/help/instagram/139886812848894?locale=ja_JP)
+[^policy]: [Metaプライバシーポリシー](https://www.facebook.com/privacy/policy/)
+[^non-users]: [Facebookヘルプ：Meta製品をご利用でない方向けの情報](https://www.facebook.com/help/637205020878504?locale=ja_JP)
