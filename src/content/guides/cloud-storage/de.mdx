@@ -1,0 +1,160 @@
+---
+title: "Cloud-Speicher wechseln: Umzug in eine verschlüsselte Cloud"
+description: "Wechsle von Dropbox, Google Drive, OneDrive oder iCloud ohne Datenverlust. Hol alles auf den Computer, kläre geteilte Ordner und stopp die alten Uploads."
+source: "79900a0fc6d1d4a9"
+sha: "8d0c1c51df9223a05148329314f6cb3011fac115"
+---
+
+<Short>
+Nutzt du iCloud, verschlüsselt [der erweiterte Datenschutz](#icloud) iCloud Drive Ende-zu-Ende, ohne dass du umziehen musst. Nur im Vereinigten Königreich geht das nicht. Sonst [such dir einen Anbieter aus](#pick) und [sichere seinen Wiederherstellungsschlüssel](#recovery-key), bevor du auch nur eine Datei hochlädst, denn ein verschlüsselter Anbieter kann deine Dateien meistens nicht retten, wenn du dein Passwort vergisst. [Hol dann jede Datei auf deinen Computer](#online-only), weil im synchronisierten Ordner lauter Dateien liegen können, die es nur online gibt, und [mach aus Google Docs echte Dateien](#google-docs). [Lad alles hoch und prüf es](#check), [kümmere dich um geteilte Ordner](#shared-folders), [schalte die Kamera-Uploads aus](#camera-uploads) und [räum erst dann die alte Cloud leer](#empty-it), denn durch die Kündigung wird nicht sofort etwas gelöscht.
+</Short>
+
+## Was sich beim Umzug ändert
+
+Die Gründe für einen Wechsel stehen auf den Seiten mit Alternativen zu <Swap product="google-drive">Google Drive</Swap>, <Swap product="dropbox">Dropbox</Swap>, <Swap product="microsoft-onedrive">OneDrive</Swap> und <Swap product="icloud">iCloud</Swap>, deshalb geht es in diesem Ratgeber um den Umzug selbst. Das meiste, was man dazu liest, hört bei der Wahl des Anbieters und beim Hochladen auf und lässt genau die Stellen aus, an denen es hakt: Dateien, die nie wirklich auf deinem Computer waren, Ordner, die auch andere nutzen, und ein Handy, das immer noch Fotos in das alte Konto hochlädt.
+
+Bei <Term slug="e2ee">Ende-zu-Ende-Verschlüsselung</Term> kann die Firma deine Dateien nicht lesen, und das heißt meistens auch, dass sie sie dir nicht zurückholen kann. Proton, Filen, Tresorit und Internxt sagen alle, dass deine Dateien weg sind, wenn du dein Passwort vergisst und keine Möglichkeit hast, es wiederherzustellen.[^proton-recovery][^filen][^tresorit][^internxt] Die Verschlüsselung verbirgt aber nicht alles. Proton verschlüsselt Dateinamen, Inhalte und Vorschaubilder, kann aber zum Beispiel weiterhin sehen, wie groß Dateien sind, wann sie erstellt und geändert wurden und wer sie hochgeladen hat.[^proton-privacy]
+
+## Such dir aus, wohin es geht
+
+<Tip id="icloud" priority="essential" effort={10} title="Du nutzt iCloud? Probier zuerst den erweiterten Datenschutz aus">
+Der erweiterte Datenschutz verschlüsselt iCloud Drive, Fotos, Notizen, das iCloud-Backup und sechs weitere Arten von Daten Ende-zu-Ende, zusätzlich zu den 15, die Apple ohnehin schon so verschlüsselt.[^apple-overview] Wenn deine Dateien in iCloud Drive liegen, ist die Sache damit vielleicht schon erledigt.
+
+Du brauchst dafür die Zwei-Faktor-Authentifizierung, einen Gerätecode, mindestens iOS 16.2 oder macOS 13.1 auf jedem Gerät, das bei deinem Apple Account angemeldet ist, und entweder einen Wiederherstellungskontakt oder einen 28-stelligen Wiederherstellungsschlüssel, denn Apple hat dann keine Schlüssel, mit denen es dir wieder Zugang verschaffen könnte.[^apple-adp] Geh auf dem iPhone zu <Path>Einstellungen --> [dein Name] --> iCloud --> Erweiterter Datenschutz</Path> und tippe auf „Erweiterten Datenschutz aktivieren“. Damit ist er für deinen ganzen Account aktiv, und iCloud.com im Browser ist abgeschaltet, bis du den Zugriff wieder einschaltest.[^apple-adp]
+
+Nicht abgedeckt sind iCloud Mail, Kontakte und Kalender, und auch nichts, was du über die Zusammenarbeit in Pages, Numbers und Keynote, über „Geteilte Alben“ oder per Link mit der Option „Jeder mit dem Link“ teilst.[^apple-overview]
+
+<Region place="uk">
+Nach einer Anordnung der britischen Regierung lässt Apple Leute im Vereinigten Königreich die Funktion nicht mehr einschalten, und Stand November 2026 kann sie dort immer noch niemand neu aktivieren. Hast du sie schon vorher eingeschaltet, bleibt sie vorerst an. Apple sagt, es werde den Betroffenen Zeit geben, sie selbst auszuschalten, hat aber immer noch kein Datum genannt. Verlass dich also nicht darauf, dass es so bleibt.[^apple-uk][^techcrunch][^macrumors] Im Vereinigten Königreich bekommst du deine Dateien deshalb weiterhin nur Ende-zu-Ende-verschlüsselt, wenn du sie zu einem anderen Anbieter umziehst oder [sie selbst verschlüsselst](#cryptomator).
+</Region>
+</Tip>
+
+<Tip id="pick" priority="essential" effort={20} title="Such dir einen Anbieter mit Apps für alle deine Geräte aus">
+Das sind die Empfehlungen aus der Liste für verschlüsselten Cloud-Speicher:
+
+<Picks section="Encrypted Cloud Storage" level={4} />
+
+Prüf, bevor du bezahlst, ob es für jeden Computer und jedes Handy, auf dem du den neuen Dienst nutzen willst, eine App gibt. Proton Drive zum Beispiel hat Desktop-Apps für Windows und Mac, unter Linux aber vorerst nur ein Kommandozeilen-Tool.[^proton-apps][^proton-roadmap] Wenn dein Handy seine Fotos in die alte Cloud hochlädt, sollte der neue Dienst das auch können. Proton Drive sichert die Fotos von deinem Handy in Originalqualität, unter Android allerdings standardmäßig nur die aus dem Ordner „Kamera“.[^proton-photos]
+
+Wenn du von Google Drive kommst, kann Proton Drive deine Dateien für dich rüberholen. Der Import funktioniert im Web mit privaten Google-Konten und macht aus Docs und Tabellen Word- und Excel-Dateien. Google Fotos, Dateien, die andere mit dir geteilt haben, und deine Freigabeeinstellungen bleiben dabei außen vor. Pro Import ist bei 100 GB oder 100.000 Dateien Schluss, und ein einzelnes Dokument oder eine Tabelle über 10 MB kommt nicht mit.[^proton-import][^proton-import-limits] Aus Dropbox lädst du deine Dateien selbst herunter und wieder hoch.[^proton-dropbox]
+</Tip>
+
+<Tip id="cryptomator" priority="optional" effort={30} title="Oder behalte deine Cloud und verschlüssle die Dateien selbst">
+Wenn dir ein Umzug zu viel ist, legt <App name="Cryptomator" /> einen verschlüsselten Ordner (Cryptomator nennt ihn Tresor) in deinem Dropbox-, Google-Drive-, OneDrive- oder iCloud-Drive-Ordner an. Alles, was du hineinlegst, wird zuerst auf deinem Computer verschlüsselt, und deine gewohnte App synchronisiert die verschlüsselten Kopien.[^cryptomator-vault] Der Anbieter kann weder die Dateien noch ihre Namen lesen. Sehen kann er aber, wie viele Dateien es sind, wie groß sie sind und wann sie geändert wurden, und dass du Cryptomator nutzt.[^cryptomator-security]
+
+Auf dem Computer ist Cryptomator kostenlos. Mit den Handy-Apps kannst du deine Dateien nur lesen, bis du bezahlst, entweder einmalig pro Plattform oder jährlich.[^cryptomator-pricing] Das Passwort eines Tresors kann Cryptomator nicht für dich zurücksetzen, also erstell für jeden Tresor einen Wiederherstellungsschlüssel und bewahr ihn gut auf.[^cryptomator-key]
+</Tip>
+
+<Tip id="recovery-key" priority="essential" effort={5} title="Sichere den Wiederherstellungsschlüssel, bevor du etwas hochlädst">
+Mach das gleich am ersten Tag, bevor deine Dateien drin sind. Wenn du bei Proton dein Passwort zurücksetzt, sind deine Drive-Dateien gesperrt, bis du sie mit deinem alten Passwort, deiner Wiederherstellungsphrase oder deiner Wiederherstellungsdatei entsperrst, und wenn du nichts davon findest, bleibt bei Proton als letzte Option nur, diese Dateien zu löschen.[^proton-recovery] Laut Filen verlierst du ohne den Wiederherstellungsschlüssel deine Dateien, laut Internxt löscht ein Zurücksetzen ohne den Backup-Schlüssel dein Konto, und Tresorit sagt, dass es keine Möglichkeit hat, dein Passwort wiederherzustellen.[^filen][^internxt][^tresorit]
+
+Bewahr den Schlüssel in deinem [Passwort-Manager](/de/ratgeber/password-manager/) auf und dazu einen Ausdruck an einem sicheren Ort, getrennt von deinem Computer, so wie Cryptomator es für seinen eigenen empfiehlt.[^cryptomator-vault]
+</Tip>
+
+## Hol alles aus der alten Cloud
+
+<Tip id="online-only" priority="essential" effort={30} title="Hol jede Datei auf deinen Computer, bevor du kopierst">
+Der Ordner auf deinem Computer kann vollständig aussehen, obwohl er es nicht ist. Laut Dropbox ist eine nur online verfügbare Datei bloß ein Platzhalter, OneDrive zeigt jede Datei an, ohne dass sie Platz belegt, bis du sie öffnest, im Streaming-Modus von Drive for Desktop bleiben Dateien in der Cloud, bis du sie öffnest oder offline verfügbar machst, und ein Mac kann ältere Dateien aus iCloud Drive auslagern, wenn der Speicherplatz knapp wird.[^dropbox-online-only][^onedrive-on-demand][^drive-stream][^apple-optimise] Sag der alten App also, bevor du irgendetwas kopierst, dass sie alles auf deinem Computer behalten soll:
+
+- Klick in Dropbox mit der rechten Maustaste auf deinen Dropbox-Ordner und wähl „Offline verfügbar machen“.[^dropbox-online-only]
+- Wähl in den OneDrive-Einstellungen unter Windows „Alle Dateien herunterladen“ und auf dem Mac „Alle OneDrive-Dateien jetzt herunterladen“.[^onedrive-on-demand][^onedrive-mac]
+- Klick auf dem Mac bei gedrückter Control-Taste auf den iCloud-Drive-Ordner und wähl „Geladene Objekte behalten“. Unter Windows klickst du ihn mit der rechten Maustaste an und wählst „Immer auf diesem Gerät behalten“.[^apple-keep][^icloud-windows]
+- Stell in Drive for Desktop vom Streamen aufs Spiegeln um, damit jede Datei sowohl auf deinem Computer als auch in der Cloud liegt.[^drive-stream]
+
+Prüf vorher, ob du genug Speicherplatz hast, und warte, bis alles fertig geladen ist, bevor du kopierst. Reicht der Platz nicht, kopier Ordner für Ordner auf eine externe Festplatte. Kopier die Dateien, statt sie zu verschieben, denn wenn du Dateien aus dem OneDrive-Ordner herausschiebst, werden sie aus OneDrive entfernt.[^onedrive-on-demand]
+
+Lösch nichts aus dem synchronisierten Ordner, bis du fertig bist. Wenn du bei Dropbox oder OneDrive eine nur online verfügbare Datei löschst, ist sie überall weg, nicht nur auf deinem Computer.[^dropbox-online-only][^onedrive-on-demand]
+</Tip>
+
+<Tip id="google-docs" priority="essential" effort={15} title="Mach aus Google Docs echte Dateien">
+Google Docs, Tabellen und Präsentationen öffnen sich nur im Browser, selbst aus Drive for Desktop heraus,[^drive-desktop] deshalb musst du sie erst in normale Dateien umwandeln, bevor irgendein anderes Programm sie öffnen kann. Wenn du nicht den Import von Proton nutzt, kannst du jede Datei einzeln in einem anderen Format herunterladen, etwa als Word-Datei oder PDF, oder alle auf einmal mit Google Takeout holen. Öffne danach ein paar davon, um zu prüfen, ob sie in einem Format angekommen sind, mit dem du etwas anfangen kannst.[^drive-download][^takeout]
+
+Wenn du Takeout nimmst, stell die Größe auf 50 GB, damit deine Dateien seltener auf mehrere Downloads verteilt werden. Der Downloadlink gilt nur etwa eine Woche, und jedes Archiv lässt sich fünfmal herunterladen.[^takeout]
+
+Lad außerdem alle Dateien herunter, die andere mit dir geteilt haben und die dir fehlen würden, denn die kommen mit deinen nicht mit.[^proton-import-limits]
+</Tip>
+
+## Bring alles rüber
+
+<Tip id="check" priority="essential" effort={20} title="Lad mit der Desktop-App hoch und prüf dann, ob alles da ist">
+Nimm für große Ordner die Desktop-Apps statt der Website. Der Download über die Website hat Grenzen: Bei Dropbox geht das nur mit Ordnern unter 250 GB und mit weniger als 10.000 Dateien, bei OneDrive ist bei 10.000 Dateien Schluss, und ein OneNote-Notizbuch in einem OneDrive-Ordner kommt als Textdatei mit einer Fehlermeldung darin heraus.[^dropbox-download][^onedrive-download]
+
+Wenn alles hochgeladen ist, vergleich für jeden Ordner auf oberster Ebene die Zahl der Dateien und die Gesamtgröße in der alten und der neuen App, und öffne ein paar Dateien aus verschiedenen Jahren, nicht nur die neuesten.
+
+Beim Kopieren kommt von jeder Datei nur die neueste Version mit. Dropbox Basic, Plus und Family heben ältere Versionen 30 Tage lang auf, OneDrive ebenfalls 30 Tage, und bei Google kannst du alte Versionen nur einzeln herunterladen. Speichere also alle alten Versionen, die dir wichtig sind, als eigene Dateien.[^dropbox-versions][^onedrive-versions][^drive-versions] Auch Kommentare in Dropbox kommen nicht mit der Datei mit, du kannst sie aber im Kommentarbereich als Textdatei herunterladen.[^dropbox-download]
+</Tip>
+
+<Tip id="shared-folders" priority="essential" effort={15} title="Kümmere dich um geteilte Ordner, bevor du etwas löschst">
+Wenn dir in Google Drive eine Datei gehört, die auch andere nutzen, haben sie keinen Zugriff mehr darauf, sobald du sie endgültig löschst. Vorher kannst du die Eigentümerschaft auf jemand anderen übertragen, sofern die Datei schon mit dieser Person geteilt ist und sie die Übertragung annimmt. An ein Arbeits- oder Schulkonto geht das nicht, und wenn du einen Ordner überträgst, werden die Dateien darin nicht mit übertragen.[^drive-delete][^drive-owner]
+
+Wenn du in Dropbox einen geteilten Ordner löschst, der dir gehört, ist er für alle weg, mit denen er geteilt ist. Hebst du stattdessen die Freigabe auf, kannst du die anderen eine Kopie behalten lassen. Gehört der Ordner jemand anderem, verschwindet er beim Löschen nur aus deiner Dropbox.[^dropbox-delete][^dropbox-unshare] Links, die du geteilt hast, funktionieren nicht mehr, sobald die Datei gelöscht ist.[^dropbox-links]
+
+Wenn du Dateien aus einem geteilten iCloud-Drive-Ordner kopierst, wird die Freigabe nicht mitkopiert.[^apple-archive] Sag den Leuten also, wohin die Sachen umziehen, und teil sie aus der neuen App noch einmal. In Proton Drive kann ein Freigabelink ein Passwort und ein Ablaufdatum haben, und wer ihn öffnet, braucht kein Proton-Konto.[^proton-links]
+</Tip>
+
+## Die alte Cloud stilllegen
+
+<Tip id="camera-uploads" priority="essential" effort={5} title="Schalte die Kamera-Uploads auf deinem Handy aus">
+Wenn dein Handy Fotos in die alte App sichert, bleibt das eingeschaltet, bis du es dort ausschaltest. Geh in der Dropbox-App unter Android zu <Path>Konto --> Einstellungen --> Kamera-Uploads</Path> und schalte „Meine Fotos sichern“ aus.[^dropbox-camera] Bei OneDrive findest du das in den Einstellungen der App.[^onedrive-camera]
+
+Bei Google sichert nicht Drive, sondern Google Fotos die Fotos von deinem Handy, und Google Fotos teilt sich ein Speicherkontingent mit Drive und Gmail.[^google-storage][^drive-photos] Auch der Google-Drive-Import von Proton lässt Google Fotos aus,[^proton-import-limits] deshalb steht im [Ratgeber zum Leben ohne Google](/de/ratgeber/degoogle/#drive-and-photos), wie du sie umziehst.
+</Tip>
+
+<Tip id="empty-it" priority="essential" effort={10} title="Räum die alte Cloud selbst leer, das erledigt die Kündigung nicht">
+Wenn du dein Abo kündigst, werden deine Dateien nicht gelöscht, zumindest nicht sofort. Google bewahrt sie mindestens zwei Jahre lang auf, wenn du über den kostenlosen 15 GB liegst, und kündigt eine Löschung mindestens drei Monate vorher an.[^google-storage] Bis dahin kann niemand deine Dateien bearbeiten oder kopieren, du kannst keine neuen hochladen, und Gmail kann keine E-Mails mehr senden oder empfangen.[^google-one][^google-one-policy] Microsoft macht OneDrive schreibgeschützt, sperrt es nach drei Monaten und löscht es nach sechs Monaten unter Umständen.[^ms-expire] Der kostenlose Dropbox-Tarif hat 2 GB, und Dropbox kann Dateien löschen, bis du wieder darunter liegst.[^dropbox-cancel]
+
+Wenn die neue Cloud also eine Weile gut läuft, lösch die Dateien selbst und leere den Papierkorb. Kündige danach das Abo und lösch das Konto, wenn du möchtest. Dropbox löscht ein Konto erst, wenn das Abo gekündigt ist, und Dateien in geteilten Ordnern bleiben für die anderen darin erhalten.[^dropbox-account] Wenn du auf dem Mac iCloud Drive deaktivierst, kannst du eine Kopie deiner Dateien in einem Ordner namens „iCloud Drive (Archiv)“ behalten.[^apple-desktop]
+</Tip>
+
+[^proton-recovery]: [Proton Support: Wiederherstellen von Proton Drive-Dateien nach dem Zurücksetzen des Passworts](https://proton.me/de/support/drive-data-recovery)
+[^filen]: [Filen: Datenschutzerklärung](https://filen.io/privacy)
+[^tresorit]: [Tresorit: Nutzungsbedingungen](https://tresorit.com/de/terms-of-use)
+[^internxt]: [Internxt-Hilfe: Wie ändere ich mein Internxt-Passwort?](https://help.internxt.com/en/articles/6531347-how-do-i-change-my-internxt-password)
+[^proton-privacy]: [Proton Drive: Datenschutzerklärung](https://proton.me/de/drive/privacy-policy)
+[^apple-overview]: [Apple Support: Sicherheitsüberblick zu iCloud-Daten](https://support.apple.com/de-de/102651)
+[^apple-adp]: [Apple Support: Erweiterten Datenschutz für iCloud aktivieren](https://support.apple.com/de-de/108756)
+[^apple-uk]: [Apple Support: Erweiterter Datenschutz im Vereinigten Königreich](https://support.apple.com/de-de/122234)
+[^techcrunch]: [TechCrunch: Apple wehrt sich gegen die jüngste Forderung der britischen Regierung nach einer Hintertür in iCloud](https://techcrunch.com/2026/08/03/apple-challenges-uk-governments-latest-demand-for-icloud-backdoor-report/)
+[^macrumors]: [MacRumors: Großbritannien verliert den Streit um die Geheimhaltung seiner Hintertür-Anordnung gegen Apple](https://www.macrumors.com/2026/11/19/uk-loses-secrecy-fight-over-apple-backdoor-order/)
+[^proton-apps]: [Proton Drive: Die Apps herunterladen](https://proton.me/de/drive/download)
+[^proton-roadmap]: [Proton: Produkt-Roadmaps für Herbst und Winter 2026](https://proton.me/de/blog/2026-autumn-winter-roadmaps)
+[^proton-photos]: [Proton Support: So aktivierst du die Fotosicherung](https://proton.me/de/support/enable-photo-backup)
+[^proton-import]: [Proton Support: Dateien aus Google Drive in Proton Drive importieren](https://proton.me/de/support/import-files-google-drive)
+[^proton-import-limits]: [Proton Support: Fehlerbehebung bei Easy Switch für Proton Drive](https://proton.me/de/support/drive-easy-switch-troubleshooting)
+[^proton-dropbox]: [Proton Support: Dateien von Dropbox in Proton Drive importieren](https://proton.me/de/support/import-files-dropbox)
+[^cryptomator-vault]: [Cryptomator-Dokumentation: Tresore hinzufügen](https://docs.cryptomator.org/desktop/adding-vaults/)
+[^cryptomator-security]: [Cryptomator-Dokumentation: Sicherheitsziel](https://docs.cryptomator.org/security/security-target/)
+[^cryptomator-pricing]: [Cryptomator: Preise](https://cryptomator.org/de/pricing/)
+[^cryptomator-key]: [Cryptomator-Dokumentation: Passwort und Wiederherstellungsschlüssel](https://docs.cryptomator.org/desktop/password-and-recovery-key/)
+[^dropbox-online-only]: [Dropbox-Hilfe: Speicherplatz freigeben mit nur online verfügbaren Dateien](https://help.dropbox.com/de-de/sync/make-files-online-only)
+[^onedrive-on-demand]: [Microsoft Support: Sparen von Speicherplatz mit OneDrive-Dateien bei Bedarf für Windows](https://support.microsoft.com/de-de/office/save-disk-space-with-onedrive-files-on-demand-for-windows-0e6860d3-d9f3-4971-b321-7092438fb38e)
+[^drive-stream]: [Google Drive-Hilfe: Dateien mit Drive for Desktop streamen und spiegeln](https://support.google.com/drive/answer/13401938?hl=de)
+[^apple-optimise]: [Mac-Benutzerhandbuch: Dateien in iCloud Drive auf dem Mac speichern](https://support.apple.com/de-de/guide/mac-help/mchle5a61431/mac)
+[^onedrive-mac]: [Microsoft Support: Sparen von Speicherplatz mit OneDrive-Dateien bei Bedarf für Mac](https://support.microsoft.com/de-de/office/save-disk-space-with-onedrive-files-on-demand-for-mac-529f6d53-e572-4922-a585-e7a318c135f0)
+[^apple-keep]: [Mac-Benutzerhandbuch: Arbeiten mit Ordnern und Dateien in iCloud Drive](https://support.apple.com/de-de/guide/mac-help/mchl1a02d711/mac)
+[^icloud-windows]: [Benutzerhandbuch für iCloud für Windows: Geladene iCloud Drive-Dateien auf deinem Windows-Computer behalten](https://support.apple.com/de-de/guide/icloud-windows/icw8531ad6b7/icloud)
+[^drive-desktop]: [Google Drive-Hilfe: Google Drive for Desktop verwenden](https://support.google.com/drive/answer/10838124?hl=de)
+[^drive-download]: [Google Drive-Hilfe: Datei herunterladen](https://support.google.com/drive/answer/2423534?hl=de)
+[^takeout]: [Google-Konto-Hilfe: So laden Sie Ihre Google-Daten herunter](https://support.google.com/accounts/answer/3024190?hl=de)
+[^dropbox-download]: [Dropbox-Hilfe: Ganze Ordner herunterladen](https://help.dropbox.com/sync/download-entire-folders)
+[^onedrive-download]: [Microsoft Support: Herunterladen von Dateien und Ordnern aus OneDrive oder SharePoint](https://support.microsoft.com/de-de/office/download-files-and-folders-from-onedrive-or-sharepoint-5c7397b7-19c7-4893-84fe-d02e8fa5df05)
+[^dropbox-versions]: [Dropbox-Hilfe: Ältere Versionen von Dateien wiederherstellen](https://help.dropbox.com/delete-restore/recover-older-versions)
+[^onedrive-versions]: [Microsoft Support: Wiederherstellen einer früheren Version einer Datei in OneDrive](https://support.microsoft.com/de-de/office/restore-a-previous-version-of-a-file-stored-in-onedrive-159cad6d-d76e-4981-88ef-de6e96c93893)
+[^drive-versions]: [Google Drive-Hilfe: Aktivitäten und Dateiversionen prüfen](https://support.google.com/drive/answer/2409045?hl=de)
+[^drive-delete]: [Google Drive-Hilfe: Dateien in Google Drive löschen](https://support.google.com/drive/answer/2375102?hl=de)
+[^drive-owner]: [Google Drive-Hilfe: Eigentümerschaft für Dateien übertragen](https://support.google.com/drive/answer/2494892?hl=de)
+[^dropbox-delete]: [Dropbox-Hilfe: Was passiert, wenn ich Dateien in Dropbox lösche?](https://help.dropbox.com/delete-restore/deleted-files)
+[^dropbox-unshare]: [Dropbox-Hilfe: Freigabe von Dateien und Ordnern aufheben](https://help.dropbox.com/share/unshare-folder)
+[^dropbox-links]: [Dropbox-Hilfe: Probleme mit geteilten Links beheben](https://help.dropbox.com/share/shared-link-stopped-working)
+[^apple-archive]: [Apple Support: In iCloud gespeicherte Daten archivieren oder kopieren](https://support.apple.com/de-de/108306)
+[^proton-links]: [Proton Support: So erstellst du einen teilbaren Link in Proton Drive](https://proton.me/de/support/drive-shareable-link)
+[^dropbox-camera]: [Dropbox-Hilfe: Wie verwende ich die Funktion „Kamera-Upload“?](https://help.dropbox.com/de-de/create-upload/camera-uploads-overview)
+[^onedrive-camera]: [Microsoft Support: Beheben von Problemen beim Hochladen von Dateien auf die OneDrive-Website](https://support.microsoft.com/de-de/onedrive/fix-problems-uploading-files-on-the-onedrive-website)
+[^google-storage]: [Google Drive-Hilfe: So funktioniert der Google-Speicherplatz](https://support.google.com/drive/answer/9312312?hl=de)
+[^drive-photos]: [Google Drive-Hilfe: Drive for Desktop-Einstellungen anpassen](https://support.google.com/drive/answer/13470231?hl=de)
+[^google-one]: [Google One-Hilfe: Google One-Abo kündigen](https://support.google.com/googleone/answer/9056360?hl=de)
+[^google-one-policy]: [Google One-Hilfe: Richtlinien für Kauf, Kündigung und Erstattung](https://support.google.com/googleone/answer/2736362?hl=de)
+[^ms-expire]: [Microsoft Support: Was geschieht, wenn Ihr Microsoft 365-Abonnement abläuft?](https://support.microsoft.com/de-de/accounts-billing/subscriptions/what-happens-when-my-microsoft-365-subscription-expires)
+[^dropbox-cancel]: [Dropbox-Hilfe: Dropbox-Abo kündigen oder ändern](https://help.dropbox.com/plans/downgrade-dropbox-individual-plans)
+[^dropbox-account]: [Dropbox-Hilfe: Dropbox-Konto löschen](https://help.dropbox.com/account-access/delete-account)
+[^apple-desktop]: [Apple Support: Ordner „Schreibtisch“ und „Dokumente“ auf dem Mac deaktivieren](https://support.apple.com/de-de/126628)
