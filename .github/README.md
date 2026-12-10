@@ -68,6 +68,13 @@ Find out what leaked, change any password you reused, and watch for the scam tha
 <a href="https://awesomeprivacy.peng.ly/guides/delete-facebook/"><b>How to delete Facebook without losing your photos</b></a><br>
 Get your photos and encrypted Messenger chats out, save what Meta's export misses, and fix Facebook Login and your Pages before you delete the account.<br>
 <sub>6 min read · 12 tips · accounts · checked 10 Dec 2026</sub><br>
+<a href="https://awesomeprivacy.peng.ly/de/ratgeber/delete-facebook/" title="Deutsch: Facebook-Konto löschen, ohne deine Fotos zu verlieren"><img src="https://flagcdn.com/40x30/de.png" width="20" alt="Deutsch"></a>
+<a href="https://awesomeprivacy.peng.ly/es/guias/delete-facebook/" title="Español: Cómo eliminar tu cuenta de Facebook sin perder tus fotos"><img src="https://flagcdn.com/40x30/es.png" width="20" alt="Español"></a>
+<a href="https://awesomeprivacy.peng.ly/fr/guides/delete-facebook/" title="Français: Supprimer votre compte Facebook sans perdre vos photos"><img src="https://flagcdn.com/40x30/fr.png" width="20" alt="Français"></a>
+<a href="https://awesomeprivacy.peng.ly/pt/guias/delete-facebook/" title="Português: Excluir a conta do Facebook sem perder suas fotos"><img src="https://flagcdn.com/40x30/br.png" width="20" alt="Português"></a>
+<a href="https://awesomeprivacy.peng.ly/it/guide/delete-facebook/" title="Italiano: Come eliminare l'account Facebook senza perdere le foto"><img src="https://flagcdn.com/40x30/it.png" width="20" alt="Italiano"></a>
+<a href="https://awesomeprivacy.peng.ly/ru/guides/delete-facebook/" title="Русский: Как удалить аккаунт Facebook и не потерять фотографии"><img src="https://flagcdn.com/40x30/ru.png" width="20" alt="Русский"></a>
+<a href="https://awesomeprivacy.peng.ly/ja/guides/delete-facebook/" title="日本語: 写真を保存してFacebookを退会する"><img src="https://flagcdn.com/40x30/jp.png" width="20" alt="日本語"></a>
 </td>
 </tr>
 <tr>
