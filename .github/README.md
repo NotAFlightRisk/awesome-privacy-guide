@@ -62,6 +62,16 @@ Find out what leaked, change any password you reused, and watch for the scam tha
 <table>
 <tr>
 <td width="260" valign="top">
+<a href="https://awesomeprivacy.peng.ly/guides/cloud-storage/"><img src="https://awesomeprivacy.peng.ly/og/d/cloud-storage.jpg" width="260" alt="How to move your files to encrypted cloud storage"></a>
+</td>
+<td valign="top">
+<a href="https://awesomeprivacy.peng.ly/guides/cloud-storage/"><b>How to move your files to encrypted cloud storage</b></a><br>
+Leave Dropbox, Google Drive, OneDrive or iCloud without losing files. Get every file onto your computer, sort out shared folders and stop the old uploads.<br>
+<sub>9 min read · 10 tips · accounts · checked 10 Dec 2026</sub><br>
+</td>
+</tr>
+<tr>
+<td width="260" valign="top">
 <a href="https://awesomeprivacy.peng.ly/guides/delete-facebook/"><img src="https://awesomeprivacy.peng.ly/og/d/delete-facebook.jpg" width="260" alt="How to delete Facebook without losing your photos"></a>
 </td>
 <td valign="top">
