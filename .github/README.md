@@ -62,6 +62,16 @@ Find out what leaked, change any password you reused, and watch for the scam tha
 <table>
 <tr>
 <td width="260" valign="top">
+<a href="https://awesomeprivacy.peng.ly/guides/delete-facebook/"><img src="https://awesomeprivacy.peng.ly/og/d/delete-facebook.jpg" width="260" alt="How to delete Facebook without losing your photos"></a>
+</td>
+<td valign="top">
+<a href="https://awesomeprivacy.peng.ly/guides/delete-facebook/"><b>How to delete Facebook without losing your photos</b></a><br>
+Get your photos and encrypted Messenger chats out, save what Meta's export misses, and fix Facebook Login and your Pages before you delete the account.<br>
+<sub>6 min read · 12 tips · accounts · checked 10 Dec 2026</sub><br>
+</td>
+</tr>
+<tr>
+<td width="260" valign="top">
 <a href="https://awesomeprivacy.peng.ly/guides/degoogle/"><img src="https://awesomeprivacy.peng.ly/og/d/degoogle.jpg" width="260" alt="How to de-Google your life, one swap at a time"></a>
 </td>
 <td valign="top">
