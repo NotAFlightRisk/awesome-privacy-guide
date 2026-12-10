@@ -1,0 +1,128 @@
+---
+title: "Excluir a conta do Facebook sem perder suas fotos"
+description: "Salve fotos, conversas criptografadas do Messenger e o que a exportação da Meta não traz, e resolva o Facebook Login e as Páginas antes de excluir a conta."
+source: "9298b4cdd4752bee"
+sha: "8ab23c972068b4cb0f4f76e381423fbc294edc70"
+---
+
+<Short>
+Antes de excluir qualquer coisa, [crie outro jeito de entrar nos apps que usam o Facebook Login](#facebook-login) e [passe suas Páginas e grupos para outra pessoa](#pages-and-groups). Depois, [exporte suas informações](#export) em alta qualidade, [baixe as conversas criptografadas do Messenger](#encrypted-chats) num computador e [salve as fotos que os amigos postaram de você](#tagged-photos), já que elas não vêm na exportação. [Confira o que você baixou](#check-the-download) antes de [excluir a conta](#delete) e, depois, não entre mais no Facebook até ela ser apagada de vez, porque entrar de novo cancela a exclusão.
+</Short>
+
+## Por que não é só apertar um botão
+
+A <Swap product="facebook">página de alternativas ao Facebook</Swap> fala do que a Meta faz com os seus dados, e o [Enshittification Index](https://enshittification.peng.ly/facebook) tem uma lista com datas de como o Facebook mudou. Por isso, este guia trata só de sair sem perder nada. Depois que a exclusão for concluída, a Meta diz que não vai ser possível recuperar nada do que você adicionou.[^delete] E as fotos também não estão todas num lugar só. A exportação da Meta tem o que você postou, as conversas criptografadas do Messenger têm um download próprio, e as fotos que outras pessoas postaram de você nem entram na exportação.[^export-cats][^e2ee-download]
+
+A Meta está migrando as configurações da conta da Central de Contas para uma seção chamada Conta Meta, então você vai ver uma ou outra em Configurações.[^export] Os menus dentro delas não são bem iguais, e os passos mostram os dois caminhos onde isso faz diferença.
+
+## Antes de excluir qualquer coisa
+
+<Tip id="facebook-login" priority="essential" effort={20} title="Crie outro jeito de entrar nos apps que usam o Facebook Login">
+Quando a conta deixar de existir, o Facebook Login para de funcionar em todos os apps e sites em que você o usava, e a Meta diz que talvez seja preciso entrar em contato com cada app para recuperar a conta.[^delete] Para ver quais usam o Facebook Login, abra <Path>Configurações e privacidade --> Configurações --> Apps e sites</Path> num computador.[^apps] Em cada um que você quiser manter, adicione uma senha ou outra forma de entrar pelas configurações do próprio app e confira se funciona numa janela anônima. Um [gerenciador de senhas](/pt/guias/password-manager/) é o lugar certo para guardar as senhas novas.
+
+Se você entra no Meta Quest com o Facebook, excluir o Facebook apaga também as compras, as conquistas e os créditos da loja do Quest.[^delete]
+</Tip>
+
+<Tip id="pages-and-groups" priority="essential" effort={10} title="Passe suas Páginas e grupos para outra pessoa">
+Uma Página que só você controla é excluída junto com a conta. Se você quer que ela continue, dê a outra pessoa acesso ao Facebook com controle total da Página antes. Essa pessoa vai poder fazer tudo o que você faz, inclusive remover você, por isso escolha alguém de confiança.[^delete][^page-access]
+
+Se o grupo não tiver nenhum outro admin além de você, a Meta pausa o grupo quando você sai, a menos que alguém aceite um convite de admin em até sete dias.[^groups] Torne outra pessoa admin antes de ir embora e confira se ela aceitou.
+</Tip>
+
+<Tip id="keep-in-touch" priority="optional" effort={20} title="Junte os telefones e os aniversários que você vai querer">
+Excluir o Facebook leva o Messenger junto.[^delete] Não encontramos nada da Meta dizendo que a exportação inclui o telefone ou o e-mail dos seus amigos, por isso vale pedir o contato das pessoas com quem você conversa e anotar os aniversários que você não quer esquecer. Se o grupo da família fica no Messenger, a dica do guia do WhatsApp de [mandar um link de grupo do Signal no grupo antigo](/pt/guias/leave-whatsapp/#group-link) funciona do mesmo jeito lá.
+
+Se você está no meio de uma venda no Marketplace, termine a venda ou passe o seu telefone para quem está comprando antes.
+</Tip>
+
+<Tip id="what-else" priority="optional" effort={5} title="Veja o que mais está ligado à conta">
+Excluir o perfil do Facebook também apaga o do Facebook Dating (Facebook Namoro, no app em português).[^dating] A Meta diz que os outros perfis da sua Conta Meta não são afetados. Ela não cita o Instagram pelo nome, mas uma conta do Instagram ligada ali deve continuar funcionando.[^delete] Se você pretende excluir essa também, exporte antes: o Instagram tem uma exportação própria, e ela deixa de estar disponível depois que a conta do Instagram é excluída.[^instagram-export][^instagram-delete]
+
+Se você assina o Meta Verified, cancele por conta própria antes de excluir a conta. A Meta diz que sair da conta ou apagar o app não cancela a assinatura, e não diz o que acontece quando você exclui a conta. Ela também não dá reembolso parcial.[^verified]
+</Tip>
+
+## Tire suas fotos de lá
+
+<Tip id="export" priority="essential" effort={15} title="Exporte suas informações em alta qualidade">
+A exportação da Meta já se chamou “Baixar suas informações”. Ela gera um arquivo zip com o que você compartilhou no Facebook, incluindo fotos e vídeos.[^export]
+
+<Steps>
+1. Num computador, clique na sua foto do perfil no canto superior direito e abra <Path>Configurações e privacidade --> Configurações</Path>. No app, toque em “Menu” antes.
+2. Abra a “Central de Contas” ou a “Conta Meta”, a que aparecer para você, e depois <Path>Suas informações e permissões --> Exportar suas informações --> Criar exportação</Path>.
+3. Escolha o perfil do Facebook que você quer exportar e depois “Exportar para o dispositivo”.
+4. Defina o intervalo de datas para cobrir tudo e a qualidade da mídia como alta. Quanto ao formato, o HTML abre como uma página da web no navegador, e o JSON é um formato que outros apps conseguem ler, o que, segundo a Meta, facilita levar as informações para outro serviço. Se quiser os dois, exporte duas vezes.
+5. Clique em “Iniciar exportação”. A Meta avisa por e-mail e no Facebook quando o arquivo estiver pronto, e a partir daí você tem quatro dias para baixá-lo.[^export]
+</Steps>
+
+Com alta qualidade, o arquivo fica maior, e vale conferir se você tem espaço. Se você tem mais de um perfil do Facebook, exporte cada um deles.[^export] A exportação não inclui nada que você já tenha apagado.[^export-cats] Faça isso antes de excluir a conta, porque um perfil com exclusão agendada só pode ser exportado se você cancelar a exclusão.[^export]
+</Tip>
+
+<Tip id="encrypted-chats" priority="essential" effort={10} title="Baixe suas conversas criptografadas do Messenger num computador">
+A Meta começou a deixar as conversas pessoais do Messenger <Term slug="e2ee">criptografadas de ponta a ponta</Term> por padrão em dezembro de 2023, e essas conversas têm um download separado.[^e2ee-default][^e2ee-download] Ele traz as mensagens que você enviou e recebeu, além das fotos e dos arquivos que estavam nelas, inclusive os que mandaram para você. Só funciona num computador:
+
+<Steps>
+1. Acesse o facebook.com e clique em “Messenger”, no canto superior direito.
+2. Clique em “Opções”, ao lado de “Conversas”, e depois em <Path>Histórico de conversas --> Último backup --> Baixar backup de conversas</Path>.[^e2ee-download]
+</Steps>
+
+Isso baixa o backup de conversas mais recente. A Meta diz que agora as mensagens criptografadas são salvas nesse backup automaticamente, mas abra o arquivo e confira se as conversas mais antigas estão lá antes de excluir qualquer coisa.[^secure-storage]
+</Tip>
+
+<Tip id="tagged-photos" priority="optional" effort={15} title="Salve as fotos que outras pessoas postaram de você">
+As fotos que outra pessoa postou não vêm na exportação, nem mesmo aquelas em que marcaram você.[^export-cats] Se tiver alguma de que você sentiria falta, peça a quem postou que mande os originais.
+</Tip>
+
+<Tip id="check-the-download" priority="essential" effort={10} title="Confira o que você baixou antes de excluir">
+Descompacte a exportação e abra uma foto do seu primeiro ano no Facebook, uma do mês passado e um vídeo. A Meta não diz se as fotos baixadas mantêm a data em que foram tiradas. Se elas vão para um app de fotos, importe algumas primeiro e confira se aparecem nas datas certas.
+
+Depois, guarde duas cópias, uma delas fora do computador, como num pendrive. Quando a exclusão for concluída, não dá mais para baixar nada.
+</Tip>
+
+<Tip id="new-home" priority="optional" effort={30} title="Escolha onde as fotos vão ficar">
+Uma pasta no computador já resolve. Se você quer as fotos no celular de novo, ou compartilhadas com a família como eram os álbuns do Facebook, estes são os apps de fotos da lista:
+
+<Picks section="Photo Management" level={4} />
+</Tip>
+
+## Exclua a conta
+
+<Tip id="deactivate-first" priority="optional" effort={5} title="Na dúvida, desative primeiro">
+Desativar esconde o perfil sem apagar nada, e você pode voltar quando quiser. O Messenger continua funcionando, e você pode conversar normalmente enquanto decide. Não dá para entrar num Meta Quest com o Facebook enquanto a conta estiver desativada, e entrar em outro app com o Facebook reativa a conta. Resolva esses dois pontos antes.[^deactivate][^messenger-deactivated] A opção fica no mesmo menu “Desativação ou exclusão” dos passos abaixo.
+</Tip>
+
+<Tip id="delete" priority="essential" effort={10} title="Exclua a conta e não entre mais nela">
+Antes, saia do Facebook e do Messenger em todos os aparelhos e desinstale os apps do celular, para não acabar entrando de novo sem querer. Depois:
+
+<Steps>
+1. Num computador, clique na sua foto do perfil e abra <Path>Configurações e privacidade --> Configurações</Path>. No app, toque em “Menu” antes.
+2. Abra a “Conta Meta” ou a “Central de Contas”. Se aparecer “Gerenciar conta” (ou “Gerenciar contas”), abra essa opção e depois “Gerenciar”. Se não aparecer, abra <Path>Dados pessoais --> Propriedade e controle da conta</Path>.
+3. Abra “Desativação ou exclusão”, escolha o perfil do Facebook, selecione a opção de excluir e siga os passos para confirmar.[^delete]
+</Steps>
+
+A Meta dá 30 dias para você mudar de ideia, mas diz que esse prazo varia conforme a região, e entrar no Facebook nesse período cancela a exclusão.[^delete][^deact-vs-del] Apagar tudo o que você postou pode levar até 90 dias a partir do pedido, cópias podem ficar nos backups da Meta por mais tempo, e ela pode guardar algumas informações por motivos legais. As mensagens que você enviou continuam nas caixas de entrada dos seus amigos.[^delete]
+</Tip>
+
+## Depois que a conta for apagada
+
+<Tip id="still-tracked" priority="optional" effort={10} title="A Meta ainda recebe alguns dados sobre você">
+Excluir a conta não impede que sites e apps mandem informações sobre você para a Meta. A política de privacidade da Meta diz que a empresa recebe informações de parceiros mesmo que você não tenha feito login nem tenha uma conta, e os amigos que enviam a agenda de contatos entregam também o seu número e e-mail.[^policy][^non-users] Um bloqueador de <Term slug="tracker">rastreadores</Term> impede que os rastreadores das listas dele carreguem no navegador, e o [guia de privacidade no navegador](/pt/guias/browser-privacy/) indica um para começar.
+</Tip>
+
+[^delete]: [Central de Ajuda do Facebook: Como excluir permanentemente seu perfil do Facebook](https://www.facebook.com/help/224562897555674?locale=pt_BR)
+[^deact-vs-del]: [Central de Ajuda do Facebook: Saiba a diferença entre desativar e excluir seu perfil](https://www.facebook.com/help/125338004213029?locale=pt_BR)
+[^deactivate]: [Central de Ajuda do Facebook: Como desativar seu perfil do Facebook temporariamente](https://www.facebook.com/help/214376678584711?locale=pt_BR)
+[^messenger-deactivated]: [Central de Ajuda do Messenger: Como usar o Messenger com uma conta do Facebook desativada](https://www.messenger.com/help/1526848634305688?locale=pt_BR)
+[^export]: [Central de Ajuda do Facebook: Exportar uma cópia das suas informações do Facebook](https://www.facebook.com/help/212802592074644?locale=pt_BR)
+[^export-cats]: [Central de Ajuda do Facebook: Saiba quais categorias de informações estão disponíveis para exportação do seu perfil do Facebook](https://www.facebook.com/help/930396167085762?locale=pt_BR)
+[^e2ee-download]: [Central de Ajuda do Messenger: Como baixar dados de conversas criptografadas de ponta a ponta no Messenger](https://www.facebook.com/help/messenger-app/677912386869109?locale=pt_BR)
+[^secure-storage]: [Central de Ajuda do Messenger: Backups de mensagens criptografadas de ponta a ponta no Messenger](https://www.facebook.com/help/messenger-app/440669631343608?locale=pt_BR)
+[^e2ee-default]: [Meta: Lançando a criptografia de ponta-a-ponta por padrão no Messenger](https://about.fb.com/br/news/2023/12/lancando-a-criptografia-de-ponta-a-ponta-por-padrao-no-messenger/)
+[^apps]: [Central de Ajuda do Facebook: Encontrar os apps e os jogos que você adicionou ao Facebook](https://www.facebook.com/help/100754513412802?locale=pt_BR)
+[^page-access]: [Central de Ajuda do Facebook: Sobre o acesso à Página do Facebook](https://www.facebook.com/help/289207354498410?locale=pt_BR)
+[^groups]: [Central de Ajuda do Facebook: O que acontece quando um grupo do Facebook não tem administradores](https://www.facebook.com/help/1869148786729750?locale=pt_BR)
+[^dating]: [Central de Ajuda do Facebook: Como excluir seu perfil do Facebook Namoro](https://www.facebook.com/help/678721782921391?locale=pt_BR)
+[^verified]: [Central de Ajuda do Facebook: Como cancelar sua assinatura do Meta Verified para criadores de conteúdo](https://www.facebook.com/help/947706246155091?locale=pt_BR)
+[^instagram-export]: [Central de Ajuda do Instagram: Como exportar uma cópia das suas informações do Instagram](https://help.instagram.com/181231772500920)
+[^instagram-delete]: [Central de Ajuda do Instagram: Como excluir ou desativar seu perfil do Instagram permanentemente](https://www.facebook.com/help/instagram/139886812848894?locale=pt_BR)
+[^policy]: [Política de Privacidade da Meta](https://www.facebook.com/privacy/policy/?locale=pt_BR)
+[^non-users]: [Central de Ajuda do Facebook: Informações para as pessoas que não usam os Produtos da Meta](https://www.facebook.com/help/637205020878504?locale=pt_BR)

@@ -1,0 +1,128 @@
+---
+title: "Facebook-Konto löschen, ohne deine Fotos zu verlieren"
+description: "Hol Fotos und verschlüsselte Messenger-Chats raus, sichere, was der Export auslässt, und kümmere dich vor dem Löschen um Facebook Login und deine Seiten."
+source: "9298b4cdd4752bee"
+sha: "8ab23c972068b4cb0f4f76e381423fbc294edc70"
+---
+
+<Short>
+Bevor du irgendetwas löschst, [richte für Apps, bei denen du dich mit Facebook anmeldest, einen anderen Zugang ein](#facebook-login) und [gib deine Seiten und Gruppen in andere Hände](#pages-and-groups). [Exportier dann deine Daten](#export) in hoher Qualität, [lad am Computer deine verschlüsselten Messenger-Chats herunter](#encrypted-chats) und [sichere die Fotos von dir, die andere gepostet haben](#tagged-photos), denn die fehlen im Export. [Schau nach, ob alles da ist](#check-the-download), bevor du [das Konto löschst](#delete). Bleib danach abgemeldet, bis es weg ist, denn sobald du dich wieder bei Facebook anmeldest, bricht das die Löschung ab.
+</Short>
+
+## Warum ein Klick nicht reicht
+
+Was Meta mit deinen Daten macht, steht auf der <Swap product="facebook">Seite mit Alternativen zu Facebook</Swap>, und der [Enshittification Index](https://enshittification.peng.ly/facebook) listet mit Datum auf, wie sich Facebook verändert hat. In diesem Ratgeber geht es deshalb darum, wie du rauskommst, ohne etwas zu verlieren. Ist das Löschen einmal durch, kannst du laut Meta nichts mehr von dem zurückholen, was du hinzugefügt hast.[^delete] Außerdem liegen deine Fotos nicht alle an einem Ort. Im Export von Meta steckt, was du hochgeladen hast, für verschlüsselte Messenger-Chats gibt es einen eigenen Download, und Fotos, die andere von dir gepostet haben, sind gar nicht im Export.[^export-cats][^e2ee-download]
+
+Meta zieht die Kontoeinstellungen gerade von der „Kontenübersicht“ in einen Bereich namens „Meta-Konto“ um, deshalb siehst du in den Einstellungen das eine oder das andere.[^export] Die Menüs darunter sind nicht ganz gleich, also nennen die Schritte dort, wo es darauf ankommt, beide.
+
+## Bevor du etwas löschst
+
+<Tip id="facebook-login" priority="essential" effort={20} title="Richte bei Apps mit Facebook Login einen anderen Zugang ein">
+Sobald das Konto weg ist, funktioniert Facebook Login bei keiner App und keiner Website mehr, bei der du es benutzt hast, und laut Meta musst du dich dann eventuell an jede App einzeln wenden, um wieder an dein Konto zu kommen.[^delete] Welche das sind, siehst du am Computer unter <Path>Einstellungen und Privatsphäre --> Einstellungen --> Apps und Websites</Path>.[^apps] Für jede, die du behalten willst, richtest du in den Einstellungen der App selbst ein Passwort oder eine andere Anmeldemethode ein und prüfst dann in einem privaten Fenster, ob es klappt. Die neuen Passwörter sind in einem [Passwort-Manager](/de/ratgeber/password-manager/) am besten aufgehoben.
+
+Wenn du dich an deiner Meta Quest mit Facebook anmeldest, verschwinden mit Facebook auch deine Käufe, deine Erfolge und dein Store-Guthaben für die Quest.[^delete]
+</Tip>
+
+<Tip id="pages-and-groups" priority="essential" effort={10} title="Gib deine Seiten und Gruppen in andere Hände">
+Eine Seite, die nur du verwaltest, wird zusammen mit deinem Konto gelöscht. Wenn sie weiterlaufen soll, gib vorher jemand anderem Zugriff mit uneingeschränkter Kontrolle. Diese Person kann dann alles, was du kannst, und dich sogar entfernen, also such dir jemanden aus, dem du vertraust.[^delete][^page-access]
+
+Wenn eine Gruppe außer dir keine Admins hat, pausiert Meta sie, sobald du die Gruppe verlässt, es sei denn, jemand nimmt innerhalb von sieben Tagen eine Admin-Einladung an.[^groups] Mach also vorher jemand anderen zum Admin und prüf, ob die Einladung angenommen wurde.
+</Tip>
+
+<Tip id="keep-in-touch" priority="optional" effort={20} title="Sammle die Nummern und Geburtstage ein, die du noch brauchst">
+Mit Facebook verschwindet auch der Messenger.[^delete] Wir haben bei Meta keinen Hinweis gefunden, dass der Export die Telefonnummern oder E-Mail-Adressen deiner Freunde enthält, also frag die Leute, mit denen du schreibst, direkt danach und notier dir die Geburtstage, die du auf keinen Fall verpassen willst. Wenn der Familienchat im Messenger läuft, klappt der Trick aus dem WhatsApp-Ratgeber, [einen Signal-Gruppen-Link in der alten Gruppe zu posten](/de/ratgeber/leave-whatsapp/#group-link), dort genauso.
+
+Wenn du gerade etwas auf dem Marketplace verkaufst, schließ den Verkauf vorher ab oder tausch mit der Person, die es kaufen will, Nummern aus.
+</Tip>
+
+<Tip id="what-else" priority="optional" effort={5} title="Prüf, was sonst noch am Konto hängt">
+Wenn du dein Facebook-Profil löschst, wird auch dein Facebook Dating-Profil gelöscht.[^dating] Laut Meta sind die anderen Profile in deinem Meta-Konto nicht betroffen. Instagram nennt Meta dabei zwar nicht ausdrücklich, aber ein dort verknüpftes Instagram-Konto sollte weiterlaufen.[^delete] Falls du das auch löschen willst, exportier es vorher: Instagram hat einen eigenen Export, und den gibt es nicht mehr, sobald ein Instagram-Konto gelöscht ist.[^instagram-export][^instagram-delete]
+
+Wenn du für Meta Verified bezahlst, kündige das Abo selbst, bevor du gehst. Laut Meta wird es nicht gekündigt, wenn du dich abmeldest oder die App löschst, und was beim Löschen des Kontos passiert, sagt Meta nicht. Anteilige Rückerstattungen gibt es auch nicht.[^verified]
+</Tip>
+
+## Hol deine Fotos raus
+
+<Tip id="export" priority="essential" effort={15} title="Exportier deine Daten in hoher Qualität">
+Das Export-Tool von Meta hieß früher „Deine Informationen herunterladen“. Du bekommst damit eine ZIP-Datei mit dem, was du auf Facebook geteilt hast, samt deinen Fotos und Videos.[^export]
+
+<Steps>
+1. Klick am Computer oben rechts auf dein Profilbild und öffne dann <Path>Einstellungen und Privatsphäre --> Einstellungen</Path>. In der App tippst du vorher auf „Menü“.
+2. Öffne „Kontenübersicht“ oder „Meta-Konto“, je nachdem, was du siehst, und dann <Path>Deine Informationen und Berechtigungen --> Deine Informationen exportieren --> Export erstellen</Path>.
+3. Wähl das Facebook-Profil aus, das du exportieren willst, und dann „Zu Gerät exportieren“.
+4. Stell den Datumsbereich so ein, dass er alles abdeckt, und die Medienqualität auf die höchste Stufe. Beim Format hast du die Wahl: HTML öffnet sich wie eine Webseite in deinem Browser, und JSON ist ein Format, das andere Apps lesen können. Laut Meta lassen sich deine Informationen damit leichter zu einem anderen Dienst mitnehmen. Wenn du beides willst, exportierst du zweimal.
+5. Klick auf „Export starten“. Meta sagt dir per E-Mail und auf Facebook Bescheid, wenn der Export fertig ist, und dann hast du vier Tage Zeit, ihn herunterzuladen.[^export]
+</Steps>
+
+In hoher Qualität wird die Datei größer, also sieh nach, ob du genug Platz hast. Wenn du mehr als ein Facebook-Profil hast, exportier jedes davon.[^export] Was du schon gelöscht hast, ist im Export nicht dabei.[^export-cats] Erledige das, bevor du das Konto löschst, denn ein Profil, das zur Löschung vorgesehen ist, kannst du erst exportieren, wenn du das Löschen abbrichst.[^export]
+</Tip>
+
+<Tip id="encrypted-chats" priority="essential" effort={10} title="Lad deine verschlüsselten Messenger-Chats am Computer herunter">
+Im Dezember 2023 hat Meta angefangen, private Chats im Messenger standardmäßig auf <Term slug="e2ee">Ende-zu-Ende-Verschlüsselung</Term> umzustellen, und für diese Chats gibt es einen eigenen Download.[^e2ee-default][^e2ee-download] Darin sind die Nachrichten, die du gesendet und empfangen hast, samt den Fotos und Dateien darin, auch denen, die dir andere geschickt haben. Das geht nur am Computer:
+
+<Steps>
+1. Öffne facebook.com und klick oben rechts auf „Messenger“.
+2. Klick neben „Chats“ auf „Optionen“ und dann auf <Path>Chatverlauf --> Letztes Backup --> Chat-Backup herunterladen</Path>.[^e2ee-download]
+</Steps>
+
+Damit bekommst du dein letztes Chat-Backup. Laut Meta landen verschlüsselte Nachrichten inzwischen automatisch in diesem Backup, aber öffne die Datei trotzdem und prüf, ob deine älteren Chats drin sind, bevor du irgendetwas löschst.[^secure-storage]
+</Tip>
+
+<Tip id="tagged-photos" priority="optional" effort={15} title="Sichere die Fotos von dir, die andere gepostet haben">
+Fotos, die jemand anderes gepostet hat, sind nicht in deinem Export, auch nicht die, auf denen du markiert bist.[^export-cats] Wenn welche dabei sind, die dir fehlen würden, bitte die Person, die sie gepostet hat, dir die Originale zu schicken.
+</Tip>
+
+<Tip id="check-the-download" priority="essential" effort={10} title="Prüf vor dem Löschen, ob alles da ist">
+Entpack den Export und öffne ein Foto aus deinem ersten Jahr auf Facebook, eins vom letzten Monat und ein Video. Meta sagt nicht, ob heruntergeladene Fotos ihr Aufnahmedatum behalten. Wenn sie in eine Foto-App sollen, importier also erst eine Handvoll und prüf, ob sie unter dem richtigen Datum einsortiert werden.
+
+Bewahr dann zwei Kopien auf, eine davon nicht auf deinem Computer, sondern zum Beispiel auf einem USB-Stick. Ist das Löschen erst durch, kannst du sie nicht noch einmal herunterladen.
+</Tip>
+
+<Tip id="new-home" priority="optional" effort={30} title="Such deinen Fotos ein neues Zuhause">
+Ein Ordner auf deinem Computer reicht völlig. Wenn du sie wieder auf dem Handy haben oder mit der Familie teilen willst, so wie früher deine Facebook-Alben, sind das die Foto-Apps aus unserer Liste:
+
+<Picks section="Photo Management" level={4} />
+</Tip>
+
+## Lösch das Konto
+
+<Tip id="deactivate-first" priority="optional" effort={5} title="Wenn du unsicher bist, deaktivier es erst mal">
+Beim Deaktivieren wird dein Profil verborgen, ohne dass etwas gelöscht wird, und du kannst jederzeit zurückkommen. Der Messenger funktioniert weiter, du kannst also chatten, während du überlegst. Solange das Konto deaktiviert ist, kannst du dich nicht mit Facebook an einer Meta Quest anmelden, und wenn du dich mit Facebook bei einer anderen App anmeldest, wird dein Konto wieder aktiviert. Stell diese Apps also vorher um.[^deactivate][^messenger-deactivated] Die Option steckt im selben Menü „Deaktivieren oder Löschen“, das du unten zum Löschen öffnest.
+</Tip>
+
+<Tip id="delete" priority="essential" effort={10} title="Lösch das Konto und bleib danach abgemeldet">
+Melde dich vorher auf jedem Gerät von Facebook und vom Messenger ab und lösch die Apps von deinem Handy, damit dich nichts aus Versehen wieder anmeldet. Dann:
+
+<Steps>
+1. Klick am Computer auf dein Profilbild und öffne dann <Path>Einstellungen und Privatsphäre --> Einstellungen</Path>. In der App tippst du vorher auf „Menü“.
+2. Öffne „Meta-Konto“ oder „Kontenübersicht“. Wenn du „Konto verwalten“ (oder „Konten verwalten“) siehst, öffne es und dann „Verwalten“. Wenn nicht, öffne <Path>Personenbezogene Angaben --> Kontoinhaberschaft und -steuerung</Path>.
+3. Öffne „Deaktivieren oder Löschen“, wähl dein Facebook-Profil aus, entscheide dich fürs Löschen und folge den Schritten zur Bestätigung.[^delete]
+</Steps>
+
+Meta gibt dir 30 Tage Bedenkzeit, wobei die Frist nach eigenen Angaben je nach Region variiert, und wenn du dich in dieser Zeit wieder bei Facebook anmeldest, wird das Löschen abgebrochen.[^delete][^deact-vs-del] Bis alles gelöscht ist, was du gepostet hast, können ab deinem Antrag bis zu 90 Tage vergehen, Kopien können noch länger in den Backups von Meta liegen, und manche Informationen behält Meta eventuell aus rechtlichen Gründen. Nachrichten, die du verschickt hast, bleiben in den Postfächern deiner Freunde.[^delete]
+</Tip>
+
+## Wenn das Konto weg ist
+
+<Tip id="still-tracked" priority="optional" effort={10} title="Meta bekommt weiterhin einige Daten über dich">
+Auch wenn das Konto gelöscht ist, schicken Websites und Apps weiterhin Informationen über dich an Meta. In der Datenschutzrichtlinie von Meta steht, dass Meta Informationen von Partnern erhält, „unabhängig davon, ob du bei unseren Produkten angemeldet bist bzw. ein Konto auf ihnen hast oder nicht“, und Freunde, die ihr Adressbuch hochladen, geben deine Nummer und E-Mail-Adresse gleich mit.[^policy][^non-users] Ein <Term slug="tracker">Tracker</Term>-Blocker sorgt dafür, dass die Tracker auf seinen Listen in deinem Browser gar nicht erst geladen werden, und im [Ratgeber zum Browser-Datenschutz](/de/ratgeber/browser-privacy/) findest du einen, mit dem du anfangen kannst.
+</Tip>
+
+[^delete]: [Facebook-Hilfe: Dein Facebook-Profil dauerhaft löschen](https://www.facebook.com/help/224562897555674?locale=de_DE)
+[^deact-vs-del]: [Facebook-Hilfe: Dein Profil deaktivieren oder löschen: die Unterschiede](https://www.facebook.com/help/125338004213029?locale=de_DE)
+[^deactivate]: [Facebook-Hilfe: Dein Facebook-Profil vorübergehend deaktivieren](https://www.facebook.com/help/214376678584711?locale=de_DE)
+[^messenger-deactivated]: [Messenger-Hilfe: Den Messenger nach Deaktivieren deines Facebook-Kontos verwenden](https://www.messenger.com/help/1526848634305688?locale=de_DE)
+[^export]: [Facebook-Hilfe: Eine Kopie deiner Facebook-Informationen exportieren](https://www.facebook.com/help/212802592074644?locale=de_DE)
+[^export-cats]: [Facebook-Hilfe: Welche Kategorien von Informationen können aus deinem Facebook-Profil exportiert werden?](https://www.facebook.com/help/930396167085762?locale=de_DE)
+[^e2ee-download]: [Messenger-Hilfe: Daten aus Ende-zu-Ende-verschlüsselten Chats im Messenger herunterladen](https://www.facebook.com/help/messenger-app/677912386869109?locale=de_DE)
+[^secure-storage]: [Messenger-Hilfe: Backups für Ende-zu-Ende-verschlüsselte Nachrichten im Messenger](https://www.facebook.com/help/messenger-app/440669631343608?locale=de_DE)
+[^e2ee-default]: [Meta: Messenger bekommt standardmäßig Ende-zu-Ende-Verschlüsselung](https://about.fb.com/news/2023/12/default-end-to-end-encryption-on-messenger/)
+[^apps]: [Facebook-Hilfe: Apps und Spiele finden, die ich zu Facebook hinzugefügt habe](https://www.facebook.com/help/100754513412802?locale=de_DE)
+[^page-access]: [Facebook-Hilfe: Zugriff auf Facebook-Seiten](https://www.facebook.com/help/289207354498410?locale=de_DE)
+[^groups]: [Facebook-Hilfe: Was ist zu beachten, wenn es in einer Facebook-Gruppe keine Admins gibt?](https://www.facebook.com/help/1869148786729750?locale=de_DE)
+[^dating]: [Facebook-Hilfe: Dein Facebook Dating-Profil löschen](https://www.facebook.com/help/678721782921391?locale=de_DE)
+[^verified]: [Facebook-Hilfe: Dein Meta Verified-Abo für Creator*innen kündigen](https://www.facebook.com/help/947706246155091?locale=de_DE)
+[^instagram-export]: [Instagram-Hilfe: Eine Kopie deiner Instagram-Informationen exportieren](https://help.instagram.com/181231772500920)
+[^instagram-delete]: [Instagram-Hilfe: Dein Instagram-Profil dauerhaft löschen oder deaktivieren](https://www.facebook.com/help/instagram/139886812848894?locale=de_DE)
+[^policy]: [Meta-Datenschutzrichtlinie](https://www.facebook.com/privacy/policy/?locale=de_DE)
+[^non-users]: [Facebook-Hilfe: Informationen für Personen, die keine Meta-Produkte nutzen](https://www.facebook.com/help/637205020878504?locale=de_DE)

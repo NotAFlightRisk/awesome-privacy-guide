@@ -1,0 +1,128 @@
+---
+title: "Supprimer votre compte Facebook sans perdre vos photos"
+description: "Récupérez vos photos et vos discussions Messenger chiffrées, sauvegardez ce que l’export de Meta oublie et réglez le cas de Facebook Login et de vos Pages."
+source: "9298b4cdd4752bee"
+sha: "8ab23c972068b4cb0f4f76e381423fbc294edc70"
+---
+
+<Short>
+Avant de supprimer quoi que ce soit, [prévoyez un autre moyen de connexion pour les applications auxquelles vous vous connectez avec Facebook](#facebook-login) et [confiez vos Pages et vos groupes à quelqu’un d’autre](#pages-and-groups). Ensuite, [exportez vos informations](#export) en haute qualité, [téléchargez vos discussions Messenger chiffrées](#encrypted-chats) sur un ordinateur et [enregistrez les photos de vous publiées par vos amis](#tagged-photos), puisque l’export ne les contient pas. [Vérifiez ce que vous avez récupéré](#check-the-download) avant de [supprimer le compte](#delete), puis ne vous reconnectez plus tant que la suppression n’est pas définitive : une reconnexion à Facebook l’annule.
+</Short>
+
+## Pourquoi un seul bouton ne suffit pas
+
+La <Swap product="facebook">page des alternatives à Facebook</Swap> explique ce que Meta fait de vos données, et l’[Enshittification Index](https://enshittification.peng.ly/facebook) retrace, dates à l’appui, la façon dont Facebook a changé. Ce guide explique donc comment partir sans rien perdre. Meta indique qu’une fois la suppression effective, vous ne pourrez plus rien récupérer de ce que vous avez ajouté.[^delete] Et vos photos ne sont pas toutes au même endroit. L’export de Meta contient ce que vous avez mis en ligne, les discussions Messenger chiffrées se téléchargent à part, et les photos de vous publiées par d’autres personnes ne figurent pas du tout dans l’export.[^export-cats][^e2ee-download]
+
+Meta est en train de déplacer les paramètres des comptes de la section « Espace Comptes » vers une section baptisée « Compte Meta », si bien que vous verrez l’un ou l’autre dans « Paramètres ».[^export] Les menus qui s’y trouvent ne sont pas tout à fait les mêmes, alors, quand ils diffèrent vraiment, les étapes donnent les deux versions.
+
+## Avant de supprimer quoi que ce soit
+
+<Tip id="facebook-login" priority="essential" effort={20} title="Prévoyez un autre moyen de connexion pour les applications où vous utilisez Facebook">
+Une fois le compte supprimé, Facebook Login cesse de fonctionner sur toutes les applications et tous les sites où vous l’utilisiez, et Meta prévient que vous devrez peut-être contacter chaque application pour récupérer votre compte.[^delete] Pour savoir quels sites et applications l’utilisent, ouvrez <Path>Paramètres et confidentialité --> Paramètres --> Applications et sites web</Path> sur un ordinateur.[^apps] Pour chacun de ceux que vous voulez garder, ajoutez un mot de passe ou un autre moyen de connexion dans les paramètres de l’application elle-même, puis vérifiez que ça fonctionne dans une fenêtre de navigation privée. Rangez ces nouveaux mots de passe dans un [gestionnaire de mots de passe](/fr/guides/password-manager/).
+
+Si vous vous connectez à un casque Meta Quest avec Facebook, supprimer Facebook supprime aussi vos achats Quest, vos succès et le crédit que vous avez sur la boutique.[^delete]
+</Tip>
+
+<Tip id="pages-and-groups" priority="essential" effort={10} title="Confiez vos Pages et vos groupes à quelqu’un d’autre">
+Une Page que personne d’autre que vous ne contrôle est supprimée en même temps que votre compte. Si vous voulez qu’elle continue d’exister, donnez-en d’abord le contrôle total à quelqu’un d’autre. Cette personne pourra faire tout ce que vous pouvez faire, y compris vous retirer, alors choisissez quelqu’un en qui vous avez confiance.[^delete][^page-access]
+
+Si vous êtes l’unique admin d’un groupe, Meta met le groupe en pause quand vous le quittez, sauf si quelqu’un accepte une invitation à devenir admin dans les sept jours.[^groups] Ajoutez donc une autre personne comme admin avant de partir, et vérifiez qu’elle a bien accepté.
+</Tip>
+
+<Tip id="keep-in-touch" priority="optional" effort={20} title="Récupérez les numéros et les anniversaires que vous voulez garder">
+Supprimer Facebook, c’est aussi supprimer Messenger.[^delete] Nous n’avons rien trouvé chez Meta qui indique que l’export contienne les numéros de téléphone ou les adresses e-mail de vos amis, alors demandez-les directement aux personnes avec qui vous échangez des messages, et notez les anniversaires que vous vous en voudriez d’oublier. Si la discussion de groupe familiale est sur Messenger, l’astuce du guide WhatsApp, qui consiste à [poster un lien de groupe Signal dans l’ancien groupe](/fr/guides/leave-whatsapp/#group-link), y marche tout aussi bien.
+
+Si vous êtes en pleine vente sur Marketplace, terminez-la d’abord ou échangez vos numéros avec la personne qui achète.
+</Tip>
+
+<Tip id="what-else" priority="optional" effort={5} title="Vérifiez ce qui est rattaché au compte">
+Supprimer votre profil Facebook supprime aussi votre profil Facebook Rencontres (Facebook Dating).[^dating] Meta indique que les autres profils de votre compte Meta ne sont pas concernés. Elle ne cite pas Instagram, mais un compte Instagram qui y est rattaché devrait continuer d’exister.[^delete] Si vous comptez le supprimer aussi, exportez-le d’abord : Instagram a son propre export, et celui-ci n’est plus disponible une fois le compte Instagram supprimé.[^instagram-export][^instagram-delete]
+
+Si vous payez un abonnement Meta Verified, résiliez-le vous-même avant de partir. Meta précise que se déconnecter ou supprimer l’application ne le résilie pas, mais ne dit pas ce que change la suppression du compte. Il n’y a pas non plus de remboursement partiel.[^verified]
+</Tip>
+
+## Récupérez vos photos
+
+<Tip id="export" priority="essential" effort={15} title="Exportez vos informations en haute qualité">
+L’outil d’export de Meta s’appelait autrefois « Télécharger vos informations ». Vous obtenez un fichier ZIP qui contient ce que vous avez partagé sur Facebook, photos et vidéos comprises.[^export]
+
+<Steps>
+1. Sur un ordinateur, cliquez sur votre photo de profil en haut à droite, puis ouvrez <Path>Paramètres et confidentialité --> Paramètres</Path>. Dans l’application, appuyez d’abord sur « Menu ».
+2. Ouvrez « Espace Comptes » ou « Compte Meta », selon ce que vous voyez, puis <Path>Vos informations et autorisations --> Exporter vos informations --> Créer une exportation</Path>.
+3. Choisissez le profil Facebook à exporter, puis sélectionnez « Exporter sur mon appareil ».
+4. Choisissez une plage de dates qui couvre tout et réglez la qualité du contenu multimédia au plus haut. Pour le format, HTML s’ouvre comme une page web dans votre navigateur, et JSON est un format que d’autres applications savent lire, ce qui, selon Meta, facilite le transfert de vos informations vers un autre service. Si vous voulez les deux, faites deux exports.
+5. Cliquez sur « Démarrer l’exportation ». Meta vous prévient par e-mail et sur Facebook quand l’export est prêt, et vous avez alors 4 jours pour le télécharger.[^export]
+</Steps>
+
+Une qualité élevée alourdit le fichier, alors vérifiez que vous avez assez de place. Si vous avez plusieurs profils Facebook, faites un export pour chacun.[^export] L’export ne contient rien de ce que vous avez déjà supprimé.[^export-cats] Faites-le avant de supprimer le compte, car un profil en attente de suppression ne peut pas être exporté tant que vous n’avez pas annulé la suppression.[^export]
+</Tip>
+
+<Tip id="encrypted-chats" priority="essential" effort={10} title="Téléchargez vos discussions Messenger chiffrées sur un ordinateur">
+En décembre 2023, Meta a commencé à activer par défaut le <Term slug="e2ee">chiffrement de bout en bout</Term> sur les discussions personnelles de Messenger, et ces discussions se téléchargent à part.[^e2ee-default][^e2ee-download] Ce téléchargement contient les messages que vous avez envoyés et reçus, ainsi que les photos et les fichiers qu’ils renferment, y compris ceux qu’on vous a envoyés. Il ne fonctionne que sur ordinateur :
+
+<Steps>
+1. Allez sur facebook.com et cliquez sur « Messenger » en haut à droite.
+2. Cliquez sur « Options » à côté de « Discussions », puis sur <Path>Historique des discussions --> Dernière sauvegarde --> Télécharger la sauvegarde des discussions</Path>.[^e2ee-download]
+</Steps>
+
+Vous obtenez ainsi votre sauvegarde de discussions la plus récente. D’après Meta, les messages chiffrés sont désormais enregistrés automatiquement dans cette sauvegarde, mais ouvrez le fichier et vérifiez que vos anciennes discussions y figurent bien avant de supprimer quoi que ce soit.[^secure-storage]
+</Tip>
+
+<Tip id="tagged-photos" priority="optional" effort={15} title="Enregistrez les photos de vous publiées par d’autres">
+Les photos publiées par quelqu’un d’autre ne figurent pas dans votre export, même celles qui portent votre identification.[^export-cats] S’il y en a que vous regretteriez, demandez à la personne qui les a publiées de vous envoyer les originaux.
+</Tip>
+
+<Tip id="check-the-download" priority="essential" effort={10} title="Vérifiez ce que vous avez récupéré avant de supprimer le compte">
+Décompressez l’export et ouvrez une photo de votre première année sur Facebook, une du mois dernier et une vidéo. Meta ne dit pas si les photos téléchargées gardent leur date de prise de vue : si elles doivent aller dans une application photo, importez-en d’abord quelques-unes et vérifiez qu’elles se rangent aux bonnes dates.
+
+Gardez ensuite deux copies, dont une ailleurs que sur votre ordinateur, par exemple sur une clé USB. Une fois la suppression effective, vous ne pourrez plus les télécharger.
+</Tip>
+
+<Tip id="new-home" priority="optional" effort={30} title="Trouvez où ranger vos photos">
+Un dossier sur votre ordinateur fait très bien l’affaire. Si vous voulez les retrouver sur votre téléphone, ou les partager avec votre famille comme vous le faisiez avec vos albums Facebook, voici les applications photo de la liste :
+
+<Picks section="Photo Management" level={4} />
+</Tip>
+
+## Supprimez le compte
+
+<Tip id="deactivate-first" priority="optional" effort={5} title="Dans le doute, commencez par désactiver le compte">
+La désactivation masque votre profil sans rien supprimer, et vous pouvez revenir quand vous voulez. Messenger continue de fonctionner, donc vous pouvez toujours discuter le temps de vous décider. Tant que le compte est désactivé, vous ne pouvez pas vous connecter à un Meta Quest avec Facebook, et vous connecter à une autre application avec Facebook réactive votre compte : réglez donc ces deux points d’abord.[^deactivate][^messenger-deactivated] L’option se trouve dans le même menu « Désactivation ou suppression » que la suppression, décrite ci-dessous.
+</Tip>
+
+<Tip id="delete" priority="essential" effort={10} title="Supprimez-le, puis ne vous reconnectez plus">
+Commencez par vous déconnecter de Facebook et de Messenger sur tous vos appareils, et supprimez les applications de votre téléphone, pour que rien ne vous reconnecte par accident. Ensuite :
+
+<Steps>
+1. Sur un ordinateur, cliquez sur votre photo de profil, puis ouvrez <Path>Paramètres et confidentialité --> Paramètres</Path>. Dans l’application, appuyez d’abord sur « Menu ».
+2. Ouvrez « Compte Meta » ou « Espace Comptes ». Si vous voyez « Gérer le compte » ou « Gérer les comptes », cliquez sur « Gestion du compte » (ou sur « Gérer les comptes »), puis sur « Gérer ». Sinon, ouvrez <Path>Informations personnelles --> Propriété et contrôle du compte</Path>.
+3. Ouvrez « Désactivation ou suppression », choisissez votre profil Facebook, optez pour la suppression et suivez les étapes pour confirmer.[^delete]
+</Steps>
+
+Meta vous laisse 30 jours pour changer d’avis, tout en précisant que ce délai varie selon les régions, et vous reconnecter à Facebook pendant cette période annule la suppression.[^delete][^deact-vs-del] La suppression de tout ce que vous avez publié peut prendre jusqu’à 90 jours à compter de votre demande, des copies peuvent rester plus longtemps dans les sauvegardes de Meta, et Meta peut conserver certaines informations pour des raisons légales. Les messages que vous avez envoyés restent dans les boîtes de réception de vos amis.[^delete]
+</Tip>
+
+## Une fois le compte supprimé
+
+<Tip id="still-tracked" priority="optional" effort={10} title="Meta reçoit encore des données sur vous">
+Supprimer le compte n’empêche pas les sites web et les applications d’envoyer des informations sur vous à Meta. Sa politique de confidentialité indique que Meta reçoit des informations de ses partenaires, « que vous soyez connecté ou non et que vous ayez un compte ou non », et les amis qui importent leur carnet d’adresses lui transmettent aussi votre numéro et votre adresse e-mail.[^policy][^non-users] Un bloqueur de <Term slug="tracker">traceurs</Term> empêche ceux qui figurent sur ses listes de se charger dans votre navigateur, et le [guide sur la confidentialité du navigateur](/fr/guides/browser-privacy/) en propose un pour commencer.
+</Tip>
+
+[^delete]: [Aide Facebook : Supprimer définitivement votre profil Facebook](https://www.facebook.com/help/224562897555674?locale=fr_FR)
+[^deact-vs-del]: [Aide Facebook : Découvrez la différence entre la désactivation et la suppression de votre profil](https://www.facebook.com/help/125338004213029?locale=fr_FR)
+[^deactivate]: [Aide Facebook : Désactiver temporairement votre profil Facebook](https://www.facebook.com/help/214376678584711?locale=fr_FR)
+[^messenger-deactivated]: [Aide Messenger : Comment utiliser Messenger avec un compte Facebook désactivé](https://www.messenger.com/help/1526848634305688?locale=fr_FR)
+[^export]: [Aide Facebook : Exporter une copie de vos informations Facebook](https://www.facebook.com/help/212802592074644?locale=fr_FR)
+[^export-cats]: [Aide Facebook : Découvrez les catégories d’informations pouvant être exportées à partir de votre profil Facebook](https://www.facebook.com/help/930396167085762?locale=fr_FR)
+[^e2ee-download]: [Aide Messenger : Comment télécharger les données des discussions chiffrées de bout en bout sur Messenger](https://www.facebook.com/help/messenger-app/677912386869109?locale=fr_FR)
+[^secure-storage]: [Aide Messenger : Sauvegardes pour les messages chiffrés de bout en bout sur Messenger](https://www.facebook.com/help/messenger-app/440669631343608?locale=fr_FR)
+[^e2ee-default]: [Meta : Lancement du chiffrement de bout en bout par défaut sur Messenger](https://about.fb.com/news/2023/12/default-end-to-end-encryption-on-messenger/) (en anglais)
+[^apps]: [Aide Facebook : Trouver les applications et les jeux que vous avez ajoutés à Facebook](https://www.facebook.com/help/100754513412802?locale=fr_FR)
+[^page-access]: [Aide Facebook : À propos de l’accès à la Page Facebook](https://www.facebook.com/help/289207354498410?locale=fr_FR)
+[^groups]: [Aide Facebook : Que se passe-t-il lorsqu’un groupe Facebook n’a pas d’admin ?](https://www.facebook.com/help/1869148786729750?locale=fr_FR)
+[^dating]: [Aide Facebook : Comment supprimer votre profil Facebook Rencontres](https://www.facebook.com/help/678721782921391?locale=fr_FR)
+[^verified]: [Aide Facebook : Résilier votre abonnement Meta Verified](https://www.facebook.com/help/947706246155091?locale=fr_FR)
+[^instagram-export]: [Aide Instagram : Exporter une copie de vos informations Instagram](https://help.instagram.com/181231772500920)
+[^instagram-delete]: [Aide Instagram : Supprimer votre profil Instagram](https://www.facebook.com/help/instagram/139886812848894?locale=fr_FR)
+[^policy]: [Politique de confidentialité de Meta](https://www.facebook.com/privacy/policy/?locale=fr_FR)
+[^non-users]: [Aide Facebook : Informations destinées aux personnes qui n’utilisent pas les produits Meta](https://www.facebook.com/help/637205020878504?locale=fr_FR)
