@@ -1,0 +1,137 @@
+---
+title: How to delete Facebook without losing your photos
+description: Get your photos and encrypted Messenger chats out, save what Meta's export misses, and fix Facebook Login and your Pages before you delete the account.
+type: switch
+topic: accounts
+sections: [Photo Management, Social Networks]
+products: [facebook]
+terms: [e2ee, tracker]
+related: [leave-whatsapp, password-manager, browser-privacy]
+further:
+  - url: https://enshittification.peng.ly/facebook
+    label: How Facebook has changed since 2007, with dates
+  - url: https://digital-defense.io/checklist/social-media
+    label: The social media checklist, for the accounts you keep
+published: 2026-12-10
+checked: 2026-12-10
+---
+
+<Short>
+Before you delete anything, [give the apps you sign into with Facebook another way in](#facebook-login) and [hand your Pages and groups to someone else](#pages-and-groups). Then [export your information](#export) at high quality, [download your encrypted Messenger chats](#encrypted-chats) on a computer, and [save the photos friends posted of you](#tagged-photos), since the export leaves those out. [Check what you've got](#check-the-download) before you [delete the account](#delete), then stay logged out for 30 days, because logging back in cancels it.
+</Short>
+
+## Why it takes more than one button
+
+The <Swap product="facebook">Facebook alternatives page</Swap> covers what Meta does with your data, and the [Enshittification Index](https://enshittification.peng.ly/facebook) has a dated list of how Facebook's changed, so this guide is about getting out without losing anything. Once the deletion goes through, Meta says you can't get any of it back.[^delete] And your photos are in more than one place. Meta's export has what you uploaded, but encrypted Messenger chats have a download of their own, and photos other people posted of you aren't in either.[^export-cats][^e2ee-download]
+
+Meta is moving people from Accounts Centre to what it calls Meta Account, so you'll see one or the other in Settings.[^export] Where the menus under them differ, the steps below give both.
+
+## Before you delete anything
+
+<Tip id="facebook-login" priority="essential" effort={20} title="Give the apps you sign into with Facebook another way in">
+Once the account's gone, Facebook Login stops working everywhere, and Meta says you may have to contact each app to get your account back.[^delete] To see which ones use it, open <Path>Settings & privacy --> Settings --> Apps and Websites</Path> on a computer.[^apps] For each one you want to keep, add a password or another way to sign in from that app's own settings, then check it works in a private window. A [password manager](/guides/password-manager/) is the place to keep the new passwords.
+
+If you log into a Meta Quest headset with Facebook, deleting Facebook deletes your Quest purchases, achievements and store credit as well.[^delete]
+</Tip>
+
+<Tip id="pages-and-groups" priority="essential" effort={10} title="Hand your Pages and groups to someone else">
+A Page that only you control gets deleted along with your account. If you want it to carry on, give someone else full control of it first. They'll be able to do anything you can, including removing you, so pick someone you trust.[^delete][^page-access]
+
+Groups aren't deleted, but a group whose only admin leaves gets paused if nobody accepts an admin invite within seven days.[^groups] If you run one, make someone else an admin before you go, and check they've accepted.
+</Tip>
+
+<Tip id="keep-in-touch" priority="optional" effort={20} title="Collect the numbers and birthdays you'll want">
+Deleting Facebook takes Messenger with it.[^delete] We couldn't find anything from Meta saying the export includes your friends' phone numbers or email addresses, so ask the people you message for theirs, and write down the birthdays you'd hate to miss. If the family group chat lives on Messenger, the WhatsApp guide's trick of [posting a Signal group link in the old group](/guides/leave-whatsapp/#group-link) works just as well there.
+
+If you're in the middle of a Marketplace sale, finish it or swap numbers with the buyer first.
+</Tip>
+
+<Tip id="what-else" priority="optional" effort={5} title="Check what else is tied to the account">
+Deleting your Facebook profile deletes your Facebook Dating profile too.[^dating] Meta says the other profiles in your Meta account aren't affected, so an Instagram account linked there should carry on, and it has its own export if you want that as well.[^delete]
+
+If you pay for Meta Verified, cancel it yourself before you go. Meta says signing out or deleting the app won't cancel it, and it doesn't give partial refunds.[^verified]
+</Tip>
+
+## Get your photos out
+
+<Tip id="export" priority="essential" effort={15} title="Export your information at high quality">
+Meta's export used to be called Download your information. It's a zip file of what you've shared on Facebook, with your photos and videos in it.[^export]
+
+<Steps>
+1. On a computer, click your profile picture in the top right, then open <Path>Settings & privacy --> Settings</Path>. In the app, start from Menu.
+2. Open Accounts Centre or Meta Account, whichever you've got, then <Path>Your information and permissions --> Export your information --> Create export</Path>.
+3. Pick your Facebook profile, then choose Export to device.
+4. Set the date range to cover everything, and the media quality to high. For the format, HTML opens like a web page in your browser, and JSON is made for computers to read, which Meta says makes it easier to move your information to another service. If you want both, export twice.
+5. Click Start export. Meta emails you when it's ready, and from then you've got 4 days to download it.[^export]
+</Steps>
+
+High quality makes the file bigger, so check you've got the space.[^export] It won't include anything you've already deleted.[^export-cats] Do this before you delete the account, since a profile that's waiting to be deleted can't be exported until you cancel the deletion.[^export]
+</Tip>
+
+<Tip id="encrypted-chats" priority="essential" effort={10} title="Download your encrypted Messenger chats on a computer">
+Meta started making personal Messenger chats <Term slug="e2ee">end-to-end encrypted</Term> by default in December 2023, and those chats have a separate download.[^e2ee-default][^e2ee-download] It has the messages you've sent and received, plus the photos and files sent in them, so if your family shares photos on Messenger, that's where they'll be. It only works on a computer:
+
+<Steps>
+1. Go to facebook.com and click Messenger in the top right.
+2. Click Options next to Chats, then <Path>Chat history --> Last backup --> Download chat backup</Path>.[^e2ee-download]
+</Steps>
+
+The download is your chat backup. If you'd turned Messenger's backup off, Meta says your encrypted messages were only ever saved on your device, so open the file and check your older chats are in it.[^secure-storage]
+</Tip>
+
+<Tip id="tagged-photos" priority="optional" effort={15} title="Save the photos other people posted of you">
+Photos someone else posted aren't in your export, even the ones you're tagged in.[^export-cats] If there are some you'd miss, ask whoever posted them to send you the originals.
+</Tip>
+
+<Tip id="check-the-download" priority="essential" effort={10} title="Check what you've got before you delete">
+Unzip the export and open a photo from your first year on Facebook, one from last month and a video. Meta doesn't say whether downloaded photos keep the date they were taken, so if they're going into a photo app, import a handful first and check they land on the right dates.
+
+Then keep two copies, one of them somewhere other than your computer, like a USB drive. Once the deletion's gone through, these are the only copies you'll have.
+</Tip>
+
+<Tip id="new-home" priority="optional" effort={30} title="Give the photos somewhere to live">
+A folder on your computer is fine. If you want them on your phone again, or shared with family the way your Facebook albums were, these are the list's photo apps:
+
+<Picks section="Photo Management" level={4} />
+</Tip>
+
+## Delete it
+
+<Tip id="deactivate-first" priority="optional" effort={5} title="If you're not sure, deactivate first">
+Deactivating hides your profile without deleting anything, and you can come back whenever you like. Messenger keeps working, so you'll find out who you'd actually miss. Logging into another app with Facebook reactivates your account, though, so fix those first.[^deactivate][^messenger-deactivated] It's in the same Deactivation or deletion menu as below.
+</Tip>
+
+<Tip id="delete" priority="essential" effort={10} title="Delete it, then stay logged out for a month">
+Sign out of Facebook and Messenger on every device first, and remove the apps from your phone, so nothing logs you back in by accident. Then:
+
+<Steps>
+1. On a computer, click your profile picture, then open <Path>Settings & privacy --> Settings</Path>. In the app, start from Menu.
+2. Open Meta Account or Accounts Centre. If you see Manage account, open <Path>Manage account --> Manage</Path>. If you don't, open <Path>Personal details --> Account ownership and control</Path>.
+3. Open Deactivation or deletion, pick your Facebook profile, choose to delete it, and follow the steps to confirm.[^delete]
+</Steps>
+
+You've then got 30 days to change your mind, and logging back in during that time cancels the deletion. Meta says the number of days varies by region.[^delete][^deact-vs-del] After that, it can take up to 90 days to delete everything you've posted, copies can stay in Meta's backups for longer, and it may keep some information for legal reasons. Messages you sent stay in your friends' inboxes.[^delete]
+</Tip>
+
+## After it's gone
+
+<Tip id="still-tracked" priority="optional" effort={10} title="Meta still gets some data about you">
+Deleting the account doesn't stop websites and apps sending Meta information about you. Its privacy policy says it gets information from partners "whether or not you're logged in or have an account", and friends who upload their address book hand over your number and email too.[^policy][^non-users] A <Term slug="tracker">tracker</Term> blocker cuts down what websites can send, and the [browser privacy guide](/guides/browser-privacy/) has one to start with.
+</Tip>
+
+[^delete]: [Facebook Help: Permanently delete your Facebook profile](https://www.facebook.com/help/224562897555674)
+[^deact-vs-del]: [Facebook Help: Learn the difference between deactivating and deleting your profile](https://www.facebook.com/help/125338004213029)
+[^deactivate]: [Facebook Help: Temporarily deactivate your Facebook profile](https://www.facebook.com/help/214376678584711)
+[^messenger-deactivated]: [Messenger Help: How to use Messenger with a deactivated Facebook account](https://www.messenger.com/help/1526848634305688)
+[^export]: [Facebook Help: Export a copy of your Facebook information](https://www.facebook.com/help/212802592074644)
+[^export-cats]: [Facebook Help: Categories of information you can export](https://www.facebook.com/help/930396167085762)
+[^e2ee-download]: [Messenger Help: Download your data from end-to-end encrypted chats](https://www.facebook.com/help/messenger-app/677912386869109)
+[^secure-storage]: [Messenger Help: What happens when secure storage is off](https://www.facebook.com/help/messenger-app/440669631343608)
+[^e2ee-default]: [Meta: Launching default end-to-end encryption on Messenger](https://about.fb.com/news/2023/12/default-end-to-end-encryption-on-messenger/)
+[^apps]: [Facebook Help: Find the apps and games you've added to Facebook](https://www.facebook.com/help/100754513412802)
+[^page-access]: [Facebook Help: About Facebook Page access](https://www.facebook.com/help/289207354498410)
+[^groups]: [Facebook Help: What happens when a Facebook group doesn't have any admins](https://www.facebook.com/help/1869148786729750)
+[^dating]: [Facebook Help: How to delete your Facebook Dating profile](https://www.facebook.com/help/678721782921391)
+[^verified]: [Facebook Help: How to cancel your Meta Verified subscription](https://www.facebook.com/help/947706246155091)
+[^policy]: [Meta Privacy Policy](https://www.facebook.com/privacy/policy/)
+[^non-users]: [Facebook Help: Information for people who don't use Meta Products](https://www.facebook.com/help/637205020878504)
