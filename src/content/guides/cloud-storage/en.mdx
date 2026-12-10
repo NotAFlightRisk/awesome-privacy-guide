@@ -15,7 +15,7 @@ checked: 2026-12-10
 ---
 
 <Short>
-On iCloud, [turning on Advanced Data Protection](#icloud) end-to-end encrypts iCloud Drive where it is, unless you're in the UK. Otherwise [pick a provider](#pick) and [save its recovery key](#recovery-key) before you upload a thing, since most can't get your files back if you forget your password. Then [get every file onto your computer](#online-only), because the synced folder can be full of files that only live online, and [turn Google Docs into real files](#google-docs). [Upload and check](#check), [sort out shared folders](#shared-folders), [turn off camera uploads](#camera-uploads) and only then [empty the old one](#empty-it), because cancelling the plan doesn't delete anything.
+On iCloud, [turning on Advanced Data Protection](#icloud) end-to-end encrypts iCloud Drive where it is, unless you're in the UK. Otherwise [pick a provider](#pick) and [save its recovery key](#recovery-key) before you upload a thing, since an encrypted provider usually can't get your files back if you forget your password. Then [get every file onto your computer](#online-only), because the synced folder can be full of files that only live online, and [turn Google Docs into real files](#google-docs). [Upload and check](#check), [sort out shared folders](#shared-folders), [turn off camera uploads](#camera-uploads) and only then [empty the old one](#empty-it), because cancelling the plan doesn't delete anything.
 </Short>
 
 ## What changes when you move
@@ -54,7 +54,7 @@ It's free on computers. The phone apps only let you read your files until you pa
 </Tip>
 
 <Tip id="recovery-key" priority="essential" effort={5} title="Save the recovery key before you upload anything">
-Do this on day one, before your files are in there. With Proton, a password reset locks your Drive files until you give your old password, recovery phrase or recovery file, and if you can't find any of them, Proton's last option is deleting those files.[^proton-recovery] Filen and Internxt work the same way with their recovery keys, and Tresorit says it has no way to recover your password.[^filen][^internxt][^tresorit]
+Do this on day one, before your files are in there. With Proton, a password reset locks your Drive files until you give your old password, recovery phrase or recovery file, and if you can't find any of them, Proton's last option is deleting those files.[^proton-recovery] Filen says you'll lose your files without its recovery key, Internxt says a reset without its backup key erases your account, and Tresorit says it has no way to recover your password.[^filen][^internxt][^tresorit]
 
 Keep the key in your [password manager](/guides/password-manager/), and a printed copy somewhere safe away from your computer, as Cryptomator suggests for its own.[^cryptomator-vault]
 </Tip>
@@ -71,7 +71,7 @@ The folder on your computer can look complete when it isn't. Dropbox calls an on
 
 Check you've got the disk space first, and let it finish before you copy. If you haven't got the room, copy a folder at a time to an external drive. Copy rather than move, since moving files out of the OneDrive folder takes them out of OneDrive.[^onedrive-on-demand]
 
-Until you're done, don't delete anything from the synced folder. Deleting an online-only file deletes it everywhere, not just on your computer.[^dropbox-online-only][^onedrive-on-demand]
+Until you're done, don't delete anything from the synced folder. In Dropbox and OneDrive, deleting an online-only file deletes it everywhere, not just on your computer.[^dropbox-online-only][^onedrive-on-demand]
 </Tip>
 
 <Tip id="google-docs" priority="essential" effort={15} title="Turn Google Docs into real files">
@@ -89,7 +89,7 @@ For big folders, use the desktop apps rather than the website. Downloading from 
 
 Once it's uploaded, compare the number of files and the total size of each top folder in the old and new apps, and open a few files from different years, not just the recent ones.
 
-Version history stays behind. Dropbox Basic, Plus and Family keep older versions for 30 days, OneDrive keeps them for 30 days, and Google lets you download an old version of a file one at a time, so save any old versions you care about as files of their own.[^dropbox-versions][^onedrive-versions][^drive-versions] Dropbox comments don't come with a file either, but you can download them as a text file from the comments panel.[^dropbox-download]
+Copying your files only brings the latest version of each. Dropbox Basic, Plus and Family keep older versions for 30 days, OneDrive keeps them for 30 days, and Google lets you download an old version of a file one at a time, so save any old versions you care about as files of their own.[^dropbox-versions][^onedrive-versions][^drive-versions] Dropbox comments don't come with a file either, but you can download them as a text file from the comments panel.[^dropbox-download]
 </Tip>
 
 <Tip id="shared-folders" priority="essential" effort={15} title="Sort out shared folders before you delete anything">
@@ -105,13 +105,13 @@ Copying files out of a shared iCloud Drive folder doesn't bring the sharing with
 <Tip id="camera-uploads" priority="essential" effort={5} title="Turn off camera uploads on your phone">
 If your phone backs up photos to the old app, that's still switched on until you turn it off there. In the Dropbox app on Android, go to <Path>Account --> Settings --> Camera uploads</Path> and turn off Back up my photos.[^dropbox-camera] In OneDrive, it's in the app's settings.[^onedrive-camera]
 
-On Google, it's Google Photos that backs up your phone, not Drive, and it shares one storage allowance with Drive and Gmail.[^google-storage][^drive-photos] Proton's Google Drive import leaves Photos out too,[^proton-import-limits] so the [de-Google guide](/guides/degoogle/#drive-and-photos) covers moving them.
+On Google, your phone's photos are backed up by Google Photos rather than Drive, and it shares one storage allowance with Drive and Gmail.[^google-storage][^drive-photos] Proton's Google Drive import leaves Photos out too,[^proton-import-limits] so the [de-Google guide](/guides/degoogle/#drive-and-photos) covers moving them.
 </Tip>
 
 <Tip id="empty-it" priority="essential" effort={10} title="Empty the old one yourself, as cancelling doesn't">
 Cancelling the plan doesn't delete your files, at least not straight away. Google keeps them for at least two years once you're over the free 15 GB, and gives you at least three months' notice before it deletes anything.[^google-storage] Until then, nobody can edit or copy your files, you can't upload new ones, and Gmail stops sending and receiving email.[^google-one][^google-one-policy] Microsoft makes OneDrive read-only, freezes it after three months and might delete it after six.[^ms-expire] Dropbox's free plan is 2 GB, and Dropbox may delete files to get you under it.[^dropbox-cancel]
 
-So once the new one's been working for a while, delete the files yourself, empty the bin, and then cancel. If you're closing a Dropbox account, cancel the subscription first, and remember that files in shared folders stay with the other people in them.[^dropbox-account] On a Mac, turning off iCloud Drive offers to keep a copy of your files in a folder called iCloud Drive (Archive).[^apple-desktop]
+So once the new one's been working for a while, delete the files yourself and empty the bin. Then cancel the plan, and close the account if you want to. Dropbox won't delete an account until the subscription's cancelled, and files in shared folders stay with the other people in them.[^dropbox-account] On a Mac, turning off iCloud Drive offers to keep a copy of your files in a folder called iCloud Drive (Archive).[^apple-desktop]
 </Tip>
 
 [^proton-recovery]: [Proton Support: How to recover your Proton Drive files after a password reset](https://proton.me/support/drive-data-recovery)
