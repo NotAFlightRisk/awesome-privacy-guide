@@ -1,0 +1,160 @@
+---
+title: "Cómo pasar tus archivos a una nube cifrada sin perder nada"
+description: "Deja Dropbox, Google Drive, OneDrive o iCloud sin perder nada: descarga todo, revisa las carpetas compartidas y desactiva las subidas a la cuenta antigua."
+source: "79900a0fc6d1d4a9"
+sha: "8d0c1c51df9223a05148329314f6cb3011fac115"
+---
+
+<Short>
+Si usas iCloud, [activar la Protección de datos avanzada](#icloud) cifra de extremo a extremo iCloud Drive sin que tengas que mover nada, salvo en el Reino Unido. Si no, [elige un proveedor](#pick) y [guarda su clave de recuperación](#recovery-key) antes de subir un solo archivo: un proveedor cifrado no suele poder devolverte tus archivos si olvidas la contraseña. Después, [descarga todos los archivos en tu equipo](#online-only), porque la carpeta sincronizada puede estar llena de archivos que solo están en la nube, y [convierte los Documentos de Google en archivos de verdad](#google-docs). [Súbelo todo y compruébalo](#check), [ocúpate de las carpetas compartidas](#shared-folders), [desactiva la subida automática de fotos](#camera-uploads) y, solo entonces, [vacía la cuenta antigua](#empty-it), porque cancelar el plan no borra nada de inmediato.
+</Short>
+
+## Qué cambia con la mudanza
+
+Las páginas de alternativas a <Swap product="google-drive">Google Drive</Swap>, <Swap product="dropbox">Dropbox</Swap>, <Swap product="microsoft-onedrive">OneDrive</Swap> y <Swap product="icloud">iCloud</Swap> explican por qué irte, así que esta guía se centra en la mudanza en sí. Casi todo lo que se ha escrito sobre el tema se queda en elegir un proveedor y subir los archivos, y se salta justo lo que suele dar problemas: archivos que en realidad nunca estuvieron en tu equipo, carpetas que usan otras personas y un teléfono que sigue configurado para subir las fotos a la cuenta antigua.
+
+Con el <Term slug="e2ee">cifrado de extremo a extremo</Term>, la empresa no puede leer tus archivos, y eso normalmente significa que tampoco puede recuperarlos por ti. Proton, Filen, Tresorit e Internxt dicen lo mismo: si olvidas la contraseña y no tienes forma de recuperarla, pierdes tus archivos[^proton-recovery][^filen][^tresorit][^internxt]. El cifrado no lo oculta todo. Proton cifra el nombre, el contenido y las miniaturas de los archivos, pero sigue pudiendo ver cosas como su tamaño, cuándo se crearon y se modificaron y quién los subió[^proton-privacy].
+
+## Elige adónde te mudas
+
+<Tip id="icloud" priority="essential" effort={10} title="¿Usas iCloud? Prueba antes la Protección de datos avanzada">
+La Protección de datos avanzada añade cifrado de extremo a extremo a iCloud Drive, Fotos, Notas, la copia de seguridad de iCloud y otros seis tipos de datos, además de los 15 que Apple ya cifra así[^apple-overview]. Si tus archivos están en iCloud Drive, puede que con esto ya lo tengas todo hecho.
+
+Necesitas la autenticación de doble factor, un código en el dispositivo, iOS 16.2 o macOS 13.1 (o posterior) en todos los dispositivos en los que hayas iniciado sesión con tu cuenta de Apple, y un contacto de recuperación o una clave de recuperación de 28 caracteres, porque Apple no tendrá las claves para ayudarte a volver a entrar[^apple-adp]. En el iPhone, ve a <Path>Ajustes --> [tu nombre] --> iCloud --> Protección de datos avanzada</Path> y toca «Activar la protección de datos avanzada». Se activa en toda tu cuenta y desactiva el acceso a iCloud.com desde el navegador hasta que vuelvas a activar ese acceso[^apple-adp].
+
+No cubre iCloud Mail, Contactos ni Calendarios, ni nada que compartas mediante la colaboración de Pages, Numbers y Keynote, los Álbumes compartidos o la opción «cualquiera con el enlace»[^apple-overview].
+
+<Region place="uk">
+Apple dejó de permitir que la gente del Reino Unido la activara tras una orden del Gobierno británico, y en noviembre de 2026 seguía sin estar disponible para los nuevos usuarios. Si la activaste antes, de momento sigue activada. Apple dice que dará a esos usuarios un plazo para que la desactiven, aunque todavía no ha dicho cuándo. No cuentes con que dure[^apple-uk][^techcrunch][^macrumors]. Por eso, en el Reino Unido, la forma de cifrar de extremo a extremo tus archivos sigue siendo moverlos o [cifrarlos por tu cuenta](#cryptomator).
+</Region>
+</Tip>
+
+<Tip id="pick" priority="essential" effort={20} title="Elige un proveedor con apps para todos tus dispositivos">
+Estas son las recomendaciones de la lista para el almacenamiento cifrado en la nube:
+
+<Picks section="Encrypted Cloud Storage" level={4} />
+
+Antes de pagar, comprueba que el nuevo proveedor tenga app para cada equipo y teléfono en el que lo vayas a usar. Proton Drive, por ejemplo, tiene apps de escritorio para Windows y Mac, pero en Linux, de momento, solo ofrece una herramienta de línea de comandos[^proton-apps][^proton-roadmap]. Si tu teléfono sube las fotos a la nube antigua, te interesa uno que también pueda hacerlo. Proton Drive hace una copia de seguridad de las fotos del teléfono en su calidad original, aunque en Android solo copia por defecto la carpeta de la cámara[^proton-photos].
+
+Si vienes de Google Drive, Proton Drive puede copiarte los archivos. Su importación funciona en la web con cuentas personales de Google y convierte los archivos de Documentos y Hojas de cálculo de Google en archivos de Word y Excel. Deja fuera Google Fotos, los archivos que otras personas han compartido contigo y los ajustes de uso compartido. Cada importación admite como máximo 100 GB o 100.000 archivos, y no se importa ningún documento ni hoja de cálculo de Google de más de 10 MB[^proton-import][^proton-import-limits]. Desde Dropbox, tienes que descargar los archivos y subirlos tú[^proton-dropbox].
+</Tip>
+
+<Tip id="cryptomator" priority="optional" effort={30} title="O quédate con tu nube y cifra tú los archivos">
+Si mudarte te parece demasiado, <App name="Cryptomator" /> crea una carpeta cifrada (la llama «bóveda») dentro de tu carpeta de Dropbox, Google Drive, OneDrive o iCloud Drive. Todo lo que guardes en ella se cifra primero en tu equipo, y tu app de siempre sincroniza las copias cifradas[^cryptomator-vault]. El proveedor no puede leer los archivos ni sus nombres, pero sí ver cuántos hay, su tamaño y sus fechas, y que usas Cryptomator[^cryptomator-security].
+
+La versión de escritorio es gratis. Las apps para teléfono solo te dejan leer tus archivos hasta que pagas, ya sea un pago único por plataforma o una suscripción anual[^cryptomator-pricing]. Cryptomator no puede restablecer la contraseña de una bóveda, así que crea una clave de recuperación para cada una y guárdala en un lugar seguro[^cryptomator-key].
+</Tip>
+
+<Tip id="recovery-key" priority="essential" effort={5} title="Antes de subir nada, guarda la clave de recuperación">
+Hazlo el primer día, antes de que tus archivos estén dentro. Con Proton, si restableces la contraseña, tus archivos de Drive se quedan bloqueados hasta que des tu contraseña anterior, tu frase de recuperación o tu archivo de recuperación, y si no encuentras ninguno, la última opción que ofrece Proton es eliminar esos archivos[^proton-recovery]. Filen advierte de que sin su clave de recuperación perderás tus archivos, Internxt dice que restablecer la contraseña sin su clave de respaldo borra la cuenta, y Tresorit afirma que no tiene forma de recuperar tu contraseña[^filen][^internxt][^tresorit].
+
+Guarda la clave en tu [gestor de contraseñas](/es/guias/password-manager/), y una copia impresa en un lugar seguro lejos de tu equipo, como recomienda Cryptomator para la suya[^cryptomator-vault].
+</Tip>
+
+## Saca todo de la nube antigua
+
+<Tip id="online-only" priority="essential" effort={30} title="Descarga todos los archivos en tu equipo antes de copiarlos">
+La carpeta de tu equipo puede parecer completa sin estarlo. Según Dropbox, un archivo solo online que ves en tu carpeta «solo es un marcador de posición»[^dropbox-online-only]. OneDrive muestra todos los archivos sin que ocupen espacio hasta que los abres[^onedrive-on-demand]. El modo «Ver archivos sin descargarlos» de Drive para ordenadores deja los archivos en la nube hasta que los abres o los haces disponibles sin conexión[^drive-stream], y un Mac puede quitar de su disco los archivos más antiguos de iCloud Drive cuando se queda sin espacio[^apple-optimise]. Por eso, antes de copiar nada, dile a la app antigua que lo guarde todo en tu equipo:
+
+- En Dropbox, haz clic con el botón derecho en tu carpeta de Dropbox y elige «Hacer disponible sin conexión»[^dropbox-online-only].
+- En la configuración de OneDrive, usa «Descargar todos los archivos» en Windows o «Descargar todos los archivos de OneDrive ahora» en Mac[^onedrive-on-demand][^onedrive-mac].
+- Para iCloud Drive en un Mac, haz clic en la carpeta con la tecla Control pulsada y elige «Conservar en dispositivo». En Windows, haz clic con el botón derecho en ella y elige «Mantener siempre en este dispositivo»[^apple-keep][^icloud-windows].
+- En Drive para ordenadores, cambia de «Ver archivos sin descargarlos» a «Replicar archivos», para que todos los archivos se guarden en tu equipo además de en la nube[^drive-stream].
+
+Primero, comprueba que tienes espacio suficiente en el disco y espera a que termine la descarga antes de copiar. Si no te cabe todo, copia las carpetas de una en una a un disco externo. Cópialas, no las muevas, porque mover archivos fuera de la carpeta de OneDrive los quita de OneDrive[^onedrive-on-demand].
+
+Hasta que termines, no borres nada de la carpeta sincronizada. En Dropbox y OneDrive, borrar un archivo solo online lo borra en todas partes, no solo en tu equipo[^dropbox-online-only][^onedrive-on-demand].
+</Tip>
+
+<Tip id="google-docs" priority="essential" effort={15} title="Convierte los Documentos de Google en archivos de verdad">
+Los Documentos, las Hojas de cálculo y las Presentaciones de Google solo se abren en el navegador, incluso desde Drive para ordenadores[^drive-desktop], de modo que tienes que convertirlos en archivos normales para poder abrirlos con otra app. Si no vas a usar la importación de Proton, puedes descargar cada uno en otro formato, como Word o PDF, o descargarlos todos a la vez con Google Takeout. Después, abre unos cuantos para comprobar que han salido en un formato que puedas usar[^drive-download][^takeout].
+
+Si usas Takeout, elige el tamaño de 50 GB para que sea menos probable que tus archivos se repartan en varias descargas. El enlace de descarga solo dura una semana, más o menos, y cada archivo comprimido se puede descargar cinco veces[^takeout].
+
+Y descarga los archivos que otras personas hayan compartido contigo y que no quieras perder, porque no se copian con los tuyos[^proton-import-limits].
+</Tip>
+
+## Pásalo todo a la nueva
+
+<Tip id="check" priority="essential" effort={20} title="Súbelo con la app de escritorio y comprueba que está todo">
+Para carpetas grandes, usa las apps de escritorio en lugar de la web. Descargar desde la web tiene límites: Dropbox solo te deja descargar una carpeta si ocupa menos de 250 GB y tiene menos de 10.000 archivos, OneDrive se detiene en 10.000 archivos, y un bloc de notas de OneNote que esté en una carpeta de OneDrive se descarga como un archivo de texto con un mensaje de error[^dropbox-download][^onedrive-download].
+
+Cuando esté todo subido, compara el número de archivos y el tamaño total de cada carpeta principal en la app antigua y en la nueva, y abre unos cuantos archivos de distintos años, no solo los recientes.
+
+Al copiar tus archivos solo te llevas la última versión de cada uno. Dropbox Basic, Plus y Family guardan las versiones anteriores durante 30 días, OneDrive también las guarda 30 días, y Google te deja descargar las versiones antiguas, pero de una en una. Si hay versiones antiguas que te importan, guárdalas como archivos aparte[^dropbox-versions][^onedrive-versions][^drive-versions]. Los comentarios de Dropbox tampoco viajan con el archivo, pero puedes descargarlos como archivo de texto desde el panel de comentarios[^dropbox-download].
+</Tip>
+
+<Tip id="shared-folders" priority="essential" effort={15} title="Ocúpate de las carpetas compartidas antes de borrar nada">
+Si un archivo de Google Drive que usan otras personas es tuyo, lo perderán en cuanto lo elimines definitivamente. Antes de hacerlo, puedes transferir la propiedad a otra persona, siempre que ya lo hayas compartido con ella y acepte. No se puede transferir a una cuenta del trabajo o de un centro educativo, y transferir una carpeta no transfiere los archivos que contiene[^drive-delete][^drive-owner].
+
+En Dropbox, eliminar una carpeta compartida que es tuya la elimina para todas las personas que la usan. Si, en cambio, dejas de compartirla, tendrás la opción de que las demás personas conserven una copia. Si la carpeta es de otra persona, eliminarla solo la quita de tu Dropbox[^dropbox-delete][^dropbox-unshare]. Los enlaces que hayas compartido dejan de funcionar cuando se elimina el archivo[^dropbox-links].
+
+Copiar archivos de una carpeta compartida de iCloud Drive no copia el acceso compartido[^apple-archive]. Así que avisa a las demás personas de adónde vas a mover los archivos y vuelve a compartirlos desde la app nueva. En Proton Drive, un enlace para compartir puede tener contraseña y fecha de caducidad, y quien lo abra no necesita una cuenta de Proton[^proton-links].
+</Tip>
+
+## Despídete de la cuenta antigua
+
+<Tip id="camera-uploads" priority="essential" effort={5} title="Desactiva en el teléfono la subida automática de fotos">
+Si tu teléfono hace copia de seguridad de las fotos en la app antigua, eso sigue activado hasta que lo desactives ahí. En la app de Dropbox para Android, ve a <Path>Cuenta --> Configuración --> Subidas desde cámara</Path> y desactiva «Crear una copia de seguridad de mis fotos»[^dropbox-camera]. En OneDrive, la opción está en la configuración de la app[^onedrive-camera].
+
+En Google, la copia de seguridad de las fotos del teléfono la hace Google Fotos, no Drive, y Google Fotos comparte un mismo espacio de almacenamiento con Drive y Gmail[^google-storage][^drive-photos]. La importación de Google Drive de Proton también deja fuera Google Fotos[^proton-import-limits]. Para llevarte las fotos, sigue la [guía para dejar de usar Google](/es/guias/degoogle/#drive-and-photos).
+</Tip>
+
+<Tip id="empty-it" priority="essential" effort={10} title="Vacía tú la cuenta antigua: cancelar no la vacía">
+Cancelar el plan no borra tus archivos, por lo menos no enseguida. Google los conserva un mínimo de dos años si superas los 15 GB gratuitos, y te avisa con tres meses de antelación como mínimo antes de borrar nada[^google-storage]. Mientras tanto, nadie puede editar ni copiar tus archivos, no puedes subir otros nuevos y Gmail deja de enviar y recibir correos[^google-one][^google-one-policy]. Microsoft deja OneDrive en solo lectura, lo congela a los tres meses y puede eliminarlo a los seis[^ms-expire]. El plan gratuito de Dropbox es de 2 GB, y Dropbox puede eliminar archivos hasta dejarte por debajo de ese límite[^dropbox-cancel].
+
+Cuando lleves un tiempo usando la nube nueva, borra tú los archivos y vacía la papelera. Después, cancela el plan y, si quieres, cierra la cuenta. Dropbox no elimina una cuenta hasta que se cancela la suscripción, y los archivos de las carpetas compartidas se quedan con las demás personas que las usan[^dropbox-account]. En un Mac, si desactivas iCloud Drive, puedes conservar una copia de tus archivos en una carpeta llamada «iCloud Drive (archivado)»[^apple-desktop].
+</Tip>
+
+[^proton-recovery]: [Soporte de Proton: Restaurar archivos de Proton Drive después de restablecer la contraseña](https://proton.me/es-es/support/drive-data-recovery)
+[^filen]: [Filen: Política de privacidad](https://filen.io/privacy)
+[^tresorit]: [Tresorit: Condiciones de uso](https://tresorit.com/terms-of-use)
+[^internxt]: [Ayuda de Internxt: ¿Cómo cambio mi contraseña de Internxt?](https://help.internxt.com/en/articles/6531347-how-do-i-change-my-internxt-password)
+[^proton-privacy]: [Proton Drive: Política de privacidad](https://proton.me/es-es/drive/privacy-policy)
+[^apple-overview]: [Soporte técnico de Apple: Información general sobre la seguridad de los datos de iCloud](https://support.apple.com/es-es/102651)
+[^apple-adp]: [Soporte técnico de Apple: Cómo activar la protección de datos avanzada para iCloud](https://support.apple.com/es-es/108756)
+[^apple-uk]: [Soporte técnico de Apple: Apple ya no puede ofrecer protección de datos avanzada en el Reino Unido a los nuevos usuarios](https://support.apple.com/es-es/122234)
+[^techcrunch]: [TechCrunch: Apple recurre la última exigencia del Gobierno británico de una puerta trasera en iCloud](https://techcrunch.com/2026/08/03/apple-challenges-uk-governments-latest-demand-for-icloud-backdoor-report/)
+[^macrumors]: [MacRumors: El Reino Unido pierde la batalla por mantener en secreto su orden de puerta trasera contra Apple](https://www.macrumors.com/2026/11/19/uk-loses-secrecy-fight-over-apple-backdoor-order/)
+[^proton-apps]: [Proton Drive: Descargar las apps](https://proton.me/es-es/drive/download)
+[^proton-roadmap]: [Proton: Hojas de ruta de otoño e invierno de 2026](https://proton.me/es-es/blog/2026-autumn-winter-roadmaps)
+[^proton-photos]: [Soporte de Proton: Cómo activar la copia de seguridad de fotos](https://proton.me/es-es/support/enable-photo-backup)
+[^proton-import]: [Soporte de Proton: Importar archivos de Google Drive a Proton Drive](https://proton.me/es-es/support/import-files-google-drive)
+[^proton-import-limits]: [Soporte de Proton: Solucionar problemas de Easy Switch para Proton Drive](https://proton.me/es-es/support/drive-easy-switch-troubleshooting)
+[^proton-dropbox]: [Soporte de Proton: Importar archivos de Dropbox a Proton Drive](https://proton.me/es-es/support/import-files-dropbox)
+[^cryptomator-vault]: [Documentación de Cryptomator: Añadir bóvedas](https://docs.cryptomator.org/desktop/adding-vaults/)
+[^cryptomator-security]: [Documentación de Cryptomator: Objetivo de seguridad](https://docs.cryptomator.org/security/security-target/)
+[^cryptomator-pricing]: [Cryptomator: Precios](https://cryptomator.org/pricing/)
+[^cryptomator-key]: [Documentación de Cryptomator: Contraseña y clave de recuperación](https://docs.cryptomator.org/desktop/password-and-recovery-key/)
+[^dropbox-online-only]: [Ayuda de Dropbox: Liberar espacio con los archivos solo online](https://help.dropbox.com/es-es/sync/make-files-online-only)
+[^onedrive-on-demand]: [Soporte técnico de Microsoft: Ahorrar espacio en disco con Archivos a petición de OneDrive para Windows](https://support.microsoft.com/es-es/office/save-disk-space-with-onedrive-files-on-demand-for-windows-0e6860d3-d9f3-4971-b321-7092438fb38e)
+[^drive-stream]: [Ayuda de Google Drive: Replicar y ver archivos sin descargar con Drive para ordenadores](https://support.google.com/drive/answer/13401938?hl=es)
+[^apple-optimise]: [Manual de uso del Mac: Almacenar archivos en iCloud Drive del Mac](https://support.apple.com/es-es/guide/mac-help/mchle5a61431/mac)
+[^onedrive-mac]: [Soporte técnico de Microsoft: Ahorrar espacio en disco con Archivos a petición de OneDrive para Mac](https://support.microsoft.com/es-es/office/save-disk-space-with-onedrive-files-on-demand-for-mac-529f6d53-e572-4922-a585-e7a318c135f0)
+[^apple-keep]: [Manual de uso del Mac: Trabajar con carpetas y archivos en iCloud Drive](https://support.apple.com/es-es/guide/mac-help/mchl1a02d711/mac)
+[^icloud-windows]: [Manual de uso de iCloud para Windows: Conservar archivos de iCloud descargados en tu ordenador Windows](https://support.apple.com/es-es/guide/icloud-windows/icw8531ad6b7/icloud)
+[^drive-desktop]: [Ayuda de Google Drive: Usar Google Drive para ordenadores](https://support.google.com/drive/answer/10838124?hl=es)
+[^drive-download]: [Ayuda de Google Drive: Descargar archivos](https://support.google.com/drive/answer/2423534?hl=es)
+[^takeout]: [Ayuda de Cuenta de Google: Cómo descargar datos de Google](https://support.google.com/accounts/answer/3024190?hl=es)
+[^dropbox-download]: [Ayuda de Dropbox: Cómo descargar un archivo o una carpeta de Dropbox](https://help.dropbox.com/es-es/sync/download-entire-folders)
+[^onedrive-download]: [Soporte técnico de Microsoft: Descargar archivos y carpetas de OneDrive o SharePoint](https://support.microsoft.com/es-es/office/download-files-and-folders-from-onedrive-or-sharepoint-5c7397b7-19c7-4893-84fe-d02e8fa5df05)
+[^dropbox-versions]: [Ayuda de Dropbox: Cómo recuperar versiones anteriores de archivos](https://help.dropbox.com/es-es/delete-restore/recover-older-versions)
+[^onedrive-versions]: [Soporte técnico de Microsoft: Restaurar una versión anterior de un archivo almacenado en OneDrive](https://support.microsoft.com/es-es/office/restore-a-previous-version-of-a-file-stored-in-onedrive-159cad6d-d76e-4981-88ef-de6e96c93893)
+[^drive-versions]: [Ayuda de Google Drive: Consultar la actividad y las versiones de los archivos](https://support.google.com/drive/answer/2409045?hl=es)
+[^drive-delete]: [Ayuda de Google Drive: Eliminar archivos de Google Drive](https://support.google.com/drive/answer/2375102?hl=es)
+[^drive-owner]: [Ayuda de Google Drive: Asignar la propiedad de un archivo a otra persona](https://support.google.com/drive/answer/2494892?hl=es)
+[^dropbox-delete]: [Ayuda de Dropbox: ¿Qué ocurre cuando elimino archivos de Dropbox?](https://help.dropbox.com/es-es/delete-restore/deleted-files)
+[^dropbox-unshare]: [Ayuda de Dropbox: Cómo dejar de compartir archivos y carpetas en Dropbox](https://help.dropbox.com/es-es/share/unshare-folder)
+[^dropbox-links]: [Ayuda de Dropbox: Solucionar problemas con enlaces compartidos](https://help.dropbox.com/es-es/share/shared-link-stopped-working)
+[^apple-archive]: [Soporte técnico de Apple: Archivar o realizar copias de la información que guardas en iCloud](https://support.apple.com/es-es/108306)
+[^proton-links]: [Soporte de Proton: Cómo crear un enlace para compartir en Proton Drive](https://proton.me/es-es/support/drive-shareable-link)
+[^dropbox-camera]: [Ayuda de Dropbox: Cómo usar las subidas desde cámara](https://help.dropbox.com/es-es/create-upload/camera-uploads-overview)
+[^onedrive-camera]: [Soporte técnico de Microsoft: Solución de problemas para cargar archivos en el sitio web de OneDrive](https://support.microsoft.com/es-es/onedrive/fix-problems-uploading-files-on-the-onedrive-website)
+[^google-storage]: [Ayuda de Google Drive: Cómo funciona tu almacenamiento de Google](https://support.google.com/drive/answer/9312312?hl=es)
+[^drive-photos]: [Ayuda de Google Drive: Personalizar la configuración de Drive para ordenadores](https://support.google.com/drive/answer/13470231?hl=es)
+[^google-one]: [Ayuda de Google One: Cancelar tu suscripción a Google One](https://support.google.com/googleone/answer/9056360?hl=es)
+[^google-one-policy]: [Ayuda de Google One: Políticas de compra, cancelación y reembolsos](https://support.google.com/googleone/answer/2736362?hl=es)
+[^ms-expire]: [Soporte técnico de Microsoft: Qué ocurre cuando expira la suscripción de Microsoft 365](https://support.microsoft.com/es-es/accounts-billing/subscriptions/what-happens-when-my-microsoft-365-subscription-expires)
+[^dropbox-cancel]: [Ayuda de Dropbox: Cancelar o cambiar una suscripción a Dropbox](https://help.dropbox.com/es-es/plans/downgrade-dropbox-individual-plans)
+[^dropbox-account]: [Ayuda de Dropbox: Cómo eliminar una cuenta de Dropbox](https://help.dropbox.com/es-es/account-access/delete-account)
+[^apple-desktop]: [Soporte técnico de Apple: Desactivar las carpetas Escritorio y Documentos en el Mac](https://support.apple.com/es-es/126628)

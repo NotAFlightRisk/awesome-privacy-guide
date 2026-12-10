@@ -1,0 +1,160 @@
+---
+title: "Как перенести файлы в облако с шифрованием"
+description: "Уходите с Dropbox, Google Диска, OneDrive или iCloud? Скачайте всё, разберитесь с общими папками и отключите автозагрузку фото, чтобы ничего не потерять."
+source: "79900a0fc6d1d4a9"
+sha: "8d0c1c51df9223a05148329314f6cb3011fac115"
+---
+
+<Short>
+Если файлы хранятся в iCloud и вы не в Великобритании, [включите расширенную защиту данных](#icloud): она включит сквозное шифрование для iCloud Drive, и файлы никуда переносить не придётся. В остальных случаях [выберите сервис](#pick) и [сохраните его ключ восстановления](#recovery-key), пока не загрузили туда ни одного файла, ведь сервис с шифрованием обычно не может вернуть файлы, если вы забыли пароль. Затем [скачайте все файлы на компьютер](#online-only), потому что в синхронизируемой папке может быть полно файлов, которые на самом деле есть только в облаке, и [превратите Google Документы в обычные файлы](#google-docs). [Загрузите всё на новое место и проверьте](#check), [разберитесь с общими папками](#shared-folders), [отключите автозагрузку фото](#camera-uploads) и только потом [очистите старое хранилище](#empty-it): отмена подписки сразу ничего не удаляет.
+</Short>
+
+## Что меняется при переезде
+
+Зачем уходить, объясняют страницы с альтернативами для <Swap product="google-drive">Google Диска</Swap>, <Swap product="dropbox">Dropbox</Swap>, <Swap product="microsoft-onedrive">OneDrive</Swap> и <Swap product="icloud">iCloud</Swap>, а это руководство про сам переезд. Большинство статей на эту тему заканчиваются на выборе сервиса и загрузке файлов и пропускают то, на чём люди обычно и спотыкаются: файлы, которых на самом деле никогда не было на компьютере, папки, которыми пользуются другие люди, и телефон, который по-прежнему отправляет фото в старый аккаунт.
+
+При <Term slug="e2ee">сквозном шифровании</Term> компания не может прочитать ваши файлы, а значит, обычно не может и вернуть их вам. Proton, Filen, Tresorit и Internxt одинаково предупреждают: если вы забыли пароль и восстановить его нечем, файлы пропадут.[^proton-recovery][^filen][^tresorit][^internxt] При этом скрывает шифрование не всё. Proton шифрует названия файлов, их содержимое и миниатюры, но всё равно видит, например, размеры файлов, когда их создали и изменили и кто их загрузил.[^proton-privacy]
+
+## Выберите, куда переезжать
+
+<Tip id="icloud" priority="essential" effort={10} title="Пользуетесь iCloud? Сначала попробуйте расширенную защиту данных">
+Расширенная защита данных добавляет сквозное шифрование для iCloud Drive, фото, заметок, резервных копий iCloud и ещё шести видов данных в дополнение к тем 15 видам, которые Apple и так защищает сквозным шифрованием.[^apple-overview] Если ваши файлы лежат в iCloud Drive, возможно, на этом всё и закончится.
+
+Понадобятся двухфакторная аутентификация, код-пароль на устройстве, iOS 16.2, macOS 13.1 или более поздние версии на каждом устройстве, где выполнен вход в ваш Аккаунт Apple, а также контакт для восстановления или ключ восстановления из 28 символов, потому что у Apple не будет ключей, чтобы помочь вам вернуть доступ.[^apple-adp] На iPhone откройте <Path>Настройки --> [ваше имя] --> iCloud --> Расширенная защита данных</Path> и нажмите «Включить расширенную защиту данных». Защита включится для всего аккаунта, а доступ к iCloud.com из браузера отключится, пока вы снова его не разрешите.[^apple-adp]
+
+На Почту iCloud, контакты и календари она не распространяется, как и на всё, чем вы делитесь через совместную работу в Pages, Numbers и Keynote, общие альбомы или ссылку с доступом «Все, у кого есть ссылка».[^apple-overview]
+
+<Region place="uk">
+После распоряжения британского правительства Apple перестала разрешать пользователям в Великобритании включать эту функцию, и на ноябрь 2026 года новым пользователям она по-прежнему недоступна. Если вы включили её раньше, она пока остаётся включённой. Apple обещает дать таким пользователям время, чтобы они сами её выключили, но срок так и не назвала. Рассчитывать, что функция останется надолго, не стоит.[^apple-uk][^techcrunch][^macrumors] Так что в Великобритании, чтобы защитить файлы сквозным шифрованием, их по-прежнему нужно перенести или [зашифровать самостоятельно](#cryptomator).
+</Region>
+</Tip>
+
+<Tip id="pick" priority="essential" effort={20} title="Выберите сервис с приложением для каждого вашего устройства">
+Вот какие облачные хранилища с шифрованием выбраны в нашем списке:
+
+<Picks section="Encrypted Cloud Storage" level={4} />
+
+Прежде чем платить, проверьте, что у нового сервиса есть приложение для каждого компьютера и телефона, на котором вы будете им пользоваться. Например, у Proton Drive есть приложения для компьютеров на Windows и Mac, а для Linux пока только утилита командной строки.[^proton-apps][^proton-roadmap] Если телефон выгружает фото в старое облако, выбирайте сервис, который тоже так умеет. Proton Drive делает резервные копии фото с телефона в исходном качестве, но на Android по умолчанию только из папки «Камера».[^proton-photos]
+
+Если вы уходите с Google Диска, Proton Drive может перенести файлы за вас. Импорт работает в веб-версии для личных аккаунтов Google и превращает Документы и Таблицы в файлы Word и Excel. Google Фото, файлы, которыми с вами поделились другие, и настройки доступа он не переносит. За один импорт можно перенести не больше 100 ГБ или 100 000 файлов, а отдельный документ или таблица Google размером больше 10 МБ не перенесётся.[^proton-import][^proton-import-limits] С Dropbox придётся самим скачать файлы и загрузить их заново.[^proton-dropbox]
+</Tip>
+
+<Tip id="cryptomator" priority="optional" effort={30} title="Или оставьте своё облако и шифруйте файлы сами">
+Если переезд для вас слишком хлопотный, <App name="Cryptomator" /> создаст зашифрованную папку (он называет её хранилищем) внутри папки Dropbox, Google Диска, OneDrive или iCloud Drive. Всё, что вы туда кладёте, сначала шифруется на компьютере, а ваше обычное приложение синхронизирует уже зашифрованные копии.[^cryptomator-vault] Сервис не может прочитать ни сами файлы, ни их названия, но видит, сколько их, их размеры и даты, а также то, что вы пользуетесь Cryptomator.[^cryptomator-security]
+
+На компьютерах он бесплатный. В приложениях для телефона файлы можно только просматривать, пока вы не заплатите: один раз за каждую платформу или по годовой подписке.[^cryptomator-pricing] Сбросить пароль от хранилища Cryptomator за вас не сможет, поэтому создайте ключ восстановления для каждого хранилища и храните его в надёжном месте.[^cryptomator-key]
+</Tip>
+
+<Tip id="recovery-key" priority="essential" effort={5} title="Сохраните ключ восстановления, прежде чем что-то загружать">
+Сделайте это в первый же день, пока ваших файлов там ещё нет. В Proton Drive после сброса пароля файлы блокируются, пока вы не укажете старый пароль, фразу для восстановления или файл восстановления, а если ничего из этого не найдётся, последний вариант, который предлагает Proton, — удалить эти файлы.[^proton-recovery] Filen пишет, что без ключа восстановления вы потеряете файлы, Internxt — что сброс пароля без резервного ключа стирает аккаунт, а Tresorit — что восстановить ваш пароль он никак не может.[^filen][^internxt][^tresorit]
+
+Храните ключ в [менеджере паролей](/ru/guides/password-manager/), а распечатанную копию — в надёжном месте подальше от компьютера, как Cryptomator советует поступать с его собственным ключом.[^cryptomator-vault]
+</Tip>
+
+## Заберите всё из старого облака
+
+<Tip id="online-only" priority="essential" effort={30} title="Перед копированием скачайте все файлы на компьютер">
+Может казаться, что в папке на компьютере есть всё, хотя на самом деле это не так. Dropbox прямо пишет, что файл, доступный только в онлайн-режиме, — это «просто заполнитель», а OneDrive показывает все файлы, но они не занимают места, пока вы их не откроете. Google Диск для компьютеров в режиме потоковой передачи держит файлы в облаке, пока вы их не откроете или не сделаете доступными офлайн, а Mac, когда на нём кончается место, может убирать с диска старые файлы iCloud Drive.[^dropbox-online-only][^onedrive-on-demand][^drive-stream][^apple-optimise] Поэтому, прежде чем что-то копировать, настройте старое приложение так, чтобы всё хранилось на компьютере:
+
+- В Dropbox щёлкните папку Dropbox правой кнопкой мыши и выберите «Сделать доступным в автономном режиме».[^dropbox-online-only]
+- В параметрах OneDrive на Windows нажмите «Скачивание всех файлов», а на Mac — «Скачать все файлы OneDrive».[^onedrive-on-demand][^onedrive-mac]
+- Для iCloud Drive на Mac щёлкните папку, удерживая клавишу Control, и выберите «Оставить в загрузках». На Windows щёлкните её правой кнопкой мыши и выберите «Всегда хранить на этом устройстве».[^apple-keep][^icloud-windows]
+- В Google Диске для компьютеров переключитесь с потоковой передачи на дублирование, и тогда каждый файл будет храниться не только в облаке, но и на компьютере.[^drive-stream]
+
+Сначала убедитесь, что на диске хватит места, и дождитесь, пока всё скачается, а уже потом копируйте. Если места не хватает, копируйте на внешний диск по одной папке. Именно копируйте, а не перемещайте: если переместить файлы из папки OneDrive, они удалятся из OneDrive.[^onedrive-on-demand]
+
+Пока не закончите, ничего не удаляйте из синхронизируемой папки. В Dropbox и OneDrive, если удалить файл, доступный только в онлайн-режиме, он удалится везде, а не только на компьютере.[^dropbox-online-only][^onedrive-on-demand]
+</Tip>
+
+<Tip id="google-docs" priority="essential" effort={15} title="Превратите Google Документы в обычные файлы">
+Google Документы, Таблицы и Презентации открываются только в браузере, даже из Google Диска для компьютеров,[^drive-desktop] поэтому, чтобы их открывали другие программы, их нужно превратить в обычные файлы. Если вы не пользуетесь импортом в Proton, можно скачать каждый файл в другом формате, например Word или PDF, или выгрузить все сразу через Google Takeout, а потом открыть несколько штук и проверить, что формат вам подходит.[^drive-download][^takeout]
+
+В Takeout выберите размер архива 50 ГБ, тогда файлы с меньшей вероятностью разобьются на несколько архивов. Ссылка для скачивания действует всего около недели, а каждый архив можно скачать пять раз.[^takeout]
+
+И не забудьте скачать файлы, которыми с вами поделились другие люди и которые вам ещё нужны: вместе с вашими они не перенесутся.[^proton-import-limits]
+</Tip>
+
+## Перенесите файлы
+
+<Tip id="check" priority="essential" effort={20} title="Загрузите файлы через приложение для компьютера и проверьте, что всё на месте">
+Большие папки переносите через приложения для компьютера, а не через сайт. У скачивания с сайта есть ограничения: Dropbox даёт скачать папку, только если она меньше 250 ГБ и в ней меньше 10 000 файлов, OneDrive не даёт скачать больше 10 000 файлов, а записная книжка OneNote из папки OneDrive скачивается как текстовый файл с сообщением об ошибке.[^dropbox-download][^onedrive-download]
+
+Когда всё загрузится, сравните в старом и новом приложениях количество файлов и общий размер каждой папки верхнего уровня и откройте несколько файлов разных лет, а не только недавние.
+
+При копировании переносится только последняя версия каждого файла. Dropbox Basic, Plus и Family хранят старые версии 30 дней, OneDrive тоже 30 дней, а в Google старые версии можно скачивать только по одной, так что нужные вам старые версии сохраните как отдельные файлы.[^dropbox-versions][^onedrive-versions][^drive-versions] Комментарии в Dropbox тоже не переносятся вместе с файлом, но их можно скачать текстовым файлом из панели комментариев.[^dropbox-download]
+</Tip>
+
+<Tip id="shared-folders" priority="essential" effort={15} title="Разберитесь с общими папками, прежде чем что-то удалять">
+Если вы владелец файла на Google Диске и им пользуются другие люди, они лишатся доступа к нему, как только вы удалите файл навсегда. Перед этим можно передать права владельца, но только тому, у кого уже есть доступ к файлу, и только если получатель согласится. Рабочему или учебному аккаунту передать файл нельзя, а при передаче папки файлы внутри неё не передаются.[^drive-delete][^drive-owner]
+
+Если в Dropbox удалить свою общую папку, она исчезнет у всех её участников. Если вместо этого отменить общий доступ к ней, можно разрешить остальным оставить себе копию. Если папка чужая, удаление уберёт её только из вашего Dropbox.[^dropbox-delete][^dropbox-unshare] Ссылки, которыми вы поделились, перестают работать, как только файл удалён.[^dropbox-links]
+
+Если скопировать файлы из общей папки iCloud Drive, совместный доступ вместе с ними не скопируется.[^apple-archive] Поэтому расскажите людям, куда переезжают файлы, и поделитесь ими заново из нового приложения. В Proton Drive для ссылки можно задать пароль и срок действия, а тому, кто её откроет, аккаунт Proton не нужен.[^proton-links]
+</Tip>
+
+## Закройте старое облако
+
+<Tip id="camera-uploads" priority="essential" effort={5} title="Отключите автозагрузку фото на телефоне">
+Если телефон выгружает фото в старое облако, он будет делать это и дальше, пока вы не отключите эту функцию в самом приложении. В приложении Dropbox на Android откройте <Path>Аккаунт --> Настройки --> Данные с камеры</Path> и выключите «Сохранять копии моих фото».[^dropbox-camera] В OneDrive эта функция находится в настройках приложения.[^onedrive-camera]
+
+У Google фото с телефона сохраняет Google Фото, а не Диск, и место в хранилище у него общее с Диском и Gmail.[^google-storage][^drive-photos] Импорт из Google Диска в Proton тоже не переносит Google Фото,[^proton-import-limits] поэтому о том, как их перенести, рассказано в [руководстве по отказу от Google](/ru/guides/degoogle/#drive-and-photos).
+</Tip>
+
+<Tip id="empty-it" priority="essential" effort={10} title="Очистите старое облако сами: отмена подписки этого не сделает">
+Если отменить подписку, файлы не удалятся, по крайней мере сразу. Google хранит их не меньше двух лет после того, как вы превысили бесплатные 15 ГБ, и предупреждает минимум за три месяца, прежде чем что-то удалить.[^google-storage] А до тех пор никто не сможет редактировать или копировать ваши файлы, вы не сможете загружать новые, а Gmail перестанет отправлять и получать письма.[^google-one][^google-one-policy] Microsoft переводит OneDrive в режим только для чтения, через три месяца замораживает его, а через шесть может удалить.[^ms-expire] В бесплатном тарифе Dropbox 2 ГБ, и Dropbox может удалить файлы, чтобы вы уложились в этот объём.[^dropbox-cancel]
+
+Поэтому, когда вы какое-то время поработаете с новым хранилищем, удалите файлы сами и очистите корзину. Потом отмените подписку и, если хотите, закройте аккаунт. Dropbox не удалит аккаунт, пока не отменена подписка, а файлы в общих папках останутся у других участников.[^dropbox-account] На Mac при отключении iCloud Drive вам предложат сохранить копию файлов в папке «iCloud Drive (архив)».[^apple-desktop]
+</Tip>
+
+[^proton-recovery]: [Поддержка Proton: Восстановление файлов Proton Drive после сброса пароля](https://proton.me/ru/support/drive-data-recovery)
+[^filen]: [Filen: Политика конфиденциальности](https://filen.io/privacy)
+[^tresorit]: [Tresorit: Условия использования](https://tresorit.com/terms-of-use)
+[^internxt]: [Справочный центр Internxt: Как сменить пароль Internxt?](https://help.internxt.com/en/articles/6531347-how-do-i-change-my-internxt-password)
+[^proton-privacy]: [Proton Drive: Политика конфиденциальности](https://proton.me/ru/drive/privacy-policy)
+[^apple-overview]: [Служба поддержки Apple: Обзор системы защиты данных в iCloud](https://support.apple.com/ru-ru/102651)
+[^apple-adp]: [Служба поддержки Apple: Как включить расширенную защиту данных в iCloud](https://support.apple.com/ru-ru/108756)
+[^apple-uk]: [Служба поддержки Apple: Расширенная защита данных в Великобритании](https://support.apple.com/ru-ru/122234)
+[^techcrunch]: [TechCrunch: Apple оспаривает новое требование правительства Великобритании о бэкдоре в iCloud](https://techcrunch.com/2026/08/03/apple-challenges-uk-governments-latest-demand-for-icloud-backdoor-report/)
+[^macrumors]: [MacRumors: Великобритания проиграла спор о секретности распоряжения о бэкдоре для Apple](https://www.macrumors.com/2026/11/19/uk-loses-secrecy-fight-over-apple-backdoor-order/)
+[^proton-apps]: [Proton Drive: Скачать приложения](https://proton.me/ru/drive/download)
+[^proton-roadmap]: [Proton: Дорожные карты на осень и зиму 2026 года](https://proton.me/ru/blog/2026-autumn-winter-roadmaps)
+[^proton-photos]: [Поддержка Proton: Как включить резервное копирование фото](https://proton.me/ru/support/enable-photo-backup)
+[^proton-import]: [Поддержка Proton: Импорт файлов из Google Диска в Proton Drive](https://proton.me/ru/support/import-files-google-drive)
+[^proton-import-limits]: [Поддержка Proton: Устранение неполадок Easy Switch для Proton Drive](https://proton.me/ru/support/drive-easy-switch-troubleshooting)
+[^proton-dropbox]: [Поддержка Proton: Импорт файлов из Dropbox в Proton Drive](https://proton.me/ru/support/import-files-dropbox)
+[^cryptomator-vault]: [Документация Cryptomator: Добавление хранилищ](https://docs.cryptomator.org/desktop/adding-vaults/)
+[^cryptomator-security]: [Документация Cryptomator: Задание по безопасности](https://docs.cryptomator.org/security/security-target/)
+[^cryptomator-pricing]: [Cryptomator: Цены](https://cryptomator.org/pricing/)
+[^cryptomator-key]: [Документация Cryptomator: Пароль и ключ восстановления](https://docs.cryptomator.org/desktop/password-and-recovery-key/)
+[^dropbox-online-only]: [Справка Dropbox: Освободите место при использовании файлов, доступных только в онлайн-режиме](https://help.dropbox.com/ru-ru/sync/make-files-online-only)
+[^onedrive-on-demand]: [Поддержка Майкрософт: Экономия места на диске с функцией «Файлы из OneDrive по запросу» для Windows](https://support.microsoft.com/ru-ru/office/save-disk-space-with-onedrive-files-on-demand-for-windows-0e6860d3-d9f3-4971-b321-7092438fb38e)
+[^drive-stream]: [Справка Google Диска: Дублирование и потоковая передача файлов при помощи Диска для компьютеров](https://support.google.com/drive/answer/13401938?hl=ru)
+[^apple-optimise]: [Руководство пользователя Mac: Хранение файлов в iCloud Drive на Mac](https://support.apple.com/ru-ru/guide/mac-help/mchle5a61431/mac)
+[^onedrive-mac]: [Поддержка Майкрософт: Экономия места на диске с функцией «Файлы из OneDrive по запросу» для Mac](https://support.microsoft.com/ru-ru/office/save-disk-space-with-onedrive-files-on-demand-for-mac-529f6d53-e572-4922-a585-e7a318c135f0)
+[^apple-keep]: [Руководство пользователя Mac: Работа с папками и файлами в iCloud Drive](https://support.apple.com/ru-ru/guide/mac-help/mchl1a02d711/mac)
+[^icloud-windows]: [Руководство пользователя iCloud для Windows: Организация загрузки файлов iCloud Drive на компьютер с Windows](https://support.apple.com/ru-ru/guide/icloud-windows/icw8531ad6b7/icloud)
+[^drive-desktop]: [Справка Google Диска: Как использовать Google Диск для компьютеров](https://support.google.com/drive/answer/10838124?hl=ru)
+[^drive-download]: [Справка Google Диска: Как скачать файл](https://support.google.com/drive/answer/2423534?hl=ru)
+[^takeout]: [Справка по аккаунту Google: Как скачать свои данные из аккаунта Google](https://support.google.com/accounts/answer/3024190?hl=ru)
+[^dropbox-download]: [Справка Dropbox: Скачивание файла или папки с Dropbox](https://help.dropbox.com/ru-ru/sync/download-entire-folders)
+[^onedrive-download]: [Поддержка Майкрософт: Скачивание файлов и папок из OneDrive или SharePoint](https://support.microsoft.com/ru-ru/office/download-files-and-folders-from-onedrive-or-sharepoint-5c7397b7-19c7-4893-84fe-d02e8fa5df05)
+[^dropbox-versions]: [Справка Dropbox: Как восстанавливать старые версии файлов](https://help.dropbox.com/ru-ru/delete-restore/recover-older-versions)
+[^onedrive-versions]: [Поддержка Майкрософт: Восстановление предыдущей версии файла, хранящегося в OneDrive](https://support.microsoft.com/ru-ru/office/restore-a-previous-version-of-a-file-stored-in-onedrive-159cad6d-d76e-4981-88ef-de6e96c93893)
+[^drive-versions]: [Справка Google Диска: Как посмотреть историю изменений и версии файлов](https://support.google.com/drive/answer/2409045?hl=ru)
+[^drive-delete]: [Справка Google Диска: Как удалить файлы на Google Диске](https://support.google.com/drive/answer/2375102?hl=ru)
+[^drive-owner]: [Справка Google Диска: Как передать собственные файлы другому владельцу](https://support.google.com/drive/answer/2494892?hl=ru)
+[^dropbox-delete]: [Справка Dropbox: Что произойдёт, если я удалю файлы из Dropbox?](https://help.dropbox.com/ru-ru/delete-restore/deleted-files)
+[^dropbox-unshare]: [Справка Dropbox: Как отменить общий доступ к файлу или папке в Dropbox](https://help.dropbox.com/ru-ru/share/unshare-folder)
+[^dropbox-links]: [Справка Dropbox: Советы по устранению проблем с общими ссылками](https://help.dropbox.com/ru-ru/share/shared-link-stopped-working)
+[^apple-archive]: [Служба поддержки Apple: Архивирование или создание копий данных, хранящихся в iCloud](https://support.apple.com/ru-ru/108306)
+[^proton-links]: [Поддержка Proton: Как создать ссылку для общего доступа в Proton Drive](https://proton.me/ru/support/drive-shareable-link)
+[^dropbox-camera]: [Справка Dropbox: Как использовать функцию загрузки с камеры](https://help.dropbox.com/ru-ru/create-upload/camera-uploads-overview)
+[^onedrive-camera]: [Поддержка Майкрософт: Устранение проблем при передаче файлов на веб-сайт OneDrive](https://support.microsoft.com/ru-ru/onedrive/fix-problems-uploading-files-on-the-onedrive-website)
+[^google-storage]: [Справка Google Диска: Как работает хранилище Google](https://support.google.com/drive/answer/9312312?hl=ru)
+[^drive-photos]: [Справка Google Диска: Как задать собственные настройки Диска для компьютеров](https://support.google.com/drive/answer/13470231?hl=ru)
+[^google-one]: [Справка Google One: Как отменить подписку Google One](https://support.google.com/googleone/answer/9056360?hl=ru)
+[^google-one-policy]: [Справка Google One: Правила приобретения подписки, её отмены и возврата платежей](https://support.google.com/googleone/answer/2736362?hl=ru)
+[^ms-expire]: [Поддержка Майкрософт: Что произойдёт, когда истечёт срок действия подписки на Microsoft 365](https://support.microsoft.com/ru-ru/accounts-billing/subscriptions/what-happens-when-my-microsoft-365-subscription-expires)
+[^dropbox-cancel]: [Справка Dropbox: Как отменить или изменить подписку Dropbox](https://help.dropbox.com/ru-ru/plans/downgrade-dropbox-individual-plans)
+[^dropbox-account]: [Справка Dropbox: Как удалить свой аккаунт Dropbox](https://help.dropbox.com/ru-ru/account-access/delete-account)
+[^apple-desktop]: [Служба поддержки Apple: Отключение параметра «Папки „Рабочий стол“ и „Документы“» на Mac](https://support.apple.com/ru-ru/126628)

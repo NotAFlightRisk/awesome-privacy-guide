@@ -1,0 +1,160 @@
+---
+title: "暗号化クラウドへの乗り換え方"
+description: "Dropbox、Google Drive、OneDrive、iCloudから暗号化クラウドストレージへ、ファイルを失わずに移行する方法。全ファイルをパソコンに保存し、共有フォルダを整理して、古い自動アップロードを止めます。"
+source: "79900a0fc6d1d4a9"
+sha: "8d0c1c51df9223a05148329314f6cb3011fac115"
+---
+
+<Short>
+iCloudを使っていて英国以外に住んでいるなら、[「高度なデータ保護」をオンにする](#icloud)だけで、iCloud Driveのファイルをそのままエンドツーエンドで暗号化できます。それ以外の場合は、何かをアップロードする前に[移行先を選び](#pick)、[回復キーを保存しておきましょう](#recovery-key)。暗号化されたサービスでは、パスワードを忘れると運営会社にもファイルを取り戻せないのが普通だからです。次に、同期フォルダの中身が実はオンラインにしかないファイルばかり、ということもあるので、[すべてのファイルをパソコンにダウンロードし](#online-only)、[Google ドキュメントを普通のファイルに変換します](#google-docs)。そのうえで[アップロードして確認し](#check)、[共有フォルダを整理して](#shared-folders)、[写真の自動アップロードを止めます](#camera-uploads)。[古いサービスを空にする](#empty-it)のは、ここまで済んでからです。プランを解約しただけでは、すぐには何も消えないからです。
+</Short>
+
+## 乗り換えで変わること
+
+乗り換える理由は、<Swap product="google-drive">Google Drive</Swap>、<Swap product="dropbox">Dropbox</Swap>、<Swap product="microsoft-onedrive">OneDrive</Swap>、<Swap product="icloud">iCloud</Swap>の代わりになるサービスのページで説明しているので、このガイドでは移る作業そのものを扱います。この手の解説の多くは、移行先を選んでアップロードするところで終わっていて、肝心の落とし穴には触れていません。実は一度もパソコンに保存されていなかったファイル、ほかの人も使っているフォルダ、そして古いアカウントへ写真をアップロードする設定のままのスマホです。
+
+<Term slug="e2ee">エンドツーエンド暗号化</Term>では、運営会社にはファイルの中身が読めません。それはたいてい、会社にもファイルを取り戻せないということでもあります。Proton、Filen、Tresorit、Internxtはどれも、パスワードを忘れて回復の手段もなければ、ファイルは失われるとしています[^proton-recovery][^filen][^tresorit][^internxt]。ただし、何もかも隠れるわけではありません。Protonはファイル名や中身、サムネイルを暗号化していますが、ファイルのサイズや、作成日時と変更日時、誰がアップロードしたかといった情報は見えます[^proton-privacy]。
+
+## 移行先を選ぶ
+
+<Tip id="icloud" priority="essential" effort={10} title="iCloudなら高度なデータ保護を先に試す">
+「高度なデータ保護」をオンにすると、Appleが最初からエンドツーエンドで暗号化している15種類のデータに加えて、iCloud Drive、写真、メモ、iCloudバックアップと、ほかに6種類のデータもエンドツーエンドで暗号化されます[^apple-overview]。ファイルの置き場所がiCloud Driveなら、これだけで済むかもしれません。
+
+オンにするには、2ファクタ認証とデバイスのパスコードが必要です。Apple Accountでサインインしているすべてのデバイスも、iOS 16.2以降かmacOS 13.1以降にしておきます。また、Appleは鍵を持たなくなり、締め出されても手を貸せないので、「復旧用連絡先」か28文字の「復旧キー」のどちらかを用意しておきます[^apple-adp]。iPhoneでは、<Path>設定 --> [ユーザ名] --> iCloud --> 高度なデータ保護</Path>と進み、「高度なデータ保護をオンにする」をタップします。オンにするとアカウント全体で有効になり、ブラウザからiCloud.comも使えなくなります。使うには「ウェブでiCloudデータにアクセス」をオンに戻します[^apple-adp]。
+
+iCloudメール、連絡先、カレンダーは対象外です。Pages、Numbers、Keynoteの共同制作、共有アルバム、「リンクを知っている人はだれでも」のリンクで共有したものも、エンドツーエンドでは暗号化されません[^apple-overview]。
+
+<Region place="uk">
+英国政府の命令を受けて、Appleは英国の利用者がこの機能をオンにできないようにしました。2026年11月の時点でも、英国の新規ユーザーは使えないままです。オンにできなくなる前にオンにしていた人は、今のところオンのままです。Appleは、そうした人たちが自分でオフにするための期間を設けるとしていますが、まだ日付は示していません。いつまでも使えるとは考えないほうがいいでしょう[^apple-uk][^techcrunch][^macrumors]。そのため英国では、ファイルをエンドツーエンドで暗号化するには、今も別のサービスに移すか、[自分で暗号化する](#cryptomator)しかありません。
+</Region>
+</Tip>
+
+<Tip id="pick" priority="essential" effort={20} title="使う端末すべてにアプリがあるサービスを選ぶ">
+このリストで暗号化クラウドストレージのおすすめに選んでいるのは、次のサービスです。
+
+<Picks section="Encrypted Cloud Storage" level={4} />
+
+お金を払う前に、使うつもりのパソコンとスマホのすべてにアプリがあるか確かめてください。たとえばProton Driveには、WindowsとMac向けのデスクトップアプリはありますが、Linuxでは今のところコマンドラインのツールしかありません[^proton-apps][^proton-roadmap]。スマホの写真を古いクラウドにアップロードしているなら、新しいサービスにもその機能が必要です。Proton Driveはスマホの写真をオリジナルの画質のままバックアップしますが、Androidでは、初期設定だとカメラフォルダーの写真しかバックアップされません[^proton-photos]。
+
+Google Driveからなら、Proton Driveがファイルをコピーしてくれます。このインポートは、個人のGoogleアカウントならウェブ版で使え、Google ドキュメントとスプレッドシートはWordとExcelのファイルに変換されます。Google フォト、ほかの人から共有されたファイル、共有の設定は移りません。1回のインポートは100GBか10万ファイルが上限で、10MBを超えるGoogle ドキュメントやスプレッドシートは移せません[^proton-import][^proton-import-limits]。Dropboxからの場合は、ファイルを自分でダウンロードしてアップロードします[^proton-dropbox]。
+</Tip>
+
+<Tip id="cryptomator" priority="optional" effort={30} title="乗り換えずに、ファイルを自分で暗号化する">
+乗り換えまではしたくないなら、<App name="Cryptomator" />を使う手もあります。Dropbox、Google Drive、OneDrive、iCloud Driveのフォルダの中に、暗号化されたフォルダ（Cryptomatorでは「金庫」と呼びます）を作るツールです。中に入れたものはまずパソコン上で暗号化され、いつものアプリがその暗号化されたコピーを同期します[^cryptomator-vault]。クラウドの運営会社には、ファイルの中身も名前も読めません。ただし、ファイルの数やサイズ、日時、それにCryptomatorを使っていることはわかります[^cryptomator-security]。
+
+パソコン版は無料です。スマホのアプリは、お金を払うまではファイルを読むことしかできません。支払い方は、プラットフォームごとの買い切りか、年額のどちらかです[^cryptomator-pricing]。Cryptomatorは金庫のパスワードをリセットできないので、金庫ごとに回復キーを作って、なくさないように保管してください[^cryptomator-key]。
+</Tip>
+
+<Tip id="recovery-key" priority="essential" effort={5} title="アップロードする前に回復キーを保存する">
+これは初日、ファイルを入れる前に済ませておきます。Protonでは、パスワードをリセットすると、以前のパスワードか回復用フレーズ、回復用ファイルを使うまで、Driveのファイルがロックされます。どれも見つからなければ、残る選択肢は「ロックされたドライブを削除」、つまりファイルを消すことだけです[^proton-recovery]。Filenによると、回復キーがなければファイルは失われます。Internxtは、バックアップキーなしでリセットするとアカウントが消去されるとしていて、Tresoritも、パスワードを回復する方法はないと説明しています[^filen][^internxt][^tresorit]。
+
+キーは[パスワードマネージャー](/ja/guides/password-manager/)に保存し、印刷したものもパソコンから離れた安全な場所にしまっておきましょう。Cryptomatorも、金庫の回復キーについて同じ保管方法を勧めています[^cryptomator-vault]。
+</Tip>
+
+## 古いサービスから取り出す
+
+<Tip id="online-only" priority="essential" effort={30} title="コピーの前に全ファイルをダウンロードする">
+パソコンのフォルダは、全部そろっているように見えても、実はそうでないことがあります。Dropboxの説明では、オンラインのみのファイルは「プレースホルダー」にすぎません。OneDriveはすべてのファイルを表示しますが、開くまではパソコンの容量を使いません。パソコン版ドライブのストリーミングでは、開くかオフラインで使えるようにするまで、ファイルはクラウドに置かれたままです。Macも、空き容量が少なくなると、古いiCloud Driveのファイルをパソコンから外してiCloudだけに置くことがあります[^dropbox-online-only][^onedrive-on-demand][^drive-stream][^apple-optimise]。そこで、何かをコピーする前に、古いアプリですべてをパソコンに残す設定にします。
+
+- Dropboxでは、Dropboxフォルダを右クリックして「オフラインで使用可能にする」（Make available offline）を選びます[^dropbox-online-only]。
+- OneDriveの設定で、Windowsなら「すべてのファイルをダウンロード」を、Macなら「すべての OneDrive ファイルを今すぐダウンロードする」を選びます[^onedrive-on-demand][^onedrive-mac]。
+- MacのiCloud Driveでは、Controlキーを押しながらフォルダをクリックし、「ダウンロード済みを保持」を選びます。Windowsでは、フォルダを右クリックして「このデバイス上に常に保持する」を選びます[^apple-keep][^icloud-windows]。
+- パソコン版ドライブでは、「ファイルをストリーミングする」から「ファイルをミラーリングする」に切り替えます。こうすると、すべてのファイルがクラウドとパソコンの両方に置かれます[^drive-stream]。
+
+先にディスクの空き容量を確かめておき、コピーはダウンロードが終わってから始めます。容量が足りなければ、フォルダを1つずつ外付けドライブにコピーします。OneDriveフォルダの外にファイルを移動すると、OneDriveからは削除されてしまうので、移動ではなくコピーにしてください[^onedrive-on-demand]。
+
+すべて終わるまで、同期フォルダからは何も削除しないでください。DropboxとOneDriveでは、オンラインのみのファイルを削除すると、パソコンからだけでなく、どこからも削除されます[^dropbox-online-only][^onedrive-on-demand]。
+</Tip>
+
+<Tip id="google-docs" priority="essential" effort={15} title="Google ドキュメントを普通のファイルに変換する">
+Google ドキュメント、スプレッドシート、スライドのファイルはブラウザでしか開けず、パソコン版ドライブから開いても同じです[^drive-desktop]。ほかのアプリで開けるようにするには、普通のファイルに変換する必要があります。Protonのインポートを使わないなら、1つずつWordやPDFなどの別の形式でダウンロードするか、Google Takeoutでまとめてダウンロードします。Takeoutの場合は、いくつか開いてみて、使える形式で書き出されているか確かめてください[^drive-download][^takeout]。
+
+Takeoutでは、サイズに50GBを選んでおくと、ファイルが複数のダウンロードに分かれにくくなります。ダウンロードリンクの有効期限は1週間ほどで、1つのアーカイブをダウンロードできるのは5回までです[^takeout]。
+
+ほかの人から共有されたファイルは、自分のファイルと一緒には移らないので、なくなると困るものもダウンロードしておきましょう[^proton-import-limits]。
+</Tip>
+
+## 新しいサービスに移す
+
+<Tip id="check" priority="essential" effort={20} title="デスクトップアプリで移して確認する">
+大きなフォルダは、ウェブサイトではなくデスクトップアプリで移してください。ウェブサイトからのダウンロードには制限があります。Dropboxでダウンロードできるのは、250GB未満でファイル数が1万個未満のフォルダだけです。OneDriveは1万ファイルが上限で、OneDriveのフォルダに入っているOneNoteのノートブックは、エラーが書かれたテキストファイルになってしまいます[^dropbox-download][^onedrive-download]。
+
+アップロードが済んだら、いちばん上の階層のフォルダごとに、ファイルの数と合計サイズを古いアプリと新しいアプリで比べます。最近のファイルだけでなく、いろいろな年のファイルもいくつか開いてみてください。
+
+ファイルをコピーしても、移るのはそれぞれの最新版だけです。Dropbox Basic、Plus、Familyは古いバージョンを30日間保存し、OneDriveも30日間保存します。Googleでは、古いバージョンを1ファイルずつダウンロードできます。残しておきたい古いバージョンがあれば、別のファイルとして保存しておきます[^dropbox-versions][^onedrive-versions][^drive-versions]。Dropboxのコメントもファイルと一緒には移りませんが、コメントパネルからテキストファイルとしてダウンロードできます[^dropbox-download]。
+</Tip>
+
+<Tip id="shared-folders" priority="essential" effort={15} title="削除する前に、共有フォルダを整理する">
+自分がオーナーのGoogle Driveのファイルをほかの人も使っているなら、完全に削除した時点で、その人たちも使えなくなります。その前に、別の人をオーナーにすることもできます。ただし、すでにその人と共有していて、相手が承諾することが条件です。職場や学校のアカウントには渡せず、フォルダのオーナーを渡しても、中のファイルまでは渡りません[^drive-delete][^drive-owner]。
+
+Dropboxでは、自分がオーナーの共有フォルダを削除すると、メンバー全員のところから消えます。代わりに共有を解除すれば、ほかのメンバーにコピーを残すかどうかを選べます。ほかの人のフォルダなら、削除しても自分のDropboxから外れるだけです[^dropbox-delete][^dropbox-unshare]。共有したリンクは、ファイルを削除すると使えなくなります[^dropbox-links]。
+
+iCloud Driveの共有フォルダからファイルをコピーしても、共有の設定は一緒にコピーされません[^apple-archive]。どこに移すのかを相手に伝えて、新しいアプリから共有し直しましょう。Proton Driveの共有リンクにはパスワードと有効期限を設定でき、リンクを開く人はProtonのアカウントがなくてもかまいません[^proton-links]。
+</Tip>
+
+## 古いサービスを片づける
+
+<Tip id="camera-uploads" priority="essential" effort={5} title="スマホの写真の自動アップロードを止める">
+スマホの写真を古いアプリにバックアップしているなら、そのアプリでオフにするまで、バックアップは続きます。AndroidのDropboxアプリでは、<Path>アカウント --> 設定 --> カメラアップロード（Camera uploads）</Path>と進み、「写真をバックアップ」（Back up my photos）をオフにします[^dropbox-camera]。OneDriveの場合は、アプリの設定からオフにします[^onedrive-camera]。
+
+Googleの場合、スマホの写真をバックアップしているのはDriveではなくGoogle フォトで、保存容量はDriveやGmailと共通です[^google-storage][^drive-photos]。ProtonのGoogle DriveインポートでもGoogle フォトは移らないので[^proton-import-limits]、写真の移し方は[脱Googleのガイド](/ja/guides/degoogle/#drive-and-photos)で説明しています。
+</Tip>
+
+<Tip id="empty-it" priority="essential" effort={10} title="解約しても消えないので自分で空にする">
+プランを解約しても、ファイルは削除されません。少なくとも、すぐには消えません。無料の15GBを超えている場合、Googleは少なくとも2年間ファイルを残し、何かを削除する場合は少なくとも3か月前に知らせます[^google-storage]。それまでのあいだは、誰もファイルを編集したりコピーしたりできず、新しいファイルもアップロードできず、Gmailではメールの送受信が止まります[^google-one][^google-one-policy]。MicrosoftはOneDriveを読み取り専用にし、3か月後に凍結して、6か月後には削除することがあります[^ms-expire]。Dropboxの無料プランは2GBで、その範囲に収まるように、Dropboxがファイルを削除することがあります[^dropbox-cancel]。
+
+新しいサービスがしばらく問題なく動いたら、ファイルを自分で削除して、ゴミ箱も空にしましょう。そのあとでプランを解約し、必要ならアカウントも削除します。Dropboxは、サブスクリプションを解約するまでアカウントを削除しません。共有フォルダのファイルは、ほかのメンバーの手元に残ります[^dropbox-account]。Macでは、iCloud Driveをオフにするときに、ファイルのコピーを「iCloud Drive（アーカイブ）」というフォルダに残すこともできます[^apple-desktop]。
+</Tip>
+
+[^proton-recovery]: [Protonサポート：パスワードリセット後のProton Driveファイルの復元](https://proton.me/ja/support/drive-data-recovery)
+[^filen]: [Filen：プライバシーポリシー](https://filen.io/privacy)
+[^tresorit]: [Tresorit：利用規約](https://tresorit.com/terms-of-use)
+[^internxt]: [Internxtヘルプ：Internxtのパスワードを変更するには？](https://help.internxt.com/en/articles/6531347-how-do-i-change-my-internxt-password)
+[^proton-privacy]: [Proton Drive：プライバシーポリシー](https://proton.me/ja/drive/privacy-policy)
+[^apple-overview]: [Appleサポート：iCloudのデータセキュリティの概要](https://support.apple.com/ja-jp/102651)
+[^apple-adp]: [Appleサポート：iCloudの高度なデータ保護を有効にする方法](https://support.apple.com/ja-jp/108756)
+[^apple-uk]: [Appleサポート：Appleは英国の新規ユーザへの高度なデータ保護の提供を終了します](https://support.apple.com/ja-jp/122234)
+[^techcrunch]: [TechCrunch：iCloudのバックドアを求める英国政府の新たな要求に、Appleが異議を申し立て](https://techcrunch.com/2026/08/03/apple-challenges-uk-governments-latest-demand-for-icloud-backdoor-report/)
+[^macrumors]: [MacRumors：Appleへのバックドア命令をめぐる秘密保持の争いで英国が敗訴](https://www.macrumors.com/2026/11/19/uk-loses-secrecy-fight-over-apple-backdoor-order/)
+[^proton-apps]: [Proton Drive：アプリをダウンロード](https://proton.me/ja/drive/download)
+[^proton-roadmap]: [Proton：2026年秋・冬のProtonプロダクトロードマップ](https://proton.me/ja/blog/2026-autumn-winter-roadmaps)
+[^proton-photos]: [Protonサポート：写真のバックアップを有効化する方法](https://proton.me/ja/support/enable-photo-backup)
+[^proton-import]: [Protonサポート：Google ドライブから Proton Drive にファイルをインポートする](https://proton.me/ja/support/import-files-google-drive)
+[^proton-import-limits]: [Protonサポート：Proton DriveのEasy Switchのトラブルシューティング](https://proton.me/ja/support/drive-easy-switch-troubleshooting)
+[^proton-dropbox]: [Protonサポート：DropboxからProton Driveにファイルをインポートする方法](https://proton.me/ja/support/import-files-dropbox)
+[^cryptomator-vault]: [Cryptomatorドキュメント：金庫を追加する](https://docs.cryptomator.org/desktop/adding-vaults/)
+[^cryptomator-security]: [Cryptomatorドキュメント：セキュリティの目標](https://docs.cryptomator.org/security/security-target/)
+[^cryptomator-pricing]: [Cryptomator：料金](https://cryptomator.org/pricing/)
+[^cryptomator-key]: [Cryptomatorドキュメント：パスワードと回復キー](https://docs.cryptomator.org/desktop/password-and-recovery-key/)
+[^dropbox-online-only]: [Dropboxヘルプ：ファイルをオンラインのみにする](https://help.dropbox.com/sync/make-files-online-only)
+[^onedrive-on-demand]: [Microsoftサポート：Windows 用 OneDrive ファイル オンデマンドでディスク領域を節約する](https://support.microsoft.com/ja-jp/office/save-disk-space-with-onedrive-files-on-demand-for-windows-0e6860d3-d9f3-4971-b321-7092438fb38e)
+[^drive-stream]: [Google ドライブ ヘルプ：パソコン版ドライブでのファイルのストリーミングとミラーリング](https://support.google.com/drive/answer/13401938?hl=ja)
+[^apple-optimise]: [Macユーザガイド：MacのiCloud Driveにファイルを保存する](https://support.apple.com/ja-jp/guide/mac-help/mchle5a61431/mac)
+[^onedrive-mac]: [Microsoftサポート：Mac 用 OneDrive ファイル オンデマンドでディスク領域を節約する](https://support.microsoft.com/ja-jp/office/save-disk-space-with-onedrive-files-on-demand-for-mac-529f6d53-e572-4922-a585-e7a318c135f0)
+[^apple-keep]: [Macユーザガイド：iCloud Driveでフォルダとファイルを操作する](https://support.apple.com/ja-jp/guide/mac-help/mchl1a02d711/mac)
+[^icloud-windows]: [Windows用iCloudユーザガイド：WindowsコンピュータでiCloud Driveファイルをダウンロードされた状態に保つ](https://support.apple.com/ja-jp/guide/icloud-windows/icw8531ad6b7/icloud)
+[^drive-desktop]: [Google ドライブ ヘルプ：パソコン版 Google ドライブを使用する](https://support.google.com/drive/answer/10838124?hl=ja)
+[^drive-download]: [Google ドライブ ヘルプ：ファイルをダウンロードする](https://support.google.com/drive/answer/2423534?hl=ja)
+[^takeout]: [Google アカウント ヘルプ：Google データをダウンロードする方法](https://support.google.com/accounts/answer/3024190?hl=ja)
+[^dropbox-download]: [Dropboxヘルプ：フォルダをまるごとダウンロードする](https://help.dropbox.com/sync/download-entire-folders)
+[^onedrive-download]: [Microsoftサポート：OneDrive や SharePoint からファイルとフォルダーをダウンロードする](https://support.microsoft.com/ja-jp/office/download-files-and-folders-from-onedrive-or-sharepoint-5c7397b7-19c7-4893-84fe-d02e8fa5df05)
+[^dropbox-versions]: [Dropboxヘルプ：ファイルの以前のバージョンを復元する](https://help.dropbox.com/delete-restore/recover-older-versions)
+[^onedrive-versions]: [Microsoftサポート：OneDrive に保存されているファイルの以前のバージョンを復元する](https://support.microsoft.com/ja-jp/office/restore-a-previous-version-of-a-file-stored-in-onedrive-159cad6d-d76e-4981-88ef-de6e96c93893)
+[^drive-versions]: [Google ドライブ ヘルプ：操作履歴とファイル バージョンを確認する](https://support.google.com/drive/answer/2409045?hl=ja)
+[^drive-delete]: [Google ドライブ ヘルプ：Google ドライブ内のファイルを削除する](https://support.google.com/drive/answer/2375102?hl=ja)
+[^drive-owner]: [Google ドライブ ヘルプ：ファイルのオーナーを他のユーザーにする](https://support.google.com/drive/answer/2494892?hl=ja)
+[^dropbox-delete]: [Dropboxヘルプ：Dropboxでファイルを削除するとどうなる？](https://help.dropbox.com/delete-restore/deleted-files)
+[^dropbox-unshare]: [Dropboxヘルプ：ファイルやフォルダの共有を解除する方法](https://help.dropbox.com/share/unshare-folder)
+[^dropbox-links]: [Dropboxヘルプ：共有リンクのトラブルシューティング](https://help.dropbox.com/share/shared-link-stopped-working)
+[^apple-archive]: [Appleサポート：iCloudに保存している情報をアーカイブまたはコピーする](https://support.apple.com/ja-jp/108306)
+[^proton-links]: [Protonサポート：Proton Driveで共有リンクを作成する方法](https://proton.me/ja/support/drive-shareable-link)
+[^dropbox-camera]: [Dropboxヘルプ：カメラアップロードの使い方](https://help.dropbox.com/create-upload/camera-uploads-overview)
+[^onedrive-camera]: [Microsoftサポート：OneDrive Web サイトでのファイルのアップロードに関する問題を修復する](https://support.microsoft.com/ja-jp/onedrive/fix-problems-uploading-files-on-the-onedrive-website)
+[^google-storage]: [Google ドライブ ヘルプ：Google の保存容量について](https://support.google.com/drive/answer/9312312?hl=ja)
+[^drive-photos]: [Google ドライブ ヘルプ：パソコン版ドライブの設定をカスタマイズする](https://support.google.com/drive/answer/13470231?hl=ja)
+[^google-one]: [Google One ヘルプ：Google One メンバーシップを解約する](https://support.google.com/googleone/answer/9056360?hl=ja)
+[^google-one-policy]: [Google One ヘルプ：購入、解約、払い戻しのポリシー](https://support.google.com/googleone/answer/2736362?hl=ja)
+[^ms-expire]: [Microsoftサポート：Microsoft 365 サブスクリプションの有効期限が切れた場合](https://support.microsoft.com/ja-jp/accounts-billing/subscriptions/what-happens-when-my-microsoft-365-subscription-expires)
+[^dropbox-cancel]: [Dropboxヘルプ：Dropboxのサブスクリプションを解約または変更する](https://help.dropbox.com/plans/downgrade-dropbox-individual-plans)
+[^dropbox-account]: [Dropboxヘルプ：Dropboxアカウントを削除する方法](https://help.dropbox.com/account-access/delete-account)
+[^apple-desktop]: [Appleサポート：Macで「デスクトップ」フォルダと「書類」フォルダを無効にする](https://support.apple.com/ja-jp/126628)
