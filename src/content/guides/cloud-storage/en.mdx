@@ -15,14 +15,15 @@ checked: 2026-12-10
 ---
 
 <Short>
-On iCloud, [turning on Advanced Data Protection](#icloud) end-to-end encrypts iCloud Drive where it is, unless you're in the UK. Otherwise [pick a provider](#pick) and [save its recovery key](#recovery-key) before you upload a thing, since an encrypted provider usually can't get your files back if you forget your password. Then [get every file onto your computer](#online-only), because the synced folder can be full of files that only live online, and [turn Google Docs into real files](#google-docs). [Upload and check](#check), [sort out shared folders](#shared-folders), [turn off camera uploads](#camera-uploads) and only then [empty the old one](#empty-it), because cancelling the plan doesn't delete anything.
+On iCloud, [turning on Advanced Data Protection](#icloud) end-to-end encrypts iCloud Drive where it is, unless you're in the UK. Otherwise [pick a provider](#pick) and [save its recovery key](#recovery-key) before you upload a thing, since an encrypted provider usually can't get your files back if you forget your password. Then [get every file onto your computer](#online-only), because the synced folder can be full of files that only live online, and [turn Google Docs into real files](#google-docs). [Upload and check](#check), [sort out shared folders](#shared-folders), [turn off camera uploads](#camera-uploads) and only then [empty the old one](#empty-it), because cancelling the plan doesn't delete anything straight away.
 </Short>
 
 ## What changes when you move
 
 The alternatives pages for <Swap product="google-drive">Google Drive</Swap>, <Swap product="dropbox">Dropbox</Swap>, <Swap product="microsoft-onedrive">OneDrive</Swap> and <Swap product="icloud">iCloud</Swap> cover why you'd leave, so this guide is about the move. Most of what's written about it stops at picking a provider and uploading, and skips the bits that catch people out: files that were never actually on your computer, folders other people use, and a phone that's still set to upload photos to the old account.
 
-With <Term slug="e2ee">end-to-end encryption</Term>, the company can't read your files, which usually means it can't get them back for you either. Proton, Filen, Tresorit and Internxt all say that if you forget your password and haven't got a way to recover it, your files are gone.[^proton-recovery][^filen][^tresorit][^internxt] It doesn't hide everything. Proton Drive encrypts file names, contents and thumbnails, but can still see things like file sizes, when files were created and changed, and who uploaded them.[^proton-privacy]
+With <Term slug="e2ee">end-to-end encryption</Term>, the company can't read your files, which usually means it can't get them back for you either. Proton, Filen, Tresorit and Internxt all say that if you forget your password and haven't got a way to recover it, your files are gone.[^proton-recovery][^filen][^tresorit][^internxt] It doesn't hide everything. Proton encrypts file names, contents and thumbnails, but can still see things like file sizes, when files were created and changed, and who uploaded them.[^proton-privacy]
+
 ## Pick where you're going
 
 <Tip id="icloud" priority="essential" effort={10} title="On iCloud? Try Advanced Data Protection first">
@@ -79,7 +80,7 @@ Google Docs, Sheets and Slides only open in a browser, even from Drive for deskt
 
 If you use Takeout, pick the 50 GB size so your files are less likely to be split across several downloads. The download link only lasts about a week, and each archive can be downloaded five times.[^takeout]
 
-Proton's import also leaves out files other people shared with you,[^proton-import-limits] so download any of those you'd miss.
+And download any files other people shared with you that you'd miss, since they won't come across with yours.[^proton-import-limits]
 </Tip>
 
 ## Move it across
