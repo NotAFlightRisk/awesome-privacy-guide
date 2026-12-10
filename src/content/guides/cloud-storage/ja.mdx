@@ -17,7 +17,7 @@ iCloudを使っていて英国以外に住んでいるなら、[「高度なデ�
 
 ## 移行先を選ぶ
 
-<Tip id="icloud" priority="essential" effort={10} title="iCloudなら、まず「高度なデータ保護」を試す">
+<Tip id="icloud" priority="essential" effort={10} title="iCloudなら高度なデータ保護を先に試す">
 「高度なデータ保護」をオンにすると、Appleが最初からエンドツーエンドで暗号化している15種類のデータに加えて、iCloud Drive、写真、メモ、iCloudバックアップと、ほかに6種類のデータもエンドツーエンドで暗号化されます[^apple-overview]。ファイルの置き場所がiCloud Driveなら、これだけで済むかもしれません。
 
 オンにするには、2ファクタ認証とデバイスのパスコードが必要です。Apple Accountでサインインしているすべてのデバイスも、iOS 16.2以降かmacOS 13.1以降にしておきます。また、Appleは鍵を持たなくなり、締め出されても手を貸せないので、「復旧用連絡先」か28文字の「復旧キー」のどちらかを用意しておきます[^apple-adp]。iPhoneでは、<Path>設定 --> [ユーザ名] --> iCloud --> 高度なデータ保護</Path>と進み、「高度なデータ保護をオンにする」をタップします。オンにするとアカウント全体で有効になり、ブラウザからiCloud.comも使えなくなります。使うには「ウェブでiCloudデータにアクセス」をオンに戻します[^apple-adp]。
@@ -51,9 +51,9 @@ Google Driveからなら、Proton Driveがファイルをコピーしてくれ�
 キーは[パスワードマネージャー](/ja/guides/password-manager/)に保存し、印刷したものもパソコンから離れた安全な場所にしまっておきましょう。Cryptomatorも、金庫の回復キーについて同じ保管方法を勧めています[^cryptomator-vault]。
 </Tip>
 
-## 古いサービスからすべて取り出す
+## 古いサービスから取り出す
 
-<Tip id="online-only" priority="essential" effort={30} title="コピーする前に、すべてのファイルをパソコンにダウンロードする">
+<Tip id="online-only" priority="essential" effort={30} title="コピーの前に全ファイルをダウンロードする">
 パソコンのフォルダは、全部そろっているように見えても、実はそうでないことがあります。Dropboxの説明では、オンラインのみのファイルは「プレースホルダー」にすぎません。OneDriveはすべてのファイルを表示しますが、開くまではパソコンの容量を使いません。パソコン版ドライブのストリーミングでは、開くかオフラインで使えるようにするまで、ファイルはクラウドに置かれたままです。Macも、空き容量が少なくなると、古いiCloud Driveのファイルをパソコンから外してiCloudだけに置くことがあります[^dropbox-online-only][^onedrive-on-demand][^drive-stream][^apple-optimise]。そこで、何かをコピーする前に、古いアプリですべてをパソコンに残す設定にします。
 
 - Dropboxでは、Dropboxフォルダを右クリックして「オフラインで使用可能にする」（Make available offline）を選びます[^dropbox-online-only]。
@@ -76,7 +76,7 @@ Takeoutでは、サイズに50GBを選んでおくと、ファイルが複数の
 
 ## 新しいサービスに移す
 
-<Tip id="check" priority="essential" effort={20} title="デスクトップアプリでアップロードし、全部そろったか確かめる">
+<Tip id="check" priority="essential" effort={20} title="デスクトップアプリで移して確認する">
 大きなフォルダは、ウェブサイトではなくデスクトップアプリで移してください。ウェブサイトからのダウンロードには制限があります。Dropboxでダウンロードできるのは、250GB未満でファイル数が1万個未満のフォルダだけです。OneDriveは1万ファイルが上限で、OneDriveのフォルダに入っているOneNoteのノートブックは、エラーが書かれたテキストファイルになってしまいます[^dropbox-download][^onedrive-download]。
 
 アップロードが済んだら、いちばん上の階層のフォルダごとに、ファイルの数と合計サイズを古いアプリと新しいアプリで比べます。最近のファイルだけでなく、いろいろな年のファイルもいくつか開いてみてください。
@@ -84,7 +84,7 @@ Takeoutでは、サイズに50GBを選んでおくと、ファイルが複数の
 ファイルをコピーしても、移るのはそれぞれの最新版だけです。Dropbox Basic、Plus、Familyは古いバージョンを30日間保存し、OneDriveも30日間保存します。Googleでは、古いバージョンを1ファイルずつダウンロードできます。残しておきたい古いバージョンがあれば、別のファイルとして保存しておきます[^dropbox-versions][^onedrive-versions][^drive-versions]。Dropboxのコメントもファイルと一緒には移りませんが、コメントパネルからテキストファイルとしてダウンロードできます[^dropbox-download]。
 </Tip>
 
-<Tip id="shared-folders" priority="essential" effort={15} title="何かを削除する前に、共有フォルダを整理する">
+<Tip id="shared-folders" priority="essential" effort={15} title="削除する前に、共有フォルダを整理する">
 自分がオーナーのGoogle Driveのファイルをほかの人も使っているなら、完全に削除した時点で、その人たちも使えなくなります。その前に、別の人をオーナーにすることもできます。ただし、すでにその人と共有していて、相手が承諾することが条件です。職場や学校のアカウントには渡せず、フォルダのオーナーを渡しても、中のファイルまでは渡りません[^drive-delete][^drive-owner]。
 
 Dropboxでは、自分がオーナーの共有フォルダを削除すると、メンバー全員のところから消えます。代わりに共有を解除すれば、ほかのメンバーにコピーを残すかどうかを選べます。ほかの人のフォルダなら、削除しても自分のDropboxから外れるだけです[^dropbox-delete][^dropbox-unshare]。共有したリンクは、ファイルを削除すると使えなくなります[^dropbox-links]。
@@ -100,7 +100,7 @@ iCloud Driveの共有フォルダからファイルをコピーしても、共�
 Googleの場合、スマホの写真をバックアップしているのはDriveではなくGoogle フォトで、保存容量はDriveやGmailと共通です[^google-storage][^drive-photos]。ProtonのGoogle DriveインポートでもGoogle フォトは移らないので[^proton-import-limits]、写真の移し方は[脱Googleのガイド](/ja/guides/degoogle/#drive-and-photos)で説明しています。
 </Tip>
 
-<Tip id="empty-it" priority="essential" effort={10} title="解約しても消えないので、古いサービスは自分で空にする">
+<Tip id="empty-it" priority="essential" effort={10} title="解約しても消えないので自分で空にする">
 プランを解約しても、ファイルは削除されません。少なくとも、すぐには消えません。無料の15GBを超えている場合、Googleは少なくとも2年間ファイルを残し、何かを削除する場合は少なくとも3か月前に知らせます[^google-storage]。それまでのあいだは、誰もファイルを編集したりコピーしたりできず、新しいファイルもアップロードできず、Gmailではメールの送受信が止まります[^google-one][^google-one-policy]。MicrosoftはOneDriveを読み取り専用にし、3か月後に凍結して、6か月後には削除することがあります[^ms-expire]。Dropboxの無料プランは2GBで、その範囲に収まるように、Dropboxがファイルを削除することがあります[^dropbox-cancel]。
 
 新しいサービスがしばらく問題なく動いたら、ファイルを自分で削除して、ゴミ箱も空にしましょう。そのあとでプランを解約し、必要ならアカウントも削除します。Dropboxは、サブスクリプションを解約するまでアカウントを削除しません。共有フォルダのファイルは、ほかのメンバーの手元に残ります[^dropbox-account]。Macでは、iCloud Driveをオフにするときに、ファイルのコピーを「iCloud Drive（アーカイブ）」というフォルダに残すこともできます[^apple-desktop]。
