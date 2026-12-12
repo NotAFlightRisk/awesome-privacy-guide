@@ -1,0 +1,138 @@
+---
+title: How to back up your computer and phone to a drive you own
+description: Turn on the backup that's already built in, keep a copy unplugged and another away from home, and make sure you can actually get your files back.
+type: tips
+topic: devices
+sections: [Backup and Sync]
+terms: [self-hosting]
+related: [encrypt-your-devices, cloud-storage, password-manager]
+further:
+  - url: https://www.ncsc.gov.uk/collection/top-tips-for-staying-secure-online/protect-your-data
+    label: "NCSC: Protect your data"
+  - url: https://digital-defense.io/checklist/personal-computers
+    label: The full personal computers checklist
+published: 2026-12-12
+checked: 2026-12-12
+---
+
+<Short>
+Plug in an external drive and [turn on the backup your computer already has](#computer). That's Time Machine on a Mac, and File History on Windows, because the app Windows calls Windows Backup just copies your folders to OneDrive. [Keep its password](#password) somewhere other than the backup, [unplug the drive](#unplug) between backups so ransomware can't reach it, and [keep a second copy away from home](#off-site). [Back your iPhone up to the computer](#iphone), or [copy your Android photos across](#android). If you sync to a server of your own, [turn on versioning](#versioning), since a sync copies your mistakes too. Then [try getting one file back](#restore), to prove it all works.
+</Short>
+
+## Why a synced folder isn't a backup
+
+Dropbox, OneDrive, iCloud Drive and Syncthing keep the same files on every device, so a file you delete or save over can go from all of them at once. The NCSC's advice is not to rely on syncing alone, and a backup is a separate copy you can restore from when files are lost, changed or deleted.[^ncsc-data] With ransomware, a cloud service will often sync the encrypted copies straight over your files.[^ncsc-ransomware]
+
+This guide is about a copy you keep yourself, using what's already on your computer and phone. The [encryption guide](/guides/encrypt-your-devices/#backups-and-drives) covers locking the drive, and the [cloud storage guide](/guides/cloud-storage/) covers moving to a cloud that can't read your files.
+
+## Back up your computer
+
+<Tip id="computer" priority="essential" effort={15} title="Turn on the backup your computer already has">
+You'll need an external drive for this.
+
+<Platforms>
+<Platform name="macos">
+Apple suggests a drive at least twice the size of your Mac's storage, used for nothing but backups. Plug it in, go to <Path>System Settings --> General --> Time Machine</Path>, click Add Backup Disk and pick the drive. Turn on Encrypt Backup and set a password when it asks, since anyone who gets hold of an unencrypted backup disk can read everything on it.[^apple-tm][^apple-tm-secure]
+
+Time Machine then keeps a backup an hour for the last day, one a day for the last month and one a week before that. When the drive fills up, it deletes the oldest.[^apple-tm]
+</Platform>
+<Platform name="windows">
+The app called Windows Backup needs a Microsoft account, and it backs your folders up by syncing them to OneDrive, which comes with 5 GB free.[^ms-windows-backup] For a copy on your own drive, use File History instead. Plug the drive in, and in Control Panel go to <Path>System and Security --> Save backup copies of your files with File History</Path>, then select Turn on.[^ms-file-history]
+
+It backs up your libraries (Documents, Pictures, Videos and Music) and your Desktop. To add a folder from anywhere else, right-click it and choose Show more options, then Include in library.[^ms-file-history] Windows' own device encryption doesn't cover external drives,[^ms-learn-bitlocker] so [encrypt the drive](/guides/encrypt-your-devices/#backups-and-drives) before you start.
+</Platform>
+</Platforms>
+</Tip>
+
+<Tip id="password" priority="essential" effort={5} title="Keep the backup password somewhere other than the backup">
+An encrypted backup can't be restored without its password. You need it to get anything back from Time Machine,[^apple-tm] and Apple can't recover an encrypted iPhone backup if you forget it. Resetting the password only lets you make new backups, not open the old ones.[^apple-forgot]
+
+So save it in your [password manager](/guides/password-manager/). If your password manager's vault only lives on this computer, losing the computer leaves the password locked inside the very backup it opens, so write it down as well, and don't keep the paper with the drive.
+</Tip>
+
+## Keep the backups apart from the computer
+
+<Tip id="unplug" priority="essential" effort={1} title="Unplug the drive between backups">
+The NCSC has seen ransomware encrypt the USB and network drives holding people's backups along with everything else, and says backup drives shouldn't stay connected.[^ncsc-offline][^ncsc-ransomware]
+
+The cost is that it only backs up while it's plugged in, so anything since the last time isn't in it. Pick a regular time to plug it in, like the start of each week. On a Mac, eject the drive before you unplug it, and Time Machine carries on by itself when you plug it back in.[^apple-tm]
+</Tip>
+
+<Tip id="off-site" priority="optional" effort={15} title="Keep a second copy away from home">
+A fire or a burglary can take the computer and the drive next to it in one go. The NCSC's version of this is the 3-2-1 rule: at least three copies, on two devices, with one somewhere else.[^ncsc-offline]
+
+That can be a second drive, kept at work or with family and swapped with the one at home every so often. Time Machine takes turns between drives by itself, and Apple suggests keeping one in each place.[^apple-tm-multi] Encrypt that one for sure, since it spends its life somewhere you can't keep an eye on it.[^apple-tm-secure]
+
+If there's nowhere to keep one, the NCSC says cloud storage works for that copy too,[^ncsc-offline] and one that's <Term slug="e2ee">end-to-end encrypted</Term> can't read it. The [cloud storage guide](/guides/cloud-storage/#pick) has the list's picks. Check it keeps old versions and deleted files for a while, so you can go back to before something went wrong.[^ncsc-offline]
+</Tip>
+
+<Tip id="versioning" priority="advanced" effort={30} title="Syncing to your own server? Turn on versioning">
+The list's Backup and Sync section is mostly tools for syncing files to a computer or server you own:
+
+<Picks section="Backup and Sync" level={4} />
+
+You could keep a copy on an old PC at a relative's house with one of them, for example, but they sync deletions too, unless something keeps the old copies. Syncthing's own FAQ says it isn't a great backup app for that reason.[^st-faq]
+
+In Syncthing, versioning is off by default, and it only keeps old copies on the device a change arrives at, not the one where you made it.[^st-versioning] So set it up on the machine that holds the backup. Make the folder Receive Only there, so nothing changed on it gets sent back,[^st-folders] and choose Staggered File Versioning with a maximum age, like 365 days.[^st-versioning]
+
+Nextcloud keeps old versions without being asked: one an hour for the first day, one a day for 30 days and then one a week, as long as they take up no more than half your free space. Deleted files go to a bin first.[^nc-versions][^nc-deleted]
+</Tip>
+
+## Back up your phone
+
+<Tip id="iphone" priority="essential" effort={10} title="Back your iPhone up to your computer, encrypted">
+iCloud Backup is the easy option, but unless you've turned on Advanced Data Protection, Apple holds the keys to it.[^apple-icloud] In the UK, Advanced Data Protection isn't offered to anyone who hadn't already turned it on, and iCloud Backup is one of the things it covers.[^apple-uk]
+
+For a copy you hold yourself, plug the iPhone into your computer and open the Finder on a Mac or the Apple Devices app on Windows. Select the iPhone, tick Encrypt local backup, set a password and click Back Up Now.[^apple-iphone-backup][^apple-encrypted] An encrypted backup also keeps your saved passwords, Wi-Fi settings, Health data and call history, which an unencrypted one leaves out.[^apple-encrypted]
+
+Do it each time you plug your backup drive in, before the computer's own backup, so the drive gets the latest copy. On Windows, the backups go in a folder called Apple inside your user folder,[^apple-locate] which is outside the libraries File History backs up, so add that Apple folder to one.
+</Tip>
+
+<Tip id="android" priority="essential" effort={10} title="On Android, copy your photos to the computer">
+Android's own backup goes to your Google Account. Some of it is end-to-end encrypted with your screen lock, as long as that's a PIN, pattern or password rather than a swipe, but photos and videos in Google Photos aren't, and not every app backs its data up.[^android-backup]
+
+To keep your photos yourself, plug the phone into a Windows computer, tap the "Charging this device via USB" notification, choose File Transfer and drag them into your Pictures folder.[^android-transfer] File History then backs them up with everything else.[^ms-file-history]
+</Tip>
+
+## Check you can get it back
+
+<Tip id="restore" priority="essential" effort={10} title="Try getting one file back before you need to">
+The NCSC's point is that a backup's only useful if you know how to restore it, so check now and then that you can.[^ncsc-data] Pick a file from a few months ago, restore it and open it, rather than just seeing its name in a list.
+
+<Platforms>
+<Platform name="macos">
+Open the folder the file was in, then open Time Machine with Spotlight. Go back through the timeline, select the file and click Restore, and it goes back where it was.[^apple-tm-restore] The Time Machine menu in the menu bar shows when the last backup finished.[^apple-tm]
+</Platform>
+<Platform name="windows">
+In File Explorer, right-click the folder the file was in and choose Restore previous versions. Pick a version from before, then expand Restore and choose Restore to..., so it doesn't replace the file that's there now.[^ms-file-history]
+</Platform>
+</Platforms>
+
+For the iPhone, the Finder or the Apple Devices app shows the date and time of the last backup.[^apple-iphone-backup]
+</Tip>
+
+Settings checked against Apple's, Microsoft's and Google's help pages in December 2026.
+
+[^ncsc-data]: [NCSC: Protect your data](https://www.ncsc.gov.uk/collection/top-tips-for-staying-secure-online/protect-your-data)
+[^ncsc-ransomware]: [NCSC: Mitigating malware and ransomware attacks](https://www.ncsc.gov.uk/guidance/mitigating-malware-and-ransomware-attacks)
+[^ncsc-offline]: [NCSC: Offline backups in an online world](https://www.ncsc.gov.uk/blog-post/offline-backups-in-an-online-world)
+[^apple-tm]: [Apple Support: Back up your Mac with Time Machine](https://support.apple.com/en-us/104984)
+[^apple-tm-secure]: [Mac User Guide: Keep your Time Machine backup disk secure](https://support.apple.com/en-gb/guide/mac-help/mh21241/mac)
+[^apple-tm-multi]: [Mac User Guide: Use Time Machine to back up to multiple disks](https://support.apple.com/guide/mac-help/use-time-machine-to-back-up-to-multiple-disks-mh40739/mac)
+[^apple-tm-restore]: [Mac User Guide: Restore items backed up with Time Machine](https://support.apple.com/en-gb/guide/mac-help/mh11422/mac)
+[^ms-windows-backup]: [Microsoft Support: Back up and restore with Windows Backup](https://support.microsoft.com/en-us/windows/experience/backup-recovery/back-up-and-restore-with-windows-backup)
+[^ms-file-history]: [Microsoft Support: Backup and restore with File History](https://support.microsoft.com/en-us/windows/experience/backup-recovery/backup-and-restore-with-file-history)
+[^ms-learn-bitlocker]: [Microsoft Learn: BitLocker device encryption](https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/)
+[^apple-forgot]: [Apple Support: If you can't remember the password for your encrypted backup](https://support.apple.com/en-us/108313)
+[^st-faq]: [Syncthing Docs: FAQ](https://docs.syncthing.net/users/faq.html)
+[^st-versioning]: [Syncthing Docs: File versioning](https://docs.syncthing.net/users/versioning.html)
+[^st-folders]: [Syncthing Docs: Folder types](https://docs.syncthing.net/users/foldertypes.html)
+[^nc-versions]: [Nextcloud User Manual: Version control](https://docs.nextcloud.com/server/latest/user_manual/en/files/version_control.html)
+[^nc-deleted]: [Nextcloud User Manual: Deleted files](https://docs.nextcloud.com/server/latest/user_manual/en/files/deleted_file_management.html)
+[^apple-icloud]: [Apple Support: iCloud data security overview](https://support.apple.com/en-us/102651)
+[^apple-uk]: [Apple Support: Apple can no longer offer Advanced Data Protection in the United Kingdom to new users](https://support.apple.com/en-us/122234)
+[^apple-iphone-backup]: [Apple Support: How to back up your iPhone or iPad with your Mac](https://support.apple.com/en-us/108796)
+[^apple-encrypted]: [Apple Support: About encrypted backups on your iPhone, iPad, or iPod touch](https://support.apple.com/en-us/108353)
+[^apple-locate]: [Apple Support: Locate and manage backups of your iPhone, iPad, and iPod touch](https://support.apple.com/en-us/108809)
+[^android-backup]: [Android Help: Back up or restore data on your Android device](https://support.google.com/android/answer/2819582?hl=en)
+[^android-transfer]: [Android Help: Transfer files between your computer and Android device](https://support.google.com/android/answer/9064445?hl=en)
