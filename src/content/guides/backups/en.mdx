@@ -16,12 +16,12 @@ checked: 2026-12-12
 ---
 
 <Short>
-Plug in an external drive and [turn on the backup your computer already has](#computer). That's Time Machine on a Mac, and File History on Windows, because the app Windows calls Windows Backup just copies your folders to OneDrive. [Keep its password](#password) somewhere other than the backup, [unplug the drive](#unplug) between backups so ransomware can't reach it, and [keep a second copy away from home](#off-site). [Back your iPhone up to the computer](#iphone), or [copy your Android photos across](#android). If you sync to a server of your own, [turn on versioning](#versioning), since a sync copies your mistakes too. Then [get one file back](#restore), to prove it all works.
+Plug in an external drive and [turn on the backup your computer already has](#computer). That's Time Machine on a Mac, and File History on Windows, because the app Windows calls Windows Backup just copies your folders to OneDrive. [Keep its password](#password) somewhere other than the backup, [unplug the drive](#unplug) between backups so ransomware can't reach it, and [keep a second copy away from home](#off-site). [Back your iPhone up to the computer](#iphone), or [copy your Android photos across](#android). If you sync to a server of your own, [turn on versioning](#versioning), since a sync copies your mistakes too. Then [try getting one file back](#restore), to prove it all works.
 </Short>
 
 ## Why a synced folder isn't a backup
 
-Dropbox, OneDrive, iCloud Drive and Syncthing keep the same files on every device, so a file you delete or save over is gone everywhere. The NCSC's advice is not to rely on syncing alone.[^ncsc-data] Ransomware is the worst case, because a cloud service will often sync the encrypted copies straight over your files.[^ncsc-ransomware] A backup is a separate copy, from before things went wrong, that you can go back to.
+Dropbox, OneDrive, iCloud Drive and Syncthing keep the same files on every device, so a file you delete or save over can go from all of them at once. The NCSC's advice is not to rely on syncing alone, and a backup is a separate copy you can restore from when files are lost, changed or deleted.[^ncsc-data] With ransomware, a cloud service will often sync the encrypted copies straight over your files.[^ncsc-ransomware]
 
 This guide is about a copy you keep yourself, using what's already on your computer and phone. The [encryption guide](/guides/encrypt-your-devices/#backups-and-drives) covers locking the drive, and the [cloud storage guide](/guides/cloud-storage/) covers moving to a cloud that can't read your files.
 
@@ -47,13 +47,13 @@ It backs up your libraries (Documents, Pictures, Videos and Music) and your Desk
 <Tip id="password" priority="essential" effort={5} title="Keep the backup password somewhere other than the backup">
 An encrypted backup can't be restored without its password. You need it to get anything back from Time Machine,[^apple-tm] and Apple can't recover an encrypted iPhone backup if you forget it. Resetting the password only lets you make new backups, not open the old ones.[^apple-forgot]
 
-So save it in your [password manager](/guides/password-manager/). If your password manager's vault only lives on this computer, losing the computer leaves the password locked inside the very backup it opens, so write it down as well and keep that somewhere safe.
+So save it in your [password manager](/guides/password-manager/). If your password manager's vault only lives on this computer, losing the computer leaves the password locked inside the very backup it opens, so write it down as well, and don't keep the paper with the drive.
 </Tip>
 
 ## Keep the backups apart from the computer
 
 <Tip id="unplug" priority="essential" effort={1} title="Unplug the drive between backups">
-The NCSC has seen ransomware encrypt the USB and network drives holding people's backups along with everything else, and says backup drives shouldn't stay connected.[^ncsc-offline][^ncsc-ransomware] A drive in a drawer can't be reached by anything running on the computer.
+The NCSC has seen ransomware encrypt the USB and network drives holding people's backups along with everything else, and says backup drives shouldn't stay connected.[^ncsc-offline][^ncsc-ransomware]
 
 The cost is that it only backs up while it's plugged in, so anything since the last time isn't in it. Pick a regular time to plug it in, like the start of each week. On a Mac, eject the drive before you unplug it, and Time Machine carries on by itself when you plug it back in.[^apple-tm]
 </Tip>
@@ -61,17 +61,17 @@ The cost is that it only backs up while it's plugged in, so anything since the l
 <Tip id="off-site" priority="optional" effort={15} title="Keep a second copy away from home">
 A fire or a burglary can take the computer and the drive next to it in one go. The NCSC's version of this is the 3-2-1 rule: at least three copies, on two devices, with one somewhere else.[^ncsc-offline]
 
-The easy way is a second drive kept at work or with family, swapped with the one at home every so often. Time Machine takes turns between drives by itself, and Apple suggests keeping one in each place.[^apple-tm-multi] Encrypt that one for sure, since it spends its life somewhere you can't keep an eye on it.[^apple-tm-secure]
+That can be a second drive, kept at work or with family and swapped with the one at home every so often. Time Machine takes turns between drives by itself, and Apple suggests keeping one in each place.[^apple-tm-multi] Encrypt that one for sure, since it spends its life somewhere you can't keep an eye on it.[^apple-tm-secure]
 
-If there's nowhere to keep one, an <Term slug="e2ee">end-to-end encrypted</Term> cloud can hold that copy instead, and the [cloud storage guide](/guides/cloud-storage/#pick) has the list's picks. Check it keeps old versions and deleted files for a while, as the NCSC suggests, or it's just another sync.[^ncsc-offline]
+If there's nowhere to keep one, the NCSC says cloud storage works for that copy too,[^ncsc-offline] and one that's <Term slug="e2ee">end-to-end encrypted</Term> can't read it. The [cloud storage guide](/guides/cloud-storage/#pick) has the list's picks. Check it keeps old versions and deleted files for a while, so you can go back to before something went wrong.[^ncsc-offline]
 </Tip>
 
 <Tip id="versioning" priority="advanced" effort={30} title="Syncing to your own server? Turn on versioning">
-The list's Backup and Sync section is all tools for syncing files to a computer or server you own:
+The list's Backup and Sync section is mostly tools for syncing files to a computer or server you own:
 
 <Picks section="Backup and Sync" level={4} />
 
-They're handy for keeping a copy on an old PC at a relative's house, for example, but a deletion travels just like everything else. Syncthing's own FAQ says it isn't a great backup app for that reason.[^st-faq]
+You could keep a copy on an old PC at a relative's house with one of them, for example, but they sync deletions too, unless something keeps the old copies. Syncthing's own FAQ says it isn't a great backup app for that reason.[^st-faq]
 
 In Syncthing, versioning is off by default, and it only keeps old copies on the device a change arrives at, not the one where you made it.[^st-versioning] So set it up on the machine that holds the backup. Make the folder Receive Only there, so nothing changed on it gets sent back,[^st-folders] and choose Staggered File Versioning with a maximum age, like 365 days.[^st-versioning]
 
@@ -85,18 +85,18 @@ iCloud Backup is the easy option, but unless you've turned on Advanced Data Prot
 
 For a copy you hold yourself, plug the iPhone into your computer and open the Finder on a Mac or the Apple Devices app on Windows. Select the iPhone, tick Encrypt local backup, set a password and click Back Up Now.[^apple-iphone-backup][^apple-encrypted] An encrypted backup also keeps your saved passwords, Wi-Fi settings, Health data and call history, which an unencrypted one leaves out.[^apple-encrypted]
 
-Do it each time you plug your backup drive in, before the computer's own backup, so the drive gets the latest copy. On Windows, the backups go in `%USERPROFILE%\Apple\MobileSync\Backup`,[^apple-locate] which isn't in a library, so add that folder to one if you want File History to copy it.
+Do it each time you plug your backup drive in, before the computer's own backup, so the drive gets the latest copy. On Windows, the backups go in `%USERPROFILE%\Apple\MobileSync\Backup`,[^apple-locate] which is outside the libraries File History backs up, so add that folder to one.
 </Tip>
 
 <Tip id="android" priority="essential" effort={10} title="On Android, copy your photos to the computer">
 Android's own backup goes to your Google Account. Some of it is end-to-end encrypted with your screen lock, as long as that's a PIN, pattern or password rather than a swipe, but photos and videos in Google Photos aren't, and not every app backs its data up.[^android-backup]
 
-To keep your photos yourself, plug the phone into a Windows computer, tap the "Charging this device via USB" notification, choose File Transfer and drag them across.[^android-transfer] Once they're in your Pictures folder, File History backs them up with everything else.
+To keep your photos yourself, plug the phone into a Windows computer, tap the "Charging this device via USB" notification, choose File Transfer and drag them into your Pictures folder.[^android-transfer] File History then backs them up with everything else.[^ms-file-history]
 </Tip>
 
 ## Check you can get it back
 
-<Tip id="restore" priority="essential" effort={10} title="Get one file back now, before you need to">
+<Tip id="restore" priority="essential" effort={10} title="Try getting one file back before you need to">
 The NCSC's point is that a backup's only useful if you know how to restore it, so check now and then that you can.[^ncsc-data] Pick a file from a few months ago, restore it and open it, rather than just seeing its name in a list.
 
 <Platforms>
