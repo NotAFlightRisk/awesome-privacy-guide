@@ -169,6 +169,16 @@ Pick one from the list, move your browser's saved passwords in without leaving a
 <table>
 <tr>
 <td width="260" valign="top">
+<a href="https://awesomeprivacy.peng.ly/guides/backups/"><img src="https://awesomeprivacy.peng.ly/og/d/backups.jpg" width="260" alt="How to back up your computer and phone to a drive you own"></a>
+</td>
+<td valign="top">
+<a href="https://awesomeprivacy.peng.ly/guides/backups/"><b>How to back up your computer and phone to a drive you own</b></a><br>
+Turn on the backup that's already built in, keep a copy unplugged and another away from home, and make sure you can actually get your files back.<br>
+<sub>6 min read · 8 tips · devices · checked 12 Dec 2026</sub><br>
+</td>
+</tr>
+<tr>
+<td width="260" valign="top">
 <a href="https://awesomeprivacy.peng.ly/guides/ai-chatbots/"><img src="https://awesomeprivacy.peng.ly/og/d/ai-chatbots.jpg" width="260" alt="How to stop AI chatbots training on your chats"></a>
 </td>
 <td valign="top">
