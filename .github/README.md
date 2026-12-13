@@ -174,7 +174,14 @@ Pick one from the list, move your browser's saved passwords in without leaving a
 <td valign="top">
 <a href="https://awesomeprivacy.peng.ly/guides/backups/"><b>How to back up your computer and phone to a drive you own</b></a><br>
 Turn on the backup that's already built in, keep a copy unplugged and another away from home, and make sure you can actually get your files back.<br>
-<sub>6 min read · 8 tips · devices · checked 12 Dec 2026</sub><br>
+<sub>7 min read · 8 tips · devices · checked 12 Dec 2026</sub><br>
+<a href="https://awesomeprivacy.peng.ly/de/ratgeber/backups/" title="Deutsch: So sicherst du Computer und Handy auf eine eigene Festplatte"><img src="https://flagcdn.com/40x30/de.png" width="20" alt="Deutsch"></a>
+<a href="https://awesomeprivacy.peng.ly/es/guias/backups/" title="Español: Copia de seguridad del ordenador y el teléfono en un disco externo"><img src="https://flagcdn.com/40x30/es.png" width="20" alt="Español"></a>
+<a href="https://awesomeprivacy.peng.ly/fr/guides/backups/" title="Français: Sauvegarder ordinateur et téléphone sur un disque externe"><img src="https://flagcdn.com/40x30/fr.png" width="20" alt="Français"></a>
+<a href="https://awesomeprivacy.peng.ly/pt/guias/backups/" title="Português: Faça backup do computador e do celular num HD externo"><img src="https://flagcdn.com/40x30/br.png" width="20" alt="Português"></a>
+<a href="https://awesomeprivacy.peng.ly/it/guide/backups/" title="Italiano: Fare il backup di computer e telefono su un disco esterno"><img src="https://flagcdn.com/40x30/it.png" width="20" alt="Italiano"></a>
+<a href="https://awesomeprivacy.peng.ly/ru/guides/backups/" title="Русский: Как сделать резервную копию компьютера и телефона на свой диск"><img src="https://flagcdn.com/40x30/ru.png" width="20" alt="Русский"></a>
+<a href="https://awesomeprivacy.peng.ly/ja/guides/backups/" title="日本語: パソコンとスマホのバックアップ方法"><img src="https://flagcdn.com/40x30/jp.png" width="20" alt="日本語"></a>
 </td>
 </tr>
 <tr>
