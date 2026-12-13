@@ -1,19 +1,19 @@
 ---
 title: "Copia de seguridad del ordenador y el teléfono en un disco externo"
 description: "Activa la copia de seguridad que ya trae tu equipo, guarda una copia desconectada y otra fuera de casa, y comprueba que de verdad puedes recuperar tus archivos."
-source: "6bbb1b42841fbff9"
-sha: "bab9f587a56434cc06b12cade1be2374fac9ed3a"
+source: "c5ecef3d4deab341"
+sha: "68b2d301f12329e66687d820d3ee88fba8cdfb06"
 ---
 
 <Short>
-Conecta un disco externo y [activa la copia de seguridad que ya trae tu ordenador](#computer). En un Mac es Time Machine, y en Windows, el Historial de archivos, porque la app que Windows llama Copias de seguridad de Windows solo copia tus carpetas a OneDrive. [Guarda la contraseña de la copia de seguridad](#password) en un sitio que no sea la propia copia, [desconecta el disco](#unplug) entre copia y copia para que el ransomware no pueda llegar a él y [guarda una segunda copia fuera de casa](#off-site). [Haz la copia del iPhone en el ordenador](#iphone) o [pasa al ordenador las fotos de tu Android](#android). Si sincronizas con un servidor tuyo, [activa el versionado](#versioning), porque la sincronización también copia tus errores. Después, [prueba a recuperar un archivo](#restore) para comprobar que todo funciona.
+Conecta un disco externo y [activa la copia de seguridad que ya trae tu ordenador](#computer). En un Mac es Time Machine, y en Windows, el Historial de archivos, porque la app que Windows llama Copias de seguridad de Windows solo copia tus carpetas a OneDrive. [Guarda la contraseña de la copia de seguridad](#password) en un sitio que no sea la propia copia, [desconecta el disco](#unplug) entre copia y copia para que el ransomware no pueda llegar a él y [guarda una segunda copia fuera de casa](#off-site). [Haz la copia del iPhone en el ordenador](#iphone) o [copia las fotos de tu Android en el ordenador](#android). Si sincronizas con un servidor tuyo, [activa el versionado](#versioning), porque la sincronización también copia tus errores. Después, [prueba a recuperar un archivo](#restore) para comprobar que todo funciona.
 </Short>
 
 ## Por qué una carpeta sincronizada no es una copia de seguridad
 
 Dropbox, OneDrive, iCloud Drive y Syncthing mantienen los mismos archivos en todos tus dispositivos, de modo que un archivo que borres o sobrescribas puede desaparecer de todos a la vez. El NCSC, la agencia británica de ciberseguridad, aconseja no depender solo de la sincronización y tener al menos una copia de seguridad aparte de tu dispositivo, para poder restaurar los archivos que se pierdan, se modifiquen o se borren[^ncsc-data]. Si un ransomware cifra tus archivos, es habitual que el servicio en la nube sincronice enseguida esas versiones cifradas encima de todas las demás copias[^ncsc-ransomware].
 
-Esta guía trata de una copia que guardas tú, con lo que ya viene en tu ordenador y tu teléfono. La [guía de cifrado](/es/guias/encrypt-your-devices/#backups-and-drives) explica cómo cifrar el disco de copia de seguridad, y la [guía de almacenamiento en la nube](/es/guias/cloud-storage/), cómo pasarte a una nube que no pueda leer tus archivos.
+Esta guía trata de una copia que guardas tú, hecha con las herramientas que ya traen tu ordenador y tu teléfono. La [guía de cifrado](/es/guias/encrypt-your-devices/#backups-and-drives) explica cómo cifrar el disco de copia de seguridad, y la [guía de almacenamiento en la nube](/es/guias/cloud-storage/), cómo pasarte a una nube que no pueda leer tus archivos.
 
 ## Haz una copia de seguridad del ordenador
 
@@ -35,15 +35,15 @@ Hace copia de tus bibliotecas (Documentos, Imágenes, Vídeos y Música) y del E
 </Tip>
 
 <Tip id="password" priority="essential" effort={5} title="Guarda la contraseña de la copia en un sitio que no sea la propia copia">
-Una copia de seguridad cifrada no se puede restaurar sin su contraseña. En un Mac, la necesitas para recuperar cualquier cosa de una copia de Time Machine cifrada[^apple-tm], y Apple no puede recuperar una copia cifrada del iPhone si olvidas la contraseña. Restablecer la contraseña solo te permite hacer copias nuevas, no abrir las antiguas[^apple-forgot].
+Una copia de seguridad cifrada no se puede restaurar sin su contraseña. En un Mac, la necesitas para recuperar cualquier cosa de una copia de Time Machine cifrada[^apple-tm], y Apple no puede recuperar una copia cifrada del iPhone si olvidas la contraseña. Restablecer la contraseña de la copia de un iPhone solo te permite hacer copias nuevas, no abrir las antiguas[^apple-forgot].
 
-Lo más práctico es guardarla en tu [gestor de contraseñas](/es/guias/password-manager/). Pero si la bóveda de tu gestor de contraseñas solo está en el ordenador del que haces la copia y pierdes ese ordenador, la contraseña se queda encerrada dentro de la misma copia que abre. Por eso, apúntala también en papel, y no guardes el papel junto al disco.
+Lo más práctico es guardarla en tu [gestor de contraseñas](/es/guias/password-manager/). Pero si la bóveda de tu gestor de contraseñas solo está en el ordenador del que haces la copia y pierdes ese ordenador, la contraseña se queda encerrada dentro de la misma copia que abre. Por eso, apúntala también en papel, y no guardes el papel junto al disco de copia de seguridad.
 </Tip>
 
 ## Guarda las copias lejos del ordenador
 
 <Tip id="unplug" priority="essential" effort={1} title="Desconecta el disco entre copia y copia">
-El NCSC ha visto casos de ransomware que, además de todo lo demás, cifraban las unidades USB y de red donde la gente tenía sus copias de seguridad, y dice que los discos de copia no deberían quedarse conectados[^ncsc-offline][^ncsc-ransomware].
+El NCSC ha visto casos de ransomware que no solo cifraban los archivos de la gente, sino también las unidades USB y de red conectadas para guardar sus copias de seguridad, y dice que los discos de copia no deberían quedarse conectados[^ncsc-offline][^ncsc-ransomware].
 
 La pega es que solo se hacen copias mientras el disco está conectado, así que lo que cambies después de desconectarlo no tendrá copia hasta que lo vuelvas a conectar. Elige un momento fijo para conectarlo, por ejemplo, al principio de cada semana. En un Mac, expulsa el disco antes de desconectarlo, y Time Machine retoma las copias por sí solo cuando lo vuelves a conectar[^apple-tm].
 </Tip>
@@ -78,7 +78,7 @@ Para tener una copia que guardes tú, conecta el iPhone al ordenador y abre el F
 Hazlo cada vez que conectes el disco de copia, antes de la copia del propio ordenador, para que el disco se lleve la copia más reciente. En Windows, las copias van a una carpeta llamada Apple dentro de tu carpeta de usuario[^apple-locate], que queda fuera de las bibliotecas que copia el Historial de archivos, así que añade esa carpeta Apple a una de ellas.
 </Tip>
 
-<Tip id="android" priority="essential" effort={10} title="En Android, pasa tus fotos al ordenador">
+<Tip id="android" priority="essential" effort={10} title="En Android, copia tus fotos en el ordenador">
 La copia de seguridad propia de Android va a tu Cuenta de Google. Una parte se cifra de extremo a extremo con tu bloqueo de pantalla, siempre que sea un PIN, un patrón o una contraseña y no solo deslizar el dedo, pero las fotos y los vídeos de Google Fotos no, y no todas las apps hacen copia de sus datos[^android-backup].
 
 Para guardar tú las fotos, conecta el teléfono a un ordenador con Windows, toca la notificación «Cargando por USB», elige «Transferencia de archivos» y arrástralas a tu carpeta Imágenes[^android-transfer]. Después, el Historial de archivos las copia junto con todo lo demás[^ms-file-history].

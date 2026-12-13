@@ -1,19 +1,19 @@
 ---
 title: "Computer und Handy auf eine eigene Festplatte sichern"
 description: "Schalte das Backup ein, das schon eingebaut ist, bewahr eine Kopie offline und eine zweite außer Haus auf und prüf, ob du deine Dateien auch wirklich zurückbekommst."
-source: "6bbb1b42841fbff9"
-sha: "bab9f587a56434cc06b12cade1be2374fac9ed3a"
+source: "c5ecef3d4deab341"
+sha: "68b2d301f12329e66687d820d3ee88fba8cdfb06"
 ---
 
 <Short>
-Schließ eine externe Festplatte an und [schalte das Backup ein, das dein Computer schon mitbringt](#computer). Auf dem Mac ist das Time Machine und unter Windows der Dateiversionsverlauf, denn die App, die bei Windows „Windows-Sicherung“ heißt, kopiert deine Ordner bloß in OneDrive. [Bewahr das Backup-Passwort](#password) woanders auf als im Backup selbst, [zieh die Festplatte zwischen den Backups ab](#unplug), damit Ransomware nicht an sie herankommt, und [heb eine zweite Kopie außer Haus auf](#off-site). [Sichere dein iPhone auf dem Computer](#iphone) oder [kopier die Fotos von deinem Android-Handy rüber](#android). Wenn du auf einen eigenen Server synchronisierst, [schalte die Versionierung ein](#versioning), denn eine Synchronisierung kopiert auch deine Fehler mit. Und dann [hol probeweise eine Datei zurück](#restore), damit du sicher weißt, dass alles funktioniert.
+Schließ eine externe Festplatte an und [schalte das Backup ein, das dein Computer schon mitbringt](#computer). Auf dem Mac ist das Time Machine und unter Windows der Dateiversionsverlauf, denn die App, die bei Windows „Windows-Sicherung“ heißt, kopiert deine Ordner bloß in OneDrive. [Bewahr das Backup-Passwort](#password) woanders auf als im Backup selbst, [zieh die Festplatte zwischen den Backups ab](#unplug), damit Ransomware nicht an sie herankommt, und [heb eine zweite Kopie außer Haus auf](#off-site). [Sichere dein iPhone auf dem Computer](#iphone) oder [kopier die Fotos von deinem Android-Handy auf den Computer](#android). Wenn du auf einen eigenen Server synchronisierst, [schalte die Versionierung ein](#versioning), denn eine Synchronisierung kopiert auch deine Fehler mit. Und dann [hol probeweise eine Datei zurück](#restore), damit du sicher weißt, dass alles funktioniert.
 </Short>
 
 ## Warum ein synchronisierter Ordner kein Backup ist
 
 Dropbox, OneDrive, iCloud Drive und Syncthing halten auf jedem Gerät dieselben Dateien bereit, und deshalb kann eine Datei, die du löschst oder überschreibst, auf allen gleichzeitig verschwinden. Das britische Cybersicherheitszentrum NCSC rät, sich nicht allein auf die Synchronisierung zu verlassen und mindestens ein Backup getrennt von deinem Gerät aufzubewahren, damit du Dateien wiederherstellen kannst, die verloren gehen, verändert oder gelöscht werden.[^ncsc-data] Wenn Ransomware deine Dateien verschlüsselt, überschreibt ein Cloud-Dienst beim Synchronisieren oft sofort alle anderen Kopien mit den verschlüsselten Versionen.[^ncsc-ransomware]
 
-In diesem Ratgeber geht es um eine Kopie, die du selbst aufbewahrst, und zwar mit dem, was dein Computer und dein Handy schon mitbringen. Wie du die Backup-Festplatte verschlüsselst, steht im [Ratgeber zur Verschlüsselung](/de/ratgeber/encrypt-your-devices/#backups-and-drives), und wie du in eine Cloud umziehst, die deine Dateien nicht lesen kann, im [Ratgeber zum Cloud-Speicher](/de/ratgeber/cloud-storage/).
+In diesem Ratgeber geht es um eine Kopie, die du selbst aufbewahrst und mit den Tools erstellst, die in deinem Computer und deinem Handy schon eingebaut sind. Wie du die Backup-Festplatte verschlüsselst, steht im [Ratgeber zur Verschlüsselung](/de/ratgeber/encrypt-your-devices/#backups-and-drives), und wie du in eine Cloud umziehst, die deine Dateien nicht lesen kann, im [Ratgeber zum Cloud-Speicher](/de/ratgeber/cloud-storage/).
 
 ## Sichere deinen Computer
 
@@ -35,15 +35,15 @@ Der Dateiversionsverlauf sichert deine Bibliotheken (Dokumente, Bilder, Videos u
 </Tip>
 
 <Tip id="password" priority="essential" effort={5} title="Bewahr das Backup-Passwort woanders auf als im Backup">
-Ein verschlüsseltes Backup lässt sich ohne sein Passwort nicht wiederherstellen. Auf dem Mac brauchst du es, um irgendetwas aus einem verschlüsselten Time Machine-Backup zurückzuholen,[^apple-tm] und wenn du das Passwort vergisst, kann auch Apple ein verschlüsseltes iPhone-Backup nicht mehr für dich retten. Wenn du das Passwort zurücksetzt, kannst du damit nur neue Backups erstellen, die alten aber nicht öffnen.[^apple-forgot]
+Ein verschlüsseltes Backup lässt sich ohne sein Passwort nicht wiederherstellen. Auf dem Mac brauchst du es, um irgendetwas aus einem verschlüsselten Time Machine-Backup zurückzuholen,[^apple-tm] und wenn du das Passwort vergisst, kann auch Apple ein verschlüsseltes iPhone-Backup nicht mehr für dich retten. Wenn du das Passwort für die Backups eines iPhone zurücksetzt, kannst du damit nur neue Backups erstellen, die alten aber nicht öffnen.[^apple-forgot]
 
-Speicher es also in deinem [Passwort-Manager](/de/ratgeber/password-manager/). Liegt der Tresor deines Passwort-Managers nur auf dem Computer, den du sicherst, und dieser Computer geht verloren, ist das Passwort ausgerechnet in dem Backup eingeschlossen, das es öffnen soll. Schreib es deshalb zusätzlich auf, und bewahr den Zettel nicht bei der Festplatte auf.
+Speicher es also in deinem [Passwort-Manager](/de/ratgeber/password-manager/). Liegt der Tresor deines Passwort-Managers nur auf dem Computer, den du sicherst, und dieser Computer geht verloren, ist das Passwort ausgerechnet in dem Backup eingeschlossen, das es öffnen soll. Schreib es deshalb zusätzlich auf, und bewahr den Zettel nicht bei der Backup-Festplatte auf.
 </Tip>
 
 ## Halte die Backups vom Computer getrennt
 
 <Tip id="unplug" priority="essential" effort={1} title="Zieh die Festplatte zwischen den Backups ab">
-Das NCSC hat Fälle gesehen, in denen Ransomware neben allem anderen auch die USB- und Netzwerklaufwerke mit den Backups verschlüsselt hat, und rät, Backup-Laufwerke nicht dauerhaft angeschlossen zu lassen.[^ncsc-offline][^ncsc-ransomware]
+Das NCSC hat Fälle gesehen, in denen Ransomware nicht nur die Dateien der Leute verschlüsselt hat, sondern auch die angeschlossenen USB- und Netzwerklaufwerke mit ihren Backups, und rät, Backup-Laufwerke nicht dauerhaft angeschlossen zu lassen.[^ncsc-offline][^ncsc-ransomware]
 
 Der Haken ist, dass nur gesichert wird, solange die Festplatte angeschlossen ist, und alles, was du änderst, nachdem du sie abgezogen hast, wird erst gesichert, wenn du sie wieder anschließt. Such dir einen festen Zeitpunkt zum Anschließen aus, zum Beispiel den Anfang jeder Woche. Auf dem Mac wirfst du die Festplatte aus, bevor du sie abziehst, und Time Machine macht von selbst weiter, wenn du sie wieder anschließt.[^apple-tm]
 </Tip>

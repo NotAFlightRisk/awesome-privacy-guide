@@ -1,19 +1,19 @@
 ---
 title: "Sauvegarder son ordinateur et son téléphone sur un disque externe"
 description: "Activez la sauvegarde déjà intégrée à votre ordinateur, gardez une copie débranchée et une autre hors de chez vous, et vérifiez que vous pouvez vraiment récupérer vos fichiers."
-source: "6bbb1b42841fbff9"
-sha: "bab9f587a56434cc06b12cade1be2374fac9ed3a"
+source: "c5ecef3d4deab341"
+sha: "68b2d301f12329e66687d820d3ee88fba8cdfb06"
 ---
 
 <Short>
-Branchez un disque externe et [activez la sauvegarde intégrée à votre ordinateur](#computer) : Time Machine sur Mac, et l’Historique des fichiers sous Windows, puisque l’application que Windows appelle Sauvegarde Windows se contente de copier vos dossiers sur OneDrive. [Rangez le mot de passe de la sauvegarde](#password) ailleurs que dans celle-ci, [débranchez le disque](#unplug) entre deux sauvegardes pour qu’un rançongiciel ne puisse pas l’atteindre, et [gardez une deuxième copie hors de chez vous](#off-site). [Sauvegardez votre iPhone sur l’ordinateur](#iphone), ou [copiez-y les photos de votre téléphone Android](#android). Si vous synchronisez vos fichiers avec votre propre serveur, [activez la gestion des versions](#versioning), car une synchronisation recopie aussi vos erreurs. Enfin, [essayez de récupérer un fichier](#restore), pour vous assurer que tout fonctionne.
+Branchez un disque externe et [activez la sauvegarde intégrée à votre ordinateur](#computer) : Time Machine sur Mac, et l’Historique des fichiers sous Windows, puisque l’application que Windows appelle Sauvegarde Windows se contente de copier vos dossiers sur OneDrive. [Rangez le mot de passe de la sauvegarde](#password) ailleurs que dans celle-ci, [débranchez le disque](#unplug) entre deux sauvegardes pour qu’un rançongiciel ne puisse pas l’atteindre, et [gardez une deuxième copie hors de chez vous](#off-site). [Sauvegardez votre iPhone sur l’ordinateur](#iphone), ou [copiez les photos de votre téléphone Android sur l’ordinateur](#android). Si vous synchronisez vos fichiers avec votre propre serveur, [activez la gestion des versions](#versioning), car une synchronisation recopie aussi vos erreurs. Enfin, [essayez de récupérer un fichier](#restore), pour vous assurer que tout fonctionne.
 </Short>
 
 ## Pourquoi un dossier synchronisé n’est pas une sauvegarde
 
 Dropbox, OneDrive, iCloud Drive et Syncthing gardent les mêmes fichiers sur tous vos appareils, si bien qu’un fichier que vous supprimez ou écrasez peut disparaître de tous à la fois. Le NCSC, l’agence britannique de cybersécurité, conseille de ne pas compter sur la seule synchronisation et de garder au moins une sauvegarde séparée de votre appareil, pour pouvoir restaurer les fichiers perdus, modifiés ou supprimés.[^ncsc-data] Si un rançongiciel chiffre vos fichiers, un service cloud synchronise souvent aussitôt ces versions chiffrées par-dessus toutes les autres copies.[^ncsc-ransomware]
 
-Ce guide parle d’une copie que vous gardez vous-même, avec ce qui se trouve déjà sur votre ordinateur et votre téléphone. Le [guide sur le chiffrement](/fr/guides/encrypt-your-devices/#backups-and-drives) explique comment chiffrer le disque de sauvegarde, et le [guide sur le stockage cloud](/fr/guides/cloud-storage/) comment passer à un cloud qui ne peut pas lire vos fichiers.
+Ce guide parle d’une copie que vous gardez vous-même, faite avec les outils déjà intégrés à votre ordinateur et à votre téléphone. Le [guide sur le chiffrement](/fr/guides/encrypt-your-devices/#backups-and-drives) explique comment chiffrer le disque de sauvegarde, et le [guide sur le stockage cloud](/fr/guides/cloud-storage/) comment passer à un cloud qui ne peut pas lire vos fichiers.
 
 ## Sauvegardez votre ordinateur
 
@@ -35,15 +35,15 @@ Il sauvegarde vos bibliothèques (Documents, Images, Vidéos et Musique) et votr
 </Tip>
 
 <Tip id="password" priority="essential" effort={5} title="Gardez le mot de passe de sauvegarde ailleurs que dans la sauvegarde">
-Une sauvegarde chiffrée ne peut pas être restaurée sans son mot de passe. Sur Mac, il vous le faut pour récupérer quoi que ce soit dans une sauvegarde Time Machine chiffrée,[^apple-tm] et Apple ne peut pas récupérer une sauvegarde chiffrée d’iPhone dont vous avez oublié le mot de passe. Le réinitialiser vous permet seulement de faire de nouvelles sauvegardes, pas d’ouvrir les anciennes.[^apple-forgot]
+Une sauvegarde chiffrée ne peut pas être restaurée sans son mot de passe. Sur Mac, il vous le faut pour récupérer quoi que ce soit dans une sauvegarde Time Machine chiffrée,[^apple-tm] et Apple ne peut pas récupérer une sauvegarde chiffrée d’iPhone dont vous avez oublié le mot de passe. Réinitialiser le mot de passe de sauvegarde d’un iPhone permet seulement de faire de nouvelles sauvegardes, pas d’ouvrir les anciennes.[^apple-forgot]
 
-Enregistrez-le dans votre [gestionnaire de mots de passe](/fr/guides/password-manager/). Si le coffre de votre gestionnaire n’existe que sur l’ordinateur que vous sauvegardez, perdre cet ordinateur revient à enfermer le mot de passe dans la sauvegarde même qu’il sert à ouvrir : notez-le donc aussi sur papier, et ne rangez pas ce papier avec le disque.
+Enregistrez-le dans votre [gestionnaire de mots de passe](/fr/guides/password-manager/). Si le coffre de votre gestionnaire n’existe que sur l’ordinateur que vous sauvegardez, perdre cet ordinateur revient à enfermer le mot de passe dans la sauvegarde même qu’il sert à ouvrir : notez-le donc aussi sur papier, et ne rangez pas ce papier avec le disque de sauvegarde.
 </Tip>
 
 ## Gardez les sauvegardes à l’écart de l’ordinateur
 
 <Tip id="unplug" priority="essential" effort={1} title="Débranchez le disque entre deux sauvegardes">
-Le NCSC a vu des rançongiciels chiffrer les disques USB et réseau qui contenaient les sauvegardes de leurs victimes, en même temps que tout le reste, et conseille de ne pas laisser les disques de sauvegarde branchés.[^ncsc-offline][^ncsc-ransomware]
+Le NCSC a vu des rançongiciels chiffrer non seulement les fichiers de leurs victimes, mais aussi les disques USB et réseau connectés pour en contenir les sauvegardes, et conseille de ne pas laisser les disques de sauvegarde branchés.[^ncsc-offline][^ncsc-ransomware]
 
 La contrepartie, c’est que la sauvegarde ne se fait que quand le disque est branché : tout ce que vous modifiez après l’avoir débranché ne sera sauvegardé qu’une fois le disque rebranché. Branchez-le à intervalles réguliers, par exemple en début de semaine. Sur Mac, éjectez le disque avant de le débrancher : Time Machine reprendra tout seul quand vous le rebrancherez.[^apple-tm]
 </Tip>

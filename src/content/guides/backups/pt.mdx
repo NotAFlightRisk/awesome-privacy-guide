@@ -1,19 +1,19 @@
 ---
 title: "Como fazer backup do computador e do celular num HD externo"
 description: "Ative o backup que já vem no seu computador, deixe uma cópia desconectada e outra fora de casa, e confira se você consegue mesmo recuperar os seus arquivos."
-source: "6bbb1b42841fbff9"
-sha: "bab9f587a56434cc06b12cade1be2374fac9ed3a"
+source: "c5ecef3d4deab341"
+sha: "68b2d301f12329e66687d820d3ee88fba8cdfb06"
 ---
 
 <Short>
-Conecte um HD externo e [ative o backup que o seu computador já tem](#computer). No Mac, é o Time Machine, e no Windows, é o Histórico de Arquivos, porque o app que o Windows chama de Backup do Windows só copia as suas pastas para o OneDrive. [Guarde a senha do backup](#password) em outro lugar que não seja o próprio backup, [desconecte o HD](#unplug) entre um backup e outro para que um ransomware não consiga chegar até ele e [mantenha uma segunda cópia fora de casa](#off-site). [Faça backup do iPhone no computador](#iphone) ou [copie as fotos do Android para ele](#android). Se você sincroniza os arquivos com um servidor seu, [ative o versionamento](#versioning), já que a sincronização copia os seus erros também. Depois, [tente recuperar um arquivo](#restore), para ter certeza de que tudo funciona.
+Conecte um HD externo e [ative o backup que o seu computador já tem](#computer). No Mac, é o Time Machine, e no Windows, é o Histórico de Arquivos, porque o app que o Windows chama de Backup do Windows só copia as suas pastas para o OneDrive. [Guarde a senha do backup](#password) em outro lugar que não seja o próprio backup, [desconecte o HD](#unplug) entre um backup e outro para que um ransomware não consiga chegar até ele e [mantenha uma segunda cópia fora de casa](#off-site). [Faça backup do iPhone no computador](#iphone) ou [copie as fotos do Android para o computador](#android). Se você sincroniza os arquivos com um servidor seu, [ative o versionamento](#versioning), já que a sincronização copia os seus erros também. Depois, [tente recuperar um arquivo](#restore), para ter certeza de que tudo funciona.
 </Short>
 
 ## Por que uma pasta sincronizada não é um backup
 
 O Dropbox, o OneDrive, o iCloud Drive e o Syncthing mantêm os mesmos arquivos em todos os seus aparelhos, então um arquivo que você apaga ou salva por cima pode sumir de todos eles de uma vez. O NCSC, o centro nacional de cibersegurança do Reino Unido, recomenda não depender só da sincronização e manter pelo menos um backup separado do seu aparelho, para você conseguir restaurar arquivos que forem perdidos, alterados ou apagados.[^ncsc-data] Se um ransomware criptografar os seus arquivos, o serviço de nuvem muitas vezes sincroniza na hora as versões criptografadas por cima de todas as outras cópias.[^ncsc-ransomware]
 
-Este guia trata de uma cópia que você mesmo guarda, usando o que já vem no seu computador e no seu celular. O [guia de criptografia](/pt/guias/encrypt-your-devices/#backups-and-drives) explica como criptografar o HD de backup, e o [guia de armazenamento na nuvem](/pt/guias/cloud-storage/) explica como migrar para uma nuvem que não consegue ler os seus arquivos.
+Este guia trata de uma cópia que você mesmo guarda, feita com as ferramentas que já vêm no seu computador e no seu celular. O [guia de criptografia](/pt/guias/encrypt-your-devices/#backups-and-drives) explica como criptografar o HD de backup, e o [guia de armazenamento na nuvem](/pt/guias/cloud-storage/) explica como migrar para uma nuvem que não consegue ler os seus arquivos.
 
 ## Faça backup do computador
 
@@ -35,15 +35,15 @@ Ele faz backup das suas bibliotecas (Documentos, Imagens, Vídeos e Músicas) e 
 </Tip>
 
 <Tip id="password" priority="essential" effort={5} title="Guarde a senha do backup longe do próprio backup">
-Um backup criptografado não pode ser restaurado sem a senha. No Mac, você precisa dela para recuperar qualquer coisa de um backup criptografado do Time Machine,[^apple-tm] e a Apple não consegue recuperar o backup criptografado de um iPhone se você esquecer a senha. Redefinir a senha só permite fazer backups novos, não abrir os antigos.[^apple-forgot]
+Um backup criptografado não pode ser restaurado sem a senha. No Mac, você precisa dela para recuperar qualquer coisa de um backup criptografado do Time Machine,[^apple-tm] e a Apple não consegue recuperar o backup criptografado de um iPhone se você esquecer a senha. Redefinir a senha de backup do iPhone só permite fazer backups novos, não abrir os antigos.[^apple-forgot]
 
-Então salve a senha no seu [gerenciador de senhas](/pt/guias/password-manager/). Se o cofre do seu gerenciador de senhas só existe no computador de que você está fazendo backup, perder esse computador deixa a senha trancada justamente dentro do backup que ela abre, então anote-a também num papel, e não guarde o papel junto com o HD.
+Então salve a senha no seu [gerenciador de senhas](/pt/guias/password-manager/). Se o cofre do seu gerenciador de senhas só existe no computador de que você está fazendo backup, perder esse computador deixa a senha trancada justamente dentro do backup que ela abre, então anote-a também num papel, e não guarde o papel junto com o HD de backup.
 </Tip>
 
 ## Mantenha os backups longe do computador
 
 <Tip id="unplug" priority="essential" effort={1} title="Desconecte o HD entre um backup e outro">
-O NCSC já viu ransomware criptografar as unidades USB e de rede em que as pessoas guardavam os backups, junto com todo o resto, e diz que os discos de backup não devem ficar conectados.[^ncsc-offline][^ncsc-ransomware]
+O NCSC já viu ransomware criptografar não só os arquivos das pessoas, mas também as unidades USB e de rede conectadas para guardar os backups delas, e diz que os discos de backup não devem ficar conectados.[^ncsc-offline][^ncsc-ransomware]
 
 A desvantagem é que o backup só acontece enquanto o HD está conectado, então nada do que você mudar depois de desconectá-lo entra no backup até você conectá-lo de novo. Escolha um momento fixo para conectar o HD, como o começo de cada semana. No Mac, ejete o disco antes de desconectá-lo, e o Time Machine continua sozinho quando você o conecta de novo.[^apple-tm]
 </Tip>
