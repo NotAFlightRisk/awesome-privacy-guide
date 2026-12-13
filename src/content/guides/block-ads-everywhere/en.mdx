@@ -28,7 +28,7 @@ It can only block by name, though. AdGuard's own list of what a DNS blocker can'
 ## Set it up
 
 <Tip id="pick" priority="essential" effort={45} title="Put Pi-hole or AdGuard Home on a computer that stays on">
-Both are free and do the same job, so pick whichever suits what you've got. Pi-hole runs on Linux and needs 512 MB of memory and 2 GB of free space, so an old Raspberry Pi is plenty.[^ph-prereq] AdGuard Home is a single program you download and run, with its own guide for the Raspberry Pi.[^agh-start] If you already run Docker on a home server or a NAS, both have official images.[^ph-docker][^agh-start]
+Both are free and do the same job, so pick whichever suits what you've got. Pi-hole runs on Linux and needs 512 MB of memory and 2 GB of free space, so an old Raspberry Pi is plenty.[^ph-prereq] AdGuard Home is a single program you download and run, with its own guide for the Raspberry Pi.[^agh-start] If you already run Docker on a home server or a NAS, both have official images.[^ph-docker][^agh-start] And if your router is an Asus running Asuswrt-Merlin firmware, Diversion is a free ad blocker that runs on the router itself.[^diversion]
 
 <Picks section="Ad Blockers" skip={['ublock-origin', 'hblock', 'blokada', 'rethinkdns-firewall']} level={4} />
 
@@ -68,7 +68,7 @@ Now and then a blocklist catches a domain that a site or app needs to work. Open
 
 If you add more blocklists from the list's Host Block Lists section, add them one at a time, so when something stops working you know which list did it.
 
-<Picks section="Host Block Lists" level={4} />
+<Picks section="Host Block Lists" skip={['no-google', 'iblocklist']} level={4} />
 </Tip>
 
 <Tip id="undo" priority="essential" effort={2} title="Write down how to switch it off">
@@ -83,6 +83,7 @@ Checked against Pi-hole's and AdGuard Home's documentation in December 2026.
 [^ph-prereq]: [Pi-hole docs: Prerequisites](https://docs.pi-hole.net/main/prerequisites/)
 [^agh-start]: [AdGuard Home: Getting started](https://adguard-dns.io/kb/adguard-home/getting-started/)
 [^ph-docker]: [Pi-hole on GitHub: Docker Pi-hole](https://github.com/pi-hole/docker-pi-hole)
+[^diversion]: [Diversion](https://diversion.ch/)
 [^ph-install]: [Pi-hole docs: Installation](https://docs.pi-hole.net/main/basic-install/)
 [^ph-fritz]: [Pi-hole docs: Fritz!Box router setup](https://docs.pi-hole.net/routers/fritzbox/)
 [^android-dns]: [Android Help: Manage advanced network settings on your Android phone](https://support.google.com/android/answer/9654714)
