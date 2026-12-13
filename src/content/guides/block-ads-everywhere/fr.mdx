@@ -1,0 +1,82 @@
+---
+title: "Bloquer les pubs sur tous les appareils de votre Wi-Fi"
+description: "Installez Pi-hole ou AdGuard Home une seule fois, et les téléphones, ordinateurs et télés de votre Wi-Fi ne chargent plus la plupart des pubs et des traceurs. Voici ce qui passe encore."
+source: "5cef83c82b031919"
+sha: "dd94b74b8bff038cbe423bf6ef0f3a5ea969eb7b"
+---
+
+<Short>
+[Installez Pi-hole ou AdGuard Home](#pick) sur un petit ordinateur qui reste allumé, comme un Raspberry Pi, [donnez-lui une adresse qui ne change pas](#fixed-address) et [faites pointer le DNS de votre routeur vers lui](#router). Tous les appareils connectés à votre Wi-Fi cessent alors de charger la plupart des domaines de publicité et de pistage, y compris la télé et la console de jeux sur lesquelles vous ne pouvez rien installer. Ce blocage ne peut rien contre les publicités YouTube ni contre les publications sponsorisées, alors [gardez aussi un bloqueur dans votre navigateur](#browser). [Les paramètres de DNS sécurisé peuvent contourner le bloqueur de votre réseau](#bypass), et [celui-ci reste à la maison](#away) quand votre téléphone passe sur les données mobiles. Quand un site ou une application ne fonctionne plus, [n’autorisez que ce qu’il lui faut](#broken), et [notez comment désactiver le bloqueur](#undo).
+</Short>
+
+## Comment ça marche, et ce que ça ne peut pas faire
+
+Avant de charger quoi que ce soit, un téléphone ou une télé fait une requête <Term slug="dns">DNS</Term> pour trouver le serveur dont il a besoin. Pi-hole et AdGuard Home répondent à ces requêtes pour tout votre réseau, et refusent celles qui portent sur des noms figurant dans leurs listes de blocage, si bien que la publicité ou le <Term slug="tracker">traceur</Term> ne se charge pas, quel que soit l’appareil ou l’application à l’origine de la requête.[^ph-post] Voilà pourquoi ce blocage fonctionne sur des appareils où vous ne pouvez pas installer de bloqueur, comme une télé connectée.
+
+Ce filtrage ne se fait toutefois que par nom de domaine. La liste qu’AdGuard donne lui-même de ce qu’un bloqueur DNS ne peut pas arrêter comprend les publicités de YouTube et de Twitch, ainsi que les publications sponsorisées sur Facebook, X et Instagram, parce qu’elles viennent des mêmes domaines que les vidéos et les publications que vous voulez voir. Il laisse aussi un espace vide là où la publicité bloquée se serait affichée.[^agh-faq][^agh-dns]
+
+## La mise en place
+
+<Tip id="pick" priority="essential" effort={45} title="Installez Pi-hole ou AdGuard Home sur un ordinateur qui reste allumé">
+Les deux sont gratuits et font le même travail, alors prenez celui qui convient le mieux au matériel que vous avez. Pi-hole fonctionne sous Linux et demande 512 Mo de mémoire et 2 Go d’espace libre, si bien qu’un vieux Raspberry Pi suffit largement.[^ph-prereq] AdGuard Home tient en un seul programme, à télécharger et à lancer, et il a son propre guide pour le Raspberry Pi.[^agh-start] Si vous utilisez déjà Docker sur un serveur à la maison ou sur un NAS, les deux ont des images officielles.[^ph-docker][^agh-start] Et si votre routeur est un Asus équipé du firmware Asuswrt-Merlin, Diversion est un bloqueur de publicités gratuit qui fonctionne directement sur le routeur.[^diversion]
+
+<Picks section="Ad Blockers" skip={['ublock-origin', 'hblock', 'blokada', 'rethinkdns-firewall']} level={4} />
+
+La façon la plus rapide d’installer Pi-hole tient en une commande, `curl -sSL https://install.pi-hole.net | bash`. Elle exécute le script avant que vous ayez pu le lire, ce que la documentation de Pi-hole signale elle-même, et elle propose d’autres méthodes qui vous permettent de le lire d’abord.[^ph-install] Pour AdGuard Home, téléchargez la version prévue pour votre système, décompressez-la, lancez `sudo ./AdGuardHome -s install` dans son dossier (il doit avoir le droit d’utiliser le port DNS), puis terminez la configuration dans un navigateur, sur le port 3000.[^agh-start]
+</Tip>
+
+<Tip id="fixed-address" priority="essential" effort={5} title="Donnez-lui une adresse qui ne change pas">
+C’est votre routeur qui distribue les adresses sur votre réseau, et il peut en attribuer une nouvelle au bloqueur après un redémarrage. Tous les appareils enverraient alors leurs requêtes à une adresse où il n’y a plus rien, et Internet aurait l’air en panne. Pi-hole a besoin d’une adresse fixe, et lui en réserver une dans les paramètres DHCP de votre routeur fait très bien l’affaire.[^ph-prereq]
+</Tip>
+
+<Tip id="router" priority="essential" effort={10} title="Faites pointer le DNS de votre routeur vers lui">
+Dans les paramètres de votre box ou de votre routeur, cherchez le serveur DNS qu’il fournit aux appareils, en général parmi les paramètres DHCP ou ceux du réseau domestique, et mettez-y l’adresse du bloqueur. Chaque appareil qui se connecte à votre Wi-Fi utilise alors le bloqueur sans rien régler de son côté,[^ph-post] et un appareil déjà connecté le prend en compte une fois que vous l’avez déconnecté puis reconnecté.[^ph-fritz] Le [guide pour sécuriser votre box ou votre routeur](/fr/guides/router-security/) explique comment accéder à ses paramètres.
+
+Certains routeurs ne vous laissent pas changer le DNS qu’ils fournissent. Pi-hole peut alors se charger lui-même de distribuer les adresses avec son propre serveur DHCP, à condition que vous désactiviez d’abord celui du routeur, ou bien vous pouvez régler le DNS à la main sur chaque appareil.[^ph-post]
+</Tip>
+
+## Sachez ce qui lui échappe
+
+<Tip id="browser" priority="essential" effort={2} title="Gardez aussi un bloqueur dans votre navigateur">
+Un bloqueur réseau ne voit que les noms de domaine que les appareils demandent. D’après AdGuard, le seul moyen d’arrêter les publicités qui partagent un domaine avec la page est un bloqueur qui agit sur le contenu lui-même,[^agh-faq] et c’est ce que fait un bloqueur de contenu dans votre navigateur. Le [guide sur la confidentialité du navigateur](/fr/guides/browser-privacy/#one-blocker) présente ceux que la liste a retenus. Gardez quand même le bloqueur réseau, car il protège encore les applications et les appareils qu’une extension de navigateur ne voit jamais.
+</Tip>
+
+<Tip id="bypass" priority="optional" effort={5} title="Sachez quels paramètres le contournent">
+Un paramètre qui envoie les requêtes à un fournisseur DNS précis contourne directement votre bloqueur. C’est le cas si vous choisissez un fournisseur de DNS sécurisé dans votre navigateur, comme le [guide sur la confidentialité du navigateur](/fr/guides/browser-privacy/#secure-dns) vous suggère de le faire, ou si vous saisissez le nom d’hôte d’un fournisseur dans le DNS privé d’Android.[^android-dns] À la maison, vous pouvez laisser le DNS privé d’Android sur « Automatique » : il chiffre alors les requêtes envoyées au serveur DNS de votre propre réseau quand c’est possible, si bien qu’elles passent toujours par le bloqueur.[^android-dot] Vous pouvez aussi choisir un fournisseur DNS qui bloque lui-même les publicités, et garder ce blocage partout où vous allez.
+
+Par défaut, Pi-hole bloque aussi deux autres moyens de le contourner, en répondant à deux requêtes particulières. L’une indique à Firefox de ne pas activer le DNS sécurisé de lui-même, et l’autre empêche le relais privé iCloud de fonctionner sur votre réseau, pour que les appareils Apple ne puissent pas s’en servir pour envoyer leurs requêtes sans passer par le bloqueur.[^ph-ftl] Si vous utilisez le relais privé, il ne fonctionnera donc pas dans Safari sur votre propre Wi-Fi.
+</Tip>
+
+<Tip id="away" priority="optional" effort={5} title="Protégez aussi votre téléphone hors de chez vous">
+Le bloqueur ne fonctionne que sur le réseau de votre domicile. Sur les données mobiles ou sur le Wi-Fi de quelqu’un d’autre, votre téléphone interroge plutôt le serveur DNS de ce réseau. Sous Android, régler le DNS privé sur un fournisseur DNS qui bloque les publicités, comme celui d’AdGuard, vous permet de garder le blocage partout, et le [guide sur la confidentialité d’Android](/fr/guides/android-privacy/#private-dns) présente les fournisseurs que la liste a retenus et la marche à suivre.[^android-dns]
+</Tip>
+
+## Pour qu’il continue de fonctionner
+
+<Tip id="broken" priority="essential" effort={5} title="Quand quelque chose ne marche plus, n’autorisez que ce dont il a besoin">
+De temps en temps, une liste de blocage bloque un domaine dont un site ou une application a besoin pour fonctionner. Le journal des requêtes du bloqueur affiche les requêtes qu’il a vues et indique celles qu’il a bloquées,[^agh-faq] alors cherchez ce qu’il a bloqué au moment où le problème est apparu, et autorisez ce domaine, sauf s’il s’agit de toute évidence d’un serveur publicitaire. Il faut parfois en autoriser plus d’un : regardez de nouveau le journal ensuite. Avec Pi-hole, `pihole allow` suivi du domaine le fait en ligne de commande, et `pihole disable 5m` met tout le blocage en pause pendant cinq minutes, ce qui permet de vérifier rapidement si le bloqueur était vraiment en cause.[^ph-cmd]
+
+Si vous ajoutez d’autres listes de blocage depuis la section « Listes de blocage d’hôtes » de la liste, ajoutez-les une par une, pour savoir laquelle est en cause quand quelque chose cesse de fonctionner.
+
+<Picks section="Host Block Lists" skip={['no-google', 'iblocklist']} level={4} />
+</Tip>
+
+<Tip id="undo" priority="essential" effort={2} title="Notez comment le désactiver">
+Si l’ordinateur sur lequel tourne le bloqueur s’éteint, les appareils qui ne connaissent que son adresse ne peuvent plus faire la moindre requête DNS, et cela ressemble en tout point à une panne d’Internet. Notez où se trouve le réglage DNS dans votre routeur et ce qu’il indiquait avant, et rangez cette note à un endroit où tout le monde à la maison peut la trouver. Remettre l’ancien réglage reconnecte tout le monde pendant que vous réparez le bloqueur. Si vous aviez confié le DHCP à Pi-hole, réactivez aussi le DHCP du routeur.
+</Tip>
+
+Conseils vérifiés en décembre 2026 d’après la documentation de Pi-hole et d’AdGuard Home.
+
+[^ph-post]: [Documentation de Pi-hole : Après l’installation](https://docs.pi-hole.net/main/post-install/) (en anglais)
+[^agh-faq]: [AdGuard Home : FAQ](https://adguard-dns.io/kb/fr/adguard-home/faq/)
+[^agh-dns]: [AdGuard DNS : Comment fonctionne le filtrage DNS](https://adguard-dns.io/kb/general/dns-filtering/) (en anglais)
+[^ph-prereq]: [Documentation de Pi-hole : Prérequis](https://docs.pi-hole.net/main/prerequisites/) (en anglais)
+[^agh-start]: [AdGuard Home : Prise en main](https://adguard-dns.io/kb/fr/adguard-home/getting-started/)
+[^ph-docker]: [Pi-hole sur GitHub : Docker Pi-hole](https://github.com/pi-hole/docker-pi-hole) (en anglais)
+[^diversion]: [Diversion](https://diversion.ch/) (en anglais)
+[^ph-install]: [Documentation de Pi-hole : Installation](https://docs.pi-hole.net/main/basic-install/) (en anglais)
+[^ph-fritz]: [Documentation de Pi-hole : Configurer une Fritz!Box](https://docs.pi-hole.net/routers/fritzbox/) (en anglais)
+[^android-dns]: [Aide Android : Gérer les paramètres réseau avancés sur votre téléphone Android](https://support.google.com/android/answer/9654714?hl=fr)
+[^android-dot]: [Android Developers Blog : La prise en charge de DNS over TLS dans la préversion développeurs d’Android P](https://android-developers.googleblog.com/2018/04/dns-over-tls-support-in-android-p.html) (en anglais)
+[^ph-ftl]: [Documentation de Pi-hole : Configuration de FTLDNS](https://docs.pi-hole.net/ftldns/configfile/) (en anglais)
+[^ph-cmd]: [Documentation de Pi-hole : La commande pihole](https://docs.pi-hole.net/main/pihole-command/) (en anglais)
