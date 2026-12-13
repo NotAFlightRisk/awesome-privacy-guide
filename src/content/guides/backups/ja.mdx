@@ -1,0 +1,128 @@
+---
+title: "パソコンとスマホのバックアップ方法"
+description: "Time Machineやファイル履歴で外付けドライブにバックアップし、ドライブはふだん外しておき、もう1つのコピーを自宅以外の場所に置く方法です。iPhoneとAndroidのバックアップや、本当に復元できるかの確かめ方も説明します。"
+source: "6bbb1b42841fbff9"
+sha: "bab9f587a56434cc06b12cade1be2374fac9ed3a"
+---
+
+<Short>
+外付けドライブをつないで、[パソコンに最初からあるバックアップ機能をオンにしましょう](#computer)。MacならTime Machine、Windowsならファイル履歴です。Windowsには「Windows バックアップ」というアプリもありますが、こちらはフォルダをOneDriveにコピーするだけです。[バックアップのパスワードはバックアップとは別の場所に保管し](#password)、ランサムウェアが届かないように、バックアップの合間は[ドライブを外しておきます](#unplug)。[2つ目のコピーは自宅以外の場所に置いておきましょう](#off-site)。iPhoneは[パソコンにバックアップし](#iphone)、Androidは[写真をパソコンにコピーします](#android)。自分のサーバーに同期しているなら、[バージョン管理をオンにしてください](#versioning)。同期は、うっかりミスまでそのままコピーしてしまうからです。最後に[ファイルを1つ取り戻してみて](#restore)、すべてがきちんと動いているか確かめます。
+</Short>
+
+## 同期しているフォルダがバックアップにならない理由
+
+Dropbox、OneDrive、iCloud Drive、Syncthingは、どのデバイスにも同じファイルを置いておくためのものです。そのため、削除したファイルや上書きしたファイルは、すべてのデバイスから一度に失われることがあります。英国のNCSC（国家サイバーセキュリティセンター）は、同期だけに頼らず、なくなったり、変更されたり、削除されたりしたファイルを復元できるように、デバイスとは別のバックアップを少なくとも1つ持っておくことを勧めています[^ncsc-data]。ランサムウェアにファイルを暗号化されると、クラウドサービスが暗号化されたファイルをすぐに同期して、ほかのデバイスやクラウドにあるコピーをすべて上書きしてしまうこともよくあります[^ncsc-ransomware]。
+
+このガイドでは、パソコンとスマホに最初から入っている機能を使って、自分の手元にコピーを置く方法を説明します。バックアップ用ドライブの暗号化については[暗号化のガイド](/ja/guides/encrypt-your-devices/#backups-and-drives)で、ファイルの中身を読めないクラウドへの乗り換えについては[クラウドストレージのガイド](/ja/guides/cloud-storage/)で説明しています。
+
+## パソコンをバックアップする
+
+<Tip id="computer" priority="essential" effort={15} title="パソコンに最初からあるバックアップ機能をオンに">
+外付けドライブを用意してください。
+
+<Platforms>
+<Platform name="macos">
+Appleは、Macのストレージの2倍以上の容量があり、バックアップ専用に使うドライブを勧めています。ドライブをつないで<Path>システム設定 --> 一般 --> Time Machine</Path>を開き、「バックアップディスクを追加」をクリックして、そのドライブを選びます。「バックアップを暗号化」をオンにして、求められたらパスワードを設定してください。暗号化されていないバックアップディスクは、手に入れた人なら誰でも中身をすべて読めてしまうからです[^apple-tm][^apple-tm-secure]。
+
+そのあとTime Machineは、過去24時間は1時間ごと、過去1か月は1日ごと、それより前は1週間ごとのバックアップを残します。ドライブがいっぱいになると、いちばん古いバックアップから削除されます[^apple-tm]。
+</Platform>
+<Platform name="windows">
+「Windows バックアップ」というアプリはMicrosoftアカウントが必要で、フォルダをOneDriveに同期することでバックアップします。OneDriveは5GBまで無料です[^ms-windows-backup]。自分のドライブにコピーを取るなら、代わりにファイル履歴を使います。ドライブをつなぎ、コントロール パネルで<Path>システムとセキュリティ --> ファイル履歴でファイルのバックアップ コピーを保存</Path>と進んで、「オンにする」を選びます[^ms-file-history]。
+
+バックアップされるのは、ライブラリ（ドキュメント、ピクチャ、ビデオ、ミュージック）とデスクトップです。ほかの場所にあるフォルダを加えるには、そのフォルダを右クリックして「その他のオプションを確認」を選び、「ライブラリに追加」を選びます[^ms-file-history]。Windowsのデバイスの暗号化は外付けドライブには及ばないので[^ms-learn-bitlocker]、始める前に[ドライブを暗号化しておきましょう](/ja/guides/encrypt-your-devices/#backups-and-drives)。
+</Platform>
+</Platforms>
+</Tip>
+
+<Tip id="password" priority="essential" effort={5} title="バックアップのパスワードはバックアップとは別の場所に">
+暗号化したバックアップは、パスワードがないと復元できません。Macでは、暗号化したTime Machineバックアップから何かを取り戻すときにパスワードが必要ですし[^apple-tm]、iPhoneの暗号化したバックアップは、パスワードを忘れるとAppleにも復旧できません。パスワードをリセットしても、新しいバックアップを作れるようになるだけで、以前のバックアップは開けないままです[^apple-forgot]。
+
+ですから、パスワードは[パスワードマネージャー](/ja/guides/password-manager/)に保存しておきましょう。ただ、パスワードマネージャーの保管庫がバックアップを取っているパソコンの中にしかないなら、そのパソコンをなくしたとき、そのパスワードは、それで開けるはずのバックアップの中に閉じ込められてしまいます。その場合は紙にも書き留めておき、その紙はドライブと一緒にしまわないでください。
+</Tip>
+
+## バックアップをパソコンから離しておく
+
+<Tip id="unplug" priority="essential" effort={1} title="バックアップの合間はドライブを外しておく">
+NCSCは、バックアップの入ったUSBドライブやネットワークドライブが、ほかのデータと一緒にランサムウェアに暗号化された例を確認しています。そのため、バックアップ用のドライブはつなぎっぱなしにしないよう勧めています[^ncsc-offline][^ncsc-ransomware]。
+
+その代わり、バックアップされるのはつないでいるあいだだけです。外したあとに変更したものは、またつなぐまでバックアップされません。週の初めなど、つなぐタイミングを決めておきましょう。Macでは、ドライブを外す前に取り出してください。つなぎ直せば、Time Machineは自動でバックアップを再開します[^apple-tm]。
+</Tip>
+
+<Tip id="off-site" priority="optional" effort={15} title="2つ目のコピーを自宅以外の場所に">
+火事や空き巣に遭えば、パソコンもその横にあるドライブも一度に失うことがあります。NCSCはこれを「3-2-1ルール」としてまとめています。コピーを少なくとも3つ、2台のデバイスに持ち、そのうち1つは別の場所に置くというものです[^ncsc-offline]。
+
+たとえば、2台目のドライブを職場や家族のところに置いておき、ときどき自宅のものと入れ替えます。Time Machineは複数のドライブを自動で交代に使ってくれますし、Appleも、それぞれの場所に1台ずつ置いておくことを勧めています[^apple-tm-multi]。このドライブは、自分の目が届かない場所にずっと置いておくことになるので、必ず暗号化してください[^apple-tm-secure]。
+
+置いておける場所がなければ、このコピーにはクラウドストレージを使ってもいいとNCSCは言っています[^ncsc-offline]。<Term slug="e2ee">エンドツーエンドで暗号化</Term>されたサービスなら、運営会社にも中身は読めません。このリストのおすすめは、[クラウドストレージのガイド](/ja/guides/cloud-storage/#pick)で紹介しています。どのサービスを選ぶにしても、何かあったときにその前の状態に戻れるよう、そのサービスが古いバージョンや削除したファイルをしばらく残しておいてくれるか確かめておきましょう[^ncsc-offline]。
+</Tip>
+
+<Tip id="versioning" priority="advanced" effort={30} title="自分のサーバーに同期するならバージョン管理をオンに">
+このリストの「バックアップと同期」セクションに載っているのは、ほとんどが自分のパソコンやサーバーにファイルを同期するためのツールです。
+
+<Picks section="Backup and Sync" level={4} />
+
+たとえば、これらのツールのどれかを使えば、親戚の家にある古いPCにコピーを置いておくこともできます。ただ、古いコピーを残す仕組みがない限り、削除したことまで同期されてしまいます。Syncthing自身のFAQも、そのためバックアップ用のアプリとしてはあまり向いていないとしています[^st-faq]。
+
+Syncthingでは、バージョン管理は初期設定でオフになっています。それに、古いコピーが残るのは変更を受け取った側のデバイスだけで、変更を加えた側のデバイスには残りません[^st-versioning]。ですから、設定はバックアップを置くマシンのほうで行います。そのマシンではフォルダを「受信のみ」にして、そこで変わったものが送り返されないようにし[^st-folders]、「期間別バージョン管理」を選んで、「最大保存日数」を365日などに設定します[^st-versioning]。
+
+Nextcloudは、何も設定しなくても古いバージョンを残します。最初の1日は1時間に1つ、30日目までは1日に1つ、そのあとは1週間に1つで、空き容量の半分を超えない範囲で保存されます。削除したファイルも、まずはゴミ箱に入ります[^nc-versions][^nc-deleted]。
+</Tip>
+
+## スマホをバックアップする
+
+<Tip id="iphone" priority="essential" effort={10} title="iPhoneはパソコンに暗号化してバックアップ">
+手軽なのはiCloudバックアップですが、「高度なデータ保護」をオンにしていない限り、その鍵はAppleが持っています[^apple-icloud]。英国では、すでにオンにしていた人以外は「高度なデータ保護」を使えず、iCloudバックアップはその対象の1つです[^apple-uk]。
+
+自分の手元にコピーを置くには、iPhoneをパソコンにつなぎ、MacならFinder、Windowsなら「Appleデバイス」アプリを開きます。iPhoneを選んで「ローカルのバックアップを暗号化」にチェックを入れ、パスワードを設定して「今すぐバックアップを作成」をクリックします[^apple-iphone-backup][^apple-encrypted]。暗号化したバックアップには、保存したパスワード、Wi-Fi設定、ヘルスケアデータ、通話履歴も含まれます。暗号化していないバックアップには、これらは入りません[^apple-encrypted]。
+
+バックアップ用のドライブをつなぐたびに、パソコン自体のバックアップより先にこれを済ませてください。そうすれば、ドライブに最新のコピーが入ります。Windowsでは、バックアップはユーザーフォルダの中の「Apple」というフォルダに保存されます[^apple-locate]。ここはファイル履歴がバックアップするライブラリの外なので、このAppleフォルダをどれかのライブラリに追加してください。
+</Tip>
+
+<Tip id="android" priority="essential" effort={10} title="Androidは写真をパソコンにコピー">
+Android標準のバックアップは、Googleアカウントに保存されます。画面ロックがスワイプではなく、PIN、パターン、パスワードなら、バックアップの一部は画面ロックを使ってエンドツーエンドで暗号化されます。ただし、Google Photosの写真や動画は対象外で、データをバックアップしないアプリもあります[^android-backup]。
+
+写真を自分の手元に残すには、スマホをWindowsパソコンにつなぎ、「このデバイスを USB で充電中」の通知をタップして「ファイル転送」を選び、写真を「ピクチャ」フォルダにドラッグします[^android-transfer]。あとはファイル履歴が、ほかのファイルと一緒にバックアップしてくれます[^ms-file-history]。
+</Tip>
+
+## 取り戻せるか確かめる
+
+<Tip id="restore" priority="essential" effort={10} title="必要になる前にファイルを1つ戻してみる">
+NCSCが言うように、バックアップは復元のしかたがわかっていてこそ役に立つものなので、ときどき復元できるか確かめましょう[^ncsc-data]。一覧にファイル名が出ているのを見るだけでなく、数か月前のファイルを選んで実際に復元し、開いてみてください。
+
+<Platforms>
+<Platform name="macos">
+ファイルが入っていたフォルダを開いてから、SpotlightでTime Machineを開きます。タイムラインをさかのぼってファイルを選び、「復元」をクリックすると、ファイルは元の場所に戻ります[^apple-tm-restore]。前回のバックアップがいつ終わったかは、メニューバーのTime Machineメニューで確認できます[^apple-tm]。
+</Platform>
+<Platform name="windows">
+エクスプローラーで、ファイルが入っていたフォルダを右クリックし、「以前のバージョンの復元」を選びます。見当たらないときは、「その他のオプションを確認」の中にあります。以前のバージョンを選んだら、「復元」の横の矢印をクリックして「復元先」を選びます。こうすれば、今あるファイルが置き換えられることはありません[^ms-file-history]。
+</Platform>
+</Platforms>
+
+iPhoneの場合は、Finderか「Appleデバイス」アプリに、前回のバックアップの日時が表示されます[^apple-iphone-backup]。
+</Tip>
+
+2026年12月時点で、Apple、Microsoft、Googleのヘルプページで設定を確認しました。
+
+[^ncsc-data]: [NCSC：データを守る](https://www.ncsc.gov.uk/collection/top-tips-for-staying-secure-online/protect-your-data)
+[^ncsc-ransomware]: [NCSC：マルウェアとランサムウェアの攻撃を防ぐ](https://www.ncsc.gov.uk/guidance/mitigating-malware-and-ransomware-attacks)
+[^ncsc-offline]: [NCSC：オンラインの時代のオフラインバックアップ](https://www.ncsc.gov.uk/blog-post/offline-backups-in-an-online-world)
+[^apple-tm]: [Apple サポート：Time MachineでMacをバックアップする](https://support.apple.com/ja-jp/104984)
+[^apple-tm-secure]: [Macユーザガイド：MacのTime Machineバックアップディスクを安全に保管する](https://support.apple.com/ja-jp/guide/mac-help/mh21241/mac)
+[^apple-tm-multi]: [Macユーザガイド：MacでTime Machineを使って複数のディスクにバックアップを作成する](https://support.apple.com/ja-jp/guide/mac-help/mh40739/mac)
+[^apple-tm-restore]: [Macユーザガイド：MacでTime Machineを使って、バックアップを作成した項目を復元する](https://support.apple.com/ja-jp/guide/mac-help/mh11422/mac)
+[^ms-windows-backup]: [Microsoft サポート：Windows バックアップを使用したバックアップと復元](https://support.microsoft.com/ja-jp/windows/experience/backup-recovery/back-up-and-restore-with-windows-backup)
+[^ms-file-history]: [Microsoft サポート：ファイル履歴を使用したバックアップと復元](https://support.microsoft.com/ja-jp/windows/experience/backup-recovery/backup-and-restore-with-file-history)
+[^ms-learn-bitlocker]: [Microsoft Learn：BitLocker によるデバイスの暗号化](https://learn.microsoft.com/ja-jp/windows/security/operating-system-security/data-protection/bitlocker/)
+[^apple-forgot]: [Apple サポート：iPhone、iPad、iPod touchの暗号化したバックアップのパスワードを思い出せない場合](https://support.apple.com/ja-jp/108313)
+[^st-faq]: [Syncthingドキュメント：FAQ](https://docs.syncthing.net/users/faq.html)
+[^st-versioning]: [Syncthingドキュメント：ファイルのバージョン管理](https://docs.syncthing.net/users/versioning.html)
+[^st-folders]: [Syncthingドキュメント：フォルダーの種類](https://docs.syncthing.net/users/foldertypes.html)
+[^nc-versions]: [Nextcloudユーザーマニュアル：バージョン管理](https://docs.nextcloud.com/server/latest/user_manual/en/files/version_control.html)
+[^nc-deleted]: [Nextcloudユーザーマニュアル：削除したファイル](https://docs.nextcloud.com/server/latest/user_manual/en/files/deleted_file_management.html)
+[^apple-icloud]: [Apple サポート：iCloudのデータセキュリティの概要](https://support.apple.com/ja-jp/102651)
+[^apple-uk]: [Apple サポート：Appleは英国の新規ユーザへの高度なデータ保護の提供を終了します](https://support.apple.com/ja-jp/122234)
+[^apple-iphone-backup]: [Apple サポート：MacでiPhoneやiPadをバックアップする方法](https://support.apple.com/ja-jp/108796)
+[^apple-encrypted]: [Apple サポート：iPhone、iPad、iPod touchのバックアップの暗号化について](https://support.apple.com/ja-jp/108353)
+[^apple-locate]: [Apple サポート：iPhone、iPad、iPod touchのバックアップを探して管理する](https://support.apple.com/ja-jp/108809)
+[^android-backup]: [Android ヘルプ：Android デバイスのデータをバックアップ、復元する](https://support.google.com/android/answer/2819582?hl=ja)
+[^android-transfer]: [Android ヘルプ：パソコンと Android デバイス間でファイルを転送する](https://support.google.com/android/answer/9064445?hl=ja)

@@ -1,0 +1,128 @@
+---
+title: "Computer und Handy auf eine eigene Festplatte sichern"
+description: "Schalte das Backup ein, das schon eingebaut ist, bewahr eine Kopie offline und eine zweite außer Haus auf und prüf, ob du deine Dateien auch wirklich zurückbekommst."
+source: "6bbb1b42841fbff9"
+sha: "bab9f587a56434cc06b12cade1be2374fac9ed3a"
+---
+
+<Short>
+Schließ eine externe Festplatte an und [schalte das Backup ein, das dein Computer schon mitbringt](#computer). Auf dem Mac ist das Time Machine und unter Windows der Dateiversionsverlauf, denn die App, die bei Windows „Windows-Sicherung“ heißt, kopiert deine Ordner bloß in OneDrive. [Bewahr das Backup-Passwort](#password) woanders auf als im Backup selbst, [zieh die Festplatte zwischen den Backups ab](#unplug), damit Ransomware nicht an sie herankommt, und [heb eine zweite Kopie außer Haus auf](#off-site). [Sichere dein iPhone auf dem Computer](#iphone) oder [kopier die Fotos von deinem Android-Handy rüber](#android). Wenn du auf einen eigenen Server synchronisierst, [schalte die Versionierung ein](#versioning), denn eine Synchronisierung kopiert auch deine Fehler mit. Und dann [hol probeweise eine Datei zurück](#restore), damit du sicher weißt, dass alles funktioniert.
+</Short>
+
+## Warum ein synchronisierter Ordner kein Backup ist
+
+Dropbox, OneDrive, iCloud Drive und Syncthing halten auf jedem Gerät dieselben Dateien bereit, und deshalb kann eine Datei, die du löschst oder überschreibst, auf allen gleichzeitig verschwinden. Das britische Cybersicherheitszentrum NCSC rät, sich nicht allein auf die Synchronisierung zu verlassen und mindestens ein Backup getrennt von deinem Gerät aufzubewahren, damit du Dateien wiederherstellen kannst, die verloren gehen, verändert oder gelöscht werden.[^ncsc-data] Wenn Ransomware deine Dateien verschlüsselt, überschreibt ein Cloud-Dienst beim Synchronisieren oft sofort alle anderen Kopien mit den verschlüsselten Versionen.[^ncsc-ransomware]
+
+In diesem Ratgeber geht es um eine Kopie, die du selbst aufbewahrst, und zwar mit dem, was dein Computer und dein Handy schon mitbringen. Wie du die Backup-Festplatte verschlüsselst, steht im [Ratgeber zur Verschlüsselung](/de/ratgeber/encrypt-your-devices/#backups-and-drives), und wie du in eine Cloud umziehst, die deine Dateien nicht lesen kann, im [Ratgeber zum Cloud-Speicher](/de/ratgeber/cloud-storage/).
+
+## Sichere deinen Computer
+
+<Tip id="computer" priority="essential" effort={15} title="Schalte das Backup ein, das dein Computer schon hat">
+Dafür brauchst du eine externe Festplatte.
+
+<Platforms>
+<Platform name="macos">
+Apple empfiehlt eine Festplatte, die mindestens doppelt so viel Speicherplatz hat wie dein Mac und auf der nichts anderes liegt als Backups. Schließ sie an, öffne <Path>Systemeinstellungen --> Allgemein --> Time Machine</Path>, klick auf „Backup-Volume hinzufügen“ und wähl die Festplatte aus. Schalte „Backup verschlüsseln“ ein und leg ein Passwort fest, wenn du danach gefragt wirst, denn wer eine unverschlüsselte Backup-Festplatte in die Hände bekommt, kann alles lesen, was darauf ist.[^apple-tm][^apple-tm-secure]
+
+Time Machine behält dann für den letzten Tag ein Backup pro Stunde, für den letzten Monat eins pro Tag und für die Zeit davor eins pro Woche. Wenn die Festplatte voll ist, löscht Time Machine die ältesten.[^apple-tm]
+</Platform>
+<Platform name="windows">
+Die App „Windows-Sicherung“ braucht ein Microsoft-Konto, und sie sichert deine Ordner, indem sie sie mit OneDrive synchronisiert, wo du 5 GB kostenlos bekommst.[^ms-windows-backup] Für eine Kopie auf deiner eigenen Festplatte nimmst du stattdessen den Dateiversionsverlauf. Schließ die Festplatte an, öffne in der Systemsteuerung <Path>System und Sicherheit --> Dateiversionsverlauf</Path> und wähl „Einschalten“.[^ms-file-history]
+
+Der Dateiversionsverlauf sichert deine Bibliotheken (Dokumente, Bilder, Videos und Musik) und deinen Desktop. Um einen Ordner von woanders dazuzunehmen, klick ihn mit der rechten Maustaste an und wähl „Weitere Optionen anzeigen“ und dann „In Bibliothek aufnehmen“.[^ms-file-history] Die Geräteverschlüsselung von Windows gilt nicht für externe Laufwerke,[^ms-learn-bitlocker] also [verschlüssle die Festplatte](/de/ratgeber/encrypt-your-devices/#backups-and-drives), bevor du anfängst.
+</Platform>
+</Platforms>
+</Tip>
+
+<Tip id="password" priority="essential" effort={5} title="Bewahr das Backup-Passwort woanders auf als im Backup">
+Ein verschlüsseltes Backup lässt sich ohne sein Passwort nicht wiederherstellen. Auf dem Mac brauchst du es, um irgendetwas aus einem verschlüsselten Time Machine-Backup zurückzuholen,[^apple-tm] und wenn du das Passwort vergisst, kann auch Apple ein verschlüsseltes iPhone-Backup nicht mehr für dich retten. Wenn du das Passwort zurücksetzt, kannst du damit nur neue Backups erstellen, die alten aber nicht öffnen.[^apple-forgot]
+
+Speicher es also in deinem [Passwort-Manager](/de/ratgeber/password-manager/). Liegt der Tresor deines Passwort-Managers nur auf dem Computer, den du sicherst, und dieser Computer geht verloren, ist das Passwort ausgerechnet in dem Backup eingeschlossen, das es öffnen soll. Schreib es deshalb zusätzlich auf, und bewahr den Zettel nicht bei der Festplatte auf.
+</Tip>
+
+## Halte die Backups vom Computer getrennt
+
+<Tip id="unplug" priority="essential" effort={1} title="Zieh die Festplatte zwischen den Backups ab">
+Das NCSC hat Fälle gesehen, in denen Ransomware neben allem anderen auch die USB- und Netzwerklaufwerke mit den Backups verschlüsselt hat, und rät, Backup-Laufwerke nicht dauerhaft angeschlossen zu lassen.[^ncsc-offline][^ncsc-ransomware]
+
+Der Haken ist, dass nur gesichert wird, solange die Festplatte angeschlossen ist, und alles, was du änderst, nachdem du sie abgezogen hast, wird erst gesichert, wenn du sie wieder anschließt. Such dir einen festen Zeitpunkt zum Anschließen aus, zum Beispiel den Anfang jeder Woche. Auf dem Mac wirfst du die Festplatte aus, bevor du sie abziehst, und Time Machine macht von selbst weiter, wenn du sie wieder anschließt.[^apple-tm]
+</Tip>
+
+<Tip id="off-site" priority="optional" effort={15} title="Bewahr eine zweite Kopie außer Haus auf">
+Ein Brand oder ein Einbruch kann dich den Computer und die Festplatte daneben auf einen Schlag kosten. Beim NCSC heißt das die 3-2-1-Regel: mindestens drei Kopien auf zwei Geräten, davon eine an einem anderen Ort.[^ncsc-offline]
+
+Das kann eine zweite Festplatte sein, die du bei der Arbeit oder bei der Familie aufbewahrst und ab und zu gegen die zu Hause austauschst. Time Machine wechselt von selbst zwischen mehreren Festplatten ab, und Apple schlägt vor, an jedem der Orte eine aufzubewahren.[^apple-tm-multi] Die zweite Festplatte solltest du auf jeden Fall verschlüsseln, denn sie liegt die meiste Zeit irgendwo, wo du sie nicht im Blick hast.[^apple-tm-secure]
+
+Wenn du nirgends eine aufbewahren kannst, geht laut NCSC für diese Kopie auch ein Cloud-Speicher,[^ncsc-offline] und ein Dienst, der <Term slug="e2ee">Ende-zu-Ende-verschlüsselt</Term> ist, kann sie nicht lesen. Die Empfehlungen aus der Liste stehen im [Ratgeber zum Cloud-Speicher](/de/ratgeber/cloud-storage/#pick). Egal, welchen du nimmst, prüf, ob der Dienst alte Versionen und gelöschte Dateien eine Zeit lang aufhebt, damit du zu einem Stand zurückkannst, an dem noch alles in Ordnung war.[^ncsc-offline]
+</Tip>
+
+<Tip id="versioning" priority="advanced" effort={30} title="Du synchronisierst auf einen eigenen Server? Schalte die Versionierung ein">
+Für Backup und Synchronisierung empfiehlt die Liste vor allem Tools, mit denen du Dateien auf einen eigenen Computer oder Server synchronisierst:
+
+<Picks section="Backup and Sync" level={4} />
+
+Mit einem davon könntest du zum Beispiel eine Kopie auf einem alten PC bei Verwandten ablegen, aber sie synchronisieren auch Löschungen, es sei denn, irgendetwas hebt die alten Kopien auf. Laut der FAQ von Syncthing selbst ist es aus genau diesem Grund keine besonders gute Backup-App.[^st-faq]
+
+In Syncthing ist die Versionierung standardmäßig aus, und sie hebt alte Kopien nur auf dem Gerät auf, auf dem eine Änderung ankommt, nicht auf dem, auf dem du sie gemacht hast.[^st-versioning] Richte sie also auf dem Rechner ein, auf dem das Backup liegt. Stell den Ordner dort auf „Nur empfangen“, damit nichts, was sich auf diesem Rechner ändert, zurückgeschickt wird,[^st-folders] und wähl „Stufenweise Dateiversionierung“ mit einem Höchstalter von zum Beispiel 365 Tagen.[^st-versioning]
+
+Nextcloud hebt alte Versionen von selbst auf: am ersten Tag eine pro Stunde, 30 Tage lang eine pro Tag und danach eine pro Woche, solange sie nicht mehr als die Hälfte deines freien Speicherplatzes belegen. Gelöschte Dateien landen zuerst in einem Papierkorb.[^nc-versions][^nc-deleted]
+</Tip>
+
+## Sichere dein Handy
+
+<Tip id="iphone" priority="essential" effort={10} title="Sichere dein iPhone verschlüsselt auf deinem Computer">
+Das iCloud-Backup ist die bequeme Lösung, aber solange du den erweiterten Datenschutz nicht eingeschaltet hast, hat Apple die Schlüssel dazu.[^apple-icloud] Im Vereinigten Königreich bekommt den erweiterten Datenschutz niemand mehr, der ihn nicht schon vorher eingeschaltet hatte, und das iCloud-Backup gehört zu den Daten, die er abdeckt.[^apple-uk]
+
+Für eine Kopie, die du selbst in der Hand hast, schließ das iPhone an deinen Computer an und öffne auf dem Mac den Finder oder unter Windows die App „Apple-Geräte“. Wähl das iPhone aus, setz das Häkchen bei „Lokales Backup verschlüsseln“, leg ein Passwort fest und klick auf „Backup jetzt erstellen“.[^apple-iphone-backup][^apple-encrypted] Ein verschlüsseltes Backup enthält außerdem deine gespeicherten Passwörter, deine WLAN-Einstellungen, deine Gesundheitsdaten und deinen Anrufverlauf, die ein unverschlüsseltes weglässt.[^apple-encrypted]
+
+Mach das jedes Mal, wenn du deine Backup-Festplatte anschließt, und zwar vor dem Backup des Computers, damit auf der Festplatte die neueste Kopie landet. Unter Windows liegen die Backups in einem Ordner namens Apple in deinem Benutzerordner,[^apple-locate] also außerhalb der Bibliotheken, die der Dateiversionsverlauf sichert. Nimm diesen Apple-Ordner also in eine davon auf.
+</Tip>
+
+<Tip id="android" priority="essential" effort={10} title="Kopier die Fotos von deinem Android-Handy auf den Computer">
+Das Backup von Android landet in deinem Google-Konto. Ein Teil davon ist mit deiner Displaysperre Ende-zu-Ende-verschlüsselt, sofern das eine PIN, ein Muster oder ein Passwort ist und nicht nur Wischen, aber Fotos und Videos in Google Fotos sind es nicht, und nicht jede App sichert ihre Daten.[^android-backup]
+
+Um deine Fotos selbst aufzubewahren, schließ das Handy an einen Windows-Computer an, tippe auf die Benachrichtigung „Gerät wird über USB aufgeladen“, wähl „Dateiübertragung“ und zieh die Fotos in deinen Ordner „Bilder“.[^android-transfer] Der Dateiversionsverlauf sichert sie dann zusammen mit allem anderen.[^ms-file-history]
+</Tip>
+
+## Prüf, ob du deine Dateien zurückbekommst
+
+<Tip id="restore" priority="essential" effort={10} title="Hol probeweise eine Datei zurück, bevor es ernst wird">
+Dem NCSC geht es darum, dass ein Backup nur etwas bringt, wenn du weißt, wie du es wiederherstellst, also prüf ab und zu, ob du das kannst.[^ncsc-data] Such dir eine Datei von vor ein paar Monaten aus, stell sie wieder her und öffne sie, statt nur nachzusehen, ob ihr Name in einer Liste auftaucht.
+
+<Platforms>
+<Platform name="macos">
+Öffne den Ordner, in dem die Datei lag, und öffne dann Time Machine über Spotlight. Geh in der Timeline zurück, wähl die Datei aus und klick auf „Wiederherstellen“, dann landet sie wieder an ihrem alten Platz.[^apple-tm-restore] Im Time Machine-Menü in der Menüleiste siehst du, wann das letzte Backup abgeschlossen wurde.[^apple-tm]
+</Platform>
+<Platform name="windows">
+Klick im Datei-Explorer mit der rechten Maustaste auf den Ordner, in dem die Datei lag, und wähl „Vorgängerversionen wiederherstellen“, das unter „Weitere Optionen anzeigen“ steht, falls du es nicht siehst. Such dir eine ältere Version aus, klapp dann „Wiederherstellen“ auf und wähl „Wiederherstellen in...“, damit sie nicht die Datei ersetzt, die jetzt dort liegt.[^ms-file-history]
+</Platform>
+</Platforms>
+
+Beim iPhone zeigen dir der Finder oder die App „Apple-Geräte“ Datum und Uhrzeit des letzten Backups an.[^apple-iphone-backup]
+</Tip>
+
+Die Einstellungen wurden im Dezember 2026 anhand der Hilfeseiten von Apple, Microsoft und Google geprüft.
+
+[^ncsc-data]: [NCSC: Schütze deine Daten](https://www.ncsc.gov.uk/collection/top-tips-for-staying-secure-online/protect-your-data)
+[^ncsc-ransomware]: [NCSC: Angriffe mit Schadsoftware und Ransomware abwehren](https://www.ncsc.gov.uk/guidance/mitigating-malware-and-ransomware-attacks)
+[^ncsc-offline]: [NCSC: Offline-Backups in einer Online-Welt](https://www.ncsc.gov.uk/blog-post/offline-backups-in-an-online-world)
+[^apple-tm]: [Apple Support: Mit Time Machine ein Backup eines Mac erstellen](https://support.apple.com/de-de/104984)
+[^apple-tm-secure]: [Mac-Benutzerhandbuch: Schützen des Time Machine-Backup-Volumes auf dem Mac](https://support.apple.com/de-de/guide/mac-help/mh21241/mac)
+[^apple-tm-multi]: [Mac-Benutzerhandbuch: Verwenden von Time Machine auf dem Mac zur Datensicherung auf mehreren Volumes](https://support.apple.com/de-de/guide/mac-help/mh40739/mac)
+[^apple-tm-restore]: [Mac-Benutzerhandbuch: Wiederherstellen von mit Time Machine gesicherten Objekten auf dem Mac](https://support.apple.com/de-de/guide/mac-help/mh11422/mac)
+[^ms-windows-backup]: [Microsoft Support: Sichern und Wiederherstellen mit Windows-Sicherung](https://support.microsoft.com/de-de/windows/experience/backup-recovery/back-up-and-restore-with-windows-backup)
+[^ms-file-history]: [Microsoft Support: Sichern und Wiederherstellen mit Dateiversionsverlauf](https://support.microsoft.com/de-de/windows/experience/backup-recovery/backup-and-restore-with-file-history)
+[^ms-learn-bitlocker]: [Microsoft Learn: BitLocker-Geräteverschlüsselung](https://learn.microsoft.com/de-de/windows/security/operating-system-security/data-protection/bitlocker/)
+[^apple-forgot]: [Apple Support: Wenn du dich nicht an das Passwort für das verschlüsselte Backup deines iPhone, iPad oder iPod touch erinnern kannst](https://support.apple.com/de-de/108313)
+[^st-faq]: [Syncthing-Dokumentation: Häufige Fragen](https://docs.syncthing.net/users/faq.html)
+[^st-versioning]: [Syncthing-Dokumentation: Dateiversionierung](https://docs.syncthing.net/users/versioning.html)
+[^st-folders]: [Syncthing-Dokumentation: Ordnertypen](https://docs.syncthing.net/users/foldertypes.html)
+[^nc-versions]: [Nextcloud-Benutzerhandbuch: Versionskontrolle](https://docs.nextcloud.com/server/latest/user_manual/en/files/version_control.html)
+[^nc-deleted]: [Nextcloud-Benutzerhandbuch: Gelöschte Dateien](https://docs.nextcloud.com/server/latest/user_manual/en/files/deleted_file_management.html)
+[^apple-icloud]: [Apple Support: Sicherheitsüberblick zu iCloud-Daten](https://support.apple.com/de-de/102651)
+[^apple-uk]: [Apple Support: Apple kann neuen Nutzern im Vereinigten Königreich keinen erweiterten Datenschutz mehr anbieten](https://support.apple.com/de-de/122234)
+[^apple-iphone-backup]: [Apple Support: Ein Backup für dein iPhone oder iPad mit deinem Mac erstellen](https://support.apple.com/de-de/108796)
+[^apple-encrypted]: [Apple Support: Informationen zu verschlüsselten Backups auf dem iPhone, iPad oder iPod touch](https://support.apple.com/de-de/108353)
+[^apple-locate]: [Apple Support: Backups deines iPhone, iPad und iPod touch finden und verwalten](https://support.apple.com/de-de/108809)
+[^android-backup]: [Android-Hilfe: Daten auf einem Android-Gerät sichern oder wiederherstellen](https://support.google.com/android/answer/2819582?hl=de)
+[^android-transfer]: [Android-Hilfe: Dateien von Computer auf Android-Gerät übertragen und umgekehrt](https://support.google.com/android/answer/9064445?hl=de)

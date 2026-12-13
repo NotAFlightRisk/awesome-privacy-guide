@@ -1,0 +1,128 @@
+---
+title: "Sauvegarder son ordinateur et son téléphone sur un disque externe"
+description: "Activez la sauvegarde déjà intégrée à votre ordinateur, gardez une copie débranchée et une autre hors de chez vous, et vérifiez que vous pouvez vraiment récupérer vos fichiers."
+source: "6bbb1b42841fbff9"
+sha: "bab9f587a56434cc06b12cade1be2374fac9ed3a"
+---
+
+<Short>
+Branchez un disque externe et [activez la sauvegarde intégrée à votre ordinateur](#computer) : Time Machine sur Mac, et l’Historique des fichiers sous Windows, puisque l’application que Windows appelle Sauvegarde Windows se contente de copier vos dossiers sur OneDrive. [Rangez le mot de passe de la sauvegarde](#password) ailleurs que dans celle-ci, [débranchez le disque](#unplug) entre deux sauvegardes pour qu’un rançongiciel ne puisse pas l’atteindre, et [gardez une deuxième copie hors de chez vous](#off-site). [Sauvegardez votre iPhone sur l’ordinateur](#iphone), ou [copiez-y les photos de votre téléphone Android](#android). Si vous synchronisez vos fichiers avec votre propre serveur, [activez la gestion des versions](#versioning), car une synchronisation recopie aussi vos erreurs. Enfin, [essayez de récupérer un fichier](#restore), pour vous assurer que tout fonctionne.
+</Short>
+
+## Pourquoi un dossier synchronisé n’est pas une sauvegarde
+
+Dropbox, OneDrive, iCloud Drive et Syncthing gardent les mêmes fichiers sur tous vos appareils, si bien qu’un fichier que vous supprimez ou écrasez peut disparaître de tous à la fois. Le NCSC, l’agence britannique de cybersécurité, conseille de ne pas compter sur la seule synchronisation et de garder au moins une sauvegarde séparée de votre appareil, pour pouvoir restaurer les fichiers perdus, modifiés ou supprimés.[^ncsc-data] Si un rançongiciel chiffre vos fichiers, un service cloud synchronise souvent aussitôt ces versions chiffrées par-dessus toutes les autres copies.[^ncsc-ransomware]
+
+Ce guide parle d’une copie que vous gardez vous-même, avec ce qui se trouve déjà sur votre ordinateur et votre téléphone. Le [guide sur le chiffrement](/fr/guides/encrypt-your-devices/#backups-and-drives) explique comment chiffrer le disque de sauvegarde, et le [guide sur le stockage cloud](/fr/guides/cloud-storage/) comment passer à un cloud qui ne peut pas lire vos fichiers.
+
+## Sauvegardez votre ordinateur
+
+<Tip id="computer" priority="essential" effort={15} title="Activez la sauvegarde intégrée à votre ordinateur">
+Il vous faudra un disque externe.
+
+<Platforms>
+<Platform name="macos">
+Apple conseille un disque d’au moins deux fois la capacité de stockage de votre Mac, qui ne serve qu’aux sauvegardes. Branchez-le, allez dans <Path>Réglages Système --> Général --> Time Machine</Path>, cliquez sur « Ajouter un disque de sauvegarde » et choisissez le disque. Activez « Chiffrer la sauvegarde » et définissez un mot de passe quand on vous le demande, car toute personne qui met la main sur un disque de sauvegarde non chiffré peut lire tout ce qu’il contient.[^apple-tm][^apple-tm-secure]
+
+Time Machine conserve ensuite une sauvegarde par heure pour les 24 dernières heures, une par jour pour le dernier mois et une par semaine au-delà. Quand le disque est plein, il supprime les plus anciennes.[^apple-tm]
+</Platform>
+<Platform name="windows">
+L’application Sauvegarde Windows exige un compte Microsoft, et elle sauvegarde vos dossiers en les synchronisant avec OneDrive, qui offre 5 Go gratuits.[^ms-windows-backup] Pour une copie sur votre propre disque, utilisez plutôt l’Historique des fichiers. Branchez le disque, puis dans le Panneau de configuration, allez dans <Path>Système et sécurité --> Enregistrer des copies de sauvegarde de vos fichiers à l’aide de l’Historique des fichiers</Path> et sélectionnez « Activer ».[^ms-file-history]
+
+Il sauvegarde vos bibliothèques (Documents, Images, Vidéos et Musique) et votre Bureau. Pour ajouter un dossier qui se trouve ailleurs, faites un clic droit dessus et choisissez « Afficher d’autres options », puis « Inclure dans la bibliothèque ».[^ms-file-history] Le chiffrement de l’appareil intégré à Windows ne couvre pas les disques externes,[^ms-learn-bitlocker] alors [chiffrez le disque](/fr/guides/encrypt-your-devices/#backups-and-drives) avant de commencer.
+</Platform>
+</Platforms>
+</Tip>
+
+<Tip id="password" priority="essential" effort={5} title="Gardez le mot de passe de sauvegarde ailleurs que dans la sauvegarde">
+Une sauvegarde chiffrée ne peut pas être restaurée sans son mot de passe. Sur Mac, il vous le faut pour récupérer quoi que ce soit dans une sauvegarde Time Machine chiffrée,[^apple-tm] et Apple ne peut pas récupérer une sauvegarde chiffrée d’iPhone dont vous avez oublié le mot de passe. Le réinitialiser vous permet seulement de faire de nouvelles sauvegardes, pas d’ouvrir les anciennes.[^apple-forgot]
+
+Enregistrez-le dans votre [gestionnaire de mots de passe](/fr/guides/password-manager/). Si le coffre de votre gestionnaire n’existe que sur l’ordinateur que vous sauvegardez, perdre cet ordinateur revient à enfermer le mot de passe dans la sauvegarde même qu’il sert à ouvrir : notez-le donc aussi sur papier, et ne rangez pas ce papier avec le disque.
+</Tip>
+
+## Gardez les sauvegardes à l’écart de l’ordinateur
+
+<Tip id="unplug" priority="essential" effort={1} title="Débranchez le disque entre deux sauvegardes">
+Le NCSC a vu des rançongiciels chiffrer les disques USB et réseau qui contenaient les sauvegardes de leurs victimes, en même temps que tout le reste, et conseille de ne pas laisser les disques de sauvegarde branchés.[^ncsc-offline][^ncsc-ransomware]
+
+La contrepartie, c’est que la sauvegarde ne se fait que quand le disque est branché : tout ce que vous modifiez après l’avoir débranché ne sera sauvegardé qu’une fois le disque rebranché. Branchez-le à intervalles réguliers, par exemple en début de semaine. Sur Mac, éjectez le disque avant de le débrancher : Time Machine reprendra tout seul quand vous le rebrancherez.[^apple-tm]
+</Tip>
+
+<Tip id="off-site" priority="optional" effort={15} title="Gardez une deuxième copie hors de chez vous">
+Un incendie ou un cambriolage peut vous priver d’un coup de l’ordinateur et du disque posé juste à côté. Le NCSC le résume par la règle du 3-2-1 : au moins trois copies, sur deux supports, dont une ailleurs.[^ncsc-offline]
+
+Il peut s’agir d’un deuxième disque, gardé au travail ou chez quelqu’un de votre famille, que vous échangez de temps en temps avec celui de la maison. Time Machine alterne tout seul entre plusieurs disques, et Apple conseille d’en garder un à chaque endroit.[^apple-tm-multi] Celui-là, chiffrez-le sans faute, puisqu’il passe sa vie dans un endroit où vous ne pouvez pas le surveiller.[^apple-tm-secure]
+
+Si vous n’avez nulle part où le laisser, le NCSC indique qu’un stockage cloud convient aussi pour cette copie,[^ncsc-offline] et un service <Term slug="e2ee">chiffré de bout en bout</Term> ne peut pas la lire. Le [guide sur le stockage cloud](/fr/guides/cloud-storage/#pick) présente les services retenus par la liste. Quel que soit le service choisi, vérifiez qu’il conserve un certain temps les anciennes versions et les fichiers supprimés, pour pouvoir revenir à l’état d’avant le problème.[^ncsc-offline]
+</Tip>
+
+<Tip id="versioning" priority="advanced" effort={30} title="Vous synchronisez avec votre propre serveur ? Activez la gestion des versions">
+Dans la liste, la section sur la sauvegarde et la synchronisation regroupe surtout des outils qui synchronisent vos fichiers avec un ordinateur ou un serveur qui vous appartient :
+
+<Picks section="Backup and Sync" level={4} />
+
+Avec l’un d’eux, vous pourriez par exemple garder une copie sur un vieux PC chez quelqu’un de votre famille, mais ils synchronisent aussi les suppressions, à moins que quelque chose ne conserve les anciennes copies. C’est d’ailleurs pour cette raison que la FAQ de Syncthing reconnaît qu’il ne fait pas une très bonne application de sauvegarde.[^st-faq]
+
+Dans Syncthing, la gestion des versions (onglet « Préservation des fichiers ») est désactivée par défaut, et elle ne conserve les anciennes copies que sur l’appareil qui reçoit une modification, pas sur celui où vous l’avez faite.[^st-versioning] Configurez-la donc sur la machine qui détient la sauvegarde. Sur celle-ci, réglez le type de partage sur « Réception seulement », pour que rien de ce qui y est modifié ne soit renvoyé,[^st-folders] et choisissez « Versions échelonnées des fichiers » avec une ancienneté maximum, par exemple 365 jours.[^st-versioning]
+
+Nextcloud conserve les anciennes versions sans qu’on le lui demande : une par heure le premier jour, une par jour pendant 30 jours, puis une par semaine, tant qu’elles n’occupent pas plus de la moitié de votre espace libre. Les fichiers supprimés passent d’abord par une corbeille.[^nc-versions][^nc-deleted]
+</Tip>
+
+## Sauvegardez votre téléphone
+
+<Tip id="iphone" priority="essential" effort={10} title="Faites une sauvegarde chiffrée de votre iPhone sur votre ordinateur">
+La sauvegarde iCloud est la solution la plus simple, mais à moins d’avoir activé la protection avancée des données, c’est Apple qui en détient les clés.[^apple-icloud] Au Royaume-Uni, la protection avancée des données n’est plus proposée à qui ne l’avait pas déjà activée, et la sauvegarde iCloud fait partie de ce qu’elle protège.[^apple-uk]
+
+Pour une copie que vous gardez vous-même, branchez l’iPhone sur votre ordinateur et ouvrez le Finder sur Mac, ou l’app Appareils Apple sous Windows. Sélectionnez l’iPhone, cochez « Chiffrer la sauvegarde locale », définissez un mot de passe et cliquez sur « Sauvegarder maintenant ».[^apple-iphone-backup][^apple-encrypted] Une sauvegarde chiffrée conserve en plus vos mots de passe enregistrés, vos réglages Wi-Fi, vos données Santé et votre historique des appels, qu’une sauvegarde non chiffrée laisse de côté.[^apple-encrypted]
+
+Faites-le chaque fois que vous branchez votre disque de sauvegarde, avant la sauvegarde de l’ordinateur lui-même, pour que le disque reçoive la copie la plus récente. Sous Windows, les sauvegardes sont enregistrées dans un dossier nommé Apple, dans votre dossier utilisateur,[^apple-locate] qui ne fait partie d’aucune des bibliothèques que sauvegarde l’Historique des fichiers : ajoutez donc ce dossier Apple à l’une d’elles.
+</Tip>
+
+<Tip id="android" priority="essential" effort={10} title="Sur Android, copiez vos photos sur l’ordinateur">
+La sauvegarde intégrée d’Android est envoyée sur votre compte Google. Une partie est chiffrée de bout en bout grâce au verrouillage de l’écran, à condition qu’il s’agisse d’un code, d’un schéma ou d’un mot de passe et non d’un simple balayage, mais ce n’est pas le cas des photos et vidéos de Google Photos, et toutes les applications ne sauvegardent pas leurs données.[^android-backup]
+
+Pour garder vous-même vos photos, branchez le téléphone sur un ordinateur Windows, appuyez sur la notification « Appareil en charge par USB », choisissez « Transfert de fichiers » et faites-les glisser dans votre dossier Images.[^android-transfer] L’Historique des fichiers les sauvegarde ensuite avec tout le reste.[^ms-file-history]
+</Tip>
+
+## Vérifiez que vous pouvez récupérer vos fichiers
+
+<Tip id="restore" priority="essential" effort={10} title="Essayez de récupérer un fichier avant d’en avoir besoin">
+Comme le rappelle le NCSC, une sauvegarde n’est utile que si vous savez la restaurer, alors vérifiez de temps en temps que vous y arrivez.[^ncsc-data] Choisissez un fichier d’il y a quelques mois, restaurez-le et ouvrez-le, au lieu de vous contenter de voir son nom dans une liste.
+
+<Platforms>
+<Platform name="macos">
+Ouvrez le dossier où se trouvait le fichier, puis ouvrez Time Machine avec Spotlight. Remontez dans la chronologie, sélectionnez le fichier et cliquez sur « Restaurer » : il retrouve son emplacement d’origine.[^apple-tm-restore] Le menu Time Machine de la barre des menus indique quand la dernière sauvegarde s’est terminée.[^apple-tm]
+</Platform>
+<Platform name="windows">
+Dans l’Explorateur de fichiers, faites un clic droit sur le dossier où se trouvait le fichier et sélectionnez « Restaurer les versions précédentes », qui se trouve sous « Afficher d’autres options » si vous ne le voyez pas. Prenez une version antérieure, puis développez « Restaurer » et cliquez sur « Restaurer sur… », pour ne pas remplacer le fichier qui s’y trouve aujourd’hui.[^ms-file-history]
+</Platform>
+</Platforms>
+
+Pour l’iPhone, le Finder ou l’app Appareils Apple affiche la date et l’heure de la dernière sauvegarde.[^apple-iphone-backup]
+</Tip>
+
+Réglages vérifiés en décembre 2026 d’après les pages d’aide d’Apple, de Microsoft et de Google.
+
+[^ncsc-data]: [NCSC : Protégez vos données](https://www.ncsc.gov.uk/collection/top-tips-for-staying-secure-online/protect-your-data) (en anglais)
+[^ncsc-ransomware]: [NCSC : Se protéger contre les logiciels malveillants et les rançongiciels](https://www.ncsc.gov.uk/guidance/mitigating-malware-and-ransomware-attacks) (en anglais)
+[^ncsc-offline]: [NCSC : Des sauvegardes hors ligne dans un monde connecté](https://www.ncsc.gov.uk/blog-post/offline-backups-in-an-online-world) (en anglais)
+[^apple-tm]: [Assistance Apple : Sauvegarder les données du Mac avec Time Machine](https://support.apple.com/fr-fr/104984)
+[^apple-tm-secure]: [Guide d’utilisation du Mac : Préserver la sécurité de votre disque de sauvegarde Time Machine](https://support.apple.com/fr-fr/guide/mac-help/mh21241/mac)
+[^apple-tm-multi]: [Guide d’utilisation du Mac : Utiliser Time Machine pour effectuer des sauvegardes sur plusieurs disques](https://support.apple.com/fr-fr/guide/mac-help/mh40739/mac)
+[^apple-tm-restore]: [Guide d’utilisation du Mac : Restaurer des éléments sauvegardés avec Time Machine](https://support.apple.com/fr-fr/guide/mac-help/mh11422/mac)
+[^ms-windows-backup]: [Support Microsoft : Sauvegarder et restaurer avec Sauvegarde Windows](https://support.microsoft.com/fr-fr/windows/experience/backup-recovery/back-up-and-restore-with-windows-backup)
+[^ms-file-history]: [Support Microsoft : Sauvegarde et restauration avec l’Historique des fichiers](https://support.microsoft.com/fr-fr/windows/experience/backup-recovery/backup-and-restore-with-file-history)
+[^ms-learn-bitlocker]: [Microsoft Learn : Chiffrement de l’appareil BitLocker](https://learn.microsoft.com/fr-fr/windows/security/operating-system-security/data-protection/bitlocker/)
+[^apple-forgot]: [Assistance Apple : Si vous avez oublié le mot de passe de la sauvegarde chiffrée de votre iPhone, iPad ou iPod touch](https://support.apple.com/fr-fr/108313)
+[^st-faq]: [Documentation de Syncthing : FAQ](https://docs.syncthing.net/users/faq.html) (en anglais)
+[^st-versioning]: [Documentation de Syncthing : Gestion des versions de fichiers](https://docs.syncthing.net/users/versioning.html) (en anglais)
+[^st-folders]: [Documentation de Syncthing : Types de dossiers](https://docs.syncthing.net/users/foldertypes.html) (en anglais)
+[^nc-versions]: [Manuel d’utilisation de Nextcloud : Contrôle des versions](https://docs.nextcloud.com/server/latest/user_manual/en/files/version_control.html) (en anglais)
+[^nc-deleted]: [Manuel d’utilisation de Nextcloud : Fichiers supprimés](https://docs.nextcloud.com/server/latest/user_manual/en/files/deleted_file_management.html) (en anglais)
+[^apple-icloud]: [Assistance Apple : Présentation de la sécurité des données iCloud](https://support.apple.com/fr-fr/102651)
+[^apple-uk]: [Assistance Apple : Apple n’est plus en mesure de proposer une protection avancée des données aux nouveaux utilisateurs et nouvelles utilisatrices du Royaume-Uni](https://support.apple.com/fr-fr/122234)
+[^apple-iphone-backup]: [Assistance Apple : Sauvegarder votre iPhone ou iPad à l’aide de votre Mac](https://support.apple.com/fr-fr/108796)
+[^apple-encrypted]: [Assistance Apple : À propos des sauvegardes chiffrées sur votre iPhone, iPad ou iPod touch](https://support.apple.com/fr-fr/108353)
+[^apple-locate]: [Assistance Apple : Retrouver et gérer les sauvegardes de votre iPhone, iPad ou iPod touch](https://support.apple.com/fr-fr/108809)
+[^android-backup]: [Aide Android : Sauvegarder ou restaurer des données sur votre appareil Android](https://support.google.com/android/answer/2819582?hl=fr)
+[^android-transfer]: [Aide Android : Transférer des fichiers entre votre ordinateur et votre appareil Android](https://support.google.com/android/answer/9064445?hl=fr)
