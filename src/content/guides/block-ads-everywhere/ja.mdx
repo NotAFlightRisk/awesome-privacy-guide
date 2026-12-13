@@ -1,0 +1,82 @@
+---
+title: "家じゅうの機器で広告をブロック"
+description: "Pi-holeかAdGuard Homeを一度設定すれば、Wi-Fiにつながるスマホ、パソコン、テレビのどれでも、ほとんどの広告とトラッカーが読み込まれなくなります。それでもブロックできないものも説明します。"
+source: "5cef83c82b031919"
+sha: "dd94b74b8bff038cbe423bf6ef0f3a5ea969eb7b"
+---
+
+<Short>
+Raspberry Piのような、電源を入れたままにしておける小さなコンピューターに[Pi-holeかAdGuard Homeを入れて](#pick)、[IPアドレスが変わらないようにし](#fixed-address)、[ルーターのDNSをそこに向けます](#router)。そうすれば、何もインストールできないテレビやゲーム機も含めて、Wi-Fiにつながるすべてのデバイスで、広告やトラッカーのドメインのほとんどが読み込まれなくなります。YouTubeの広告やSNSのスポンサー投稿はブロックできないので、[ブラウザにもブロッカーを入れておきましょう](#browser)。[セキュアDNSを設定すると、問い合わせが家のブロッカーを素通りすることがあります](#bypass)し、[ブロッカーが効くのは家のネットワークだけ](#away)なので、スマホがモバイルデータ通信を使っているあいだは効きません。サイトやアプリが動かなくなったら[必要なものだけを許可し](#broken)、[ブロッカーをオフにする方法をメモしておきましょう](#undo)。
+</Short>
+
+## 仕組みと、できないこと
+
+スマホやテレビは、何かを読み込む前に、必要なサーバーの名前を<Term slug="dns">DNS</Term>で問い合わせます。Pi-holeとAdGuard Homeは、家のネットワーク全体のこの問い合わせに答え、ブロックリストに載っている名前の問い合わせは断ります。そのため、どのアプリや機器が求めたものでも、広告や<Term slug="tracker">トラッカー</Term>は読み込まれません[^ph-post]。スマートテレビのように、ブロッカーを入れられない機器にも効くのはこのためです。
+
+ただし、ブロックできるのは名前単位だけです。DNSレベルのブロッカーでは防げないものとしてAdGuard自身が挙げているなかには、YouTubeとTwitchの広告や、Facebook、X、Instagramのスポンサー投稿があります。どれも、見たい動画や投稿と同じところから届くからです。また、ブロックした広告があった場所には空白が残ります[^agh-faq][^agh-dns]。
+
+## 設定する
+
+<Tip id="pick" priority="essential" effort={45} title="つけっぱなしのコンピューターにPi-holeかAdGuard Homeを入れる">
+どちらも無料で、やることも同じなので、手持ちの機器に合うほうを選んでください。Pi-holeはLinuxで動き、必要なのはメモリ512MBと空き容量2GBなので、古いRaspberry Piで十分です[^ph-prereq]。AdGuard Homeはプログラムが1つだけで、ダウンロードして実行すれば動きます。Raspberry Pi向けのガイドもあります[^agh-start]。自宅のサーバーやNASですでにDockerを使っているなら、どちらにも公式のイメージがあります[^ph-docker][^agh-start]。また、ルーターがAsus製で、Asuswrt-Merlinのファームウェアを入れているなら、ルーター自体で動く無料の広告ブロッカー、Diversionも使えます[^diversion]。
+
+<Picks section="Ad Blockers" skip={['ublock-origin', 'hblock', 'blokada', 'rethinkdns-firewall']} level={4} />
+
+Pi-holeをいちばん手早くインストールするには、`curl -sSL https://install.pi-hole.net | bash`というコマンドを1つ実行します。ただしこれだと、中身を読む前にスクリプトが実行されてしまいます。Pi-hole自身のドキュメントもそう指摘していて、先に中身を確かめられるほかの方法も紹介しています[^ph-install]。AdGuard Homeなら、自分のシステム用のリリースをダウンロードして展開し、そのフォルダで`sudo ./AdGuardHome -s install`を実行します（AdGuard HomeにDNSのポートを使わせる許可が必要なためです）。あとは、ブラウザでポート3000を開いて設定を済ませます[^agh-start]。
+</Tip>
+
+<Tip id="fixed-address" priority="essential" effort={5} title="IPアドレスが変わらないようにする">
+家のネットワークのIPアドレスはルーターが割り当てていて、再起動のあとに、ブロッカーに別のIPアドレスを割り当てることがあります。そうなると、すべてのデバイスが何も動いていないアドレスに問い合わせることになり、インターネットにつながらなくなったように見えます。Pi-holeには固定のIPアドレスが必要ですが、ルーターのDHCPの設定でPi-hole用のアドレスを予約しておけば、それで大丈夫です[^ph-prereq]。
+</Tip>
+
+<Tip id="router" priority="essential" effort={10} title="ルーターのDNSをブロッカーに向ける">
+ルーターの設定画面で、ルーターがデバイスに配るDNSサーバーの設定を探して（たいていDHCPかLAN側の設定のなかにあります）、そこにブロッカーのIPアドレスを入力します。これで、Wi-Fiにつないだデバイスは、何も設定しなくてもブロッカーを使うようになります[^ph-post]。すでにつながっているデバイスも、一度接続を切ってつなぎ直せば切り替わります[^ph-fritz]。ルーターの設定画面の開き方は、[ルーターのガイド](/ja/guides/router-security/)で説明しています。
+
+ルーターによっては、配るDNSを変えられないものもあります。その場合は、先にルーターのDHCPサーバーをオフにすれば、アドレスの割り当てをPi-hole自身のDHCPサーバーに任せられます。デバイスごとに手作業でDNSを設定する方法もあります[^ph-post]。
+</Tip>
+
+## すり抜けるものを知っておく
+
+<Tip id="browser" priority="essential" effort={2} title="ブラウザにもブロッカーを入れておく">
+ネットワーク側のブロッカーに見えるのは、デバイスが問い合わせる名前だけです。AdGuardによれば、ページと同じドメインから届く広告を防ぐには、コンテンツそのものに働きかけるブロッカーを使うしかありません[^agh-faq]。ブラウザのコンテンツブロッカーがまさにそれで、リストのおすすめは[ブラウザのガイド](/ja/guides/browser-privacy/#one-blocker)で紹介しています。ネットワーク側のブロッカーも外さないでください。ブラウザの拡張機能からは見えないアプリや機器も、こちらなら守れます。
+</Tip>
+
+<Tip id="bypass" priority="optional" effort={5} title="ブロッカーを素通りする設定を知っておく">
+問い合わせを特定のDNSプロバイダーに送る設定があると、その問い合わせはブロッカーを素通りします。ブラウザでセキュアDNSのプロバイダーを選んでいる場合（[ブラウザのガイド](/ja/guides/browser-privacy/#secure-dns)で勧めている設定です）や、Androidの「プライベート DNS」にプロバイダーのホスト名を入れている場合がそうです[^android-dns]。家では、Androidの「プライベート DNS」を「自動」のままにしておく手もあります。「自動」なら、できるときは、つないでいるネットワーク自身のDNSサーバーへの問い合わせを暗号化するので、問い合わせはそのままブロッカーを通ります[^android-dot]。あるいは、それ自体が広告をブロックするDNSプロバイダーを選べば、どこへ行ってもブロックが効いたままになります。
+
+Pi-holeは初期設定で、2つの特別な問い合わせに答えることで、ブロッカーを避ける方法をさらに2つふさいでいます。1つはFirefoxに、セキュアDNSを自動でオンにしないよう伝えるもの、もう1つは家のネットワークでiCloudプライベートリレーを使えなくするもので、これでAppleのデバイスはブロッカーを避けて問い合わせを送れなくなります[^ph-ftl]。そのため、プライベートリレーを使っている場合、自宅のWi-FiにつないでいるあいだはSafariで使えません。
+</Tip>
+
+<Tip id="away" priority="optional" effort={5} title="外出中のスマホも守る">
+ブロッカーが働くのは家のネットワークだけです。モバイルデータ通信やよそのWi-Fiでは、スマホはそのネットワークのDNSサーバーに問い合わせます。Androidなら、「プライベート DNS」にAdGuardのような広告をブロックするDNSプロバイダーを設定すれば、外でもブロックが効きます。リストのおすすめと手順は[Androidのガイド](/ja/guides/android-privacy/#private-dns)で紹介しています[^android-dns]。
+</Tip>
+
+## 動かし続けるために
+
+<Tip id="broken" priority="essential" effort={5} title="動かなくなったら、必要な分だけ許可する">
+ときどき、サイトやアプリが動くのに必要なドメインがブロックリストに引っかかることがあります。ブロッカーのクエリログには、受け取った問い合わせが一覧で表示され、ブロックしたものには印が付きます[^agh-faq]。そこで、動かなくなった時点でブロックされたものを探し、明らかに広告サーバーでなければ、そのドメインを許可してください。必要なドメインが1つとは限らないので、許可したあとでもう一度ログを確認しましょう。Pi-holeなら、コマンドラインで`pihole allow`のあとにドメインを付けて実行すれば許可できます。`pihole disable 5m`を実行するとすべてのブロックが5分間止まるので、そもそもブロッカーが原因なのかを手早く確かめられます[^ph-cmd]。
+
+リストの「ホストブロックリスト」のセクションからブロックリストを増やすなら、1つずつ追加してください。そうすれば、何かが動かなくなったときに、どのリストが原因かがわかります。
+
+<Picks section="Host Block Lists" skip={['no-google', 'iblocklist']} level={4} />
+</Tip>
+
+<Tip id="undo" priority="essential" effort={2} title="オフにする方法をメモしておく">
+ブロッカーを動かしているコンピューターが止まると、そのアドレスしか知らないデバイスはどれも名前を問い合わせられなくなり、インターネットにつながらなくなったのとまったく同じに見えます。ルーターのどこにDNSの設定があって、変える前は何が入っていたかをメモして、家の誰もが見つけられる場所に置いておきましょう。設定を元に戻せば、ブロッカーを直しているあいだも、みんながインターネットを使えます。DHCPをPi-holeに移していたなら、ルーターのDHCPもオンに戻してください。
+</Tip>
+
+2026年12月時点のPi-holeとAdGuard Homeのドキュメントで確認しました。
+
+[^ph-post]: [Pi-holeドキュメント：インストール後の設定](https://docs.pi-hole.net/main/post-install/)
+[^agh-faq]: [AdGuard Home：よくある質問](https://adguard-dns.io/kb/adguard-home/faq/)
+[^agh-dns]: [AdGuard DNS：DNSフィルタリングの仕組み](https://adguard-dns.io/kb/general/dns-filtering/)
+[^ph-prereq]: [Pi-holeドキュメント：動作要件](https://docs.pi-hole.net/main/prerequisites/)
+[^agh-start]: [AdGuard Home：はじめに](https://adguard-dns.io/kb/adguard-home/getting-started/)
+[^ph-docker]: [GitHub上のPi-hole：Docker Pi-hole](https://github.com/pi-hole/docker-pi-hole)
+[^diversion]: [Diversion](https://diversion.ch/)
+[^ph-install]: [Pi-holeドキュメント：インストール](https://docs.pi-hole.net/main/basic-install/)
+[^ph-fritz]: [Pi-holeドキュメント：Fritz!Boxルーターの設定](https://docs.pi-hole.net/routers/fritzbox/)
+[^android-dns]: [Android ヘルプ：Android スマートフォンでネットワークの詳細設定を管理する](https://support.google.com/android/answer/9654714?hl=ja)
+[^android-dot]: [Android Developers Blog：Android P Developer PreviewでのDNS over TLSのサポート](https://android-developers.googleblog.com/2018/04/dns-over-tls-support-in-android-p.html)
+[^ph-ftl]: [Pi-holeドキュメント：FTLDNSの設定](https://docs.pi-hole.net/ftldns/configfile/)
+[^ph-cmd]: [Pi-holeドキュメント：piholeコマンド](https://docs.pi-hole.net/main/pihole-command/)
