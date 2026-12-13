@@ -175,6 +175,13 @@ Pick one from the list, move your browser's saved passwords in without leaving a
 <a href="https://awesomeprivacy.peng.ly/guides/block-ads-everywhere/"><b>How to block ads on every device on your home Wi-Fi</b></a><br>
 Set up Pi-hole or AdGuard Home once, and every phone, laptop and TV on your Wi-Fi stops loading most ads and trackers. Here's what it can't block.<br>
 <sub>5 min read · 8 tips · network · checked 13 Dec 2026</sub><br>
+<a href="https://awesomeprivacy.peng.ly/de/ratgeber/block-ads-everywhere/" title="Deutsch: Werbung auf allen Geräten im WLAN blockieren"><img src="https://flagcdn.com/40x30/de.png" width="20" alt="Deutsch"></a>
+<a href="https://awesomeprivacy.peng.ly/es/guias/block-ads-everywhere/" title="Español: Cómo bloquear anuncios en todos los dispositivos de tu red Wi-Fi"><img src="https://flagcdn.com/40x30/es.png" width="20" alt="Español"></a>
+<a href="https://awesomeprivacy.peng.ly/fr/guides/block-ads-everywhere/" title="Français: Bloquer les pubs sur tous les appareils de votre Wi-Fi"><img src="https://flagcdn.com/40x30/fr.png" width="20" alt="Français"></a>
+<a href="https://awesomeprivacy.peng.ly/pt/guias/block-ads-everywhere/" title="Português: Como bloquear anúncios em todos os aparelhos da sua rede Wi-Fi"><img src="https://flagcdn.com/40x30/br.png" width="20" alt="Português"></a>
+<a href="https://awesomeprivacy.peng.ly/it/guide/block-ads-everywhere/" title="Italiano: Come bloccare gli annunci su tutti i dispositivi del Wi-Fi di casa"><img src="https://flagcdn.com/40x30/it.png" width="20" alt="Italiano"></a>
+<a href="https://awesomeprivacy.peng.ly/ru/guides/block-ads-everywhere/" title="Русский: Как убрать рекламу на всех устройствах в домашней сети"><img src="https://flagcdn.com/40x30/ru.png" width="20" alt="Русский"></a>
+<a href="https://awesomeprivacy.peng.ly/ja/guides/block-ads-everywhere/" title="日本語: 家じゅうの機器で広告をブロック"><img src="https://flagcdn.com/40x30/jp.png" width="20" alt="日本語"></a>
 </td>
 </tr>
 <tr>
