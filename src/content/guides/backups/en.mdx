@@ -21,9 +21,9 @@ Plug in an external drive and [turn on the backup your computer already has](#co
 
 ## Why a synced folder isn't a backup
 
-Dropbox, OneDrive, iCloud Drive and Syncthing keep the same files on every device, so a file you delete or save over can go from all of them at once. The NCSC's advice is not to rely on syncing alone, and a backup is a separate copy you can restore from when files are lost, changed or deleted.[^ncsc-data] If ransomware encrypts your files, a cloud service will often sync the encrypted versions over every other copy straight away.[^ncsc-ransomware]
+Dropbox, OneDrive, iCloud Drive and Syncthing keep the same files on every device, so a file you delete or save over can go from all of them at once. The NCSC's advice is not to rely on syncing alone, and to keep at least one backup that's separate from your device, so you can restore files that get lost, changed or deleted.[^ncsc-data] If ransomware encrypts your files, a cloud service will often sync the encrypted versions over every other copy straight away.[^ncsc-ransomware]
 
-This guide is about a copy you keep yourself, using what's already on your computer and phone. The [encryption guide](/guides/encrypt-your-devices/#backups-and-drives) covers locking the drive, and the [cloud storage guide](/guides/cloud-storage/) covers moving to a cloud that can't read your files.
+This guide is about a copy you keep yourself, using what's already on your computer and phone. The [encryption guide](/guides/encrypt-your-devices/#backups-and-drives) covers encrypting the backup drive, and the [cloud storage guide](/guides/cloud-storage/) covers moving to a cloud that can't read your files.
 
 ## Back up your computer
 
@@ -45,7 +45,7 @@ It backs up your libraries (Documents, Pictures, Videos and Music) and your Desk
 </Tip>
 
 <Tip id="password" priority="essential" effort={5} title="Keep the backup password somewhere other than the backup">
-An encrypted backup can't be restored without its password. You need it to get anything back from Time Machine,[^apple-tm] and Apple can't recover an encrypted iPhone backup if you forget it. Resetting the password only lets you make new backups, not open the old ones.[^apple-forgot]
+An encrypted backup can't be restored without its password. On a Mac, you need it to get anything back from an encrypted Time Machine backup,[^apple-tm] and Apple can't recover an encrypted iPhone backup if you forget it. Resetting the password only lets you make new backups, not open the old ones.[^apple-forgot]
 
 So save it in your [password manager](/guides/password-manager/). If your password manager's vault only lives on this computer, losing the computer leaves the password locked inside the very backup it opens, so write it down as well, and don't keep the paper with the drive.
 </Tip>
@@ -55,7 +55,7 @@ So save it in your [password manager](/guides/password-manager/). If your passwo
 <Tip id="unplug" priority="essential" effort={1} title="Unplug the drive between backups">
 The NCSC has seen ransomware encrypt the USB and network drives holding people's backups along with everything else, and says backup drives shouldn't stay connected.[^ncsc-offline][^ncsc-ransomware]
 
-The cost is that it only backs up while it's plugged in, so anything since the last time isn't in it. Pick a regular time to plug it in, like the start of each week. On a Mac, eject the drive before you unplug it, and Time Machine carries on by itself when you plug it back in.[^apple-tm]
+The cost is that it only backs up while it's plugged in, so anything you change after unplugging it isn't backed up until you plug it in again. Pick a regular time to plug it in, like the start of each week. On a Mac, eject the drive before you unplug it, and Time Machine carries on by itself when you plug it back in.[^apple-tm]
 </Tip>
 
 <Tip id="off-site" priority="optional" effort={15} title="Keep a second copy away from home">
