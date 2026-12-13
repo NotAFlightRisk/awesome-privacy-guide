@@ -169,6 +169,16 @@ Pick one from the list, move your browser's saved passwords in without leaving a
 <table>
 <tr>
 <td width="260" valign="top">
+<a href="https://awesomeprivacy.peng.ly/guides/block-ads-everywhere/"><img src="https://awesomeprivacy.peng.ly/og/d/block-ads-everywhere.jpg" width="260" alt="How to block ads on every device on your home Wi-Fi"></a>
+</td>
+<td valign="top">
+<a href="https://awesomeprivacy.peng.ly/guides/block-ads-everywhere/"><b>How to block ads on every device on your home Wi-Fi</b></a><br>
+Set up Pi-hole or AdGuard Home once, and every phone, laptop and TV on your Wi-Fi stops loading most ads and trackers. Here's what it can't block.<br>
+<sub>5 min read · 8 tips · network · checked 13 Dec 2026</sub><br>
+</td>
+</tr>
+<tr>
+<td width="260" valign="top">
 <a href="https://awesomeprivacy.peng.ly/guides/backups/"><img src="https://awesomeprivacy.peng.ly/og/d/backups.jpg" width="260" alt="How to back up your computer and phone to a drive you own"></a>
 </td>
 <td valign="top">
