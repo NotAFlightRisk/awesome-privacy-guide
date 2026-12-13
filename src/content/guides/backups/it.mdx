@@ -1,0 +1,128 @@
+---
+title: "Fare il backup di computer e telefono su un disco esterno"
+description: "Attiva il backup che il computer ha già, tieni una copia scollegata e un'altra fuori casa, e controlla di riuscire davvero a recuperare i tuoi file."
+source: "c5ecef3d4deab341"
+sha: "68b2d301f12329e66687d820d3ee88fba8cdfb06"
+---
+
+<Short>
+Collega un disco esterno e [attiva il backup che il tuo computer ha già](#computer). Sul Mac è Time Machine, su Windows è Cronologia file, perché l'app che Windows chiama Windows Backup si limita a copiare le tue cartelle su OneDrive. [Conserva la password del backup](#password) in un posto diverso dal backup, [scollega il disco](#unplug) tra un backup e l'altro, così il ransomware non può raggiungerlo, e [tieni una seconda copia fuori casa](#off-site). [Fai il backup dell'iPhone sul computer](#iphone), oppure [copia sul computer le foto del telefono Android](#android). Se sincronizzi i file su un server tuo, [attiva il controllo delle versioni](#versioning), perché la sincronizzazione copia anche i tuoi errori. Poi [prova a recuperare un file](#restore), per essere sicuro che funzioni tutto.
+</Short>
+
+## Perché una cartella sincronizzata non è un backup
+
+Dropbox, OneDrive, iCloud Drive e Syncthing tengono gli stessi file su tutti i tuoi dispositivi, quindi un file che elimini o sovrascrivi può sparire da tutti nello stesso momento. L'NCSC, il centro nazionale britannico per la cybersicurezza, consiglia di non affidarsi solo alla sincronizzazione e di tenere almeno un backup separato dal dispositivo, così puoi recuperare i file che vengono persi, modificati o eliminati.[^ncsc-data] Se il ransomware crittografa i tuoi file, spesso un servizio cloud sincronizza subito le versioni crittografate sopra tutte le altre copie.[^ncsc-ransomware]
+
+Questa guida parla di una copia che tieni tu, fatta con gli strumenti già integrati nel computer e nel telefono. La [guida alla crittografia](/it/guide/encrypt-your-devices/#backups-and-drives) spiega come crittografare il disco di backup, e la [guida al cloud](/it/guide/cloud-storage/) come passare a un cloud che non può leggere i tuoi file.
+
+## Fai il backup del computer
+
+<Tip id="computer" priority="essential" effort={15} title="Attiva il backup che il computer ha già">
+Per questo ti serve un disco esterno.
+
+<Platforms>
+<Platform name="macos">
+Apple consiglia un disco grande almeno il doppio dello spazio di archiviazione del Mac, da usare solo per i backup. Collegalo, vai in <Path>Impostazioni di Sistema --> Generali --> Time Machine</Path>, fai clic su «Aggiungi disco di backup» e scegli il disco. Attiva «Crittografa Backup» e imposta una password quando te la chiede, perché chiunque entri in possesso di un disco di backup non crittografato può leggere tutto quello che contiene.[^apple-tm][^apple-tm-secure]
+
+Da quel momento Time Machine conserva un backup all'ora per l'ultimo giorno, uno al giorno per l'ultimo mese e uno alla settimana per tutto il periodo precedente. Quando il disco si riempie, elimina i backup più vecchi.[^apple-tm]
+</Platform>
+<Platform name="windows">
+L'app che si chiama Windows Backup richiede un account Microsoft, e fa il backup delle tue cartelle sincronizzandole con OneDrive, che ti dà 5 GB gratis.[^ms-windows-backup] Per avere una copia su un disco tuo, usa invece Cronologia file. Collega il disco e, nel Pannello di controllo, vai in <Path>Sistema e sicurezza --> Salva copie di backup dei file con Cronologia file</Path>, poi seleziona «Attiva».[^ms-file-history]
+
+Cronologia file fa il backup delle tue raccolte (Documenti, Immagini, Video e Musica) e del Desktop. Per aggiungere una cartella che si trova da un'altra parte, fai clic con il tasto destro sulla cartella e scegli «Mostra altre opzioni», poi «Includi nella raccolta».[^ms-file-history] La crittografia del dispositivo di Windows non copre le unità esterne,[^ms-learn-bitlocker] quindi [crittografa il disco](/it/guide/encrypt-your-devices/#backups-and-drives) prima di cominciare.
+</Platform>
+</Platforms>
+</Tip>
+
+<Tip id="password" priority="essential" effort={5} title="Conserva la password del backup in un posto diverso dal backup">
+Un backup crittografato non si può ripristinare senza la sua password. Sul Mac ti serve per recuperare qualsiasi cosa da un backup crittografato di Time Machine,[^apple-tm] e Apple non può recuperare un backup crittografato dell'iPhone se ne dimentichi la password. Reimpostare la password del backup dell'iPhone ti permette solo di fare nuovi backup, non di aprire quelli vecchi.[^apple-forgot]
+
+Quindi salvala nel tuo [password manager](/it/guide/password-manager/). Se la cassaforte del password manager esiste solo sul computer di cui stai facendo il backup e perdi quel computer, la password resta chiusa proprio dentro il backup che dovrebbe aprire, quindi scrivila anche su un foglio, e non tenere il foglio insieme al disco di backup.
+</Tip>
+
+## Tieni i backup lontani dal computer
+
+<Tip id="unplug" priority="essential" effort={1} title="Scollega il disco tra un backup e l'altro">
+L'NCSC ha visto casi in cui il ransomware ha crittografato non solo i file delle persone, ma anche le unità USB e di rete collegate per contenerne i backup, e dice che i dischi di backup non dovrebbero restare collegati.[^ncsc-offline][^ncsc-ransomware]
+
+Il prezzo da pagare è che il backup si fa solo mentre il disco è collegato, quindi quello che modifichi dopo averlo scollegato non finisce nel backup finché non lo ricolleghi. Scegli un momento fisso per collegarlo, per esempio l'inizio di ogni settimana. Sul Mac, espelli il disco prima di scollegarlo: quando lo ricolleghi, Time Machine riprende da solo.[^apple-tm]
+</Tip>
+
+<Tip id="off-site" priority="optional" effort={15} title="Tieni una seconda copia fuori casa">
+Un incendio o un furto possono portarsi via in un colpo solo il computer e il disco che gli sta accanto. Per l'NCSC è la regola del 3-2-1: almeno tre copie, su due dispositivi, di cui una in un altro posto.[^ncsc-offline]
+
+Può essere un secondo disco, da tenere al lavoro o da un familiare e da scambiare ogni tanto con quello di casa. Time Machine alterna i dischi da solo, e Apple suggerisce di tenerne uno in ciascun posto.[^apple-tm-multi] Quel disco crittografalo senz'altro, visto che resta sempre in un posto dove non puoi tenerlo d'occhio.[^apple-tm-secure]
+
+Se non hai un posto dove tenerlo, secondo l'NCSC per quella copia va bene anche un servizio cloud,[^ncsc-offline] e un servizio con la <Term slug="e2ee">crittografia end-to-end</Term> non può leggerla. Nella [guida al cloud](/it/guide/cloud-storage/#pick) trovi i servizi scelti dalla lista. Qualunque tu scelga, controlla che il servizio conservi per un po' le vecchie versioni e i file eliminati, così puoi tornare a prima che qualcosa andasse storto.[^ncsc-offline]
+</Tip>
+
+<Tip id="versioning" priority="advanced" effort={30} title="Sincronizzi su un server tuo? Attiva il controllo delle versioni">
+La sezione della lista dedicata a backup e sincronizzazione raccoglie soprattutto strumenti per sincronizzare i file con un computer o un server tuo:
+
+<Picks section="Backup and Sync" level={4} />
+
+Con uno di questi potresti, per esempio, tenere una copia su un vecchio PC a casa di un parente, ma sincronizzano anche le eliminazioni, a meno che qualcosa non conservi le vecchie copie. Proprio per questo le FAQ di Syncthing dicono che non è un granché come app di backup.[^st-faq]
+
+In Syncthing il controllo delle versioni è disattivato di default, e conserva le vecchie copie solo sul dispositivo a cui arriva una modifica, non su quello dove l'hai fatta.[^st-versioning] Quindi configuralo sulla macchina che tiene il backup. Lì imposta la cartella come «Ricevi solo», così niente di quello che cambia su quella macchina viene rimandato indietro,[^st-folders] e scegli «Controllo Versione Cadenzato» con una durata massima, per esempio 365 giorni.[^st-versioning]
+
+Nextcloud conserva le vecchie versioni senza che tu debba chiederlo: una all'ora per il primo giorno, una al giorno per 30 giorni e poi una alla settimana, purché non occupino più di metà del tuo spazio libero. I file eliminati finiscono prima in un cestino.[^nc-versions][^nc-deleted]
+</Tip>
+
+## Fai il backup del telefono
+
+<Tip id="iphone" priority="essential" effort={10} title="Fai il backup dell'iPhone sul computer, crittografato">
+Il backup di iCloud è l'opzione più comoda, ma se non hai attivato la protezione avanzata dei dati, le chiavi le ha Apple.[^apple-icloud] Nel Regno Unito la protezione avanzata dei dati non viene offerta a chi non l'aveva già attivata, e il backup di iCloud è una delle cose che protegge.[^apple-uk]
+
+Per una copia che tieni tu, collega l'iPhone al computer e apri il Finder sul Mac o l'app Dispositivi Apple su Windows. Seleziona l'iPhone, spunta «Esegui crittografia backup locale», imposta una password e fai clic su «Esegui backup adesso».[^apple-iphone-backup][^apple-encrypted] Un backup crittografato conserva anche le password salvate, le impostazioni Wi-Fi, i dati dell'app Salute e la cronologia delle chiamate, che un backup non crittografato lascia fuori.[^apple-encrypted]
+
+Fallo ogni volta che colleghi il disco di backup, prima del backup del computer, così sul disco finisce la copia più recente. Su Windows i backup vanno in una cartella chiamata Apple dentro la tua cartella utente,[^apple-locate] che sta fuori dalle raccolte di cui Cronologia file fa il backup, quindi aggiungi quella cartella Apple a una raccolta.
+</Tip>
+
+<Tip id="android" priority="essential" effort={10} title="Su Android, copia le foto sul computer">
+Il backup integrato di Android finisce nel tuo Account Google. Una parte è protetta con la crittografia end-to-end tramite il blocco schermo, purché sia un PIN, una sequenza o una password e non lo scorrimento, ma le foto e i video di Google Foto no, e non tutte le app fanno il backup dei propri dati.[^android-backup]
+
+Per tenere le foto tu, collega il telefono a un computer Windows, tocca la notifica «In carica tramite USB», scegli «Trasferimento di file» e trascina le foto nella cartella Immagini.[^android-transfer] Poi Cronologia file ne fa il backup insieme a tutto il resto.[^ms-file-history]
+</Tip>
+
+## Controlla di riuscire a recuperare i file
+
+<Tip id="restore" priority="essential" effort={10} title="Prova a recuperare un file prima che ti serva">
+Per l'NCSC un backup serve solo se sai come ripristinarlo, quindi ogni tanto controlla di riuscirci.[^ncsc-data] Scegli un file di qualche mese fa, ripristinalo e aprilo, invece di limitarti a vederne il nome in un elenco.
+
+<Platforms>
+<Platform name="macos">
+Apri la cartella in cui si trovava il file, poi apri Time Machine con Spotlight. Torna indietro nella timeline, seleziona il file e fai clic su «Ripristina»: il file torna dov'era.[^apple-tm-restore] Il menu di Time Machine nella barra dei menu mostra quando è finito l'ultimo backup.[^apple-tm]
+</Platform>
+<Platform name="windows">
+In Esplora file, fai clic con il tasto destro sulla cartella in cui si trovava il file e scegli «Ripristina versioni precedenti», che trovi sotto «Mostra altre opzioni» se non la vedi. Seleziona una versione precedente, poi espandi «Ripristina» e scegli «Ripristina in...», così non sostituisci il file che c'è adesso.[^ms-file-history]
+</Platform>
+</Platforms>
+
+Per l'iPhone, il Finder o l'app Dispositivi Apple mostrano la data e l'ora dell'ultimo backup.[^apple-iphone-backup]
+</Tip>
+
+Impostazioni verificate a dicembre 2026 sulle pagine di assistenza di Apple, Microsoft e Google.
+
+[^ncsc-data]: [NCSC: proteggi i tuoi dati](https://www.ncsc.gov.uk/collection/top-tips-for-staying-secure-online/protect-your-data)
+[^ncsc-ransomware]: [NCSC: ridurre i rischi di attacchi malware e ransomware](https://www.ncsc.gov.uk/guidance/mitigating-malware-and-ransomware-attacks)
+[^ncsc-offline]: [NCSC: backup offline in un mondo online](https://www.ncsc.gov.uk/blog-post/offline-backups-in-an-online-world)
+[^apple-tm]: [Supporto Apple: Eseguire il backup del Mac con Time Machine](https://support.apple.com/it-it/104984)
+[^apple-tm-secure]: [Manuale utente del Mac: Mantenere sicuro il disco di backup di Time Machine per il Mac](https://support.apple.com/it-it/guide/mac-help/mh21241/mac)
+[^apple-tm-multi]: [Manuale utente del Mac: Utilizzare Time Machine sul Mac per eseguire il backup su più dischi](https://support.apple.com/it-it/guide/mac-help/mh40739/mac)
+[^apple-tm-restore]: [Manuale utente del Mac: Ripristinare gli elementi da un backup di Time Machine sul Mac](https://support.apple.com/it-it/guide/mac-help/mh11422/mac)
+[^ms-windows-backup]: [Supporto Microsoft: Backup e ripristino con Windows Backup](https://support.microsoft.com/it-it/windows/experience/backup-recovery/back-up-and-restore-with-windows-backup)
+[^ms-file-history]: [Supporto Microsoft: Backup e ripristino con Cronologia file](https://support.microsoft.com/it-it/windows/experience/backup-recovery/backup-and-restore-with-file-history)
+[^ms-learn-bitlocker]: [Microsoft Learn: Crittografia dispositivo BitLocker](https://learn.microsoft.com/it-it/windows/security/operating-system-security/data-protection/bitlocker/)
+[^apple-forgot]: [Supporto Apple: Se non ricordi la password per il backup codificato di iPhone, iPad o iPod touch](https://support.apple.com/it-it/108313)
+[^st-faq]: [Documentazione di Syncthing: domande frequenti](https://docs.syncthing.net/users/faq.html)
+[^st-versioning]: [Documentazione di Syncthing: il controllo delle versioni dei file](https://docs.syncthing.net/users/versioning.html)
+[^st-folders]: [Documentazione di Syncthing: i tipi di cartella](https://docs.syncthing.net/users/foldertypes.html)
+[^nc-versions]: [Manuale utente di Nextcloud: il controllo delle versioni](https://docs.nextcloud.com/server/latest/user_manual/en/files/version_control.html)
+[^nc-deleted]: [Manuale utente di Nextcloud: i file eliminati](https://docs.nextcloud.com/server/latest/user_manual/en/files/deleted_file_management.html)
+[^apple-icloud]: [Supporto Apple: Panoramica sulla sicurezza dei dati di iCloud](https://support.apple.com/it-it/102651)
+[^apple-uk]: [Supporto Apple: Apple non può più offrire la protezione avanzata dei dati nel Regno Unito ai nuovi utenti](https://support.apple.com/it-it/122234)
+[^apple-iphone-backup]: [Supporto Apple: Come eseguire il backup di iPhone o iPad con Mac](https://support.apple.com/it-it/108796)
+[^apple-encrypted]: [Supporto Apple: Informazioni sui backup codificati su iPhone, iPad o iPod touch](https://support.apple.com/it-it/108353)
+[^apple-locate]: [Supporto Apple: Come trovare e gestire i backup dell'iPhone, dell'iPad o dell'iPod touch](https://support.apple.com/it-it/108809)
+[^android-backup]: [Guida di Android: Fai il backup o il ripristino dei dati su un dispositivo Android](https://support.google.com/android/answer/2819582?hl=it)
+[^android-transfer]: [Guida di Android: Trasferire file da un computer a un dispositivo Android e viceversa](https://support.google.com/android/answer/9064445?hl=it)

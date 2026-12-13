@@ -1,0 +1,128 @@
+---
+title: "Copia de seguridad del ordenador y el teléfono en un disco externo"
+description: "Activa la copia de seguridad que ya trae tu equipo, guarda una copia desconectada y otra fuera de casa, y comprueba que de verdad puedes recuperar tus archivos."
+source: "c5ecef3d4deab341"
+sha: "68b2d301f12329e66687d820d3ee88fba8cdfb06"
+---
+
+<Short>
+Conecta un disco externo y [activa la copia de seguridad que ya trae tu ordenador](#computer). En un Mac es Time Machine, y en Windows, el Historial de archivos, porque la app que Windows llama Copias de seguridad de Windows solo copia tus carpetas a OneDrive. [Guarda la contraseña de la copia de seguridad](#password) en un sitio que no sea la propia copia, [desconecta el disco](#unplug) entre copia y copia para que el ransomware no pueda llegar a él y [guarda una segunda copia fuera de casa](#off-site). [Haz la copia del iPhone en el ordenador](#iphone) o [copia las fotos de tu Android en el ordenador](#android). Si sincronizas con un servidor tuyo, [activa el versionado](#versioning), porque la sincronización también copia tus errores. Después, [prueba a recuperar un archivo](#restore) para comprobar que todo funciona.
+</Short>
+
+## Por qué una carpeta sincronizada no es una copia de seguridad
+
+Dropbox, OneDrive, iCloud Drive y Syncthing mantienen los mismos archivos en todos tus dispositivos, de modo que un archivo que borres o sobrescribas puede desaparecer de todos a la vez. El NCSC, la agencia británica de ciberseguridad, aconseja no depender solo de la sincronización y tener al menos una copia de seguridad aparte de tu dispositivo, para poder restaurar los archivos que se pierdan, se modifiquen o se borren[^ncsc-data]. Si un ransomware cifra tus archivos, es habitual que el servicio en la nube sincronice enseguida esas versiones cifradas encima de todas las demás copias[^ncsc-ransomware].
+
+Esta guía trata de una copia que guardas tú, hecha con las herramientas que ya traen tu ordenador y tu teléfono. La [guía de cifrado](/es/guias/encrypt-your-devices/#backups-and-drives) explica cómo cifrar el disco de copia de seguridad, y la [guía de almacenamiento en la nube](/es/guias/cloud-storage/), cómo pasarte a una nube que no pueda leer tus archivos.
+
+## Copia de seguridad del ordenador
+
+<Tip id="computer" priority="essential" effort={15} title="Activa la copia de seguridad que ya trae tu ordenador">
+Para esto necesitas un disco externo.
+
+<Platforms>
+<Platform name="macos">
+Apple recomienda un disco con al menos el doble de capacidad que el almacenamiento de tu Mac y que no se use para nada más que las copias de seguridad. Conéctalo, ve a <Path>Ajustes del Sistema --> General --> Time Machine</Path>, haz clic en «Añadir disco de copia de seguridad» y elige el disco. Activa «Encriptar copia de seguridad» y define una contraseña cuando te la pida, porque cualquiera que se haga con un disco de copia de seguridad sin cifrar puede leer todo lo que contiene[^apple-tm][^apple-tm-secure].
+
+A partir de ahí, Time Machine guarda una copia por hora del último día, una por día del último mes y una por semana de todo lo anterior. Cuando el disco se llena, borra las más antiguas[^apple-tm].
+</Platform>
+<Platform name="windows">
+La app Copias de seguridad de Windows necesita una cuenta de Microsoft, y hace la copia de tus carpetas sincronizándolas con OneDrive, que incluye 5 GB gratis[^ms-windows-backup]. Para tener una copia en tu propio disco, usa el Historial de archivos. Conecta el disco y, en el Panel de control, ve a <Path>Sistema y seguridad --> Guardar copias de seguridad de los archivos con Historial de archivos</Path> y selecciona «Activar»[^ms-file-history].
+
+Hace copia de tus bibliotecas (Documentos, Imágenes, Vídeos y Música) y del Escritorio. Para añadir una carpeta que esté en otro sitio, haz clic en ella con el botón derecho y elige «Mostrar más opciones» y luego «Incluir en biblioteca»[^ms-file-history]. El cifrado del dispositivo de Windows no cubre las unidades externas[^ms-learn-bitlocker], así que [cifra el disco](/es/guias/encrypt-your-devices/#backups-and-drives) antes de empezar.
+</Platform>
+</Platforms>
+</Tip>
+
+<Tip id="password" priority="essential" effort={5} title="Guarda la contraseña de la copia en un sitio que no sea la propia copia">
+Una copia de seguridad cifrada no se puede restaurar sin su contraseña. En un Mac, la necesitas para recuperar cualquier cosa de una copia de Time Machine cifrada[^apple-tm], y Apple no puede recuperar una copia cifrada del iPhone si olvidas la contraseña. Restablecer la contraseña de la copia de un iPhone solo te permite hacer copias nuevas, no abrir las antiguas[^apple-forgot].
+
+Lo más práctico es guardarla en tu [gestor de contraseñas](/es/guias/password-manager/). Pero si la bóveda de tu gestor de contraseñas solo está en el ordenador del que haces la copia y pierdes ese ordenador, la contraseña se queda encerrada dentro de la misma copia que abre. Por eso, apúntala también en papel, y no guardes el papel junto al disco de copia de seguridad.
+</Tip>
+
+## Guarda las copias lejos del ordenador
+
+<Tip id="unplug" priority="essential" effort={1} title="Desconecta el disco entre copia y copia">
+El NCSC ha visto casos de ransomware que no solo cifraban los archivos de la gente, sino también las unidades USB y de red conectadas para guardar sus copias de seguridad, y dice que los discos de copia no deberían quedarse conectados[^ncsc-offline][^ncsc-ransomware].
+
+La pega es que solo se hacen copias mientras el disco está conectado, así que lo que cambies después de desconectarlo no tendrá copia hasta que lo vuelvas a conectar. Elige un momento fijo para conectarlo, por ejemplo, al principio de cada semana. En un Mac, expulsa el disco antes de desconectarlo, y Time Machine retoma las copias por sí solo cuando lo vuelves a conectar[^apple-tm].
+</Tip>
+
+<Tip id="off-site" priority="optional" effort={15} title="Guarda una segunda copia fuera de casa">
+Un incendio o un robo pueden llevarse de una vez el ordenador y el disco que tiene al lado. La versión del NCSC es la regla 3-2-1: al menos tres copias, en dos dispositivos, y una de ellas en otro sitio[^ncsc-offline].
+
+Puede ser un segundo disco que guardes en el trabajo o en casa de algún familiar y que cambies cada cierto tiempo por el de casa. Time Machine va alternando entre los discos por sí solo, y Apple sugiere tener uno en cada sitio[^apple-tm-multi]. Ese, cífralo sin falta, porque está siempre en un sitio donde no puedes vigilarlo[^apple-tm-secure].
+
+Si no tienes dónde dejarlo, el NCSC dice que esa copia también puede ir a un servicio de almacenamiento en la nube[^ncsc-offline], y si el servicio usa <Term slug="e2ee">cifrado de extremo a extremo</Term>, no puede leerla. La [guía de almacenamiento en la nube](/es/guias/cloud-storage/#pick) tiene las recomendaciones de la lista. Elijas el que elijas, comprueba que el servicio conserva durante un tiempo las versiones antiguas y los archivos borrados, para poder volver a como estaba todo antes del problema[^ncsc-offline].
+</Tip>
+
+<Tip id="versioning" priority="advanced" effort={30} title="¿Sincronizas con tu propio servidor? Activa el versionado">
+La sección de copias de seguridad y sincronización de la lista recoge sobre todo herramientas para sincronizar archivos con un ordenador o un servidor tuyo:
+
+<Picks section="Backup and Sync" level={4} />
+
+Con una de ellas podrías, por ejemplo, tener una copia en un PC viejo en casa de un familiar, pero también sincronizan lo que borras, a menos que algo guarde las copias antiguas. Por eso, las propias preguntas frecuentes de Syncthing dicen que no es una gran app de copias de seguridad[^st-faq].
+
+En Syncthing, el versionado viene desactivado, y solo guarda copias antiguas en el dispositivo al que llega un cambio, no en el que lo hiciste[^st-versioning]. Por eso hay que configurarlo en el equipo que guarda la copia. Allí, pon la carpeta como «Sólo Recibir», para que no se envíe de vuelta nada de lo que cambie en ella[^st-folders], y en «Versionado de archivos» elige «Escalonado» con una «Antigüedad máxima», por ejemplo de 365 días[^st-versioning].
+
+Nextcloud guarda versiones antiguas sin que se lo pidas: una por hora durante el primer día, una por día durante 30 días y, a partir de ahí, una por semana, siempre que no ocupen más de la mitad de tu espacio libre. Los archivos borrados van primero a una papelera[^nc-versions][^nc-deleted].
+</Tip>
+
+## Copia de seguridad del teléfono
+
+<Tip id="iphone" priority="essential" effort={10} title="Haz una copia cifrada del iPhone en tu ordenador">
+La copia de seguridad de iCloud es la opción fácil, pero, a menos que hayas activado la Protección de datos avanzada, Apple tiene las claves para descifrarla[^apple-icloud]. En el Reino Unido, la Protección de datos avanzada ya no se ofrece a quien no la hubiera activado antes, y la copia de seguridad de iCloud es una de las cosas que protege[^apple-uk].
+
+Para tener una copia que guardes tú, conecta el iPhone al ordenador y abre el Finder en un Mac o la app Dispositivos Apple en Windows. Selecciona el iPhone, marca «Encriptar copia de seguridad local», define una contraseña y haz clic en «Realizar copia de seguridad ahora»[^apple-iphone-backup][^apple-encrypted]. Una copia cifrada incluye además tus contraseñas guardadas, los ajustes de Wi-Fi, los datos de Salud y el historial de llamadas, que una sin cifrar deja fuera[^apple-encrypted].
+
+Hazlo cada vez que conectes el disco de copia, antes de la copia del propio ordenador, para que el disco se lleve la copia más reciente. En Windows, las copias van a una carpeta llamada Apple dentro de tu carpeta de usuario[^apple-locate], que queda fuera de las bibliotecas que copia el Historial de archivos, así que añade esa carpeta Apple a una de ellas.
+</Tip>
+
+<Tip id="android" priority="essential" effort={10} title="En Android, copia tus fotos en el ordenador">
+La copia de seguridad propia de Android va a tu Cuenta de Google. Una parte se cifra de extremo a extremo con tu bloqueo de pantalla, siempre que sea un PIN, un patrón o una contraseña y no solo deslizar el dedo, pero las fotos y los vídeos de Google Fotos no, y no todas las apps hacen copia de sus datos[^android-backup].
+
+Para guardar tú las fotos, conecta el teléfono a un ordenador con Windows, toca la notificación «Cargando por USB», elige «Transferencia de archivos» y arrástralas a tu carpeta Imágenes[^android-transfer]. Después, el Historial de archivos las copia junto con todo lo demás[^ms-file-history].
+</Tip>
+
+## Comprueba que puedes recuperar tus archivos
+
+<Tip id="restore" priority="essential" effort={10} title="Prueba a recuperar un archivo antes de que te haga falta">
+Para el NCSC, una copia de seguridad solo sirve si sabes restaurarla, y conviene comprobar de vez en cuando que puedes hacerlo[^ncsc-data]. Elige un archivo de hace unos meses, restáuralo y ábrelo, en lugar de limitarte a ver su nombre en una lista.
+
+<Platforms>
+<Platform name="macos">
+Abre la carpeta en la que estaba el archivo y luego abre Time Machine con Spotlight. Retrocede por la línea de tiempo, selecciona el archivo y haz clic en «Restaurar», y volverá a donde estaba[^apple-tm-restore]. El menú Time Machine de la barra de menús muestra cuándo terminó la última copia[^apple-tm].
+</Platform>
+<Platform name="windows">
+En el Explorador de archivos, haz clic con el botón derecho en la carpeta en la que estaba el archivo y elige «Restaurar versiones anteriores», que está en «Mostrar más opciones» si no lo ves. Selecciona una versión anterior y, después, despliega «Restaurar» y elige «Restaurar en...», para que no sustituya al archivo que hay ahora[^ms-file-history].
+</Platform>
+</Platforms>
+
+En el caso del iPhone, el Finder o la app Dispositivos Apple muestran la fecha y la hora de la última copia[^apple-iphone-backup].
+</Tip>
+
+Ajustes comprobados en diciembre de 2026 con las páginas de ayuda de Apple, Microsoft y Google.
+
+[^ncsc-data]: [NCSC: Protege tus datos](https://www.ncsc.gov.uk/collection/top-tips-for-staying-secure-online/protect-your-data)
+[^ncsc-ransomware]: [NCSC: Cómo mitigar los ataques de malware y ransomware](https://www.ncsc.gov.uk/guidance/mitigating-malware-and-ransomware-attacks)
+[^ncsc-offline]: [NCSC: Copias de seguridad sin conexión en un mundo conectado](https://www.ncsc.gov.uk/blog-post/offline-backups-in-an-online-world)
+[^apple-tm]: [Soporte técnico de Apple: Hacer una copia de seguridad de tu Mac con Time Machine](https://support.apple.com/es-es/104984)
+[^apple-tm-secure]: [Manual de uso del Mac: Garantizar la seguridad del disco de copia de seguridad de Time Machine del Mac](https://support.apple.com/es-es/guide/mac-help/mh21241/mac)
+[^apple-tm-multi]: [Manual de uso del Mac: Usar Time Machine del Mac para hacer copias de seguridad de varios discos](https://support.apple.com/es-es/guide/mac-help/mh40739/mac)
+[^apple-tm-restore]: [Manual de uso del Mac: Restaurar ítems desde una copia de seguridad de Time Machine del Mac](https://support.apple.com/es-es/guide/mac-help/mh11422/mac)
+[^ms-windows-backup]: [Soporte técnico de Microsoft: Realizar copias de seguridad y restaurar con Copias de seguridad de Windows](https://support.microsoft.com/es-es/windows/experience/backup-recovery/back-up-and-restore-with-windows-backup)
+[^ms-file-history]: [Soporte técnico de Microsoft: Copia de seguridad y restauración con Historial de archivos](https://support.microsoft.com/es-es/windows/experience/backup-recovery/backup-and-restore-with-file-history)
+[^ms-learn-bitlocker]: [Microsoft Learn: Cifrado de dispositivo de BitLocker](https://learn.microsoft.com/es-es/windows/security/operating-system-security/data-protection/bitlocker/)
+[^apple-forgot]: [Soporte técnico de Apple: Si no puedes recordar la contraseña de la copia de seguridad encriptada del iPhone, iPad o iPod touch](https://support.apple.com/es-es/108313)
+[^st-faq]: [Documentación de Syncthing: Preguntas frecuentes](https://docs.syncthing.net/users/faq.html)
+[^st-versioning]: [Documentación de Syncthing: Versionado de archivos](https://docs.syncthing.net/users/versioning.html)
+[^st-folders]: [Documentación de Syncthing: Tipos de carpeta](https://docs.syncthing.net/users/foldertypes.html)
+[^nc-versions]: [Manual de usuario de Nextcloud: Control de versiones](https://docs.nextcloud.com/server/latest/user_manual/en/files/version_control.html)
+[^nc-deleted]: [Manual de usuario de Nextcloud: Archivos eliminados](https://docs.nextcloud.com/server/latest/user_manual/en/files/deleted_file_management.html)
+[^apple-icloud]: [Soporte técnico de Apple: Información general sobre la seguridad de los datos de iCloud](https://support.apple.com/es-es/102651)
+[^apple-uk]: [Soporte técnico de Apple: Apple ya no puede ofrecer protección de datos avanzada en el Reino Unido a los nuevos usuarios](https://support.apple.com/es-es/122234)
+[^apple-iphone-backup]: [Soporte técnico de Apple: Cómo crear una copia de seguridad de un iPhone o iPad con un Mac](https://support.apple.com/es-es/108796)
+[^apple-encrypted]: [Soporte técnico de Apple: Acerca de las copias de seguridad encriptadas en el iPhone, iPad o iPod touch](https://support.apple.com/es-es/108353)
+[^apple-locate]: [Soporte técnico de Apple: Localizar y gestionar las copias de seguridad del iPhone, iPad y iPod touch](https://support.apple.com/es-es/108809)
+[^android-backup]: [Ayuda de Android: Crear copias de seguridad o restaurar datos de tu dispositivo Android](https://support.google.com/android/answer/2819582?hl=es)
+[^android-transfer]: [Ayuda de Android: Transferir archivos entre un ordenador y un dispositivo Android](https://support.google.com/android/answer/9064445?hl=es)
