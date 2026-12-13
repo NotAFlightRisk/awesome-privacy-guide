@@ -32,7 +32,7 @@ Both are free and do the same job, so pick whichever suits what you've got. Pi-h
 
 <Picks section="Ad Blockers" skip={['ublock-origin', 'hblock', 'blokada', 'rethinkdns-firewall']} level={4} />
 
-Pi-hole's quickest install is one command, `curl -sSL https://install.pi-hole.net | bash`. That runs their script before you've had a chance to read it, which Pi-hole's own docs point out, and they give two other ways that let you look first.[^ph-install] For AdGuard Home, download the release for your system, unpack it, run `sudo ./AdGuardHome -s install` in its folder (it needs to be allowed to use the DNS port), and then finish the setup in a browser on port 3000.[^agh-start]
+Pi-hole's quickest install is one command, `curl -sSL https://install.pi-hole.net | bash`. That runs their script before you've had a chance to read it, which Pi-hole's own docs point out, and they give other ways that let you look first.[^ph-install] For AdGuard Home, download the release for your system, unpack it, run `sudo ./AdGuardHome -s install` in its folder (it needs to be allowed to use the DNS port), and then finish the setup in a browser on port 3000.[^agh-start]
 </Tip>
 
 <Tip id="fixed-address" priority="essential" effort={5} title="Give it an address that doesn't change">
@@ -64,7 +64,8 @@ The blocker only works on your home network. On mobile data or someone else's Wi
 ## Keep it working
 
 <Tip id="broken" priority="essential" effort={5} title="When something breaks, allow only what it needs">
-Now and then a blocklist catches a domain something needs, like a shopping link that goes through a tracking domain first. Open the blocker's query log, find what it blocked at the moment it broke, and allow that domain.[^agh-faq] Check it's not an obvious ad or tracking domain first, and look at the log again afterwards, since something can need more than one. Pi-hole can also do it with `pihole allow` and the domain, and `pihole disable 5m` pauses all blocking for five minutes, which is a quick way to check whether the blocker was the problem at all.[^ph-cmd]
+Now and then a blocklist catches a domain that a site or app needs to work. Open the blocker's query log, find what it blocked at the moment it broke, and allow that domain, unless it's plainly an ad server.[^agh-faq] Something can need more than one, so check the log again afterwards. Pi-hole can also do it with `pihole allow` and the domain, and `pihole disable 5m` pauses all blocking for five minutes, which is a quick way to check whether the blocker was the problem at all.[^ph-cmd]
+
 If you add more blocklists from the list's Host Block Lists section, add them one at a time, so when something stops working you know which list did it.
 
 <Picks section="Host Block Lists" level={4} />
