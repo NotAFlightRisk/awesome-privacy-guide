@@ -40,7 +40,7 @@ Your router hands out addresses on your network, and it can give the blocker a n
 </Tip>
 
 <Tip id="router" priority="essential" effort={10} title="Point your router's DNS at it">
-In your router's settings, find the DNS server it gives to devices, which is usually with the DHCP or home network settings, and put the blocker's address there. That's not the same as the router's own internet DNS setting, which only changes where the router itself asks. Every device that joins your Wi-Fi then uses the blocker with no setup of its own,[^ph-post] and a device that's already connected picks it up once you turn its Wi-Fi off and on again. Don't put a public DNS server in a second box as a backup, since devices can use it and skip the blocker. Pi-hole's guide for the Fritz!Box puts the Pi-hole's address in both.[^ph-fritz] The [router guide](/guides/router-security/) covers getting into your router's settings.
+In your router's settings, find the DNS server it gives to devices, which is usually with the DHCP or home network settings, and put the blocker's address there. Every device that joins your Wi-Fi then uses the blocker with no setup of its own,[^ph-post] and one that's already connected picks it up once you disconnect it and connect it again.[^ph-fritz] The [router guide](/guides/router-security/) covers getting into your router's settings.
 
 Some routers won't let you change the DNS they hand out. Pi-hole can then take over handing out addresses with its own DHCP server, as long as you turn off the router's first, or you can set the DNS by hand on each device.[^ph-post]
 </Tip>
