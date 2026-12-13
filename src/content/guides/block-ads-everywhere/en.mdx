@@ -54,7 +54,7 @@ A network blocker only sees the names devices look up. AdGuard says the only way
 <Tip id="bypass" priority="optional" effort={5} title="Know which settings skip it">
 A setting that sends lookups to a particular provider goes straight past your blocker. That includes a secure DNS provider you've picked in your browser, which the [browser guide](/guides/browser-privacy/#secure-dns) suggests, and a provider's hostname in Android's Private DNS.[^android-dns] At home, you can leave Android's Private DNS on Automatic, which encrypts lookups to your network's own DNS server when it can, so they still go through the blocker.[^android-dot] Or pick a provider that blocks ads itself, and keep that blocking wherever you go.
 
-By default, Pi-hole answers two special lookups in a way that stops two of these on your network. It tells Firefox not to turn on secure DNS by itself, and it stops iCloud Private Relay from working, so Apple devices can't send their lookups round it.[^ph-ftl] So if you use Private Relay, it won't work for Safari on your own Wi-Fi.
+Pi-hole blocks two more ways round it by default, by answering two special lookups. One tells Firefox not to turn on secure DNS by itself, and the other stops iCloud Private Relay working on your network, so Apple devices can't send their lookups round it.[^ph-ftl] So if you use Private Relay, it won't work for Safari on your own Wi-Fi.
 </Tip>
 
 <Tip id="away" priority="optional" effort={5} title="Cover your phone when it's out">
@@ -64,7 +64,7 @@ The blocker only works on your home network. On mobile data or someone else's Wi
 ## Keep it working
 
 <Tip id="broken" priority="essential" effort={5} title="When something breaks, allow only what it needs">
-Now and then a blocklist catches a domain that a site or app needs to work. Open the blocker's query log, find what it blocked at the moment it broke, and allow that domain, unless it's plainly an ad server.[^agh-faq] Something can need more than one, so check the log again afterwards. Pi-hole can also do it with `pihole allow` and the domain, and `pihole disable 5m` pauses all blocking for five minutes, which is a quick way to check whether the blocker was the problem at all.[^ph-cmd]
+Now and then a blocklist catches a domain that a site or app needs to work. The blocker's query log lists the lookups it's seen and marks the ones it blocked,[^agh-faq] so find what it blocked at the moment it broke, and allow that domain, unless it's plainly an ad server. Something can need more than one, so check the log again afterwards. In Pi-hole, `pihole allow` and the domain does it from the command line, and `pihole disable 5m` pauses all blocking for five minutes, which is a quick way to check whether the blocker was the problem at all.[^ph-cmd]
 
 If you add more blocklists from the list's Host Block Lists section, add them one at a time, so when something stops working you know which list did it.
 
