@@ -169,6 +169,16 @@ Pick one from the list, move your browser's saved passwords in without leaving a
 <table>
 <tr>
 <td width="260" valign="top">
+<a href="https://awesomeprivacy.peng.ly/guides/mac-privacy/"><img src="https://awesomeprivacy.peng.ly/og/d/mac-privacy.jpg" width="260" alt="Mac privacy settings worth changing, and why"></a>
+</td>
+<td valign="top">
+<a href="https://awesomeprivacy.peng.ly/guides/mac-privacy/"><b>Mac privacy settings worth changing, and why</b></a><br>
+The Mac settings that decide which apps can read every file, see your screen and log your typing, and the Terminal trick that gets round all of them.<br>
+<sub>7 min read · 9 tips · devices · checked 14 Dec 2026</sub><br>
+</td>
+</tr>
+<tr>
+<td width="260" valign="top">
 <a href="https://awesomeprivacy.peng.ly/guides/block-ads-everywhere/"><img src="https://awesomeprivacy.peng.ly/og/d/block-ads-everywhere.jpg" width="260" alt="How to block ads on every device on your home Wi-Fi"></a>
 </td>
 <td valign="top">
