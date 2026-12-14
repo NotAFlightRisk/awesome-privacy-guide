@@ -35,6 +35,7 @@ h4 {
   text-wrap: balance;
   hyphens: auto;
   overflow-wrap: anywhere;
+  word-break: auto-phrase;
 }
 
 h1 {
