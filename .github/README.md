@@ -175,6 +175,13 @@ Pick one from the list, move your browser's saved passwords in without leaving a
 <a href="https://awesomeprivacy.peng.ly/guides/mac-privacy/"><b>Mac privacy settings worth changing, and why</b></a><br>
 The Mac settings that decide which apps can read every file, see your screen and log your typing, and the Terminal trick that gets round all of them.<br>
 <sub>7 min read · 9 tips · devices · checked 14 Dec 2026</sub><br>
+<a href="https://awesomeprivacy.peng.ly/de/ratgeber/mac-privacy/" title="Deutsch: Datenschutz am Mac: Was du ändern solltest"><img src="https://flagcdn.com/40x30/de.png" width="20" alt="Deutsch"></a>
+<a href="https://awesomeprivacy.peng.ly/es/guias/mac-privacy/" title="Español: Privacidad en el Mac: ajustes que vale la pena cambiar"><img src="https://flagcdn.com/40x30/es.png" width="20" alt="Español"></a>
+<a href="https://awesomeprivacy.peng.ly/fr/guides/mac-privacy/" title="Français: Confidentialité sur Mac : les réglages à modifier"><img src="https://flagcdn.com/40x30/fr.png" width="20" alt="Français"></a>
+<a href="https://awesomeprivacy.peng.ly/pt/guias/mac-privacy/" title="Português: Privacidade no Mac: quais ajustes mudar e por quê"><img src="https://flagcdn.com/40x30/br.png" width="20" alt="Português"></a>
+<a href="https://awesomeprivacy.peng.ly/it/guide/mac-privacy/" title="Italiano: Impostazioni privacy del Mac: quali cambiare e perché"><img src="https://flagcdn.com/40x30/it.png" width="20" alt="Italiano"></a>
+<a href="https://awesomeprivacy.peng.ly/ru/guides/mac-privacy/" title="Русский: Настройки приватности Mac: что изменить и зачем"><img src="https://flagcdn.com/40x30/ru.png" width="20" alt="Русский"></a>
+<a href="https://awesomeprivacy.peng.ly/ja/guides/mac-privacy/" title="日本語: 見直したいMacのプライバシー設定"><img src="https://flagcdn.com/40x30/jp.png" width="20" alt="日本語"></a>
 </td>
 </tr>
 <tr>
