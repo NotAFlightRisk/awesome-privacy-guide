@@ -24,13 +24,13 @@ An app with Full Disk Access can read, change, delete and export every file on y
 
 Go to <Path>System Settings --> Privacy & Security --> Full Disk Access</Path> and look down the list. Select anything you don't recognise or don't use any more and click the minus button to take its access away. If an app stops working properly after that, add it back with the plus button.[^fda]
 
-From macOS 27.3, which wasn't out yet in December 2026, some apps that ask for Full Disk Access get a second option, Choose Folder. That lets the app into only the protected folders you pick, and the rest of your files stay protected. Pick that unless the app's own setup instructions say it needs more. If you're not sure what it needs, Apple says to ask the developer, and to wait until you know before giving it access. To limit an app that already has Full Disk Access, take its access away, then add it back with the plus button, and your Mac offers the choice. Apps you've let into particular folders are listed under Files & Folders, where the (i) button next to each one shows which.[^fda]
+From macOS 27.3, which wasn't out yet in December 2026, when some apps ask for Full Disk Access, you get a second option, Choose Folder. That lets the app into only the protected folders you pick, and the rest of your files stay protected. Pick that unless the app's own setup instructions say it needs more. If you're not sure what it needs, Apple says to ask the developer, and to wait until you know before giving it access. To limit an app that already has Full Disk Access, take its access away, then add it back with the plus button, and your Mac offers the choice. Apps you've let into particular folders are listed under Files & Folders, where the (i) button next to each one shows which.[^fda]
 </Tip>
 
 <Tip id="screen-and-keyboard" priority="essential" effort={5} title="Check which apps can see your screen and your typing">
 Three more lists in <Path>System Settings --> Privacy & Security</Path> cover apps that can watch or control your Mac. Screen & System Audio Recording shows the apps that can record your screen and the sound your Mac plays.[^screen] Input Monitoring shows the apps that can watch your keyboard, mouse or trackpad, even while you're using a different app.[^input] Accessibility is for apps that can control your Mac, and Apple warns that letting one in gives it your contacts, calendar and other information too.[^ax]
 
-From macOS 27.3, some apps ask for a separate permission, System & App Protection Override. Click Choose Apps to pick which apps it can control, and set each one to Ask First or At Any Time. If you let the app bypass system protections rather than picking apps, it can control your Mac, its settings and every app, see every window and record every key you press.[^fda]
+From macOS 27.3, some apps ask for a separate permission, System & App Protection Override. When one asks, click Choose Apps to pick which apps it can control, and set each one to Ask First or At Any Time. If you let the app bypass system protections rather than picking apps, it can control your Mac, its settings and every app, see every window and record every key you press.[^fda]
 
 Apple's examples of apps that really need Accessibility are screen readers and voice control tools.[^fda] Turn off anything in these lists that has no obvious reason to be there, and if an app stops working, turn it back on.
 </Tip>
@@ -46,13 +46,13 @@ On macOS 26.4 and later,[^ms-may] if you don't use Terminal much, your Mac can s
 <Tip id="open-anyway" priority="essential" effort={1} title="Don't click Open Anyway for an app you didn't go looking for">
 Out of the box, a Mac opens apps from the App Store and from developers Apple has identified, and checks apps from outside the store for known malware before they first open. When it can't check an app, or can't verify who made it, it shows a warning instead of opening it. The way round that is the Open Anyway button in <Path>System Settings --> Privacy & Security</Path>, and once you've used it, the app is saved as an exception and opens like any other from then on.[^gatekeeper]
 
-Leave "Allow apps downloaded from" on App Store and identified developers, or App Store if that's all you use.[^gatekeeper] Only use Open Anyway for an app you went and got from its developer's own site, never for one that an ad, a pop-up or a message told you to install.
+Leave "Allow applications from" on App Store & Known Developers, or App Store if that's all you use.[^gatekeeper] Only use Open Anyway for an app you went and got from its developer's own site, never for one that an ad, a pop-up or a message told you to install.
 </Tip>
 
 <Tip id="login-items" priority="optional" effort={5} title="Check what starts up by itself">
 Apps can set themselves to open whenever you log in, or to carry on working in the background when the app isn't open, for things like checking for updates or syncing.[^login] The malware in Microsoft's reports did the same, so that it came back after every restart.[^ms-may]
 
-Go to <Path>System Settings --> General --> Login Items & Extensions</Path>. Open at Login lists what opens when you log in, and App Background Activity lists the apps allowed to run in the background.[^login] Remove or turn off anything you don't recognise or don't need.
+Go to <Path>System Settings --> General --> Login Items & Extensions</Path>. Open at Login lists what opens when you log in, and Background App Activity lists the apps allowed to run in the background.[^login] Remove or turn off anything you don't recognise or don't need.
 </Tip>
 
 ## Other computers on your network

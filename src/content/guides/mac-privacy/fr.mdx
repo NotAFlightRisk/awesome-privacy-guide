@@ -1,0 +1,93 @@
+---
+title: "Confidentialité sur Mac : les réglages à modifier"
+description: "Les réglages du Mac qui déterminent quelles apps peuvent lire tous vos fichiers, voir votre écran et enregistrer ce que vous tapez, et la ruse du Terminal qui permet de tous les contourner."
+source: "7eb9f1ced8751ada"
+sha: "8864b13e0e2e5e41ef6c8f866802a40488a0d75d"
+---
+
+<Short>
+Vérifiez quelles apps peuvent [lire tous vos fichiers](#full-disk-access), et lesquelles peuvent [contrôler votre Mac, enregistrer votre écran ou surveiller ce que vous tapez](#screen-and-keyboard). À partir de macOS 27.3, vous pourrez limiter certaines apps aux seuls dossiers dont elles ont besoin. Des pages frauduleuses poussent aussi les gens à lancer eux-mêmes des logiciels malveillants sur leur Mac, alors [ne collez jamais dans Terminal une commande trouvée sur une page web](#terminal), et [ne cliquez pas sur « Ouvrir quand même »](#open-anyway) pour une app que vous n’avez pas cherchée vous-même. FileVault est traité dans le [guide sur le chiffrement](/fr/guides/encrypt-your-devices/).
+</Short>
+
+## Les apps qui peuvent tout voir
+
+<Tip id="full-disk-access" priority="essential" effort={10} title="Vérifiez quelles apps peuvent lire tous vos fichiers">
+Une app qui dispose de l’accès complet au disque peut lire, modifier, supprimer et exporter tous les fichiers de votre Mac sans vous redemander votre accord, y compris vos messages, vos e-mails, vos photos, vos vidéos et les données des autres comptes d’utilisateur. Ce sont surtout les apps de sauvegarde, les nettoyeurs de disque, les indexeurs de fichiers et les apps de sécurité qui le demandent, et Apple précise que certaines réclament ce niveau d’accès même quand elles n’en ont pas besoin.[^fda]
+
+Ouvrez <Path>Réglages Système --> Confidentialité et sécurité --> Accès complet au disque</Path> et parcourez la liste. Sélectionnez chaque app que vous ne reconnaissez pas ou n’utilisez plus, puis cliquez sur le bouton moins (−) pour lui retirer cet accès. Si une app ne fonctionne plus correctement ensuite, rajoutez-la à la liste avec le bouton plus (+).[^fda]
+
+À partir de macOS 27.3, qui n’était pas encore sorti en décembre 2026, lorsque certaines apps demandent l’accès complet au disque, vous avez une deuxième option : « Choisir un dossier ». L’app n’a alors accès qu’aux dossiers protégés que vous sélectionnez, et tous vos autres fichiers restent protégés. Choisissez cette option, sauf si les instructions d’installation de l’app indiquent qu’elle a besoin de plus. Si vous ne savez pas de quoi elle a besoin, Apple conseille de poser la question à son équipe de développement, et d’attendre de le savoir avec certitude avant de lui donner accès. Pour limiter une app qui a déjà l’accès complet au disque, retirez-lui cet accès, puis rajoutez-la avec le bouton plus (+), et votre Mac vous proposera ce choix. Les apps limitées à certains dossiers apparaissent dans « Fichiers et dossiers », où le bouton (i) à côté de chacune indique lesquels.[^fda]
+</Tip>
+
+<Tip id="screen-and-keyboard" priority="essential" effort={5} title="Vérifiez quelles apps peuvent voir votre écran et ce que vous tapez">
+Trois autres listes, dans <Path>Réglages Système --> Confidentialité et sécurité</Path>, concernent les apps qui peuvent observer ou contrôler votre Mac. « Enregistrement de l’écran et des sons du système » indique les apps qui peuvent enregistrer votre écran et le son que diffuse votre Mac.[^screen] « Surveillance de l’entrée » indique celles qui peuvent surveiller votre clavier, votre souris ou votre trackpad, même pendant que vous utilisez une autre app.[^input] « Accessibilité » regroupe les apps qui peuvent contrôler votre Mac, et Apple prévient qu’en y autorisant une app, vous lui donnez aussi accès à vos contacts, à vos calendriers et à d’autres informations.[^ax]
+
+À partir de macOS 27.3, certaines apps demandent une autorisation distincte, « Ignorer les protections du système et des apps ». Quand une app vous la demande, cliquez sur « Choisir des apps » pour indiquer les apps qu’elle pourra contrôler, et réglez chacune sur « Demander d’abord » ou « À tout moment ». Si vous laissez l’app ignorer les protections du système au lieu de choisir des apps, elle peut contrôler votre Mac, ses réglages et toutes vos apps, voir chaque fenêtre et enregistrer chacune de vos frappes au clavier.[^fda]
+
+Apple cite les lecteurs d’écran et les outils de contrôle vocal comme exemples d’apps qui ont vraiment besoin de l’autorisation Accessibilité.[^fda] Désactivez dans ces listes tout ce qui n’a pas de raison évidente de s’y trouver, et si une app cesse de fonctionner, réactivez son autorisation.
+</Tip>
+
+## Les logiciels malveillants qui vous demandent de leur ouvrir la porte
+
+<Tip id="terminal" priority="essential" effort={1} title="Ne collez jamais dans Terminal une commande trouvée sur une page web">
+Un Mac vérifie les apps que vous téléchargez avant de les ouvrir, mais une commande que vous collez vous-même dans Terminal peut échapper à une partie de ces contrôles, dont ceux qui portent sur la signature et sur les logiciels malveillants connus.[^ms-aug] C’est pourquoi de fausses pages de téléchargement, de prétendues étapes de « vérification » et de fausses pages de mise à jour vous demandent de copier une commande pour la coller dans Terminal. Dans une campagne étudiée par Microsoft, le logiciel malveillant demandait ensuite le mot de passe de votre Mac, sous prétexte d’installer un utilitaire, puis volait les mots de passe enregistrés dans votre trousseau et dans vos navigateurs, les cookies de vos navigateurs et vos portefeuilles de cryptomonnaie.[^ms-may]
+
+Sous macOS 26.4 et versions ultérieures,[^ms-may] si vous n’utilisez pas beaucoup Terminal, votre Mac peut bloquer le collage et afficher l’alerte « Possible malware, Paste blocked » (logiciel malveillant potentiel, collage bloqué). Ne cliquez pas sur « Coller quand même », sauf si vous savez exactement ce que fait la commande et d’où elle vient.[^paste] Aucun téléchargement légitime, aucun CAPTCHA ni aucune véritable étape de vérification ne vous demande de coller quoi que ce soit dans Terminal,[^ms-aug] alors fermez la page. Le [guide sur l’hameçonnage](/fr/guides/phishing/#never-paste-commands) explique plus en détail comment fonctionnent ces pages.
+</Tip>
+
+<Tip id="open-anyway" priority="essential" effort={1} title="Ne cliquez pas sur « Ouvrir quand même » pour une app que vous n’avez pas cherchée">
+Par défaut, un Mac ouvre les apps de l’App Store et celles des développeurs identifiés par Apple, et vérifie que les apps venues d’ailleurs ne contiennent pas de logiciel malveillant connu avant leur première ouverture. Quand il ne peut pas vérifier une app, ou ne peut pas confirmer qui l’a créée, il affiche un avertissement au lieu de l’ouvrir. Le bouton « Ouvrir quand même », dans <Path>Réglages Système --> Confidentialité et sécurité</Path>, permet de passer outre, et une fois que vous l’avez utilisé, l’app est enregistrée comme exception et s’ouvre ensuite comme n’importe quelle autre.[^gatekeeper]
+
+Laissez « Autoriser les applications depuis » sur « L’App Store et les développeurs connus », ou sur « L’App Store » si vous n’installez rien d’autre.[^gatekeeper] N’utilisez « Ouvrir quand même » que pour une app que vous avez téléchargée vous-même sur le site de son développeur, jamais pour une app qu’une publicité, une pop-up ou un message vous a demandé d’installer.
+</Tip>
+
+<Tip id="login-items" priority="optional" effort={5} title="Vérifiez ce qui se lance tout seul">
+Une app peut se lancer automatiquement à chaque ouverture de session, ou continuer à travailler en arrière-plan quand elle n’est pas ouverte, par exemple pour rechercher des mises à jour ou synchroniser des données.[^login] Les logiciels malveillants décrits dans les rapports de Microsoft faisaient la même chose, pour revenir après chaque redémarrage.[^ms-may]
+
+Ouvrez <Path>Réglages Système --> Général --> Ouverture et extensions</Path>. « Ouvrir avec la session » liste ce qui se lance quand vous ouvrez votre session, et « Activité des apps en arrière-plan » liste les apps autorisées à fonctionner en arrière-plan.[^login] Retirez de la liste ou désactivez tout ce que vous ne reconnaissez pas ou dont vous n’avez pas besoin.
+</Tip>
+
+## Les autres ordinateurs de votre réseau
+
+<Tip id="sharing-and-firewall" priority="optional" effort={5} title="Désactivez les partages inutilisés, puis activez le coupe-feu">
+Quand vous activez un service de partage, comme le partage de fichiers, votre Mac ouvre un port pour lui, et le coupe-feu laisse passer ces connexions.[^firewall] Ouvrez <Path>Réglages Système --> Général --> Partage</Path> et désactivez tout ce que vous n’utilisez pas, surtout « Partage d’écran », « Gestion à distance » et « Session à distance », qui permettent à d’autres ordinateurs de se connecter au vôtre.[^sharing]
+
+Activez ensuite le coupe-feu dans <Path>Réglages Système --> Réseau --> Coupe-feu</Path>. Il protège votre Mac contre les connexions indésirables lancées par d’autres ordinateurs.[^firewall] Dans « Options », « Activer le mode furtif » empêche votre Mac de répondre aux pings et aux autres requêtes de détection, ce qui le rend plus difficile à repérer sur le réseau.[^stealth] Ses réglages ne portent que sur les connexions entrantes,[^firewall-settings] il ne contrôle donc pas les apps de votre Mac qui se connectent à Internet. C’est le rôle de LuLu, présenté dans le conseil suivant.
+</Tip>
+
+<Tip id="outgoing" priority="advanced" effort={20} title="Repérez avec LuLu les apps qui se connectent à Internet">
+<App name="LuLu" /> est un coupe-feu gratuit et open source de la liste, qui bloque les connexions sortantes inconnues. Chaque fois qu’un programme pour lequel il n’a pas de règle tente de se connecter, il affiche une alerte avec le nom du programme et sa destination, et c’est vous qui autorisez ou bloquez la connexion. Objective-See conseille de garder les réglages par défaut, qui laissent les programmes d’Apple et ceux déjà installés continuer à se connecter sans alerte.[^lulu]
+
+Pour l’installer, il faut approuver son extension système et son filtre réseau dans Réglages Système.[^lulu] Attendez-vous ensuite à une alerte chaque fois qu’un programme sans règle se connecte à l’extérieur, par exemple une app que vous venez d’installer. Si vous bloquez quelque chose par erreur, ses connexions échoueront tant que vous n’aurez pas modifié ou supprimé la règle dans la fenêtre des règles de LuLu (Rules).[^lulu]
+</Tip>
+
+## Ce que reçoivent Apple et OpenAI
+
+<Tip id="chatgpt" priority="optional" effort={2} title="Décidez si Siri peut envoyer vos requêtes à ChatGPT">
+Apple Intelligence peut transmettre des requêtes à ChatGPT. Votre Mac vous demande votre accord à chaque fois avant d’envoyer quoi que ce soit, mais si vous désactivez « Confirmer les requêtes », Siri les envoie sans rien vous demander. Votre requête et ses éventuelles pièces jointes partent chez OpenAI avec votre fuseau horaire, votre pays, votre type d’appareil et votre langue, et Apple masque votre adresse IP à OpenAI, mais lui transmet votre position générale.[^chatgpt]
+
+Sans compte ChatGPT, OpenAI n’a le droit ni de conserver vos requêtes, sauf si la loi l’exige, ni de s’en servir pour entraîner ses modèles. Dès que vous vous connectez, ce sont les réglages de votre compte ChatGPT et la politique de confidentialité d’OpenAI qui s’appliquent,[^chatgpt] alors si vous vous connectez, désactivez aussi l’entraînement sur vos conversations, comme l’explique le [guide sur les chatbots IA](/fr/guides/ai-chatbots/#training-off). Pour que Siri n’utilise plus du tout ChatGPT, ouvrez <Path>Réglages Système --> Siri --> ChatGPT</Path> et désactivez « Utiliser ChatGPT ». Avec Siri AI, ChatGPT se trouve sous « Extensions », et l’option s’appelle « Utiliser l’extension ».[^chatgpt]
+</Tip>
+
+<Tip id="analytics" priority="optional" effort={2} title="Arrêtez de partager vos données d’analyse avec Apple et les développeurs">
+Si vous avez accepté de partager les données d’analyse, votre Mac envoie à Apple des <Term slug="telemetry">rapports</Term> sur les plantages, sur votre utilisation des apps d’Apple et d’autres éditeurs, et sur les appareils que vous branchez. Apple affirme qu’ils sont envoyés de façon anonyme, et si vous laissez aussi « Partager avec les développeurs d’apps » activé, Apple peut transmettre vos données de plantage à des développeurs d’apps et à des partenaires.[^analytics] Désactivez « Partager l’analyse Mac » et « Partager avec les développeurs d’apps » dans <Path>Réglages Système --> Confidentialité et sécurité --> Analyse et améliorations</Path>.[^analytics]
+</Tip>
+
+Réglages vérifiés en décembre 2026 d’après le guide d’utilisation de macOS 27 d’Apple.
+
+[^fda]: [Assistance Apple : Si une app demande l’accès complet au disque ou la possibilité d’ignorer les protections du système et des apps sur votre Mac](https://support.apple.com/fr-fr/149699)
+[^screen]: [Guide d’utilisation du Mac : Contrôler l’accès à l’enregistrement de l’écran et de l’audio du système sur Mac](https://support.apple.com/fr-fr/guide/mac-help/mchld6aa7d23/mac)
+[^input]: [Guide d’utilisation du Mac : Contrôler l’accès à la surveillance de l’entrée sur Mac](https://support.apple.com/fr-fr/guide/mac-help/mchl4cedafb6/mac)
+[^ax]: [Guide d’utilisation du Mac : Autoriser des apps d’accessibilité à accéder à votre Mac](https://support.apple.com/fr-fr/guide/mac-help/mh43185/mac)
+[^ms-aug]: [Microsoft Security Blog : Comment une campagne ClickFix visant macOS a appris à se cacher (août 2026)](https://www.microsoft.com/en-us/security/blog/2026/08/05/macos-clickfix-campaign-learned-hide/) (en anglais)
+[^ms-may]: [Microsoft Security Blog : Une campagne ClickFix se sert de faux utilitaires macOS comme appâts pour diffuser des logiciels voleurs d’informations (mai 2026)](https://www.microsoft.com/en-us/security/blog/2026/05/06/clickfix-campaign-uses-fake-macos-utilities-lures-deliver-infostealers/) (en anglais)
+[^paste]: [Assistance Apple : Si votre Mac bloque le collage d’une commande ou un script dans Terminal](https://support.apple.com/fr-fr/127377)
+[^gatekeeper]: [Assistance Apple : Ouvrir des apps en toute sécurité sur votre Mac](https://support.apple.com/fr-fr/102445)
+[^login]: [Guide d’utilisation du Mac : Modifier les réglages « Ouverture et extensions » sur Mac](https://support.apple.com/fr-fr/guide/mac-help/mtusr003/mac)
+[^firewall]: [Guide d’utilisation du Mac : Bloquer les connexions au Mac avec un coupe-feu](https://support.apple.com/fr-fr/guide/mac-help/mh34041/mac)
+[^sharing]: [Guide d’utilisation du Mac : Modifier les réglages Partage sur Mac](https://support.apple.com/fr-fr/guide/mac-help/mchl26e04309/mac)
+[^stealth]: [Guide d’utilisation du Mac : Utiliser le mode furtif pour accroître la sécurité de votre Mac](https://support.apple.com/fr-fr/guide/mac-help/mh17133/mac)
+[^firewall-settings]: [Guide d’utilisation du Mac : Modifier les réglages Coupe-feu sur Mac](https://support.apple.com/fr-fr/guide/mac-help/mh11783/mac)
+[^lulu]: [Objective-See : LuLu](https://objective-see.org/products/lulu.html) (en anglais)
+[^chatgpt]: [Guide d’utilisation du Mac : Activer ChatGPT sur Mac](https://support.apple.com/fr-fr/guide/mac-help/mchlfc5cf131/mac)
+[^analytics]: [Guide d’utilisation du Mac : Partager des informations d’analyse de votre Mac avec Apple](https://support.apple.com/fr-fr/guide/mac-help/mh27990/mac)
