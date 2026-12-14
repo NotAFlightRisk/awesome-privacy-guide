@@ -1,5 +1,5 @@
 ---
-title: "Mac-Datenschutz: Welche Einstellungen du ändern solltest"
+title: "Datenschutz am Mac: Was du ändern solltest"
 description: "Die Mac-Einstellungen, die bestimmen, welche Apps jede Datei lesen, deinen Bildschirm sehen und deine Tastatureingaben mitlesen dürfen, und der Terminal-Trick, der sie alle aushebelt."
 source: "7eb9f1ced8751ada"
 sha: "8864b13e0e2e5e41ef6c8f866802a40488a0d75d"
@@ -19,7 +19,7 @@ Eine App mit „Festplattenvollzugriff“ kann jede Datei auf deinem Mac lesen, 
 Ab macOS 27.3, das im Dezember 2026 noch nicht erschienen war, bekommst du eine zweite Option, wenn manche Apps „Festplattenvollzugriff“ anfordern: „Ordner auswählen“. Damit darf die App nur in die geschützten Ordner, die du aussuchst, und der Rest deiner Dateien bleibt geschützt. Nimm diese Option, es sei denn, die Einrichtungsanleitung der App sagt, dass sie mehr braucht. Wenn du nicht sicher bist, was sie braucht, rät Apple, beim Entwicklungsteam der App nachzufragen und der App erst Zugriff zu geben, wenn du es weißt. Um eine App einzuschränken, die schon „Festplattenvollzugriff“ hat, entzieh ihr den Zugriff und füg sie dann mit der Taste „Hinzufügen“ (+) wieder hinzu. Dann bietet dir dein Mac die Wahl an. Apps, die du in bestimmte Ordner gelassen hast, stehen unter „Dateien & Ordner“, und die Infotaste (i) neben jeder App zeigt dir, in welche.[^fda]
 </Tip>
 
-<Tip id="screen-and-keyboard" priority="essential" effort={5} title="Prüf, welche Apps deinen Bildschirm sehen und mitlesen können, was du tippst">
+<Tip id="screen-and-keyboard" priority="essential" effort={5} title="Prüf, welche Apps deinen Bildschirm und deine Eingaben sehen können">
 Drei weitere Listen unter <Path>Systemeinstellungen --> Datenschutz & Sicherheit</Path> zeigen Apps, die deinen Mac beobachten oder steuern können. Unter „Aufnahme von Bildschirm & Systemaudio“ stehen die Apps, die deinen Bildschirm aufnehmen können und dazu den Ton, den dein Mac abspielt.[^screen] „Eingabeüberwachung“ zeigt die Apps, die deine Tastatur, deine Maus oder dein Trackpad überwachen können, auch während du eine andere App benutzt.[^input] „Bedienungshilfen“ ist die Liste für Apps, die deinen Mac steuern können, und Apple warnt, dass eine App, die du dort zulässt, damit auch an deine Kontakte, deine Kalender und andere Informationen kommt.[^ax]
 
 Ab macOS 27.3 fragen manche Apps nach einer eigenen Berechtigung, dem „Umgehen von Schutzfunktionen für System und Apps“. Klick dann auf „Apps auswählen“, um festzulegen, welche Apps die anfragende App steuern darf, und stell für jede „Zuerst fragen“ oder „Jederzeit“ ein. Wenn du statt einzelner Apps „Systemschutz umgehen“ wählst, kann die App deinen Mac, seine Einstellungen und jede App steuern, jedes Fenster sehen und jeden Tastenanschlag aufzeichnen.[^fda]
@@ -29,7 +29,7 @@ Als Beispiele für Apps, die die Bedienungshilfen wirklich brauchen, nennt Apple
 
 ## Malware, die dich bittet, sie reinzulassen
 
-<Tip id="terminal" priority="essential" effort={1} title="Füg nie einen Befehl von einer Website ins Terminal ein">
+<Tip id="terminal" priority="essential" effort={1} title="Füg nie Befehle von Websites ins Terminal ein">
 Ein Mac prüft Apps, die du herunterlädst, bevor du sie öffnest. Ein Befehl, den du selbst ins Terminal einfügst, kann aber Teile dieser Prüfungen überspringen, auch die für Signaturen und bekannte Malware.[^ms-aug] Deshalb fordern dich gefälschte Download-Seiten, angebliche Verifizierungsschritte und Update-Seiten auf, einen Befehl zu kopieren und dort einzufügen. Bei einer Kampagne, die Microsoft untersucht hat, verlangte die Malware anschließend dein Mac-Passwort, angeblich um ein Hilfsprogramm zu installieren, und stahl dann die Passwörter aus deinem Schlüsselbund und deinen Browsern, deine Browser-Cookies und deine Krypto-Wallets.[^ms-may]
 
 Ab macOS 26.4[^ms-may] kann dein Mac das Einfügen mit der Warnung „Possible malware, Paste blocked“ („Möglicherweise schädliche Software, Einsetzen blockiert“) stoppen, wenn du das Terminal kaum benutzt. Klick nur dann auf „Trotzdem einsetzen“, wenn du genau weißt, was der Befehl macht und woher er stammt.[^paste] Kein echter Download, kein CAPTCHA und keine echte Verifizierung verlangt, dass du etwas ins Terminal einfügst,[^ms-aug] also schließ die Seite. Wie diese Seiten funktionieren, steht ausführlicher im [Ratgeber zu Phishing](/de/ratgeber/phishing/#never-paste-commands).
