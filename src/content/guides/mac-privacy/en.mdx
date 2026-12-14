@@ -1,0 +1,101 @@
+---
+title: Mac privacy settings worth changing, and why
+description: The Mac settings that decide which apps can read every file, see your screen and log your typing, and the Terminal trick that gets round all of them.
+type: tips
+topic: devices
+sections: [Mac OS Defences]
+terms: [telemetry]
+related: [iphone-privacy, encrypt-your-devices, phishing]
+further:
+  - url: https://digital-defense.io/checklist/personal-computers
+    label: The full personal computers checklist
+published: 2026-12-14
+checked: 2026-12-14
+---
+
+<Short>
+Check which apps can [read every file](#full-disk-access) and which can [see your screen or your typing](#screen-and-keyboard), because those are the permissions that hand over everything. From macOS 27.3, you can give an app only the folders it needs. Most Mac malware now gets you to let it in yourself, so [never paste a command from a web page into Terminal](#terminal), and don't [click Open Anyway](#open-anyway) for an app you didn't go looking for. FileVault is covered in the [encryption guide](/guides/encrypt-your-devices/).
+</Short>
+
+## Apps that can see everything
+
+<Tip id="full-disk-access" priority="essential" effort={10} title="Check which apps can read every file">
+An app with Full Disk Access can read, change, delete and export every file on your Mac without asking again, including your messages, email, photos and the files of anyone else who uses it. Backup apps, disk cleaners, file indexers and security apps are the usual ones that ask, and Apple says some ask for that much even when they don't need it.[^fda]
+
+Go to <Path>System Settings --> Privacy & Security --> Full Disk Access</Path> and look down the list. Remove anything you don't recognise or don't use any more with the minus button. The app might not work properly after that, so you may have to add back one or two.[^fda]
+
+From macOS 27.3, some apps that ask for it get a second choice, Choose Folder, which lets them into only the protected folders you pick, while everything else stays locked away. Pick that unless the app's own setup instructions say it needs more, and if you can't tell what it needs, Apple says to ask the developer before you give it anything. To move an app that already has full access onto the narrower kind, remove it, then add it back with the plus button.[^fda]
+</Tip>
+
+<Tip id="screen-and-keyboard" priority="essential" effort={5} title="Check which apps can see your screen and your typing">
+Three more lists in <Path>System Settings --> Privacy & Security</Path> are worth a look. Screen & System Audio Recording shows the apps that can record your screen and the sound your Mac plays.[^screen] Input Monitoring shows the apps that can watch your keyboard, mouse or trackpad, even while you're using a different app.[^input] Accessibility is for apps that can control your Mac, and Apple warns that letting one in gives it your contacts, calendar and other information too.[^ax]
+
+From macOS 27.3, some apps ask for System & App Protection Override instead. You can pick which apps it's allowed to control, and whether it has to ask first each time. If you let it bypass system protections altogether, it can control your whole Mac, see every window and record every key you press.[^fda]
+
+Video call and screenshot apps need screen recording, and screen readers and voice control need Accessibility.[^fda] Turn off anything in these lists that has no obvious reason to be there. If an app stops working, you can turn it back on.
+</Tip>
+
+## Getting tricked into letting it in
+
+<Tip id="terminal" priority="essential" effort={1} title="Never paste a command from a web page into Terminal">
+A Mac checks apps you download before they open, so a lot of Mac malware now gets you to run it yourself. Fake download pages, "verification" steps and update pages tell you to copy a command and paste it into Terminal, and a command run like that skips the checks, signing and notarisation that a downloaded app would go through.[^ms-aug] In one campaign Microsoft looked at, the malware then asked for your Mac password, pretending to install a helper, and took the passwords saved in your Keychain and browsers, your browser cookies and your crypto wallets.[^ms-may]
+
+On macOS 26.4 and later,[^ms-may] if you don't use Terminal much, your Mac can stop the paste with a "Possible malware, Paste blocked" alert. Don't click Paste Anyway unless you know exactly what the command does and where it came from.[^paste] No real download, CAPTCHA or check needs you to paste anything into Terminal,[^ms-aug] so close the page. The [phishing guide](/guides/phishing/#never-paste-commands) has more on how these pages work.
+</Tip>
+
+<Tip id="open-anyway" priority="essential" effort={1} title="Don't click Open Anyway for an app you didn't go looking for">
+Out of the box, a Mac opens apps from the App Store and from developers Apple has identified, and checks apps from outside the store for known malware before they first open. When it can't check one, it won't open it. The way round that is the Open Anyway button in <Path>System Settings --> Privacy & Security</Path>, and once you've used it, the app is saved as an exception and opens like any other from then on.[^gatekeeper]
+
+Leave "Allow apps downloaded from" on App Store and identified developers, or App Store if that's all you use.[^gatekeeper] Keep Open Anyway for an app you went and got from its developer's own site, and never use it for one that turned up through an ad, a pop-up or a message telling you to install it.
+</Tip>
+
+<Tip id="login-items" priority="optional" effort={5} title="Check what starts up by itself">
+Apps can set themselves to open whenever you log in, or to keep running in the background when they aren't open, for things like checking for updates or syncing.[^login] The malware in Microsoft's reports did the same, so that it came back after every restart.[^ms-may]
+
+Go to <Path>System Settings --> General --> Login Items & Extensions</Path>. Open at Login lists what opens when you log in, and App Background Activity lists the apps allowed to run in the background.[^login] Remove or turn off anything you don't recognise or don't need. Fewer things running also means fewer apps checking in with their makers while you work.
+</Tip>
+
+## Other people on your network
+
+<Tip id="sharing-and-firewall" priority="optional" effort={5} title="Turn off sharing you don't use, then turn on the firewall">
+Each sharing service you turn on, like File Sharing, opens a way in that gets through the firewall.[^firewall] Go to <Path>System Settings --> General --> Sharing</Path> and turn off whatever you don't use, especially Screen Sharing, Remote Management and Remote Login, which let other computers get at yours.[^sharing]
+
+Then turn on Firewall in <Path>System Settings --> Network --> Firewall</Path>. It blocks connections that other computers on the network try to start with yours.[^firewall] Under Options, Enable stealth mode stops your Mac answering pings and probes, which makes it harder to find in the first place.[^stealth] The firewall's settings are all about connections coming in,[^firewall-settings] so it does nothing about apps on your Mac sending data out.
+</Tip>
+
+<Tip id="outgoing" priority="advanced" effort={20} title="See which apps connect out, with LuLu">
+<App name="LuLu" /> is a free, open-source firewall from the list that blocks unknown outgoing connections. Each time a program you haven't decided about tries to connect, it shows an alert with the program's name and where it's connecting to, and you allow or block it. By default, Apple's own programs and the ones you already had are allowed without asking.[^lulu]
+
+Setting it up means approving its system extension and network filter in System Settings.[^lulu] The cost is your attention, since every new app sets off an alert, and blocking the wrong thing can break an app's updates or sync until you change the rule.
+</Tip>
+
+## What Apple and others get
+
+<Tip id="chatgpt" priority="optional" effort={2} title="Decide whether Siri can hand things to ChatGPT">
+Apple Intelligence can pass requests on to ChatGPT. It asks before sending anything, unless you've turned off Confirm Requests. Your request and any attachments go to OpenAI along with your time zone, country, device type and language, and Apple hides your IP address but passes on your general location.[^chatgpt]
+
+Without a ChatGPT account, OpenAI isn't allowed to keep your requests or train on them. Once you sign in, your ChatGPT account settings and OpenAI's own privacy policy apply instead,[^chatgpt] so the [AI chatbots guide](/guides/ai-chatbots/#training-off) is worth a read before you do. If you'd rather it never happened, go to <Path>System Settings --> Siri --> ChatGPT</Path> and turn off Use ChatGPT. With Siri AI, it's under Extensions, and the switch is called Use Extension.[^chatgpt]
+</Tip>
+
+<Tip id="analytics" priority="optional" effort={2} title="Stop sharing analytics with Apple and app developers">
+If you said yes during setup, your Mac sends Apple <Term slug="telemetry">analytics</Term> about crashes, how you use Apple's and other companies' apps, and the devices you plug in. Apple says these reports are anonymous, but with the second switch on, it can also pass crash data on to app developers.[^analytics] Turn off Share Mac Analytics and Share with app developers in <Path>System Settings --> Privacy & Security --> Analytics & Improvements</Path>.[^analytics]
+</Tip>
+
+Settings checked against Apple's macOS 27 guide in December 2026.
+
+[^fda]: [Apple Support: If an app asks for Full Disk Access or System & App Protection Override on your Mac](https://support.apple.com/en-gb/149699)
+[^screen]: [Mac User Guide: Control access to screen and system audio recording on Mac](https://support.apple.com/en-gb/guide/mac-help/mchld6aa7d23/mac)
+[^input]: [Mac User Guide: Control access to input monitoring on Mac](https://support.apple.com/en-gb/guide/mac-help/mchl4cedafb6/mac)
+[^ax]: [Mac User Guide: Allow accessibility apps to access your Mac](https://support.apple.com/en-gb/guide/mac-help/mh43185/mac)
+[^ms-aug]: [Microsoft Security Blog: How a macOS ClickFix campaign learned to hide (August 2026)](https://www.microsoft.com/en-us/security/blog/2026/08/05/macos-clickfix-campaign-learned-hide/)
+[^ms-may]: [Microsoft Security Blog: ClickFix campaign uses fake macOS utilities lures to deliver infostealers (May 2026)](https://www.microsoft.com/en-us/security/blog/2026/05/06/clickfix-campaign-uses-fake-macos-utilities-lures-deliver-infostealers/)
+[^paste]: [Apple Support: If your Mac blocks a Terminal command paste or script](https://support.apple.com/en-gb/127377)
+[^gatekeeper]: [Apple Support: Open apps safely on your Mac](https://support.apple.com/en-gb/102445)
+[^login]: [Mac User Guide: Change Login Items & Extensions settings on Mac](https://support.apple.com/en-gb/guide/mac-help/mtusr003/mac)
+[^firewall]: [Mac User Guide: Block connections to your Mac with a firewall](https://support.apple.com/en-gb/guide/mac-help/mh34041/mac)
+[^sharing]: [Mac User Guide: Change Sharing settings on Mac](https://support.apple.com/en-gb/guide/mac-help/mchl26e04309/mac)
+[^stealth]: [Mac User Guide: Use stealth mode to keep your Mac more secure](https://support.apple.com/en-gb/guide/mac-help/mh17133/mac)
+[^firewall-settings]: [Mac User Guide: Change Firewall settings on Mac](https://support.apple.com/en-gb/guide/mac-help/mh11783/mac)
+[^lulu]: [Objective-See: LuLu](https://objective-see.org/products/lulu.html)
+[^chatgpt]: [Mac User Guide: Turn on ChatGPT on Mac](https://support.apple.com/en-gb/guide/mac-help/mchlfc5cf131/mac)
+[^analytics]: [Mac User Guide: Share analytics information from your Mac with Apple](https://support.apple.com/en-gb/guide/mac-help/mh27990/mac)
