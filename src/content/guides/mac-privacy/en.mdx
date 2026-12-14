@@ -14,7 +14,7 @@ checked: 2026-12-14
 ---
 
 <Short>
-Check which apps can [read every file](#full-disk-access) and which can [see your screen or your typing](#screen-and-keyboard), since an app with one of those permissions can reach nearly all your data. From macOS 27.3, you'll be able to give some apps only the folders they need. Scam pages also get people to run Mac malware themselves, so [never paste a command from a web page into Terminal](#terminal), and don't [click Open Anyway](#open-anyway) for an app you didn't go looking for. FileVault is covered in the [encryption guide](/guides/encrypt-your-devices/).
+Check which apps can [read every file](#full-disk-access), and which can [control your Mac, record your screen or watch your typing](#screen-and-keyboard). From macOS 27.3, you'll be able to give some apps only the folders they need. Scam pages also get people to run Mac malware themselves, so [never paste a command from a web page into Terminal](#terminal), and don't [click Open Anyway](#open-anyway) for an app you didn't go looking for. FileVault is covered in the [encryption guide](/guides/encrypt-your-devices/).
 </Short>
 
 ## Apps that can see everything
@@ -22,15 +22,15 @@ Check which apps can [read every file](#full-disk-access) and which can [see you
 <Tip id="full-disk-access" priority="essential" effort={10} title="Check which apps can read every file">
 An app with Full Disk Access can read, change, delete and export every file on your Mac without asking again, including your messages, email, photos, videos and other user accounts' data. Backup apps, disk cleaners, file indexers and security apps are the usual ones that ask, and Apple says some ask for that much even when they don't need it.[^fda]
 
-Go to <Path>System Settings --> Privacy & Security --> Full Disk Access</Path> and look down the list. Remove anything you don't recognise or don't use any more with the minus button. The app might not work properly after that, so you may have to add back one or two.[^fda]
+Go to <Path>System Settings --> Privacy & Security --> Full Disk Access</Path> and look down the list. Select anything you don't recognise or don't use any more and click the minus button to take its access away. If an app stops working properly after that, add it back with the plus button.[^fda]
 
-From macOS 27.3, which wasn't out yet in December 2026, some apps that ask for Full Disk Access get a second option, Choose Folder. That lets the app into only the protected folders you pick, and the rest of your files stay protected. Pick that unless the app's own setup instructions say it needs more. If you're not sure what it needs, Apple says to ask the developer, and to wait until you know before giving it access. To limit an app that already has Full Disk Access, remove it, then add it back with the plus button, and your Mac offers the choice. Apps you've let into particular folders are listed under Files & Folders, where the (i) button next to each one shows which.[^fda]
+From macOS 27.3, which wasn't out yet in December 2026, some apps that ask for Full Disk Access get a second option, Choose Folder. That lets the app into only the protected folders you pick, and the rest of your files stay protected. Pick that unless the app's own setup instructions say it needs more. If you're not sure what it needs, Apple says to ask the developer, and to wait until you know before giving it access. To limit an app that already has Full Disk Access, take its access away, then add it back with the plus button, and your Mac offers the choice. Apps you've let into particular folders are listed under Files & Folders, where the (i) button next to each one shows which.[^fda]
 </Tip>
 
 <Tip id="screen-and-keyboard" priority="essential" effort={5} title="Check which apps can see your screen and your typing">
-Three more lists in <Path>System Settings --> Privacy & Security</Path> cover what apps can watch. Screen & System Audio Recording shows the apps that can record your screen and the sound your Mac plays.[^screen] Input Monitoring shows the apps that can watch your keyboard, mouse or trackpad, even while you're using a different app.[^input] Accessibility is for apps that can control your Mac, and Apple warns that letting one in gives it your contacts, calendar and other information too.[^ax]
+Three more lists in <Path>System Settings --> Privacy & Security</Path> cover apps that can watch or control your Mac. Screen & System Audio Recording shows the apps that can record your screen and the sound your Mac plays.[^screen] Input Monitoring shows the apps that can watch your keyboard, mouse or trackpad, even while you're using a different app.[^input] Accessibility is for apps that can control your Mac, and Apple warns that letting one in gives it your contacts, calendar and other information too.[^ax]
 
-From macOS 27.3, some apps ask for a separate permission, System & App Protection Override. Click Choose Apps to pick which apps it can control, and set each one to Ask First or At Any Time. If you let it bypass system protections instead, it can control your Mac, its settings and every app, see every window and record every key you press.[^fda]
+From macOS 27.3, some apps ask for a separate permission, System & App Protection Override. Click Choose Apps to pick which apps it can control, and set each one to Ask First or At Any Time. If you let the app bypass system protections rather than picking apps, it can control your Mac, its settings and every app, see every window and record every key you press.[^fda]
 
 Apple's examples of apps that really need Accessibility are screen readers and voice control tools.[^fda] Turn off anything in these lists that has no obvious reason to be there, and if an app stops working, turn it back on.
 </Tip>
@@ -46,7 +46,7 @@ On macOS 26.4 and later,[^ms-may] if you don't use Terminal much, your Mac can s
 <Tip id="open-anyway" priority="essential" effort={1} title="Don't click Open Anyway for an app you didn't go looking for">
 Out of the box, a Mac opens apps from the App Store and from developers Apple has identified, and checks apps from outside the store for known malware before they first open. When it can't check an app, or can't verify who made it, it shows a warning instead of opening it. The way round that is the Open Anyway button in <Path>System Settings --> Privacy & Security</Path>, and once you've used it, the app is saved as an exception and opens like any other from then on.[^gatekeeper]
 
-Leave "Allow apps downloaded from" on App Store and identified developers, or App Store if that's all you use.[^gatekeeper] Keep Open Anyway for an app you went and got from its developer's own site, and never use it for one that an ad, a pop-up or a message told you to install.
+Leave "Allow apps downloaded from" on App Store and identified developers, or App Store if that's all you use.[^gatekeeper] Only use Open Anyway for an app you went and got from its developer's own site, never for one that an ad, a pop-up or a message told you to install.
 </Tip>
 
 <Tip id="login-items" priority="optional" effort={5} title="Check what starts up by itself">
@@ -58,7 +58,7 @@ Go to <Path>System Settings --> General --> Login Items & Extensions</Path>. Ope
 ## Other computers on your network
 
 <Tip id="sharing-and-firewall" priority="optional" effort={5} title="Turn off sharing you don't use, then turn on the firewall">
-Each sharing service you turn on, like File Sharing, opens a way in that gets through the firewall.[^firewall] Go to <Path>System Settings --> General --> Sharing</Path> and turn off whatever you don't use, especially Screen Sharing, Remote Management and Remote Login, which let other computers connect to yours.[^sharing]
+Turning on a sharing service, like File Sharing, opens a port for it, and the firewall lets those connections through.[^firewall] Go to <Path>System Settings --> General --> Sharing</Path> and turn off whatever you don't use, especially Screen Sharing, Remote Management and Remote Login, which let other computers connect to yours.[^sharing]
 
 Then turn on Firewall in <Path>System Settings --> Network --> Firewall</Path>. It protects your Mac from unwanted connections that other computers start.[^firewall] Under Options, Enable stealth mode stops your Mac answering pings and probes, which makes your Mac harder to find on the network.[^stealth] Its settings only cover connections coming in,[^firewall-settings] so it doesn't control which apps on your Mac connect out to the internet. LuLu, in the next tip, does.
 </Tip>
@@ -66,13 +66,13 @@ Then turn on Firewall in <Path>System Settings --> Network --> Firewall</Path>. 
 <Tip id="outgoing" priority="advanced" effort={20} title="See which apps connect out, with LuLu">
 <App name="LuLu" /> is a free, open-source firewall from the list that blocks unknown outgoing connections. Each time a program it has no rule for tries to connect, it shows an alert with the program's name and where it's connecting to, and you allow or block it. Objective-See suggests keeping the default settings, which let Apple's programs and the ones already installed carry on connecting without alerts.[^lulu]
 
-Setting it up means approving its system extension and network filter in System Settings.[^lulu] After that, expect an alert each time something without a rule connects out, like an app you've just installed. If you block something by mistake, its connections fail until you change the rule.
+Setting it up means approving its system extension and network filter in System Settings.[^lulu] After that, expect an alert each time something without a rule connects out, like an app you've just installed. If you block something by mistake, its connections fail until you change or delete the rule in LuLu's Rules window.[^lulu]
 </Tip>
 
 ## What Apple and OpenAI get
 
 <Tip id="chatgpt" priority="optional" effort={2} title="Decide whether Siri can send your requests to ChatGPT">
-Apple Intelligence can pass requests on to ChatGPT. It asks before sending anything, unless you've turned off Confirm Requests. Your request and any attachments go to OpenAI along with your time zone, country, device type and language, and Apple hides your IP address from OpenAI but passes on your general location.[^chatgpt]
+Apple Intelligence can pass requests on to ChatGPT. Your Mac asks you each time before it sends anything, but turning off Confirm Requests lets Siri send them without asking. Your request and any attachments go to OpenAI along with your time zone, country, device type and language, and Apple hides your IP address from OpenAI but passes on your general location.[^chatgpt]
 
 Without a ChatGPT account, OpenAI isn't allowed to keep your requests unless the law requires it, or to train on them. Once you sign in, your ChatGPT account settings and OpenAI's own privacy policy apply instead,[^chatgpt] so if you sign in, turn off training on your chats too, as the [AI chatbots guide](/guides/ai-chatbots/#training-off) shows. To stop Siri using ChatGPT at all, go to <Path>System Settings --> Siri --> ChatGPT</Path> and turn off Use ChatGPT. With Siri AI, it's under Extensions, and the switch is called Use Extension.[^chatgpt]
 </Tip>
