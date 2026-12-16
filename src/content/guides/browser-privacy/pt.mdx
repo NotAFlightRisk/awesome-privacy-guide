@@ -1,8 +1,8 @@
 ---
 title: "Privacidade no navegador: o que vale mudar e o que ignorar"
 description: "Comece por três mudanças: o que cada configuração de privacidade bloqueia, onde ela fica no Chrome, no Firefox e no Edge e quais dicas populares ignorar."
-source: "1a9fbd4247cab05a"
-sha: "6317e7d0eda6be184ee86a63bd982a8df600885c"
+source: "346dc354cc4baab8"
+sha: "ad48074e79e2f681273abe18f026eafa2a944145"
 ---
 
 <Short>
@@ -63,6 +63,20 @@ Em <Path>Configurações --> Privacidade e Segurança</Path>, na seção “Cook
 </Platform>
 <Platform name="chrome">
 Abra <Path>Configurações --> Privacidade e segurança --> Configurações de sites --> Mais configurações de conteúdo --> Dados do site no dispositivo</Path> e escolha “Excluir dados que sites salvaram no dispositivo quando você fechar todas as janelas”.[^chrome-ondevice]
+
+Só que isso não mexe no cache. Um site pode marcar com um ID um arquivo que deixa lá, e na próxima vez que o seu navegador pedir esse arquivo ao site, ele envia esse ID junto. A ferramenta de análise do Alibaba faz isso no 1688 e no Taobao, então o ID que você achava que tinha apagado volta direto para o Alibaba.[^cache-ids]
+
+O Chrome não tem uma configuração para limpar o cache ao fechar, mas tem uma política para isso, a `ClearBrowsingDataOnExitList`.[^chrome-exit] No Linux, salve isto como `/etc/opt/chrome/policies/managed/clear-cache.json`:[^chrome-linux]
+
+```json
+{
+  "ClearBrowsingDataOnExitList": [
+    "cached_images_and_files"
+  ]
+}
+```
+
+A página da política mostra como configurá-la no Windows e no Mac. A política só limpa o cache quando o Chrome é fechado normalmente, não depois de uma falha.[^chrome-exit] Depois de configurá-la, o Chrome passa a dizer que o navegador é gerenciado pela sua organização, que, neste caso, é você.[^cache-ids]
 </Platform>
 </Platforms>
 </Tip>
@@ -165,6 +179,9 @@ Configurações conferidas no Firefox 160 e no Chrome 159.
 [^edge-cookies]: [Suporte da Microsoft: Gerenciar cookies no Microsoft Edge](https://support.microsoft.com/pt-br/microsoft-edge/delete-cookies-in-microsoft-edge-63947406-40ac-c3b8-57b9-2a946a29ae09)
 [^edge-tp]: [Suporte da Microsoft: Saiba mais sobre a prevenção contra rastreamento no Microsoft Edge](https://support.microsoft.com/pt-br/microsoft-edge/learn-about-tracking-prevention-in-microsoft-edge-5ac125e8-9b90-8d59-fa2c-7f2e9a44d869)
 [^chrome-ondevice]: [Ajuda do Google Chrome: Saiba mais sobre os dados de sites no dispositivo no Chrome](https://support.google.com/chrome/answer/14114868?hl=pt-BR)
+[^cache-ids]: [blog.peng.ly: O Chrome apaga os cookies ao fechar, e o cache os traz de volta](https://blog.peng.ly/clear-on-close-keeps-the-cache/)
+[^chrome-exit]: [Chrome Enterprise: Política ClearBrowsingDataOnExitList](https://chromeenterprise.google/policies/#ClearBrowsingDataOnExitList)
+[^chrome-linux]: [The Chromium Projects: Início rápido no Linux](https://www.chromium.org/administrators/linux-quick-start/)
 [^ff-strings]: [Código-fonte do Firefox 160: o texto da página de configurações](https://github.com/mozilla-firefox/firefox/blob/FIREFOX_160_0_1_RELEASE/browser/locales/en-US/browser/preferences/preferences.ftl)
 [^chrome-incognito]: [Ajuda do Google Chrome: Usar o modo de navegação anônima](https://support.google.com/chrome/answer/9845881?hl=pt-BR)
 [^cyt]: [EFF Cover Your Tracks: Saiba mais](https://coveryourtracks.eff.org/learn)

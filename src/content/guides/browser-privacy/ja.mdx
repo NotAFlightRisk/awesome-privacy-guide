@@ -1,8 +1,8 @@
 ---
 title: "ブラウザのおすすめプライバシー設定と、やらなくていい対策"
 description: "まずやることは3つです。ブラウザの各設定が実際に何を防ぐのか、Chrome・Firefox・Edgeのどこにあるのか、よく勧められるのにやらなくていい対策はどれかを説明します。"
-source: "1a9fbd4247cab05a"
-sha: "6317e7d0eda6be184ee86a63bd982a8df600885c"
+source: "346dc354cc4baab8"
+sha: "ad48074e79e2f681273abe18f026eafa2a944145"
 ---
 
 <Short>
@@ -63,6 +63,20 @@ Braveにはブロッカーが組み込まれているので、Braveを使って�
 </Platform>
 <Platform name="chrome">
 <Path>設定 --> プライバシーとセキュリティ --> サイトの設定 --> その他のコンテンツの設定 --> デバイス上のサイトデータ</Path>を開き、「すべてのウィンドウを閉じるときに、サイトによりデバイスに保存されたデータを削除する」を選びます[^chrome-ondevice]。
+
+ただし、この設定ではキャッシュは消えません。サイトは、キャッシュに残すファイルに目印としてIDを付けておけます。ブラウザは次にそのファイルを取りに行くとき、そのIDをサイトに送り返します。Alibabaのアクセス解析は1688とTaobaoでこの仕組みを使っているので、消したつもりのIDがそのままAlibabaに送り返されてしまいます[^cache-ids]。
+
+Chromeには終了時にキャッシュを削除する設定はありませんが、`ClearBrowsingDataOnExitList`というポリシーで同じことができます[^chrome-exit]。Linuxでは、次の内容を`/etc/opt/chrome/policies/managed/clear-cache.json`として保存します[^chrome-linux]。
+
+```json
+{
+  "ClearBrowsingDataOnExitList": [
+    "cached_images_and_files"
+  ]
+}
+```
+
+WindowsとMacでの設定方法は、ポリシーの説明ページに載っています。キャッシュが削除されるのはChromeが正常に終了したときだけで、クラッシュで終了した場合は削除されません[^chrome-exit]。また、このポリシーを設定すると、Chromeにはブラウザが組織によって管理されているという表示が出るようになります。ここでいう組織とは、あなた自身のことです[^cache-ids]。
 </Platform>
 </Platforms>
 </Tip>
@@ -165,6 +179,9 @@ HTTPS Everywhereは、今ではブラウザ自体が同じことをするため�
 [^edge-cookies]: [Microsoft サポート：Microsoft Edge で Cookie を管理する](https://support.microsoft.com/ja-jp/microsoft-edge/delete-cookies-in-microsoft-edge-63947406-40ac-c3b8-57b9-2a946a29ae09)
 [^edge-tp]: [Microsoft サポート：Microsoft Edge でのトラッキング予防についての詳細](https://support.microsoft.com/ja-jp/microsoft-edge/learn-about-tracking-prevention-in-microsoft-edge-5ac125e8-9b90-8d59-fa2c-7f2e9a44d869)
 [^chrome-ondevice]: [Google Chrome ヘルプ：Chrome の「デバイス上のサイトデータ」について](https://support.google.com/chrome/answer/14114868?hl=ja)
+[^cache-ids]: [blog.peng.ly：Chromeが終了時に消したCookieを、キャッシュが復活させてしまう](https://blog.peng.ly/clear-on-close-keeps-the-cache/)
+[^chrome-exit]: [Chrome Enterprise：ClearBrowsingDataOnExitListポリシー](https://chromeenterprise.google/intl/ja_jp/policies/#ClearBrowsingDataOnExitList)
+[^chrome-linux]: [The Chromium Projects：Linuxクイックスタート](https://www.chromium.org/administrators/linux-quick-start/)
 [^ff-strings]: [Firefox 160のソース：設定ページのテキスト](https://github.com/mozilla-firefox/firefox/blob/FIREFOX_160_0_1_RELEASE/browser/locales/en-US/browser/preferences/preferences.ftl)
 [^chrome-incognito]: [Google Chrome ヘルプ：シークレット モードでブラウジングする](https://support.google.com/chrome/answer/9845881?hl=ja)
 [^cyt]: [EFF Cover Your Tracks：仕組みを知る](https://coveryourtracks.eff.org/learn)

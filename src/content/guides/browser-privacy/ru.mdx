@@ -1,8 +1,8 @@
 ---
 title: "Настройки приватности браузера: что менять, а что пропустить"
 description: "Как настроить приватность в Chrome, Firefox и Edge: с чего начать, от чего защищает каждая настройка и какие популярные советы лучше пропустить."
-source: "1a9fbd4247cab05a"
-sha: "6317e7d0eda6be184ee86a63bd982a8df600885c"
+source: "346dc354cc4baab8"
+sha: "ad48074e79e2f681273abe18f026eafa2a944145"
 ---
 
 <Short>
@@ -63,6 +63,20 @@ sha: "6317e7d0eda6be184ee86a63bd982a8df600885c"
 </Platform>
 <Platform name="chrome">
 Откройте <Path>Настройки --> Конфиденциальность и безопасность --> Настройки сайтов --> Дополнительные настройки контента --> Данные сайтов, сохраненные на устройстве</Path> и выберите «Удалять данные сайтов, сохраненные на устройстве, при закрытии всех окон».[^chrome-ondevice]
+
+Но кеш эта настройка не трогает. Сайт может пометить идентификатором файл, который там сохраняет, а когда браузер в следующий раз запросит этот файл, он отправит сайту эту метку вместе с запросом. Так делает аналитика Alibaba на сайтах 1688 и Taobao, поэтому идентификатор, который вы вроде бы удалили, сразу же возвращается в Alibaba.[^cache-ids]
+
+В Chrome нет настройки, которая очищала бы кеш при закрытии, но для этого есть правило `ClearBrowsingDataOnExitList`.[^chrome-exit] В Linux создайте файл `/etc/opt/chrome/policies/managed/clear-cache.json` с таким содержимым:[^chrome-linux]
+
+```json
+{
+  "ClearBrowsingDataOnExitList": [
+    "cached_images_and_files"
+  ]
+}
+```
+
+Как задать это правило в Windows и на Mac, рассказано на его странице. Оно очищает кеш, только когда Chrome закрывается как положено, а не после сбоя.[^chrome-exit] А когда правило задано, Chrome будет сообщать, что им управляет ваша организация, — то есть вы сами.[^cache-ids]
 </Platform>
 </Platforms>
 </Tip>
@@ -165,6 +179,9 @@ sha: "6317e7d0eda6be184ee86a63bd982a8df600885c"
 [^edge-cookies]: [Поддержка Майкрософт: Управление файлами cookie в Microsoft Edge](https://support.microsoft.com/ru-ru/microsoft-edge/delete-cookies-in-microsoft-edge-63947406-40ac-c3b8-57b9-2a946a29ae09)
 [^edge-tp]: [Служба поддержки Microsoft: Сведения о предотвращении отслеживания в Microsoft Edge](https://support.microsoft.com/ru-ru/microsoft-edge/learn-about-tracking-prevention-in-microsoft-edge-5ac125e8-9b90-8d59-fa2c-7f2e9a44d869)
 [^chrome-ondevice]: [Справка Chrome: Как в Chrome сохранять данные сайтов на устройстве](https://support.google.com/chrome/answer/14114868?hl=ru)
+[^cache-ids]: [blog.peng.ly: Chrome удаляет куки при закрытии, а кеш их возвращает](https://blog.peng.ly/clear-on-close-keeps-the-cache/)
+[^chrome-exit]: [Chrome Enterprise: правило ClearBrowsingDataOnExitList](https://chromeenterprise.google/policies/#ClearBrowsingDataOnExitList)
+[^chrome-linux]: [The Chromium Projects: Краткое руководство для Linux](https://www.chromium.org/administrators/linux-quick-start/)
 [^ff-strings]: [Исходный код Firefox 160: текст страницы настроек](https://github.com/mozilla-firefox/firefox/blob/FIREFOX_160_0_1_RELEASE/browser/locales/en-US/browser/preferences/preferences.ftl)
 [^chrome-incognito]: [Справка Chrome: Как использовать режим инкогнито](https://support.google.com/chrome/answer/9845881?hl=ru)
 [^cyt]: [EFF Cover Your Tracks: Обучающий раздел](https://coveryourtracks.eff.org/learn)
