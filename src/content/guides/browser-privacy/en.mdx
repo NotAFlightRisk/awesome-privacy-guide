@@ -74,6 +74,18 @@ In <Path>Settings --> Privacy and security</Path>, under Cookies and Site Data, 
 </Platform>
 <Platform name="chrome">
 Open <Path>Settings --> Privacy and security --> Site settings --> Additional content settings --> On-device site data</Path> and pick Delete data sites have saved to your device when you close all windows.[^chrome-ondevice]
+
+That leaves the cache alone, though. A site can label a file it leaves there with an ID, and your browser hands the label back the next time it asks for the file. Alibaba's analytics does this on 1688 and Taobao, so the ID you thought you'd cleared goes straight back to it.[^cache-ids]
+
+Chrome hasn't got a setting for clearing the cache on close, but there's a policy for it, `ClearBrowsingDataOnExitList`.[^chrome-exit] On Linux, save this as `/etc/opt/chrome/policies/managed/clear-cache.json`:[^chrome-linux]
+
+```json
+{
+  "ClearBrowsingDataOnExitList": ["cached_images_and_files"]
+}
+```
+
+The policy page shows how to set it on Windows and Mac. It only clears the cache when Chrome closes properly, not after a crash,[^chrome-exit] and Chrome will then say it's managed by your organisation, which here means you.[^cache-ids]
 </Platform>
 </Platforms>
 </Tip>
@@ -176,6 +188,9 @@ Settings checked on Firefox 160 and Chrome 159.
 [^edge-cookies]: [Microsoft Support: Manage cookies in Microsoft Edge](https://support.microsoft.com/en-us/microsoft-edge/delete-cookies-in-microsoft-edge-63947406-40ac-c3b8-57b9-2a946a29ae09)
 [^edge-tp]: [Microsoft Support: Learn about tracking prevention in Microsoft Edge](https://support.microsoft.com/en-us/microsoft-edge/learn-about-tracking-prevention-in-microsoft-edge-5ac125e8-9b90-8d59-fa2c-7f2e9a44d869)
 [^chrome-ondevice]: [Chrome Help: Learn about on-device site data in Chrome](https://support.google.com/chrome/answer/14114868)
+[^cache-ids]: [blog.peng.ly: Chrome clears cookies on close, and the cache puts them back](https://blog.peng.ly/clear-on-close-keeps-the-cache/)
+[^chrome-exit]: [Chrome Enterprise: ClearBrowsingDataOnExitList policy](https://chromeenterprise.google/policies/#ClearBrowsingDataOnExitList)
+[^chrome-linux]: [The Chromium Projects: Linux Quick Start](https://www.chromium.org/administrators/linux-quick-start/)
 [^ff-strings]: [Firefox 160 source: the text of the settings page](https://github.com/mozilla-firefox/firefox/blob/FIREFOX_160_0_1_RELEASE/browser/locales/en-US/browser/preferences/preferences.ftl)
 [^chrome-incognito]: [Chrome Help: Browse in Incognito mode](https://support.google.com/chrome/answer/9845881)
 [^cyt]: [EFF Cover Your Tracks: Learn](https://coveryourtracks.eff.org/learn)
