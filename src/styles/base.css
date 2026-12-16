@@ -105,7 +105,7 @@ pre {
   & code {
     padding: 0;
     background: none;
-    font-size: var(--text-sm);
+    font-size: var(--text-xs);
   }
 }
 
