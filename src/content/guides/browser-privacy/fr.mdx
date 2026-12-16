@@ -1,8 +1,8 @@
 ---
 title: "Confidentialité du navigateur : quoi changer, quoi ignorer"
 description: "Commencez par trois réglages. Ce que chaque paramètre bloque vraiment, où le trouver dans Chrome, Firefox et Edge, et les conseils répandus à oublier."
-source: "1a9fbd4247cab05a"
-sha: "6317e7d0eda6be184ee86a63bd982a8df600885c"
+source: "346dc354cc4baab8"
+sha: "ad48074e79e2f681273abe18f026eafa2a944145"
 ---
 
 <Short>
@@ -63,6 +63,20 @@ Dans <Path>Paramètres --> Vie privée et sécurité</Path>, sous « Cookies et
 </Platform>
 <Platform name="chrome">
 Ouvrez <Path>Paramètres --> Confidentialité et sécurité --> Paramètres des sites --> Paramètres de contenu supplémentaires --> Données des sites sur l’appareil</Path> et choisissez « Supprimer les données que les sites ont enregistrées sur votre appareil lorsque vous fermez toutes les fenêtres ».[^chrome-ondevice]
+
+Ce réglage ne touche toutefois pas au cache. Un site peut associer un identifiant à un fichier qu’il y dépose, et la prochaine fois que votre navigateur redemande ce fichier, il renvoie cet identifiant avec la requête. C’est ce que fait l’outil de mesure d’audience d’Alibaba sur 1688 et Taobao, si bien que l’identifiant que vous pensiez avoir effacé repart tout droit chez Alibaba.[^cache-ids]
+
+Chrome n’a pas de paramètre pour vider le cache à la fermeture, mais il existe pour cela une règle, `ClearBrowsingDataOnExitList`.[^chrome-exit] Sous Linux, créez le fichier `/etc/opt/chrome/policies/managed/clear-cache.json` avec ce contenu :[^chrome-linux]
+
+```json
+{
+  "ClearBrowsingDataOnExitList": [
+    "cached_images_and_files"
+  ]
+}
+```
+
+La page consacrée à cette règle explique comment la configurer sous Windows et sur Mac. La règle ne vide le cache que si Chrome se ferme correctement, et non après un plantage.[^chrome-exit] Une fois la règle en place, Chrome indiquera qu’il est géré par votre organisation, en l’occurrence vous.[^cache-ids]
 </Platform>
 </Platforms>
 </Tip>
@@ -165,6 +179,9 @@ Paramètres vérifiés sur Firefox 160 et Chrome 159.
 [^edge-cookies]: [Assistance Microsoft : Gérer les cookies dans Microsoft Edge](https://support.microsoft.com/fr-fr/microsoft-edge/delete-cookies-in-microsoft-edge-63947406-40ac-c3b8-57b9-2a946a29ae09)
 [^edge-tp]: [Assistance Microsoft : En savoir plus sur la prévention des suivis dans Microsoft Edge](https://support.microsoft.com/fr-fr/microsoft-edge/learn-about-tracking-prevention-in-microsoft-edge-5ac125e8-9b90-8d59-fa2c-7f2e9a44d869)
 [^chrome-ondevice]: [Aide Google Chrome : En savoir plus sur les données des sites sur l’appareil dans Chrome](https://support.google.com/chrome/answer/14114868?hl=fr)
+[^cache-ids]: [blog.peng.ly : Chrome efface les cookies à la fermeture, et le cache les fait revenir](https://blog.peng.ly/clear-on-close-keeps-the-cache/) (en anglais)
+[^chrome-exit]: [Chrome Enterprise : Règle ClearBrowsingDataOnExitList](https://chromeenterprise.google/intl/fr_fr/policies/#ClearBrowsingDataOnExitList)
+[^chrome-linux]: [The Chromium Projects : Démarrage rapide sous Linux](https://www.chromium.org/administrators/linux-quick-start/) (en anglais)
 [^ff-strings]: [Code source de Firefox 160 : le texte de la page des paramètres](https://github.com/mozilla-firefox/firefox/blob/FIREFOX_160_0_1_RELEASE/browser/locales/en-US/browser/preferences/preferences.ftl) (en anglais)
 [^chrome-incognito]: [Aide Google Chrome : Naviguer en mode navigation privée](https://support.google.com/chrome/answer/9845881?hl=fr)
 [^cyt]: [EFF Cover Your Tracks : En savoir plus](https://coveryourtracks.eff.org/learn) (en anglais)
