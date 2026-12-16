@@ -75,17 +75,19 @@ In <Path>Settings --> Privacy and security</Path>, under Cookies and Site Data, 
 <Platform name="chrome">
 Open <Path>Settings --> Privacy and security --> Site settings --> Additional content settings --> On-device site data</Path> and pick Delete data sites have saved to your device when you close all windows.[^chrome-ondevice]
 
-That leaves the cache alone, though. A site can label a file it leaves there with an ID, and your browser hands the label back the next time it asks for the file. Alibaba's analytics does this on 1688 and Taobao, so the ID you thought you'd cleared goes straight back to it.[^cache-ids]
+That leaves the cache alone, though. A site can label a file it leaves there with an ID, and the next time your browser asks for that file, it sends the label back with the request. Alibaba's analytics does this on 1688 and Taobao, so the ID you thought you'd cleared goes straight back to Alibaba.[^cache-ids]
 
 Chrome hasn't got a setting for clearing the cache on close, but there's a policy for it, `ClearBrowsingDataOnExitList`.[^chrome-exit] On Linux, save this as `/etc/opt/chrome/policies/managed/clear-cache.json`:[^chrome-linux]
 
 ```json
 {
-  "ClearBrowsingDataOnExitList": ["cached_images_and_files"]
+  "ClearBrowsingDataOnExitList": [
+    "cached_images_and_files"
+  ]
 }
 ```
 
-The policy page shows how to set it on Windows and Mac. It only clears the cache when Chrome closes properly, not after a crash,[^chrome-exit] and Chrome will then say it's managed by your organisation, which here means you.[^cache-ids]
+The policy page shows how to set it on Windows and Mac. The policy only clears the cache when Chrome closes properly, not after a crash.[^chrome-exit] Once it's set, Chrome will say it's managed by your organisation, which here means you.[^cache-ids]
 </Platform>
 </Platforms>
 </Tip>
