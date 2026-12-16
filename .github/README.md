@@ -361,7 +361,7 @@ The iPhone settings that stop apps tracking you, keep your exact location to you
 <td valign="top">
 <a href="https://awesomeprivacy.peng.ly/guides/browser-privacy/"><b>Browser privacy settings worth changing, and ones to skip</b></a><br>
 Start with three changes. What each browser setting actually blocks, where to find it in Chrome, Firefox and Edge, and which popular tips to skip.<br>
-<sub>9 min read · 12 tips · browsing · checked 22 Nov 2026</sub><br>
+<sub>10 min read · 12 tips · browsing · checked 22 Nov 2026</sub><br>
 <a href="https://awesomeprivacy.peng.ly/de/ratgeber/browser-privacy/" title="Deutsch: Browser-Datenschutz: Welche Einstellungen sich lohnen"><img src="https://flagcdn.com/40x30/de.png" width="20" alt="Deutsch"></a>
 <a href="https://awesomeprivacy.peng.ly/es/guias/browser-privacy/" title="Español: Configurar la privacidad del navegador: qué cambiar y qué no"><img src="https://flagcdn.com/40x30/es.png" width="20" alt="Español"></a>
 <a href="https://awesomeprivacy.peng.ly/fr/guides/browser-privacy/" title="Français: Confidentialité du navigateur : quoi changer, quoi ignorer"><img src="https://flagcdn.com/40x30/fr.png" width="20" alt="Français"></a>
