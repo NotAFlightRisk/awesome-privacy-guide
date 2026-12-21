@@ -169,6 +169,16 @@ Pick one from the list, move your browser's saved passwords in without leaving a
 <table>
 <tr>
 <td width="260" valign="top">
+<a href="https://awesomeprivacy.peng.ly/guides/wipe-before-selling/"><img src="https://awesomeprivacy.peng.ly/og/d/wipe-before-selling.jpg" width="260" alt="How to wipe your phone or laptop before you sell it"></a>
+</td>
+<td valign="top">
+<a href="https://awesomeprivacy.peng.ly/guides/wipe-before-selling/"><b>How to wipe your phone or laptop before you sell it</b></a><br>
+A phone or laptop's own reset is enough to wipe it. Here's how to move your login codes, sign out so the buyer can use it, and erase it properly.<br>
+<sub>8 min read · 8 tips · devices · checked 21 Dec 2026</sub><br>
+</td>
+</tr>
+<tr>
+<td width="260" valign="top">
 <a href="https://awesomeprivacy.peng.ly/guides/mac-privacy/"><img src="https://awesomeprivacy.peng.ly/og/d/mac-privacy.jpg" width="260" alt="Mac privacy settings worth changing, and why"></a>
 </td>
 <td valign="top">
