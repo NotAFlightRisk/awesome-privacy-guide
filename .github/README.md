@@ -174,7 +174,7 @@ Pick one from the list, move your browser's saved passwords in without leaving a
 <td valign="top">
 <a href="https://awesomeprivacy.peng.ly/guides/mac-privacy/"><b>Mac privacy settings worth changing, and why</b></a><br>
 The Mac settings that decide which apps can read every file, see your screen and log your typing, and the Terminal trick that gets round all of them.<br>
-<sub>7 min read · 9 tips · devices · checked 14 Dec 2026</sub><br>
+<sub>6 min read · 9 tips · devices · checked 21 Dec 2026</sub><br>
 <a href="https://awesomeprivacy.peng.ly/de/ratgeber/mac-privacy/" title="Deutsch: Datenschutz am Mac: Was du ändern solltest"><img src="https://flagcdn.com/40x30/de.png" width="20" alt="Deutsch"></a>
 <a href="https://awesomeprivacy.peng.ly/es/guias/mac-privacy/" title="Español: Privacidad en el Mac: ajustes que vale la pena cambiar"><img src="https://flagcdn.com/40x30/es.png" width="20" alt="Español"></a>
 <a href="https://awesomeprivacy.peng.ly/fr/guides/mac-privacy/" title="Français: Confidentialité sur Mac : les réglages à modifier"><img src="https://flagcdn.com/40x30/fr.png" width="20" alt="Français"></a>
