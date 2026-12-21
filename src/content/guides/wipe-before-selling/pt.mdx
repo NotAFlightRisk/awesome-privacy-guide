@@ -1,0 +1,122 @@
+---
+title: "Como apagar tudo do celular ou notebook antes de vender"
+description: "A redefinição do próprio aparelho já apaga tudo. Veja como tirar os códigos de login dele, liberar o aparelho para quem comprar e formatar direito."
+source: "6aa22ef403cae057"
+sha: "2bd6b140d290336590c20289a1a975fa415b3842"
+---
+
+<Short>
+O NCSC, o centro nacional de cibersegurança do Reino Unido, diz que a redefinição do próprio celular é a melhor forma de apagá-lo, e os notebooks também vêm com uma. Num iPhone ou num Mac recente, apagar joga fora as chaves com que os seus dados estão criptografados, então o que sobra não pode ser lido. Quase todo o trabalho fica antes e depois da redefinição: [tire os seus códigos de verificação do celular](#two-factor) antes que eles sejam apagados, [saia das contas do jeito certo](#locks) para que quem comprar consiga usar o aparelho e [apague o aparelho pelas configurações dele](#erase-phone), eSIM incluído. Programas que gravam por cima dos dados só valem a pena em [HDs mecânicos antigos](#old-hard-drives).
+</Short>
+
+## Antes de apagar
+
+<Tip id="backup" priority="essential" effort={30} title="Faça backup e não apague nada aos poucos">
+Apagar o aparelho remove tudo o que está nele, então faça backup do que você quer guardar antes de começar.[^ncsc] O [guia de backups](/pt/guias/backups/) explica como, inclusive como conferir se o backup restaura de verdade.
+
+Não faça uma faxina antes, apagando fotos e mensagens uma por uma. Se você tiver iniciado sessão no iCloud, o que você apaga no iPhone também é apagado do iCloud e dos seus outros aparelhos, enquanto apagar o celular inteiro deixa a sua cópia no iCloud intacta.[^apple-iphone]
+
+O NCSC também sugere conferir se você sabe as senhas das contas em que o celular mantém você conectado, como a do banco e a do e-mail. Se o celular controla algum dispositivo inteligente da sua casa, confirme que dá para gerenciá-lo de outro aparelho também.[^ncsc]
+</Tip>
+
+<Tip id="two-factor" priority="essential" effort={15} title="Tire os códigos de verificação do celular primeiro">
+Se é o seu celular que recebe os códigos de que você precisa para fazer login, configure esses códigos em outro lugar antes de apagá-lo e confira se eles funcionam lá.[^ncsc] A redefinição remove todos os apps junto com os dados deles,[^android-reset] então um <Term slug="totp">app autenticador</Term> que só guarda os códigos no celular perde todos eles. Passe esses códigos para o celular novo antes. O [guia de verificação em duas etapas](/pt/guias/two-factor/#leave-google-authenticator) mostra como tirá-los do Google Authenticator.
+
+Se o seu número também vai mudar, cadastre o novo em todas as contas que mandam códigos por SMS e confira se ele funciona antes de tirar o chip antigo.[^ncsc] No caso da Conta Apple, a Apple diz que é preciso adicionar outro número de telefone confiável, senão você pode perder o acesso a ela.[^apple-iphone] Se você usa chaves de acesso, confira onde elas estão guardadas antes de apagar qualquer coisa, como explica o [guia de chaves de acesso](/pt/guias/passkeys/#find-yours).
+</Tip>
+
+<Tip id="watch" priority="optional" effort={5} title="Desemparelhe o Apple Watch antes de vender o iPhone">
+A Apple diz para desemparelhar o relógio antes de apagar o iPhone.[^apple-iphone] O desemparelhamento apaga o relógio e remove o Bloqueio de Ativação dele. Apagar só o relógio não remove o Bloqueio de Ativação, então faça isso pelo celular enquanto ele ainda está com você.[^apple-watch]
+
+Abra o app Apple Watch no iPhone, vá em <Path>Meu Relógio --> Todos os Relógios</Path>, toque no botão Informações ao lado do relógio e depois em “Desemparelhar Apple Watch”. Se você também vai vender o relógio e ele tem um plano de celular próprio, remova o plano quando o iPhone perguntar.[^apple-watch]
+</Tip>
+
+## Deixe o aparelho pronto para quem comprar
+
+<Tip id="locks" priority="essential" effort={5} title="Saia das contas direito, ou quem comprar não consegue usar">
+iPhones e celulares Android continuam vinculados à sua conta mesmo depois da redefinição, para que quem roubar um deles não consiga configurá-lo para uso próprio. No iPhone, isso se chama Bloqueio de Ativação, que pede a senha da sua Conta Apple antes que alguém possa apagar o celular ou configurá-lo de novo.[^apple-al] No Android, um celular protegido que foi redefinido só pode ser usado por alguém com a sua Conta do Google ou o seu bloqueio de tela.[^google-frp] A Apple orienta quem compra um iPhone usado a devolvê-lo na hora se ele ainda estiver bloqueado.[^apple-al]
+
+<Platforms>
+<Platform name="ios">
+Apague o iPhone pelos Ajustes dele (como mostra a próxima dica) com a senha da Conta Apple à mão, porque assim o recurso Buscar e o Bloqueio de Ativação são desativados no processo.[^apple-iphone] Se o apagamento for feito a distância, pelo Buscar Dispositivos no iCloud.com, o Bloqueio de Ativação pode continuar ativado.[^apple-al] E, se você finalizar a sessão da Conta Apple antes, não escolha “Finalizar Sessão sem Apagar”, que deixa a maior parte dos seus dados no celular, incluindo fotos, senhas e os dados do app Saúde.[^apple-signout]
+</Platform>
+<Platform name="android">
+Remova a sua Conta do Google do celular antes de redefini-lo, o que desativa essa proteção.[^google-frp] Vá em <Path>Configurações --> Senhas e contas</Path> (em alguns celulares, o nome é “Usuários e contas” ou “Gerenciar contas”), toque na sua Conta do Google e em “Remover conta”.[^android-accounts] A ajuda do Google para o Pixel avisa que remover a Conta do Google exclui o seu backup, então faça isso só depois que o celular novo tiver restaurado os dados a partir dele.[^pixel-reset] Num celular Samsung, remova também a sua Conta Samsung, em <Path>Configurações --> Contas e backup --> Gerenciar contas</Path>, como a Samsung pede antes de você levar um celular para o conserto.[^samsung] Até o Apple Trade In, o programa de troca da Apple, diz que um celular Android que ainda esteja com a conta conectada pode não ser aceito.[^apple-iphone]
+</Platform>
+</Platforms>
+
+Se o iPhone já foi entregue e continua vinculado a você, a Apple diz que dá para removê-lo da sua conta pelo navegador, coisa que quem comprou não consegue fazer no seu lugar.[^apple-al]
+</Tip>
+
+## Apague o aparelho
+
+<Tip id="erase-phone" priority="essential" effort={15} title="Apague o celular pelas configurações dele">
+<Platforms>
+<Platform name="ios">
+Vá em <Path>Ajustes --> Geral --> Transferir ou Redefinir o iPhone</Path>, toque em “Apagar Conteúdo e Ajustes” e digite o seu código. Quando o iPhone perguntar se você também quer apagar o eSIM, escolha apagar, já que o celular vai ficar com outra pessoa.[^apple-iphone] Apagar também tira os seus cartões do Apple Pay, mas não exclui nada do iCloud.[^apple-iphone]
+</Platform>
+<Platform name="android">
+Num Pixel, vá em <Path>Configurações --> Sistema --> Opções de redefinição --> Limpar todos os dados (redefinir para a configuração original)</Path>, toque em “Limpar todos os dados”, digite o PIN, se for pedido, e toque em “Apagar todos os dados”.[^pixel-reset] Se aparecer a opção “Limpar eSIMs”, ative-a para que o eSIM seja apagado também. Isso não cancela o seu plano de serviço móvel.[^aosp-strings] Em outros celulares, a redefinição fica em outro lugar das Configurações, e o Google sugere consultar a ajuda do fabricante.[^android-reset] Antes, carregue o celular até pelo menos 70%, porque a redefinição pode levar até uma hora.[^android-reset]
+</Platform>
+</Platforms>
+
+Tire o chip e o cartão de memória, se houver, antes de entregar o celular, porque eles ficam com você, e não com quem comprar.[^apple-iphone]
+
+Para o NCSC, a opção de apagar que já vem no aparelho é a melhor forma de garantir que os seus dados sumiram (mas ele acrescenta que alguém experiente e determinado, com ferramentas especializadas, ainda pode recuperar parte deles).[^ncsc] No iPhone, apagar destrói as chaves com que os seus dados foram <Term slug="encryption-at-rest">criptografados</Term>, o que deixa ilegível o que ficou no aparelho.[^apple-erase] Os apps que prometem uma limpeza mais completa gravando por cima do armazenamento não conseguem fazer muito melhor, porque a memória flash guarda um espaço de reserva que eles não alcançam.[^nist]
+</Tip>
+
+<Tip id="erase-computer" priority="essential" effort={60} title="Redefina o notebook com a opção que limpa o disco">
+<Platforms>
+<Platform name="macos">
+Num Mac com Apple silicon ou chip T2 e com o macOS Monterey ou posterior, escolha <Path>Menu Apple --> Ajustes do Sistema --> Geral --> Transferir ou Redefinir</Path> e clique em “Apagar Conteúdo e Ajustes”. O Mac pede a sua senha de início de sessão, depois a senha da Conta Apple, e finaliza a sessão nos serviços da Apple. Se aparecer uma mensagem perguntando se você quer iniciar a sessão de novo, ignore-a e clique em “Apagar Conteúdo e Ajustes”.[^apple-mac-erase] Assim como no iPhone, apagar destrói as chaves, então os dados do disco não podem ser lidos.[^apple-erase] Quando o Mac reiniciar no assistente de configuração, mantenha o botão liga/desliga pressionado até o Mac desligar, para que a próxima pessoa comece pela tela de configuração.[^apple-mac-erase]
+
+Os Macs mais antigos não têm o “Apagar Conteúdo e Ajustes”. Neles, finalize a sessão do iCloud e do iMessage, apague o disco com o Utilitário de Disco a partir da Recuperação do macOS e reinstale o macOS. Quando o Mac reiniciar no assistente de configuração, pressione Command + Q para desligá-lo, o que deixa tudo pronto para quem ficar com ele.[^apple-mac-sell]
+</Platform>
+<Platform name="windows">
+Vá em <Path>Configurações --> Sistema --> Recuperação</Path>, selecione “Restaurar PC”, escolha “Remover tudo” e ative a opção “Limpar dados”. Demora mais, mas a Microsoft diz que é a opção certa para quem vai vender ou doar o PC, porque dificulta a recuperação dos arquivos apagados. A Microsoft também diz que essa limpeza não atende aos padrões governamentais e industriais de eliminação de dados.[^ms-reset]
+
+Se o PC estiver criptografado, deixe a chave de recuperação do BitLocker à mão antes de começar. Durante a redefinição, a tela pode ficar preta por 15 minutos ou mais, e reiniciar o PC por conta própria pode fazer a redefinição falhar, então não mexa nele.[^ms-reset]
+</Platform>
+</Platforms>
+</Tip>
+
+## HDs antigos e pen drives
+
+<Tip id="old-hard-drives" priority="advanced" effort={120} title="Só use um programa de sobrescrita num HD mecânico antigo">
+Os programas de sobrescrita gravam lixo em cada parte do disco, no lugar do que havia ali. Num HD mecânico, o NIST, o instituto de padrões do governo dos EUA, diz que isso normalmente impede a recuperação dos dados mesmo com técnicas de laboratório,[^nist] então vale a pena num computador antigo ou num HD externo que nunca foi criptografado. Estes dois apps da lista do Awesome Privacy apagam um disco inteiro:
+
+<Picks section="Data Erasers" skip={['eraser', 'sdelete', 'ow-shredder', 'shred', 'secure-remove', 'mr-phone']} level={4} />
+
+Não use esses programas em nada que tenha memória flash, ou seja, SSD, celular, pen drive ou cartão de memória. A memória flash guarda um espaço de reserva e vai mudando os dados de lugar conforme se desgasta, então nenhum programa alcança tudo, e o NIST diz que sobrescrevê-la protege muito pouco.[^nist] Para um notebook com SSD, use a redefinição explicada acima. E, se um pen drive ou cartão de memória já guardou algo que você não ia querer que outra pessoa lesse, fique com ele em vez de vender e [criptografe o próximo](/pt/guias/encrypt-your-devices/#backups-and-drives) desde o começo.
+</Tip>
+
+## Depois de entregar
+
+<Tip id="remove-from-account" priority="essential" effort={5} title="Tire o aparelho da lista da sua conta">
+Depois de apagar o aparelho antigo, remova-o das suas contas. Um aparelho com sessão iniciada na sua Conta Apple pode receber os seus códigos de verificação em duas etapas e alterar a sua senha, e, depois de removido, ele não consegue usar o iCloud nem mostrar os seus códigos.[^apple-devices] Abra os Ajustes no iPhone, ou os Ajustes do Sistema no Mac, toque ou clique no seu nome, role a tela até o aparelho e escolha “Remover da conta”.[^apple-devices] Na Conta do Google, vá em <Path>myaccount.google.com --> Segurança e login --> Gerenciar todos os dispositivos</Path>, escolha o celular e toque em “Sair”.[^google-devices]
+
+Se você já entregou um aparelho sem fazer nada disso, peça para quem ficou com ele apagá-lo, tire-o da sua lista de dispositivos como explicado acima e troque a senha da Conta Apple, o que impede que essa pessoa apague qualquer coisa do seu iCloud.[^apple-iphone]
+</Tip>
+
+Smart TVs, caixas de som, pulseiras fitness e videogames também guardam dados pessoais, então procure como fazer a redefinição de fábrica indicada pelo fabricante antes de vender ou doar um deles.[^ncsc]
+
+Conferido em dezembro de 2026 nas páginas de ajuda da Apple para o iOS 26 ou posterior e o macOS Monterey ou posterior, na Ajuda do Android e na Ajuda do Pixel do Google, nas páginas de ajuda da Microsoft para o Windows 11 e no NIST SP 800-88 Rev. 2.
+
+[^ncsc]: [NCSC: Compra, venda e doação de aparelhos usados](https://www.ncsc.gov.uk/guidance/buying-selling-second-hand-devices)
+[^apple-iphone]: [Suporte da Apple: O que fazer antes de vender, dar de presente ou trocar o iPhone ou iPad](https://support.apple.com/pt-br/109511)
+[^apple-watch]: [Suporte da Apple: Desemparelhar e apagar o Apple Watch](https://support.apple.com/pt-br/108372)
+[^apple-al]: [Suporte da Apple: Bloqueio de Ativação para iPhone e iPad](https://support.apple.com/pt-br/108794)
+[^google-frp]: [Ajuda do Android: Impedir que outras pessoas usem seu dispositivo sem permissão](https://support.google.com/android/answer/9459346?hl=pt-BR)
+[^apple-signout]: [Suporte da Apple: O que acontece depois que você seleciona “Finalizar Sessão sem Apagar”](https://support.apple.com/pt-br/122682)
+[^android-accounts]: [Ajuda do Android: Adicionar ou remover uma conta no Android](https://support.google.com/android/answer/7664951?hl=pt-BR)
+[^pixel-reset]: [Ajuda do Smartphone Pixel: Como redefinir o smartphone Google Pixel para a configuração original](https://support.google.com/pixelphone/answer/4596836?hl=pt-BR)
+[^samsung]: [Suporte da Samsung: Como remover contas e bloqueios de tela do celular Galaxy?](https://www.samsung.com/au/support/mobile-devices/remove-accounts-and-screen-lock/)
+[^aosp-strings]: [Android Open Source Project: Textos do app Configurações](https://android.googlesource.com/platform/packages/apps/Settings/+/refs/heads/android17-release/res/values/strings.xml)
+[^android-reset]: [Ajuda do Android: Redefinir seu dispositivo Android para a configuração original](https://support.google.com/android/answer/6088915?hl=pt-BR)
+[^apple-erase]: [Implementação da Plataforma Apple: Apagamento de dispositivos Apple](https://support.apple.com/pt-br/guide/deployment/dep0a819891e/web)
+[^nist]: [NIST SP 800-88 Rev. 2: Diretrizes para a sanitização de mídias](https://csrc.nist.gov/pubs/sp/800/88/r2/final)
+[^apple-mac-erase]: [Suporte da Apple: Apagar o Mac e redefini-lo para os ajustes de fábrica](https://support.apple.com/pt-br/102664)
+[^apple-mac-sell]: [Suporte da Apple: O que fazer antes de vender, dar de presente, trocar ou reciclar o Mac](https://support.apple.com/pt-br/102773)
+[^ms-reset]: [Suporte da Microsoft: Restaurar o computador](https://support.microsoft.com/pt-br/windows/reset-your-pc-0ef73740-b927-549b-b7c9-e6f2b48d275e)
+[^apple-devices]: [Suporte da Apple: Analisar dispositivos com sessão iniciada na sua Conta Apple](https://support.apple.com/pt-br/102649)
+[^google-devices]: [Ajuda da Conta do Google: Ver os dispositivos com acesso à conta](https://support.google.com/accounts/answer/3067630?hl=pt-BR)

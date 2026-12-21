@@ -1,0 +1,122 @@
+---
+title: "スマホやPCを売る前の初期化"
+description: "スマホやパソコンのデータは、本体の初期化機能だけで十分に消せます。売る前に2段階認証のコードを移し、買い手が使えるようにサインアウトして、きちんと消去するまでの手順をまとめました。"
+source: "6aa22ef403cae057"
+sha: "2bd6b140d290336590c20289a1a975fa415b3842"
+---
+
+<Short>
+英国のNCSC（国家サイバーセキュリティセンター）によれば、スマホのデータを消すいちばんの方法は本体のリセット機能で、パソコンにも同じ機能が備わっています。iPhoneや最近のMacでは、消去するとデータの暗号化に使われている鍵が捨てられるので、残ったデータは読めなくなります。手間がかかるのは、むしろリセットの前とあとです。消える前に[ログイン用のコードを移し](#two-factor)、買い手が締め出されないように[きちんとサインアウトして](#locks)、eSIMも含めて[本体の設定から消去しましょう](#erase-phone)。上書きツールを使う意味があるのは、[古いHDD](#old-hard-drives)だけです。
+</Short>
+
+## 消去する前に
+
+<Tip id="backup" priority="essential" effort={30} title="バックアップを取り、1つずつ消さない">
+消去するとデバイスの中身はすべて消えるので、残しておきたいものは始める前にバックアップしてください[^ncsc]。やり方は、そのバックアップから本当に復元できるかの確かめ方も含めて、[バックアップのガイド](/ja/guides/backups/)で説明しています。
+
+先に片付けておこうとして、写真やメッセージを1つずつ削除するのはやめましょう。iCloudにサインインしていると、iPhoneで削除したものはiCloudからも、ほかのデバイスからも消えてしまいます。一方、iPhoneを丸ごと消去しても、iCloudにあるコピーはそのまま残ります[^apple-iphone]。
+
+NCSCは、銀行やメールなど、スマホでサインインしたままになっているアカウントのパスワードを自分が把握しているかどうかも、確かめておくよう勧めています。自宅のスマート家電をスマホで操作しているなら、ほかのデバイスからも管理できるようにしておいてください[^ncsc]。
+</Tip>
+
+<Tip id="two-factor" priority="essential" effort={15} title="ログイン用のコードを先に移す">
+ログインに必要なコードをスマホで受け取っているなら、消去する前にほかの場所でも受け取れるように設定し、そちらでちゃんと使えるか確かめてください[^ncsc]。リセットすると、すべてのアプリがデータごとアンインストールされるので[^android-reset]、コードをスマホの中にしか保存していない<Term slug="totp">認証アプリ</Term>では、コードが消えてしまいます。先に新しいスマホへ移しておきましょう。Google Authenticatorからの取り出し方は、[2段階認証のガイド](/ja/guides/two-factor/#leave-google-authenticator)で説明しています。
+
+電話番号も変わる場合は、SMSでコードが届くアカウントすべてに新しい番号を登録し、届くことを確かめてから古いSIMを抜いてください[^ncsc]。Apple Accountについては、信頼できる電話番号をもう1つ追加しておかないと、アカウントにアクセスできなくなるおそれがあるとAppleは説明しています[^apple-iphone]。パスキーを使っているなら、何かを消去する前に、保存先を確かめておきましょう。確かめ方は[パスキーのガイド](/ja/guides/passkeys/#find-yours)にあります。
+</Tip>
+
+<Tip id="watch" priority="optional" effort={5} title="iPhoneより先にWatchを解除">
+Appleは、iPhoneを消去する前にApple Watchのペアリングを解除するよう案内しています[^apple-iphone]。ペアリングを解除するとWatchは消去され、アクティベーションロックも外れます。Watchだけを消去した場合はアクティベーションロックが残るので、iPhoneが手元にあるうちに、iPhoneから解除してください[^apple-watch]。
+
+iPhoneでApple Watchアプリを開き、<Path>マイウォッチ --> すべてのWatch</Path>と進んで、Watchの横にある情報ボタンをタップし、「Apple Watchのペアリングを解除」をタップします。Watchも売るつもりで、Watchでモバイルデータ通信プランに加入している場合は、確認の画面でプランを削除してください[^apple-watch]。
+</Tip>
+
+## 買い手が使えるように
+
+<Tip id="locks" priority="essential" effort={5} title="サインアウトしないと買い手が使えない">
+iPhoneとAndroidスマホは、リセットしたあとも持ち主のアカウントに結びついたままなので、盗んだ人が自分のものとしてセットアップすることはできません。iPhoneではこれをアクティベーションロックといい、誰かがiPhoneを消去したり、もう一度セットアップしたりする前に、持ち主のApple Accountのパスワードを求めます[^apple-al]。Androidでは、保護されたスマホがリセットされると、持ち主のGoogleアカウントか画面ロックを知っている人しか使えなくなります[^google-frp]。Appleは中古のiPhoneを買う人に対して、ロックがかかったままなら、すぐに売り手に返すよう呼びかけています[^apple-al]。
+
+<Platforms>
+<Platform name="ios">
+iPhoneは、Apple Accountのパスワードを手元に用意したうえで、本体の設定から消去してください（やり方は次の項目で説明します）。そうすれば、消去の途中で「探す」とアクティベーションロックがオフになります[^apple-iphone]。iCloud.comの「デバイスを探す」からリモートで消去した場合は、アクティベーションロックがオンのまま残ることがあります[^apple-al]。また、先にApple Accountからサインアウトするなら、「消去せずにサインアウト」は選ばないでください。写真、パスワード、ヘルスケアのデータなど、ほとんどのデータがiPhoneに残ってしまいます[^apple-signout]。
+</Platform>
+<Platform name="android">
+リセットする前に、スマホからGoogleアカウントを削除してください。そうすると、この保護がオフになります[^google-frp]。<Path>設定 --> パスワードとアカウント</Path>（スマホによっては「ユーザーとアカウント」や「アカウントを管理」）を開き、Googleアカウントをタップして「アカウントを削除」をタップします[^android-accounts]。GoogleのPixelヘルプには、Googleアカウントを削除するとバックアップも削除されると書かれているので、新しいスマホへの復元が終わってから削除しましょう[^pixel-reset]。Samsungのスマホでは、<Path>設定 --> アカウントとバックアップ --> アカウントを管理</Path>からSamsungアカウントも削除してください。Samsungも、修理に出す前にこうしておくよう求めています[^samsung]。Appleの下取りプログラムでさえ、サインインしたままのAndroidスマホは受け付けられない場合があるとしています[^apple-iphone]。
+</Platform>
+</Platforms>
+
+iPhoneをもう手放していて、まだ自分のアカウントにロックされたままなら、ブラウザからそのiPhoneをアカウントから削除できるとAppleは説明しています。買い手が代わりに削除することはできません[^apple-al]。
+</Tip>
+
+## データを消去する
+
+<Tip id="erase-phone" priority="essential" effort={15} title="スマホは本体の設定から消去する">
+<Platforms>
+<Platform name="ios">
+<Path>設定 --> 一般 --> 転送またはiPhoneをリセット</Path>と進み、「すべてのコンテンツと設定を消去」をタップしてパスコードを入力します。eSIMも消去するか聞かれたら、iPhoneはほかの人の手に渡るので、消去するほうを選んでください[^apple-iphone]。消去するとApple Payのカードも削除されますが、iCloudからは何も削除されません[^apple-iphone]。
+</Platform>
+<Platform name="android">
+Pixelでは、<Path>設定 --> システム --> リセット オプション --> すべてのデータを消去（初期設定にリセット）</Path>と進み、「すべてのデータを消去」をタップします。PINを求められたら入力し、もう一度「すべてのデータを消去」をタップしてください[^pixel-reset]。「eSIM を消去」が表示されたらオンにして、eSIMも一緒に消去しましょう。なお、eSIMを消去してもモバイル サービスプランは解約されません[^aosp-strings]。ほかのスマホでは、リセットが「設定」の別の場所にあることがあり、Googleはメーカーのヘルプを確認するよう勧めています[^android-reset]。リセットには最長1時間かかることがあるので、先に70%以上まで充電しておきましょう[^android-reset]。
+</Platform>
+</Platforms>
+
+SIMカードとメモリカードは買い手に渡すものではないので、手放す前に抜いておきましょう[^apple-iphone]。
+
+NCSCは、本体に備わった消去機能を、データを確実に消すいちばんの方法としています（ただし、専用の機材を持った専門家が本気で取り組めば、一部を復元できるかもしれないとも付け加えています）[^ncsc]。iPhoneでは、消去するとデータの<Term slug="encryption-at-rest">暗号化</Term>に使われていた鍵が破棄されるので、中に残ったデータは読めなくなります[^apple-erase]。ストレージを上書きしてもっと徹底的に消すとうたうアプリもありますが、本体の消去機能と大差はありません。フラッシュストレージには、アプリからは届かない予備の領域があるからです[^nist]。
+</Tip>
+
+<Tip id="erase-computer" priority="essential" effort={60} title="パソコンはドライブごと消去する">
+<Platforms>
+<Platform name="macos">
+AppleシリコンかT2チップを搭載し、macOS Monterey以降を使っているMacでは、<Path>Appleメニュー --> システム設定 --> 一般 --> 転送またはリセット</Path>を選び、「すべてのコンテンツと設定を消去」をクリックします。ログインパスワードに続いてApple Accountのパスワードを求められ、Appleのサービスからサインアウトされます。もう一度サインインするよう促すメッセージが表示されても無視して、「すべてのコンテンツと設定を消去」をクリックしてください[^apple-mac-erase]。iPhoneと同じく、消去すると鍵が破棄されるので、ドライブのデータは読めなくなります[^apple-erase]。再起動して設定アシスタントが表示されたら、電源が切れるまで電源ボタンを押し続けてください。そうすれば、新しい持ち主はセットアップの最初の画面から始められます[^apple-mac-erase]。
+
+古いMacには「すべてのコンテンツと設定を消去」がありません。その場合は、iCloudとiMessageからサインアウトしてから、macOS復旧のディスクユーティリティでディスクを消去し、macOSを再インストールします。再起動して設定アシスタントが表示されたら、「command + Q」キーを押してシステムを終了します。これで、新しい持ち主がすぐに使い始められる状態になります[^apple-mac-sell]。
+</Platform>
+<Platform name="windows">
+<Path>設定 --> システム --> 回復</Path>と進み、「PC のリセット」を選んで「すべて削除する」を選び、「データの消去」をオンにします。時間は長くかかりますが、削除したファイルを復元しにくくなるので、PCを売ったり譲ったりするときはこちらを使うようMicrosoftは勧めています。ただし、政府や業界のデータ消去基準を満たすものではない、ともMicrosoftは説明しています[^ms-reset]。
+
+PCが暗号化されている場合は、始める前にBitLockerの回復キーを手元に用意しておきましょう。リセットの途中で画面が15分以上真っ暗になることがありますが、自分で再起動するとリセットが失敗するおそれがあるので、そのまま待ってください[^ms-reset]。
+</Platform>
+</Platforms>
+</Tip>
+
+## 古いHDDとUSBメモリ
+
+<Tip id="old-hard-drives" priority="advanced" effort={120} title="上書きツールは古いHDDだけに使う">
+上書きツールは、ドライブのすみずみまで意味のないデータを書き込んで、元のデータを置き換えます。NIST（米国国立標準技術研究所）によれば、HDD（ハードディスク）なら、研究所レベルの手法を使っても、ふつうはデータを復元できなくなります[^nist]。そのため、暗号化していなかった古いパソコンや外付けHDDには、やる価値があります。Awesome Privacyのリストにある次の2つのアプリは、ドライブ全体を消去できます。
+
+<Picks section="Data Erasers" skip={['eraser', 'sdelete', 'ow-shredder', 'shred', 'secure-remove', 'mr-phone']} level={4} />
+
+フラッシュストレージを使っているもの、つまりSSD、スマホ、USBメモリ、メモリカードには使わないでください。フラッシュストレージには予備の領域があり、劣化に合わせてデータの置き場所を移していくので、上書きツールでは全領域に書き込めません。NISTも、上書きではほとんど守れないとしています[^nist]。SSDを搭載したノートパソコンなら、上で説明したリセットを使いましょう。また、知らない人に見られたら困るものを入れていたUSBメモリやメモリカードは、売らずに手元に置いておき、次に使うものは[最初から暗号化しましょう](/ja/guides/encrypt-your-devices/#backups-and-drives)。
+</Tip>
+
+## 手放したあとに
+
+<Tip id="remove-from-account" priority="essential" effort={5} title="アカウントのデバイス一覧から外す">
+消去が済んだら、古いデバイスをアカウントから削除しましょう。Apple Accountに登録されているデバイスは、2ファクタ認証の確認コードを受け取ったり、パスワードを変更したりできますが、削除すればiCloudは使えなくなり、確認コードも表示されなくなります[^apple-devices]。iPhoneなら「設定」、Macなら「システム設定」を開いて自分の名前をタップまたはクリックし、下にスクロールしてそのデバイスを選んで、「アカウントから削除」を選びます[^apple-devices]。Googleアカウントの場合は、<Path>myaccount.google.com --> セキュリティとログイン --> すべてのデバイスを管理</Path>と進み、そのスマホを選んで「ログアウト」を選びます[^google-devices]。
+
+こうした準備をしないまま、もう渡してしまった場合は、新しい持ち主に消去してもらい、上の手順でデバイスの一覧から外して、Apple Accountのパスワードを変更してください。そうすれば、相手がiCloudのデータを削除することはできなくなります[^apple-iphone]。
+</Tip>
+
+スマートテレビやスマートスピーカー、活動量計、ゲーム機にも個人データが入っています。売ったり譲ったりする前に、メーカーが案内している初期化の方法を調べておきましょう[^ncsc]。
+
+2026年12月時点で、iOS 26以降とmacOS Monterey以降のAppleのヘルプ、GoogleのAndroidとPixelのヘルプ、Windows 11のMicrosoftのヘルプ、NIST SP 800-88 Rev. 2で確認しました。
+
+[^ncsc]: [NCSC：中古デバイスの購入、売却、寄付](https://www.ncsc.gov.uk/guidance/buying-selling-second-hand-devices)
+[^apple-iphone]: [Apple サポート：iPhoneやiPadを売却、譲渡、下取りに出す前にやっておくべきこと](https://support.apple.com/ja-jp/109511)
+[^apple-watch]: [Apple サポート：Apple Watchのペアリングを解除して消去する](https://support.apple.com/ja-jp/108372)
+[^apple-al]: [Apple サポート：iPhoneとiPadのアクティベーションロック](https://support.apple.com/ja-jp/108794)
+[^google-frp]: [Android ヘルプ：他人に無断で使用されないようにデバイスを保護する](https://support.google.com/android/answer/9459346?hl=ja)
+[^apple-signout]: [Apple サポート：「消去せずにサインアウト」を選択した場合](https://support.apple.com/ja-jp/122682)
+[^android-accounts]: [Android ヘルプ：Android でアカウントを追加または削除する](https://support.google.com/android/answer/7664951?hl=ja)
+[^pixel-reset]: [Google Pixel ヘルプ：Google Pixel を出荷時の設定にリセットする方法](https://support.google.com/pixelphone/answer/4596836?hl=ja)
+[^samsung]: [Samsung サポート：Galaxyスマホのアカウントと画面ロックを削除するには](https://www.samsung.com/au/support/mobile-devices/remove-accounts-and-screen-lock/)
+[^aosp-strings]: [Android オープンソース プロジェクト：設定アプリの文字列](https://android.googlesource.com/platform/packages/apps/Settings/+/refs/heads/android17-release/res/values/strings.xml)
+[^android-reset]: [Android ヘルプ：Android デバイスを出荷時の設定にリセットする](https://support.google.com/android/answer/6088915?hl=ja)
+[^apple-erase]: [Appleプラットフォーム導入：Appleデバイスを消去する](https://support.apple.com/ja-jp/guide/deployment/dep0a819891e/web)
+[^nist]: [NIST SP 800-88 Rev. 2：媒体のサニタイズに関するガイドライン](https://csrc.nist.gov/pubs/sp/800/88/r2/final)
+[^apple-mac-erase]: [Apple サポート：Macを消去して工場出荷時の初期設定にリセットする](https://support.apple.com/ja-jp/102664)
+[^apple-mac-sell]: [Apple サポート：Macを売却、譲渡、下取り、リサイクルする前にやっておくべきこと](https://support.apple.com/ja-jp/102773)
+[^ms-reset]: [Microsoft サポート：PC を初期状態に戻す](https://support.microsoft.com/ja-jp/windows/reset-your-pc-0ef73740-b927-549b-b7c9-e6f2b48d275e)
+[^apple-devices]: [Apple サポート：Apple Accountにサインインしているデバイスを確認する](https://support.apple.com/ja-jp/102649)
+[^google-devices]: [Google アカウント ヘルプ：アカウントにアクセスしたデバイスを確認する](https://support.google.com/accounts/answer/3067630?hl=ja)

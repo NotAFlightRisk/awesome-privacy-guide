@@ -1,0 +1,122 @@
+---
+title: "Cómo borrar tu teléfono o tu portátil antes de venderlo"
+description: "Para borrar un teléfono o un portátil basta con su propio restablecimiento de fábrica. Te explicamos cómo pasar tus códigos de inicio de sesión a otro sitio, cerrar sesión para que quien lo compre pueda usarlo y borrarlo bien."
+source: "6aa22ef403cae057"
+sha: "2bd6b140d290336590c20289a1a975fa415b3842"
+---
+
+<Short>
+El NCSC, el organismo británico de ciberseguridad, dice que la mejor forma de borrar un teléfono es su propio restablecimiento de fábrica, y los portátiles también traen uno. En un iPhone o en un Mac reciente, al borrarlo se eliminan las claves con las que están cifrados tus datos, así que lo que queda no se puede leer. Casi todo el trabajo está antes y después del restablecimiento: [pasar tus códigos de inicio de sesión a otro sitio](#two-factor) antes de que se borren, [cerrar sesión como es debido](#locks) para que quien lo compre pueda configurarlo y [borrarlo desde sus propios ajustes](#erase-phone), eSIM incluida. Las herramientas que sobrescriben los datos solo merecen la pena en los [discos duros mecánicos antiguos](#old-hard-drives).
+</Short>
+
+## Antes de borrarlo
+
+<Tip id="backup" priority="essential" effort={30} title="Haz una copia de seguridad y no borres nada a mano">
+Al borrarlo se elimina todo lo que hay en el dispositivo, así que haz una copia de seguridad de lo que quieras conservar antes de empezar[^ncsc]. La [guía de copias de seguridad](/es/guias/backups/) explica cómo hacerla, y también cómo comprobar que una copia se puede restaurar de verdad.
+
+No te pongas a borrar fotos y mensajes uno a uno para hacer limpieza. Si has iniciado sesión en iCloud, lo que borras en el iPhone también desaparece de iCloud y de tus otros dispositivos, mientras que si borras el teléfono entero, tu copia de iCloud se queda como está[^apple-iphone].
+
+El NCSC también aconseja comprobar que sabes las contraseñas de las cuentas en las que tienes la sesión iniciada en el teléfono, como la del banco o la del correo. Si controlas desde el teléfono algún dispositivo inteligente de casa, asegúrate de que también puedes gestionarlo desde otro dispositivo[^ncsc].
+</Tip>
+
+<Tip id="two-factor" priority="essential" effort={15} title="Saca primero tus códigos de inicio de sesión">
+Si recibes en el teléfono los códigos que necesitas para iniciar sesión, configúralos en otro sitio antes de borrarlo y comprueba que ahí funcionan[^ncsc]. Al restablecerlo se desinstalan todas las apps junto con sus datos[^android-reset], así que una <Term slug="totp">app de autenticación</Term> que solo guarda los códigos en el teléfono los pierde. Pasa primero esos códigos a tu teléfono nuevo. La [guía de autenticación de dos factores](/es/guias/two-factor/#leave-google-authenticator) explica cómo sacarlos de Google Authenticator.
+
+Si además cambias de número, pon el nuevo en todas las cuentas que te envían códigos por SMS, y comprueba que funciona, antes de quitar la SIM antigua[^ncsc]. En el caso de tu Cuenta de Apple, Apple dice que tienes que añadir otro número de teléfono de confianza, o podrías perder el acceso a ella[^apple-iphone]. Si usas llaves de acceso, comprueba dónde están guardadas antes de borrar nada, como explica la [guía de llaves de acceso](/es/guias/passkeys/#find-yours).
+</Tip>
+
+<Tip id="watch" priority="optional" effort={5} title="Desenlaza el Apple Watch antes de entregar el iPhone">
+Apple dice que desenlaces el reloj antes de borrar el iPhone[^apple-iphone]. Al desenlazarlo, el reloj se borra y se quita su Bloqueo de activación. Si borras solo el reloj, el Bloqueo de activación sigue activado, así que hazlo desde el teléfono mientras todavía lo tengas[^apple-watch].
+
+Abre la app Apple Watch en el iPhone, ve a <Path>Mi reloj --> Todos los relojes</Path>, toca el botón de información junto al reloj y luego «Desenlazar el Apple Watch». Si también vas a vender el reloj y tiene su propio plan de datos móviles, elimina el plan cuando te lo pregunte[^apple-watch].
+</Tip>
+
+## Déjalo listo para quien lo compre
+
+<Tip id="locks" priority="essential" effort={5} title="Cierra bien la sesión o no podrán configurarlo">
+Un iPhone o un teléfono Android sigue vinculado a tu cuenta incluso después de restablecerlo, para que, si alguien lo roba, no pueda configurarlo como suyo. En el iPhone se llama Bloqueo de activación, y pide la contraseña de tu Cuenta de Apple antes de que nadie pueda borrar el teléfono o volver a configurarlo[^apple-al]. En Android, un teléfono protegido que se ha restablecido solo se puede usar con los datos de tu Cuenta de Google o con tu bloqueo de pantalla[^google-frp]. Apple les dice a quienes compran un iPhone de segunda mano que lo devuelvan enseguida si sigue bloqueado[^apple-al].
+
+<Platforms>
+<Platform name="ios">
+Bórralo desde los ajustes del propio iPhone (lo verás en el siguiente consejo) con la contraseña de tu Cuenta de Apple a mano, porque así se desactivan Buscar y el Bloqueo de activación a la vez[^apple-iphone]. Si lo borras a distancia, desde Buscar Dispositivos en iCloud.com, el Bloqueo de activación puede seguir activado[^apple-al]. Y si antes cierras la sesión de tu Cuenta de Apple, no elijas «Cerrar sesión sin borrar», porque deja en el teléfono la mayoría de tus datos, incluidas tus fotos, tus contraseñas y tus datos de salud[^apple-signout].
+</Platform>
+<Platform name="android">
+Quita tu Cuenta de Google del teléfono antes de restablecerlo, porque así se desactiva esta protección[^google-frp]. Ve a <Path>Ajustes --> Contraseñas y cuentas</Path> (en algunos teléfonos se llama «Usuarios y cuentas» o «Gestionar cuentas»), toca tu Cuenta de Google y luego «Quitar cuenta»[^android-accounts]. La ayuda de Pixel de Google avisa de que, si quitas tu Cuenta de Google, se elimina tu copia de seguridad, así que hazlo cuando tu teléfono nuevo ya la haya restaurado[^pixel-reset]. En un teléfono Samsung, quita también tu cuenta de Samsung desde <Path>Ajustes --> Cuentas y copia de seguridad --> Administrar cuentas</Path>, como pide Samsung antes de llevar un teléfono a reparar[^samsung]. Hasta el programa de intercambio de Apple avisa de que podría rechazar un teléfono Android que siga con la sesión iniciada[^apple-iphone].
+</Platform>
+</Platforms>
+
+Si un iPhone ya no está en tus manos y sigue vinculado a tu cuenta, Apple dice que puedes quitarlo de tu cuenta desde un navegador, algo que quien lo compró no puede hacer por ti[^apple-al].
+</Tip>
+
+## Bórralo
+
+<Tip id="erase-phone" priority="essential" effort={15} title="Borra el teléfono desde sus propios ajustes">
+<Platforms>
+<Platform name="ios">
+Ve a <Path>Ajustes --> General --> Transferir o restablecer el iPhone</Path>, toca «Borrar contenidos y ajustes» e introduce tu código. Cuando te pregunte si quieres borrar también la eSIM, elige borrarla, ya que el teléfono va a ser de otra persona[^apple-iphone]. Al borrarlo también se quitan tus tarjetas de Apple Pay, pero no se elimina nada de iCloud[^apple-iphone].
+</Platform>
+<Platform name="android">
+En un Pixel, ve a <Path>Ajustes --> Sistema --> Opciones de restablecimiento --> Volver al estado de fábrica (borrar todo)</Path>, toca «Borrar todos los datos», introduce tu PIN si te lo pide y vuelve a tocar «Borrar todos los datos»[^pixel-reset]. Si ves «Borrar eSIMs», actívalo para que la eSIM también se borre. Eso no cancela tu plan de servicios móviles[^aosp-strings]. Otros teléfonos tienen el restablecimiento en otra parte de Ajustes, y Google aconseja consultar la ayuda del fabricante[^android-reset]. Antes de empezar, cárgalo al menos al 70 %, porque el restablecimiento puede tardar hasta una hora[^android-reset].
+</Platform>
+</Platforms>
+
+Saca la tarjeta SIM y cualquier tarjeta de memoria antes de entregarlo, porque se quedan contigo y no van con el teléfono[^apple-iphone].
+
+El NCSC considera que el borrado integrado es la mejor forma de asegurarte de que tus datos desaparecen (aunque añade que una persona experta, con herramientas especializadas y mucho empeño, aún podría recuperar una parte)[^ncsc]. En un iPhone, al borrarlo se destruyen las claves con las que tus datos estaban <Term slug="encryption-at-rest">cifrados</Term>, y lo que queda en él no se puede leer[^apple-erase]. Las apps que prometen un borrado más a fondo escribiendo encima del almacenamiento no lo hacen mucho mejor, porque el almacenamiento flash guarda espacio de reserva al que no pueden llegar[^nist].
+</Tip>
+
+<Tip id="erase-computer" priority="essential" effort={60} title="Restablece el portátil con la opción que borra el disco">
+<Platforms>
+<Platform name="macos">
+En un Mac con chip de Apple o con chip T2 y macOS Monterey o posterior, selecciona <Path>menú Apple --> Ajustes del Sistema --> General --> Transferir o restablecer</Path> y haz clic en «Borrar contenidos y ajustes». Te pide la contraseña de inicio de sesión, luego la de tu Cuenta de Apple, y cierra tu sesión en los servicios de Apple. Si aparece un mensaje que te ofrece volver a iniciar sesión, ignóralo y haz clic en «Borrar contenido y ajustes»[^apple-mac-erase]. Igual que en un iPhone, al borrarlo se destruyen las claves, así que los datos del disco no se pueden leer[^apple-erase]. Cuando se reinicie en el asistente de configuración, mantén pulsado el botón de encendido hasta que se apague, para que quien lo reciba empiece desde la pantalla de configuración[^apple-mac-erase].
+
+Los Mac más antiguos no tienen «Borrar contenidos y ajustes». En ellos, cierra la sesión de iCloud y de iMessage, borra el disco con la Utilidad de Discos desde Recuperación de macOS y reinstala macOS. Cuando se reinicie en el asistente de configuración, pulsa Comando-Q para apagarlo, y quedará listo para quien lo reciba[^apple-mac-sell].
+</Platform>
+<Platform name="windows">
+Ve a <Path>Configuración --> Sistema --> Recuperación</Path>, selecciona «Restablecer PC», elige «Quitar todo» y activa la opción «Limpiar datos». Tarda más, pero Microsoft dice que es la que hay que usar si vas a vender o regalar un PC, porque hace más difícil recuperar los archivos borrados. Microsoft también dice que no cumple los estándares gubernamentales ni los del sector para el borrado de datos[^ms-reset].
+
+Si el PC está cifrado, ten a mano la clave de recuperación de BitLocker antes de empezar. Durante el restablecimiento, la pantalla puede quedarse en negro 15 minutos o más, y si lo reinicias tú, el restablecimiento puede fallar, así que no lo toques hasta que termine[^ms-reset].
+</Platform>
+</Platforms>
+</Tip>
+
+## Discos antiguos y memorias USB
+
+<Tip id="old-hard-drives" priority="advanced" effort={120} title="Sobrescribe solo los discos duros mecánicos antiguos">
+Las herramientas de sobrescritura escriben datos basura en todas las partes de un disco para sustituir lo que había. En un disco duro mecánico, el NIST, el instituto de normalización de Estados Unidos, dice que eso suele impedir que se recuperen los datos incluso con técnicas de laboratorio[^nist], así que merece la pena en un ordenador antiguo o en un disco duro externo que nunca se cifró. Estas dos apps de la lista de Awesome Privacy borran un disco entero:
+
+<Picks section="Data Erasers" skip={['eraser', 'sdelete', 'ow-shredder', 'shred', 'secure-remove', 'mr-phone']} level={4} />
+
+No las uses en nada que tenga almacenamiento flash, es decir, un SSD, un teléfono, una memoria USB o una tarjeta de memoria. La memoria flash guarda espacio de reserva y va moviendo los datos a medida que se desgasta, así que una herramienta no llega a todo, y el NIST dice que sobrescribirla protege muy poco[^nist]. Para un portátil con SSD, usa el restablecimiento de arriba. Y si en una memoria USB o una tarjeta de memoria has guardado algo que no querrías que leyera alguien a quien no conoces, quédatela en vez de venderla y [cifra la siguiente](/es/guias/encrypt-your-devices/#backups-and-drives) desde el principio.
+</Tip>
+
+## Cuando ya no lo tengas
+
+<Tip id="remove-from-account" priority="essential" effort={5} title="Quítalo de la lista de dispositivos de tu cuenta">
+Una vez borrado, quita el dispositivo antiguo de tus cuentas. Un dispositivo vinculado a tu Cuenta de Apple puede recibir tus códigos de autenticación de dos factores y cambiar tu contraseña, y cuando lo quitas, ya no puede usar iCloud ni mostrar tus códigos[^apple-devices]. Abre Ajustes en un iPhone, o Ajustes del Sistema en un Mac, toca o haz clic en tu nombre, desplázate hasta el dispositivo y elige «Eliminar de la cuenta»[^apple-devices]. Para una Cuenta de Google, ve a <Path>myaccount.google.com --> Seguridad e inicio de sesión --> Gestionar todos los dispositivos</Path>, elige el teléfono y selecciona «Cerrar sesión»[^google-devices].
+
+Si ya lo has entregado sin hacer todo esto, pide a quien lo tenga ahora que lo borre, quítalo de la lista de dispositivos como se explica arriba y cambia la contraseña de tu Cuenta de Apple, para que no pueda borrar nada de tu iCloud[^apple-iphone].
+</Tip>
+
+Los televisores inteligentes, los altavoces, las pulseras de actividad y las videoconsolas también guardan datos personales, así que, antes de venderlos o regalarlos, busca en la web del fabricante cómo restablecerlos de fábrica[^ncsc].
+
+Pasos comprobados en diciembre de 2026 según la documentación de Apple para iOS 26 o posterior y macOS Monterey o posterior, la ayuda de Android y de Pixel de Google, la de Microsoft para Windows 11 y la guía NIST SP 800-88 Rev. 2.
+
+[^ncsc]: [NCSC: Comprar, vender y donar dispositivos de segunda mano](https://www.ncsc.gov.uk/guidance/buying-selling-second-hand-devices)
+[^apple-iphone]: [Soporte técnico de Apple: Qué debes hacer antes de vender, regalar o renovar tu iPhone o iPad](https://support.apple.com/es-es/109511)
+[^apple-watch]: [Soporte técnico de Apple: Desenlazar y borrar el Apple Watch](https://support.apple.com/es-es/108372)
+[^apple-al]: [Soporte técnico de Apple: Bloqueo de activación para iPhone y iPad](https://support.apple.com/es-es/108794)
+[^google-frp]: [Ayuda de Android: Impedir que otros usuarios utilicen tu dispositivo sin permiso](https://support.google.com/android/answer/9459346?hl=es)
+[^apple-signout]: [Soporte técnico de Apple: Qué sucede después de elegir Cerrar sesión sin borrar](https://support.apple.com/es-es/122682)
+[^android-accounts]: [Ayuda de Android: Añadir o quitar una cuenta en Android](https://support.google.com/android/answer/7664951?hl=es)
+[^pixel-reset]: [Ayuda de Teléfono Pixel: Restablecer el estado de fábrica del teléfono Google Pixel](https://support.google.com/pixelphone/answer/4596836?hl=es)
+[^samsung]: [Soporte técnico de Samsung: ¿Cómo quito las cuentas y el bloqueo de pantalla de mi teléfono Galaxy?](https://www.samsung.com/au/support/mobile-devices/remove-accounts-and-screen-lock/)
+[^aosp-strings]: [Android Open Source Project: Textos de la aplicación Ajustes](https://android.googlesource.com/platform/packages/apps/Settings/+/refs/heads/android17-release/res/values/strings.xml)
+[^android-reset]: [Ayuda de Android: Restablecer los datos de fábrica de un dispositivo Android](https://support.google.com/android/answer/6088915?hl=es)
+[^apple-erase]: [Implementación de las plataformas de Apple: Borrar los dispositivos Apple](https://support.apple.com/es-es/guide/deployment/dep0a819891e/web)
+[^nist]: [NIST SP 800-88 Rev. 2: Directrices para el borrado seguro de soportes](https://csrc.nist.gov/pubs/sp/800/88/r2/final)
+[^apple-mac-erase]: [Soporte técnico de Apple: Borrar el Mac y restablecer la configuración de fábrica](https://support.apple.com/es-es/102664)
+[^apple-mac-sell]: [Soporte técnico de Apple: Qué hacer antes de vender, regalar, intercambiar o reciclar tu Mac](https://support.apple.com/es-es/102773)
+[^ms-reset]: [Soporte técnico de Microsoft: Restablecer el equipo](https://support.microsoft.com/es-es/windows/reset-your-pc-0ef73740-b927-549b-b7c9-e6f2b48d275e)
+[^apple-devices]: [Soporte técnico de Apple: Comprobar los dispositivos en los que has iniciado sesión con tu cuenta de Apple](https://support.apple.com/es-es/102649)
+[^google-devices]: [Ayuda de Cuenta de Google: Ver los dispositivos con acceso a la cuenta](https://support.google.com/accounts/answer/3067630?hl=es)

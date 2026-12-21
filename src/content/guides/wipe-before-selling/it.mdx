@@ -1,0 +1,122 @@
+---
+title: "Come resettare il telefono o il portatile prima di venderlo"
+description: "Per cancellare tutto da un telefono o da un portatile basta il ripristino integrato. Ecco come spostare i codici di accesso, uscire dagli account così chi compra potrà usarlo, e cancellarlo nel modo giusto."
+source: "6aa22ef403cae057"
+sha: "2bd6b140d290336590c20289a1a975fa415b3842"
+---
+
+<Short>
+Secondo l'NCSC, il centro nazionale britannico per la cybersicurezza, il ripristino integrato è il modo migliore per cancellare un telefono, e anche i portatili ne hanno uno. Su un iPhone o un Mac recente, l'inizializzazione butta via le chiavi con cui sono crittografati i tuoi dati, quindi quello che resta non si può leggere. Il grosso del lavoro sta prima e dopo il ripristino: [sposta altrove i codici di accesso](#two-factor) prima che vengano cancellati, [esci dagli account nel modo giusto](#locks), altrimenti chi lo compra non riesce a configurarlo, e [cancella tutto dalle impostazioni del dispositivo](#erase-phone), eSIM compresa. Gli strumenti di sovrascrittura servono solo sui [vecchi dischi rigidi meccanici](#old-hard-drives).
+</Short>
+
+## Prima di cancellarlo
+
+<Tip id="backup" priority="essential" effort={30} title="Fai il backup senza cancellare le cose una a una">
+Il ripristino elimina tutto quello che c'è sul dispositivo, quindi prima di cominciare fai il backup di quello che vuoi tenere.[^ncsc] La [guida ai backup](/it/guide/backups/) spiega come farlo, e anche come controllare che un backup si possa davvero ripristinare.
+
+Non metterti a fare pulizia prima, cancellando foto e messaggi uno alla volta. Se hai fatto l'accesso a iCloud, quello che elimini sull'iPhone sparisce anche da iCloud e dagli altri tuoi dispositivi, mentre inizializzare l'intero telefono lascia intatta la copia su iCloud.[^apple-iphone]
+
+L'NCSC consiglia anche di assicurarti di ricordare le password degli account a cui resti collegato dal telefono, come la banca e l'email. Se con il telefono gestisci dei dispositivi smart in casa, verifica di poterli controllare anche da un altro apparecchio.[^ncsc]
+</Tip>
+
+<Tip id="two-factor" priority="essential" effort={15} title="Prima sposta altrove i codici di accesso">
+Se il telefono riceve i codici che ti servono per accedere, configurali da un'altra parte prima di cancellarlo e controlla che lì funzionino.[^ncsc] Il ripristino disinstalla tutte le app insieme ai loro dati,[^android-reset] quindi un'<Term slug="totp">app di autenticazione</Term> che tiene i codici solo sul telefono li perde. Sposta prima quei codici sul nuovo telefono. La [guida all'autenticazione a due fattori](/it/guide/two-factor/#leave-google-authenticator) spiega come tirarli fuori da Google Authenticator.
+
+Se cambi anche numero, metti quello nuovo su tutti gli account che ti mandano i codici via SMS, e controlla che funzioni, prima di togliere la vecchia SIM.[^ncsc] Per l'Apple Account, Apple dice che devi aggiungere un altro numero di telefono attendibile, altrimenti rischi di non poterci più accedere.[^apple-iphone] Se usi le passkey, controlla dove sono salvate prima di cancellare qualsiasi cosa, come spiega la [guida alle passkey](/it/guide/passkeys/#find-yours).
+</Tip>
+
+<Tip id="watch" priority="optional" effort={5} title="Annulla l'abbinamento dell'Apple Watch finché hai l'iPhone">
+Apple dice di annullare l'abbinamento dell'orologio prima di inizializzare l'iPhone.[^apple-iphone] Annullare l'abbinamento inizializza l'orologio e rimuove il blocco di attivazione. Se invece inizializzi l'orologio da solo, senza passare dall'iPhone, il blocco di attivazione resta attivo, quindi fallo dal telefono finché ce l'hai ancora.[^apple-watch]
+
+Apri l'app Watch sull'iPhone, vai in <Path>Apple Watch --> Tutti gli Apple Watch</Path>, tocca il pulsante Info accanto all'orologio e poi «Annulla abbinamento Apple Watch». Se vendi anche l'orologio e ha un suo piano cellulare, rimuovi il piano quando te lo chiede.[^apple-watch]
+</Tip>
+
+## Fai in modo che chi compra possa usarlo
+
+<Tip id="locks" priority="essential" effort={5} title="Esci per bene, o chi compra non può configurarlo">
+Gli iPhone e i telefoni Android restano legati al tuo account anche dopo il ripristino, così chi li ruba non può configurarli come propri. Sull'iPhone è il blocco di attivazione, che chiede la password del tuo Apple Account a chiunque provi a inizializzare il telefono o a configurarlo di nuovo.[^apple-al] Su Android, se un telefono protetto viene resettato, può usarlo solo chi conosce i dati del tuo Account Google o il tuo blocco schermo.[^google-frp] Apple dice a chi compra un iPhone usato di restituirlo subito se è ancora bloccato.[^apple-al]
+
+<Platforms>
+<Platform name="ios">
+Inizializza l'iPhone dalle sue impostazioni (te lo spieghiamo nel prossimo consiglio) con la password dell'Apple Account a portata di mano, perché così si disattivano anche «Dov'è» e il blocco di attivazione.[^apple-iphone] Dopo un'inizializzazione fatta da remoto, da Trova Dispositivi su iCloud.com, il blocco di attivazione può restare attivo.[^apple-al] E se prima esci dall'Apple Account, non scegliere «Esci, ma non inizializzare», che lascia sul telefono la maggior parte dei tuoi dati, comprese le foto, le password e i dati di Salute.[^apple-signout]
+</Platform>
+<Platform name="android">
+Prima del ripristino rimuovi dal telefono il tuo Account Google: è questo che disattiva la protezione.[^google-frp] Vai in <Path>Impostazioni --> Password e account</Path> (su alcuni telefoni si chiama «Utenti e account» oppure «Gestisci account»), tocca il tuo Account Google e poi «Rimuovi account».[^android-accounts] La guida di Google per i Pixel avverte che rimuovere l'Account Google elimina il backup, quindi fallo solo quando il nuovo telefono ha già ripristinato i dati dal backup.[^pixel-reset] Su un telefono Samsung rimuovi anche l'Account Samsung, da <Path>Impostazioni --> Account e backup --> Gestisci account</Path>, come Samsung chiede di fare prima di portare un telefono in assistenza.[^samsung] Persino il programma di permuta di Apple avverte che un telefono Android ancora collegato al tuo account potrebbe non essere accettato.[^apple-iphone]
+</Platform>
+</Platforms>
+
+Se un iPhone l'hai già dato via ed è ancora bloccato sul tuo account, Apple dice che puoi rimuoverlo dall'account da un browser, e questo chi l'ha comprato non può farlo al posto tuo.[^apple-al]
+</Tip>
+
+## Cancella tutto
+
+<Tip id="erase-phone" priority="essential" effort={15} title="Cancella tutto dalle impostazioni del telefono">
+<Platforms>
+<Platform name="ios">
+Vai in <Path>Impostazioni --> Generali --> Trasferisci o inizializza iPhone</Path>, tocca «Inizializza contenuto e impostazioni» e inserisci il codice. Quando ti chiede se inizializzare anche la eSIM, scegli di sì, visto che il telefono passa a qualcun altro.[^apple-iphone] L'inizializzazione toglie anche le tue carte da Apple Pay, ma non elimina niente da iCloud.[^apple-iphone]
+</Platform>
+<Platform name="android">
+Su un Pixel, vai in <Path>Impostazioni --> Sistema --> Opzioni di ripristino --> Cancella tutti i dati (ripristino dei dati di fabbrica)</Path>, poi tocca «Cancella tutti i dati», inserisci il PIN se te lo chiede e tocca di nuovo «Cancella tutti i dati».[^pixel-reset] Se compare l'opzione «Resetta eSIM», attivala, così viene cancellata anche la eSIM. Il tuo piano dati mobile non viene annullato.[^aosp-strings] Gli altri telefoni mettono il ripristino in un altro punto delle Impostazioni, e Google consiglia di guardare la guida del produttore.[^android-reset] Prima caricalo almeno al 70%, perché il ripristino può durare fino a un'ora.[^android-reset]
+</Platform>
+</Platforms>
+
+Prima di darlo via togli la SIM ed eventuali schede di memoria, perché quelle restano a te, non a chi lo compra.[^apple-iphone]
+
+L'NCSC considera la cancellazione integrata il modo migliore per assicurarti che i tuoi dati siano spariti (anche se aggiunge che chi ha le competenze e gli strumenti giusti, e ci si mette d'impegno, potrebbe comunque recuperarne una parte).[^ncsc] Sull'iPhone, l'inizializzazione distrugge le chiavi con cui sono stati <Term slug="encryption-at-rest">crittografati</Term> i tuoi dati, e così quello che resta sul telefono non si può leggere.[^apple-erase] Le app che promettono una cancellazione più accurata sovrascrivendo la memoria non possono fare molto di meglio, perché la memoria flash tiene da parte dello spazio di riserva che queste app non riescono a raggiungere.[^nist]
+</Tip>
+
+<Tip id="erase-computer" priority="essential" effort={60} title="Resetta il portatile con l'opzione che cancella il disco">
+<Platforms>
+<Platform name="macos">
+Su un Mac con chip Apple o con chip T2 che ha macOS Monterey o versioni successive, scegli <Path>menu Apple --> Impostazioni di Sistema --> Generali --> Trasferisci o inizializza</Path> e fai clic su «Inizializza contenuti e impostazioni». Il Mac ti chiede la password di login, poi quella dell'Apple Account, e ti disconnette dai servizi Apple. Se compare un messaggio che ti propone di accedere di nuovo, ignoralo e fai clic su «Inizializza contenuti e impostazioni».[^apple-mac-erase] Come sull'iPhone, l'inizializzazione distrugge le chiavi, quindi i dati sul disco non si possono leggere.[^apple-erase] Quando il Mac si riavvia e mostra l'impostazione assistita, tieni premuto il tasto di accensione finché non si spegne, così chi lo riceve parte dalla schermata di configurazione.[^apple-mac-erase]
+
+I Mac meno recenti non hanno «Inizializza contenuti e impostazioni». Su quelli esci da iCloud e da iMessage, poi inizializza il disco con Utility Disco da macOS Recovery e reinstalla macOS. Quando si riavvia e mostra l'impostazione assistita, premi Comando-Q per spegnerlo, e il Mac resta pronto per chi lo riceve.[^apple-mac-sell]
+</Platform>
+<Platform name="windows">
+Vai in <Path>Impostazioni --> Sistema --> Ripristino</Path>, seleziona «Reimposta PC» e scegli «Rimuovi tutto», poi attiva l'opzione «Pulisci dati». Ci mette di più, ma secondo Microsoft è quella da usare se vendi o regali il PC, perché rende più difficile recuperare i file eliminati. Microsoft precisa anche che non soddisfa gli standard governativi e di settore sulla cancellazione dei dati.[^ms-reset]
+
+Se il PC è crittografato, tieni a portata di mano la chiave di ripristino di BitLocker prima di cominciare. Durante il ripristino lo schermo può restare nero per 15 minuti o anche di più, e riavviarlo di tua iniziativa può far fallire il ripristino, quindi lascialo lavorare.[^ms-reset]
+</Platform>
+</Platforms>
+</Tip>
+
+## Vecchi dischi rigidi e chiavette USB
+
+<Tip id="old-hard-drives" priority="advanced" effort={120} title="Usa la sovrascrittura solo sui vecchi dischi meccanici">
+Gli strumenti di sovrascrittura scrivono dati senza senso su ogni parte di un disco, al posto di quello che c'era. Secondo il NIST, l'ente statunitense che si occupa di standard tecnici, su un disco rigido meccanico di solito questo impedisce di recuperare i dati anche con tecniche di laboratorio,[^nist] quindi conviene farlo per un vecchio computer o per un disco rigido esterno che non è mai stato crittografato. Queste due app della lista di Awesome Privacy cancellano un disco intero:
+
+<Picks section="Data Erasers" skip={['eraser', 'sdelete', 'ow-shredder', 'shred', 'secure-remove', 'mr-phone']} level={4} />
+
+Non usarle su niente che abbia una memoria flash, cioè un SSD, un telefono, una chiavetta USB o una scheda di memoria. La memoria flash tiene da parte dello spazio di riserva e sposta i dati man mano che si consuma, quindi uno strumento non riesce a raggiungerla tutta, e il NIST dice che sovrascriverla protegge molto poco.[^nist] Per un portatile con un SSD usa il ripristino descritto sopra. E se una chiavetta USB o una scheda di memoria ha contenuto qualcosa che non vorresti mai far leggere a chi non conosci, tienila invece di venderla, e [crittografa la prossima](/it/guide/encrypt-your-devices/#backups-and-drives) fin dall'inizio.
+</Tip>
+
+## Dopo averlo dato via
+
+<Tip id="remove-from-account" priority="essential" effort={5} title="Toglilo dai dispositivi del tuo account">
+Dopo averlo cancellato, rimuovi il vecchio dispositivo dai tuoi account. Un dispositivo collegato al tuo Apple Account può ricevere i codici per l'autenticazione a due fattori e cambiare la password, mentre uno rimosso non può più usare iCloud né mostrare i tuoi codici.[^apple-devices] Apri Impostazioni sull'iPhone, o Impostazioni di Sistema sul Mac, tocca o fai clic sul tuo nome, scorri fino al dispositivo e scegli «Rimuovi dall'account».[^apple-devices] Per un Account Google, vai in <Path>myaccount.google.com --> Sicurezza e accesso --> Gestisci tutti i dispositivi</Path>, scegli il telefono e poi «Esci».[^google-devices]
+
+Se ne hai già consegnato uno senza fare tutto questo, chiedi a chi l'ha ricevuto di inizializzarlo, toglilo dall'elenco dei dispositivi come spiegato sopra e cambia la password dell'Apple Account, così non potrà più eliminare niente dal tuo iCloud.[^apple-iphone]
+</Tip>
+
+Anche smart TV, altoparlanti smart, braccialetti fitness e console per videogiochi contengono dati personali, quindi prima di venderne o regalarne uno cerca come si fa il ripristino delle impostazioni di fabbrica nella guida del produttore.[^ncsc]
+
+Verificato a dicembre 2026 sulle guide di Apple per iOS 26 o versioni successive e per macOS Monterey o versioni successive, sulle guide di Google per Android e Pixel, sulla guida di Microsoft per Windows 11 e sul documento NIST SP 800-88 Rev. 2.
+
+[^ncsc]: [NCSC: comprare, vendere e regalare dispositivi usati](https://www.ncsc.gov.uk/guidance/buying-selling-second-hand-devices)
+[^apple-iphone]: [Supporto Apple: Cosa fare prima di vendere, cedere o permutare un iPhone o iPad](https://support.apple.com/it-it/109511)
+[^apple-watch]: [Supporto Apple: Annullare l'abbinamento e inizializzare Apple Watch](https://support.apple.com/it-it/108372)
+[^apple-al]: [Supporto Apple: Blocco di attivazione per iPhone e iPad](https://support.apple.com/it-it/108794)
+[^google-frp]: [Guida di Android: Impedire ad altri di utilizzare il dispositivo senza la tua autorizzazione](https://support.google.com/android/answer/9459346?hl=it)
+[^apple-signout]: [Supporto Apple: Cosa succede dopo aver scelto Disconnetti ma non inizializzare](https://support.apple.com/it-it/122682)
+[^android-accounts]: [Guida di Android: Aggiungere o rimuovere un account su Android](https://support.google.com/android/answer/7664951?hl=it)
+[^pixel-reset]: [Guida di Telefono Pixel: Come ripristinare i dati di fabbrica dello smartphone Google Pixel](https://support.google.com/pixelphone/answer/4596836?hl=it)
+[^samsung]: [Assistenza Samsung: come si rimuovono gli account e il blocco schermo da un telefono Galaxy?](https://www.samsung.com/au/support/mobile-devices/remove-accounts-and-screen-lock/)
+[^aosp-strings]: [Android Open Source Project: le stringhe dell'app Impostazioni](https://android.googlesource.com/platform/packages/apps/Settings/+/refs/heads/android17-release/res/values/strings.xml)
+[^android-reset]: [Guida di Android: Ripristinare le impostazioni di fabbrica del tuo dispositivo Android](https://support.google.com/android/answer/6088915?hl=it)
+[^apple-erase]: [Distribuzione della piattaforma Apple: Inizializzare i dispositivi Apple](https://support.apple.com/it-it/guide/deployment/dep0a819891e/web)
+[^nist]: [NIST SP 800-88 Rev. 2: linee guida per la sanificazione dei supporti](https://csrc.nist.gov/pubs/sp/800/88/r2/final)
+[^apple-mac-erase]: [Supporto Apple: Inizializzare il Mac e ripristinare le impostazioni di fabbrica](https://support.apple.com/it-it/102664)
+[^apple-mac-sell]: [Supporto Apple: Cosa fare prima di vendere, regalare, permutare o riciclare il tuo Mac](https://support.apple.com/it-it/102773)
+[^ms-reset]: [Supporto Microsoft: Ripristina le impostazioni di fabbrica del PC](https://support.microsoft.com/it-it/windows/reset-your-pc-0ef73740-b927-549b-b7c9-e6f2b48d275e)
+[^apple-devices]: [Supporto Apple: Controllare i dispositivi che hanno effettuato l'accesso al tuo Apple Account](https://support.apple.com/it-it/102649)
+[^google-devices]: [Guida di Account Google: Visualizza i dispositivi con accesso all'account](https://support.google.com/accounts/answer/3067630?hl=it)
