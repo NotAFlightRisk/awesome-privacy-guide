@@ -1,8 +1,8 @@
 ---
 title: "Empêcher les IA de s’entraîner sur vos conversations"
 description: "ChatGPT, Gemini, Claude et Meta AI s’entraînent par défaut sur vos conversations. Où désactiver ça, et ce qui est encore conservé, lu ou partagé une fois que c’est fait."
-source: "2e30d957826f52e9"
-sha: "27da9c90f4c439c81b4411af31c7cb6d59e069f6"
+source: "fa933674a1a27b8a"
+sha: "753c7150de57ce19984d494faea2fe05f9151495"
 ---
 
 <Short>
@@ -39,7 +39,7 @@ Quand ce réglage est activé, Anthropic peut conserver vos conversations, sans 
 <Platform name="meta-ai">
 Meta indique que vos conversations avec Meta AI servent à entraîner ses modèles,[^meta-eu] et nous n’avons trouvé aucun moyen de l’en empêcher. Depuis le 16 décembre 2025, Meta s’en sert aussi pour choisir les publicités et les publications que vous voyez,[^meta-ads] partout sauf au Royaume-Uni, dans l’Union européenne et en Corée du Sud, sans possibilité de refuser.[^tc-meta-ads] L’entreprise dit ne pas utiliser pour la publicité les conversations qui portent sur votre santé, votre religion, votre sexualité, vos opinions politiques ou vos origines ethniques.[^meta-ads]
 
-Alors ne confiez à Meta AI que ce que vous acceptez que Meta sache, ou passez par une [discussion incognito](#temporary-chat). Muse, l’agent plus récent de Meta, fonctionne autrement : il a un réglage d’entraînement dans <Path>Paramètres --> Contrôles des données (Data controls)</Path>, et Meta indique que vos conversations avec Muse ne sont pas transmises à ses systèmes publicitaires.[^muse]
+Alors ne confiez à Meta AI que ce que vous acceptez que Meta sache, ou passez par une [discussion incognito](#temporary-chat). Muse, l’agent plus récent de Meta, permet bien de désactiver l’entraînement, dans <Path>Paramètres --> Contrôles des données (Data controls)</Path>.[^muse] Mais ce réglage est indépendant du connecteur Interests de Muse, qui partage avec vos profils Instagram et Facebook un résumé de ce dont vous avez parlé avec Muse (pas les conversations elles-mêmes). Meta se sert de ce résumé pour l’aider à choisir les publications que vous voyez sur Instagram et Facebook, et assure qu’il ne servira pas à la publicité avant le 31 mars 2027.[^muse-interests] Le connecteur est activé par défaut si vous découvrez Muse et que votre compte Meta contient d’autres profils, comme Facebook ou Instagram. Si vous utilisiez déjà Muse, le connecteur reste désactivé tant que vous ne l’activez pas.[^muse-interests][^engadget-muse] Pour le désactiver, ouvrez le connecteur Interests dans les paramètres de Muse et déconnectez-le. Cela met fin au partage des informations tirées de vos conversations à venir, mais Meta peut continuer à utiliser ce qui lui a déjà été envoyé.[^engadget-muse]
 </Platform>
 <Platform name="copilot">
 Microsoft indique que la nouvelle application Copilot, disponible depuis le 18 août 2026, n’utilise ni vos conversations ni vos fichiers pour entraîner les modèles d’IA sur lesquels repose Copilot, donc il n’y a rien à désactiver.[^copilot-history] Si vous avez encore l’ancienne application, désactivez « Formation sur l’activité de conversation » (Training on conversation activity) et « Formation sur les conversations vocales » (Training on voice conversations). Sur un téléphone, ouvrez le menu, touchez votre icône de profil, puis allez dans <Path>Compte --> Confidentialité</Path>.[^copilot-old]
@@ -172,6 +172,8 @@ Sélectionnez une conversation dans la liste « Conversations », puis <Path>P
 [^meta-ads]: [Meta : Améliorer vos recommandations dans nos applications grâce à l’IA de Meta](https://about.fb.com/news/2025/10/improving-your-recommendations-apps-ai-meta/) (en anglais)
 [^tc-meta-ads]: [TechCrunch : Meta compte vendre des publicités ciblées à partir des données de vos conversations avec son IA](https://techcrunch.com/2025/10/01/meta-plans-to-sell-targeted-ads-based-on-data-in-your-ai-chats/) (en anglais)
 [^muse]: [Meta : Muse arrive auprès de plus de personnes dans le monde](https://about.fb.com/news/2026/11/muse-is-rolling-out-to-more-people-around-the-world-muse-does-the-work-you-stay-in-control/) (en anglais)
+[^muse-interests]: [Meta : Présentation du connecteur Muse Interests](https://muse.ai/blog/muse-interests-connector)
+[^engadget-muse]: [Engadget : Meta peut utiliser vos conversations avec Muse pour personnaliser les publicités sur Facebook et Instagram](https://www.engadget.com/2351296/meta-interests-personalize-ads-facebook-and-instagram/) (en anglais)
 [^copilot-old]: [Support Microsoft : Contrôles de confidentialité Microsoft Copilot (ancienne application)](https://support.microsoft.com/fr-fr/microsoft-copilot/microsoft-copilot-privacy-controls)
 [^copilot-controls]: [Support Microsoft : Microsoft Copilot pour les particuliers, vos contrôles et choix en matière de confidentialité](https://support.microsoft.com/fr-fr/privacy/microsoft-copilot/privacy-controls)
 [^perplexity]: [Centre d’aide Perplexity : La collecte de données chez Perplexity](https://www.perplexity.ai/help-center/en/articles/11564572-data-collection-at-perplexity) (en anglais)
