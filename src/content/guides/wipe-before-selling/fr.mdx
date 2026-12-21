@@ -1,8 +1,8 @@
 ---
 title: "Réinitialiser son téléphone ou son ordinateur avant de le vendre"
 description: "La réinitialisation d’usine suffit à effacer un téléphone ou un ordinateur portable. Comment transférer vos codes de connexion, vous déconnecter pour qu’il soit utilisable une fois vendu, et tout effacer correctement."
-source: "6aa22ef403cae057"
-sha: "2bd6b140d290336590c20289a1a975fa415b3842"
+source: "46cc6860be27fd8e"
+sha: "d7e866e79660faeed8200c85ef6573c087f72317"
 ---
 
 <Short>
@@ -34,18 +34,18 @@ Sur votre iPhone, ouvrez l’app Apple Watch, allez dans <Path>Ma montre --> Tou
 ## Pour que quelqu’un d’autre puisse s’en servir
 
 <Tip id="locks" priority="essential" effort={5} title="Déconnectez-vous bien, sinon l’appareil reste bloqué">
-Les iPhone et les téléphones Android restent liés à votre compte même après une réinitialisation, pour qu’en cas de vol, personne ne puisse les configurer à son nom. Sur un iPhone, c’est le verrouillage d’activation, qui demande le mot de passe de votre compte Apple avant que quiconque puisse effacer le téléphone ou le configurer à nouveau.[^apple-al] Sous Android, un téléphone protégé qui a été réinitialisé ne peut être utilisé que par quelqu’un qui connaît les identifiants de votre compte Google ou le code de déverrouillage de l’écran.[^google-frp] Apple conseille d’ailleurs à toute personne qui achète un iPhone d’occasion de le rendre aussitôt s’il est encore verrouillé.[^apple-al]
+Les iPhone et les téléphones Android restent liés à votre compte même après une réinitialisation, pour qu’en cas de vol, personne ne puisse les configurer à son nom. Sur un iPhone, c’est le verrouillage d’activation, qui demande le mot de passe de votre compte Apple avant que quiconque puisse effacer le téléphone ou le configurer à nouveau.[^apple-al] Sous Android, un téléphone protégé qui a été réinitialisé ne peut être utilisé que par quelqu’un qui connaît les identifiants de votre compte Google ou le verrouillage de l’écran.[^google-frp] Apple conseille d’ailleurs à toute personne qui achète un iPhone d’occasion de le rendre aussitôt s’il est encore verrouillé.[^apple-al]
 
 <Platforms>
 <Platform name="ios">
 Effacez l’iPhone depuis ses propres réglages (voir le conseil suivant), avec le mot de passe de votre compte Apple sous la main, car cet effacement désactive au passage Localiser mon iPhone et le verrouillage d’activation.[^apple-iphone] Après un effacement à distance, depuis Localiser des appareils sur iCloud.com, le verrouillage d’activation peut rester actif.[^apple-al] Et si vous vous déconnectez d’abord de votre compte Apple, ne choisissez pas « Se déconnecter sans effacer » : cette option laisse la plupart de vos données sur le téléphone, y compris vos photos, vos mots de passe et vos données de santé.[^apple-signout]
 </Platform>
 <Platform name="android">
-Supprimez votre compte Google du téléphone avant de le réinitialiser, ce qui désactive cette protection.[^google-frp] Allez dans <Path>Paramètres --> Mots de passe et comptes</Path> (« Utilisateurs et comptes » ou « Gérer les comptes » sur certains téléphones), appuyez sur votre compte Google, puis sur « Supprimer le compte ».[^android-accounts] L’aide Pixel de Google prévient que retirer votre compte Google efface aussi votre sauvegarde, donc ne le faites qu’une fois votre nouveau téléphone restauré à partir de cette sauvegarde.[^pixel-reset] Sur un téléphone Samsung, retirez aussi votre compte Samsung du téléphone, dans <Path>Paramètres --> Comptes et sauvegarde --> Gestion des comptes</Path>, comme Samsung le demande avant de lui confier un téléphone à réparer.[^samsung] Même le programme de reprise d’Apple prévient qu’un téléphone Android encore connecté à un compte peut être refusé.[^apple-iphone]
+Retirez votre compte Google du téléphone avant de le réinitialiser, ce qui désactive cette protection.[^google-frp] Allez dans <Path>Paramètres --> Mots de passe et comptes</Path> (« Utilisateurs et comptes » ou « Gérer les comptes » sur certains téléphones), appuyez sur votre compte Google, puis sur « Supprimer le compte ».[^android-accounts] L’aide Pixel de Google prévient que retirer votre compte Google efface aussi votre sauvegarde, donc ne le faites qu’une fois votre nouveau téléphone restauré à partir de cette sauvegarde.[^pixel-reset] Sur un téléphone Samsung, retirez aussi votre compte Samsung du téléphone, dans <Path>Paramètres --> Comptes et sauvegarde --> Gestion des comptes</Path>, comme Samsung le demande avant de lui confier un téléphone à réparer.[^samsung] Même le programme de reprise d’Apple prévient qu’un téléphone Android encore connecté à un compte peut être refusé.[^apple-iphone]
 </Platform>
 </Platforms>
 
-Si un iPhone n’est plus entre vos mains alors qu’il est encore lié à votre compte, Apple indique que vous pouvez l’en retirer depuis un navigateur, ce que la personne qui l’a acheté ne peut pas faire à votre place.[^apple-al]
+Si vous avez déjà vendu ou donné un iPhone alors qu’il est encore lié à votre compte, Apple indique que vous pouvez l’en retirer depuis un navigateur, ce que la personne qui l’a acheté ne peut pas faire à votre place.[^apple-al]
 </Tip>
 
 ## Effacer l’appareil
@@ -87,7 +87,7 @@ Les outils de réécriture remplissent tout le disque de données inutiles pour 
 
 <Picks section="Data Erasers" skip={['eraser', 'sdelete', 'ow-shredder', 'shred', 'secure-remove', 'mr-phone']} level={4} />
 
-N’utilisez pas ces outils sur un appareil à mémoire flash, c’est-à-dire un SSD, un téléphone, une clé USB ou une carte mémoire. La mémoire flash garde une réserve d’espace et déplace les données au fil de l’usure, si bien qu’un outil ne peut pas tout atteindre, et le NIST estime que la réécriture n’offre alors qu’une protection très faible.[^nist] Pour un ordinateur portable équipé d’un SSD, utilisez la réinitialisation décrite plus haut. Et si une clé USB ou une carte mémoire a contenu des fichiers que vous ne voudriez surtout pas voir lus par n’importe qui, gardez-la au lieu de la vendre, et [chiffrez la suivante](/fr/guides/encrypt-your-devices/#backups-and-drives) dès le départ.
+N’utilisez pas ces outils sur un appareil à mémoire flash, c’est-à-dire un SSD, un téléphone, une clé USB ou une carte mémoire. La mémoire flash garde une réserve d’espace et déplace les données au fil de l’usure, si bien qu’un outil ne peut pas tout atteindre, et le NIST estime que la réécriture n’offre alors qu’une protection très faible.[^nist] Pour un ordinateur portable équipé d’un SSD, utilisez la réinitialisation décrite plus haut. Et si une clé USB ou une carte mémoire a contenu des fichiers que vous ne voudriez surtout pas voir lus par un inconnu, gardez-la au lieu de la vendre, et [chiffrez la suivante](/fr/guides/encrypt-your-devices/#backups-and-drives) dès le départ.
 </Tip>
 
 ## Une fois l’appareil cédé
