@@ -1,8 +1,8 @@
 ---
 title: "Come impedire ai chatbot IA di addestrarsi sulle tue chat"
 description: "ChatGPT, Gemini, Claude e Meta AI imparano tutti dalle tue chat per impostazione predefinita. Dove disattivare l'addestramento e cosa viene conservato, letto o condiviso anche dopo."
-source: "2e30d957826f52e9"
-sha: "27da9c90f4c439c81b4411af31c7cb6d59e069f6"
+source: "fa933674a1a27b8a"
+sha: "753c7150de57ce19984d494faea2fe05f9151495"
 ---
 
 <Short>
@@ -39,7 +39,7 @@ Se l'impostazione è attiva, Anthropic può conservare le tue chat, senza il tuo
 <Platform name="meta-ai">
 Meta dice che le tue chat con Meta AI vengono usate per addestrare i suoi modelli,[^meta-eu] e non abbiamo trovato nessun modo per impedirlo. Dal 16 dicembre 2025 Meta le usa anche per scegliere gli annunci e i post che vedi,[^meta-ads] ovunque tranne che nel Regno Unito, nell'Unione europea e in Corea del Sud, senza possibilità di rifiutare.[^tc-meta-ads] Dice di non usare per gli annunci le chat che parlano di salute, religione, sessualità, politica o origine etnica.[^meta-ads]
 
-Meglio quindi usare Meta AI solo per cose che non ti dispiace far sapere a Meta, oppure passare a una [chat in incognito](#temporary-chat). Muse, l'agente più recente di Meta, funziona diversamente: ha un interruttore per l'addestramento in <Path>Impostazioni --> Controlli dei dati (Data controls)</Path>, e Meta dice che le tue chat con Muse non finiscono nei suoi sistemi pubblicitari.[^muse]
+Meglio quindi usare Meta AI solo per cose che non ti dispiace far sapere a Meta, oppure passare a una [chat in incognito](#temporary-chat). Muse, l'agente più recente di Meta, invece ti permette di disattivare l'addestramento in <Path>Impostazioni --> Controlli dei dati (Data controls)</Path>.[^muse] Però è un'impostazione separata da quella del connettore «Interessi» (Interests) di Muse, che condivide con i tuoi profili Instagram e Facebook un riepilogo di quello di cui hai parlato con Muse (non le chat vere e proprie). Meta ne tiene conto per scegliere i post che vedi lì, e dice che non lo userà per gli annunci prima del 31 marzo 2027.[^muse-interests] Il connettore è attivo per impostazione predefinita se hai appena iniziato a usare Muse e nel tuo account Meta ci sono altri profili, come Facebook o Instagram. Se usavi già Muse, il connettore resta disattivato a meno che non lo attivi tu.[^muse-interests][^engadget-muse] Per disattivarlo, apri il connettore «Interessi» nelle impostazioni di Muse e disconnettilo. Così le informazioni delle nuove chat non vengono più condivise, ma Meta può continuare a usare quelle che ha ricevuto prima.[^engadget-muse]
 </Platform>
 <Platform name="copilot">
 Microsoft dice che la nuova app di Copilot, disponibile dal 18 agosto 2026, non usa le tue chat né i tuoi file per addestrare i modelli di IA su cui si basa Copilot, quindi non c'è niente da disattivare.[^copilot-history] Se usi ancora la vecchia app, disattiva «Training sulle attività di conversazione» (Training on conversation activity) e «Training sulle conversazioni vocali» (Training on voice conversations). Sul telefono li trovi aprendo Menu, poi l'icona del tuo profilo, poi <Path>Account --> Privacy</Path>.[^copilot-old]
@@ -172,6 +172,8 @@ Seleziona una chat nell'elenco Chat, poi <Path>Altro --> Elimina</Path>. Per can
 [^meta-ads]: [Meta: migliorare i consigli nelle nostre app con l'IA di Meta](https://about.fb.com/news/2025/10/improving-your-recommendations-apps-ai-meta/)
 [^tc-meta-ads]: [TechCrunch: Meta vuole vendere annunci mirati basati sui dati delle tue chat con l'IA](https://techcrunch.com/2025/10/01/meta-plans-to-sell-targeted-ads-based-on-data-in-your-ai-chats/)
 [^muse]: [Meta: Muse arriva a più persone in tutto il mondo](https://about.fb.com/news/2026/11/muse-is-rolling-out-to-more-people-around-the-world-muse-does-the-work-you-stay-in-control/)
+[^muse-interests]: [Meta: Presentazione del connettore per gli interessi di Muse](https://muse.ai/blog/muse-interests-connector)
+[^engadget-muse]: [Engadget: Meta può usare le tue conversazioni con Muse per personalizzare gli annunci su Facebook e Instagram](https://www.engadget.com/2351296/meta-interests-personalize-ads-facebook-and-instagram/)
 [^copilot-old]: [Supporto Microsoft: Controlli della privacy di Microsoft Copilot (vecchia app)](https://support.microsoft.com/it-it/microsoft-copilot/microsoft-copilot-privacy-controls)
 [^copilot-controls]: [Supporto Microsoft: Microsoft Copilot per utenti privati, controlli e scelte sulla privacy](https://support.microsoft.com/it-it/privacy/microsoft-copilot/privacy-controls)
 [^perplexity]: [Centro assistenza Perplexity: la raccolta dei dati in Perplexity](https://www.perplexity.ai/help-center/en/articles/11564572-data-collection-at-perplexity)

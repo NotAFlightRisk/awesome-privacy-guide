@@ -1,8 +1,8 @@
 ---
 title: "Как запретить чат-ботам обучаться на вашей переписке"
 description: "ChatGPT, Gemini, Claude и Meta AI по умолчанию обучаются на вашей переписке. Где это отключить и что после этого всё равно хранят, читают или передают дальше."
-source: "2e30d957826f52e9"
-sha: "27da9c90f4c439c81b4411af31c7cb6d59e069f6"
+source: "fa933674a1a27b8a"
+sha: "753c7150de57ce19984d494faea2fe05f9151495"
 ---
 
 <Short>
@@ -39,7 +39,7 @@ ChatGPT на тарифах Free и Go может ещё и показывать
 <Platform name="meta-ai">
 Meta говорит, что ваши чаты с Meta AI используются для обучения её моделей,[^meta-eu] и способа это запретить мы не нашли. С 16 декабря 2025 года Meta ещё и подбирает по ним рекламу и посты, которые вы видите.[^meta-ads] Так происходит везде, кроме Великобритании, ЕС и Южной Кореи, и отказаться от этого нельзя.[^tc-meta-ads] По словам компании, для рекламы она не использует чаты о вашем здоровье, религии, сексуальной ориентации, политических взглядах и этническом происхождении.[^meta-ads]
 
-Так что доверяйте Meta AI только то, что вы не против рассказать Meta, или открывайте [чат в режиме инкогнито](#temporary-chat). С новым агентом Meta под названием Muse всё иначе: у него есть переключатель обучения в <Path>Настройки --> Управление данными (Data controls)</Path>, и, по словам Meta, ваши чаты с Muse не попадают в её рекламные системы.[^muse]
+Так что доверяйте Meta AI только то, что вы не против рассказать Meta, или открывайте [чат в режиме инкогнито](#temporary-chat). А вот у нового агента Meta под названием Muse переключатель обучения есть: он находится в <Path>Настройки --> Управление данными (Data controls)</Path>.[^muse] Но коннектор интересов (Interests) в Muse настраивается отдельно. Он передаёт в ваши профили Instagram и Facebook сводку того, о чём вы говорили с Muse (сами чаты туда не попадают). Meta учитывает эту сводку, когда подбирает посты, которые вы там видите, и говорит, что не станет использовать её для рекламы раньше 31 марта 2027 года.[^muse-interests] Если вы только начинаете пользоваться Muse и в вашем аккаунте Meta есть другие профили, например Facebook или Instagram, коннектор включён по умолчанию. Если же вы пользовались Muse и раньше, коннектор остаётся выключенным, пока вы сами его не включите.[^muse-interests][^engadget-muse] Чтобы выключить коннектор интересов, откройте его в настройках Muse и отключите. После этого сведения из новых чатов перестанут передаваться, но то, что Meta уже получила, она может использовать и дальше.[^engadget-muse]
 </Platform>
 <Platform name="copilot">
 Microsoft говорит, что новое приложение Copilot, которое вышло 18 августа 2026 года, не использует ваши чаты и файлы для обучения моделей ИИ, на которых построен Copilot, так что отключать здесь нечего.[^copilot-history] Если у вас всё ещё старое приложение, отключите «Обучение действиям в беседах» (Training on conversation activity) и «Обучение голосовым беседам» (Training on voice conversations). На телефоне откройте меню, затем значок профиля, затем <Path>Учетная запись --> Конфиденциальность</Path>.[^copilot-old]
@@ -172,6 +172,8 @@ ChatGPT, Gemini, Claude и Copilot умеют запоминать что-то �
 [^meta-ads]: [Meta: Улучшаем рекомендации в наших приложениях с помощью ИИ от Meta](https://about.fb.com/news/2025/10/improving-your-recommendations-apps-ai-meta/)
 [^tc-meta-ads]: [TechCrunch: Meta собирается продавать таргетированную рекламу на основе данных из ваших чатов с ИИ](https://techcrunch.com/2025/10/01/meta-plans-to-sell-targeted-ads-based-on-data-in-your-ai-chats/)
 [^muse]: [Meta: Muse становится доступен ещё большему числу людей по всему миру](https://about.fb.com/news/2026/11/muse-is-rolling-out-to-more-people-around-the-world-muse-does-the-work-you-stay-in-control/)
+[^muse-interests]: [Meta: Представляем коннектор интересов Muse](https://muse.ai/blog/muse-interests-connector)
+[^engadget-muse]: [Engadget: Meta может использовать ваши разговоры с Muse для персонализации рекламы в Facebook и Instagram](https://www.engadget.com/2351296/meta-interests-personalize-ads-facebook-and-instagram/)
 [^copilot-old]: [Поддержка Microsoft: Элементы управления конфиденциальностью Microsoft Copilot (старое приложение)](https://support.microsoft.com/ru-ru/microsoft-copilot/microsoft-copilot-privacy-controls)
 [^copilot-controls]: [Поддержка Microsoft: Microsoft Copilot для отдельных пользователей, ваши средства управления конфиденциальностью и варианты выбора](https://support.microsoft.com/ru-ru/privacy/microsoft-copilot/privacy-controls)
 [^perplexity]: [Справочный центр Perplexity: Сбор данных в Perplexity](https://www.perplexity.ai/help-center/en/articles/11564572-data-collection-at-perplexity)

@@ -1,8 +1,8 @@
 ---
 title: "ChatGPTなどに学習させない設定"
 description: "ChatGPT、Gemini、Claude、Meta AIは、初期設定のままだとチャットを学習に使います。オフにする方法と、オフにしたあとも保存されたり、人に読まれたり、共有されたりするものを説明します。"
-source: "2e30d957826f52e9"
-sha: "27da9c90f4c439c81b4411af31c7cb6d59e069f6"
+source: "fa933674a1a27b8a"
+sha: "753c7150de57ce19984d494faea2fe05f9151495"
 ---
 
 <Short>
@@ -39,7 +39,7 @@ ChatGPTとGeminiでは、スイッチが効くのはオフにしたあとのチ�
 <Platform name="meta-ai">
 Metaは、Meta AIとのチャットをモデルの学習に使うとしていて[^meta-eu]、私たちはそれを止める方法を見つけられませんでした。2025年12月16日からは、表示する広告や投稿を選ぶのにもチャットを使っています[^meta-ads]。対象は英国、EU、韓国を除くすべての地域で、オプトアウトする方法はありません[^tc-meta-ads]。健康、宗教、性的指向、政治、民族についてのチャットは広告に使わないとしています[^meta-ads]。
 
-Meta AIは、Metaに知られてもかまわないことにだけ使うか、[シークレットチャット](#temporary-chat)を使ってください。Metaの新しいエージェントのMuseは事情が違い、<Path>設定 --> データコントロール（Data controls）</Path>に学習のスイッチがあります。Museとのチャットは広告システムには送られないと、Metaは説明しています[^muse]。
+Meta AIは、Metaに知られてもかまわないことにだけ使うか、[シークレットチャット](#temporary-chat)を使ってください。Metaの新しいエージェントのMuseなら、<Path>設定 --> データコントロール（Data controls）</Path>で学習をオフにできます[^muse]。ただし、これはMuseの興味・関心（Interests）コネクターとは別の設定です。このコネクターは、Museと話した内容の概要（チャットそのものではなく）を、自分のInstagramやFacebookのプロフィールと共有します。Metaはこの概要を、それらのアプリで表示する投稿を選ぶ参考にしていて、2027年3月31日より前には広告に使わないとしています[^muse-interests]。Museを初めて使う人で、MetaアカウントにFacebookやInstagramなどのプロフィールもある場合は、このコネクターが初期設定でオンになっています。すでにMuseを使っていた場合は、自分でオンにしない限りオフのままです[^muse-interests][^engadget-muse]。オフにするには、Museの設定で「興味・関心」コネクターを開いて、リンクを解除します。そうすれば新しいチャットの情報は共有されなくなりますが、Metaは、それまでに送られた情報を引き続き使えます[^engadget-muse]。
 </Platform>
 <Platform name="copilot">
 Microsoftによれば、2026年8月18日から提供されている新しいCopilotアプリは、CopilotのもとになっているAIモデルの学習に、チャットやファイルを使いません。オフにする設定はそもそもありません[^copilot-history]。古いアプリのままなら、「会話アクティビティのトレーニング」と「音声会話のトレーニング」をオフにします。スマホでは、メニュー、プロフィールアイコンの順に開いた先の<Path>アカウント --> プライバシー</Path>にあります[^copilot-old]。
@@ -172,6 +172,8 @@ WhatsAppでMeta AIとのチャットを削除しても、消えるのは自分�
 [^meta-ads]: [Meta：Metaのアプリのおすすめを、MetaのAIで改善](https://about.fb.com/news/2025/10/improving-your-recommendations-apps-ai-meta/)
 [^tc-meta-ads]: [TechCrunch：Meta、AIチャットのデータを使ったターゲティング広告を計画](https://techcrunch.com/2025/10/01/meta-plans-to-sell-targeted-ads-based-on-data-in-your-ai-chats/)
 [^muse]: [Meta：Museを世界のより多くの人に提供](https://about.fb.com/news/2026/11/muse-is-rolling-out-to-more-people-around-the-world-muse-does-the-work-you-stay-in-control/)
+[^muse-interests]: [Meta：Muse興味・関心コネクターの紹介](https://muse.ai/blog/muse-interests-connector)
+[^engadget-muse]: [Engadget：Meta、Museとの会話をFacebookとInstagramの広告のパーソナライズに利用可能に](https://www.engadget.com/2351296/meta-interests-personalize-ads-facebook-and-instagram/)
 [^copilot-old]: [Microsoft サポート：Microsoft Copilot のプライバシー コントロール（以前のアプリ）](https://support.microsoft.com/ja-jp/microsoft-copilot/microsoft-copilot-privacy-controls)
 [^copilot-controls]: [Microsoft サポート：個人向けの Microsoft Copilot: プライバシー コントロールと選択](https://support.microsoft.com/ja-jp/privacy/microsoft-copilot/privacy-controls)
 [^perplexity]: [Perplexity ヘルプセンター：Perplexityのデータ収集](https://www.perplexity.ai/help-center/en/articles/11564572-data-collection-at-perplexity)
