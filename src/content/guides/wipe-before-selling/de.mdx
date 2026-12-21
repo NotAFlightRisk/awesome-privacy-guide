@@ -1,0 +1,122 @@
+---
+title: "Handy oder Laptop vor dem Verkauf richtig zurücksetzen"
+description: "Zum Löschen reicht die eingebaute Funktion zum Zurücksetzen von Handy und Laptop. Hier erfährst du, wie du vorher deine Anmeldecodes umziehst, dich richtig abmeldest, damit sich das Gerät nach dem Verkauf einrichten lässt, und es gründlich löschst."
+source: "46cc6860be27fd8e"
+sha: "d7e866e79660faeed8200c85ef6573c087f72317"
+---
+
+<Short>
+Laut dem britischen Cybersicherheitszentrum NCSC löschst du ein Handy am besten mit seiner eigenen Funktion zum Zurücksetzen, und Laptops haben so etwas auch eingebaut. Auf einem iPhone oder einem neueren Mac vernichtet das Löschen die Schlüssel, mit denen deine Daten verschlüsselt sind, und was übrig bleibt, kann niemand mehr lesen. Die meiste Arbeit liegt vor und nach dem eigentlichen Zurücksetzen. [Zieh deine Anmeldecodes um](#two-factor), bevor sie mitgelöscht werden, [melde dich richtig ab](#locks), damit sich das Gerät nach dem Verkauf überhaupt einrichten lässt, und [lösch es über seine eigenen Einstellungen](#erase-phone), die eSIM eingeschlossen. Überschreib-Tools lohnen sich nur bei [alten Festplatten mit Magnetscheiben](#old-hard-drives).
+</Short>
+
+## Bevor du es löschst
+
+<Tip id="backup" priority="essential" effort={30} title="Mach ein Backup und lösch nichts einzeln">
+Beim Löschen verschwindet alles, was auf dem Gerät ist, also sichere vorher alles, was du behalten willst.[^ncsc] Wie das geht und wie du prüfst, ob sich ein Backup wirklich wiederherstellen lässt, steht im [Ratgeber zu Backups](/de/ratgeber/backups/).
+
+Räum vorher nicht auf, indem du Fotos und Nachrichten einzeln löschst. Wenn du bei iCloud angemeldet bist, verschwindet alles, was du auf dem iPhone löschst, auch aus iCloud und von deinen anderen Geräten. Löschst du dagegen das ganze iPhone, bleibt deine Kopie in iCloud unangetastet.[^apple-iphone]
+
+Das NCSC rät außerdem zu prüfen, ob du die Passwörter für die Konten kennst, bei denen dich dein Handy angemeldet hält, etwa bei deiner Bank und deinem E-Mail-Anbieter. Wenn du Smart-Home-Geräte mit dem Handy steuerst, sorg dafür, dass das auch von einem anderen Gerät aus klappt.[^ncsc]
+</Tip>
+
+<Tip id="two-factor" priority="essential" effort={15} title="Zieh zuerst deine Anmeldecodes um">
+Wenn dein Handy die Codes bekommt, die du zum Anmelden brauchst, richte sie woanders ein, bevor du es löschst, und prüf, ob sie dort funktionieren.[^ncsc] Beim Zurücksetzen wird jede App samt ihren Daten deinstalliert,[^android-reset] also sind die Codes einer <Term slug="totp">Authenticator-App</Term>, die sie nur auf dem Handy speichert, danach weg. Übertrag diese Codes deshalb zuerst auf dein neues Handy. Wie du sie aus Google Authenticator herausbekommst, steht im [Ratgeber zur Zwei-Faktor-Authentifizierung](/de/ratgeber/two-factor/#leave-google-authenticator).
+
+Wenn sich auch deine Nummer ändert, trag die neue bei jedem Konto ein, das dir Codes per SMS schickt, und prüf, ob sie funktioniert, bevor du die alte SIM-Karte herausnimmst.[^ncsc] Für deinen Apple Account musst du laut Apple eine weitere vertrauenswürdige Telefonnummer hinzufügen, sonst kannst du den Zugriff darauf verlieren.[^apple-iphone] Wenn du Passkeys nutzt, prüf, wo sie gespeichert sind, bevor du irgendetwas löschst. Wie das geht, steht im [Ratgeber zu Passkeys](/de/ratgeber/passkeys/#find-yours).
+</Tip>
+
+<Tip id="watch" priority="optional" effort={5} title="Entkopple deine Apple Watch, bevor das iPhone weg ist">
+Laut Apple solltest du deine Apple Watch entkoppeln, bevor du dein iPhone löschst.[^apple-iphone] Beim Entkoppeln wird die Watch gelöscht und ihre Aktivierungssperre entfernt. Löschst du nur die Watch selbst, bleibt die Aktivierungssperre an, also entkopple sie über das iPhone, solange du es noch hast.[^apple-watch]
+
+Öffne auf deinem iPhone die Apple Watch-App, geh zu <Path>Meine Watch --> Alle Apple Watches</Path>, tipp neben der Watch auf die Info-Taste und dann auf „Apple Watch entkoppeln“. Wenn du die Watch auch verkaufst und sie einen eigenen Mobilfunktarif hat, entferne den Tarif, wenn du danach gefragt wirst.[^apple-watch]
+</Tip>
+
+## Damit es nach dem Verkauf nutzbar ist
+
+<Tip id="locks" priority="essential" effort={5} title="Melde dich richtig ab, sonst lässt es sich nicht einrichten">
+iPhones und Android-Handys bleiben auch nach dem Zurücksetzen an dein Konto gebunden, damit sie nach einem Diebstahl niemand als eigenes Gerät einrichten kann. Beim iPhone ist das die Aktivierungssperre. Sie verlangt das Passwort für deinen Apple Account, bevor jemand das iPhone löschen oder neu einrichten kann.[^apple-al] Ein geschütztes Android-Handy, das zurückgesetzt wurde, kann nur nutzen, wer Zugriff auf dein Google-Konto hat oder deine Displaysperre kennt.[^google-frp] Apple rät allen, die ein gebrauchtes iPhone kaufen, es sofort zurückzugeben, wenn es noch gesperrt ist.[^apple-al]
+
+<Platforms>
+<Platform name="ios">
+Lösch es über die Einstellungen auf dem iPhone selbst (im nächsten Tipp) und halte dabei das Passwort für deinen Apple Account bereit, denn so werden „Wo ist?“ und die Aktivierungssperre gleich mit ausgeschaltet.[^apple-iphone] Wenn du es aus der Ferne löschst, über „Geräte suchen“ auf iCloud.com, kann die Aktivierungssperre aktiv bleiben.[^apple-al] Und falls du dich vorher von deinem Apple Account abmeldest, wähl nicht „Abmelden, aber nicht löschen“. Dann bleiben nämlich die meisten deiner Daten auf dem iPhone, darunter deine Fotos, Passwörter und Gesundheitsdaten.[^apple-signout]
+</Platform>
+<Platform name="android">
+Entferne dein Google-Konto vom Handy, bevor du es zurücksetzt, denn damit schaltest du diesen Schutz aus.[^google-frp] Geh zu <Path>Einstellungen --> Passwörter & Konten</Path> (auf manchen Handys heißt das „Nutzer und Konten“ oder „Konten verwalten“), tipp auf dein Google-Konto und dann auf „Konto entfernen“.[^android-accounts] Die Pixel-Hilfe von Google warnt, dass beim Entfernen des Google-Kontos dein Backup gelöscht wird. Mach das also erst, wenn dein neues Handy die Daten daraus wiederhergestellt hat.[^pixel-reset] Auf einem Samsung-Handy entfernst du außerdem deinen Samsung Account, und zwar unter <Path>Einstellungen --> Konten und Sicherung --> Konten verwalten</Path>. Darum bittet Samsung auch, bevor du ein Handy zur Reparatur gibst.[^samsung] Sogar Apple nimmt ein Android-Handy, auf dem du noch angemeldet bist, unter Umständen nicht in Zahlung.[^apple-iphone]
+</Platform>
+</Platforms>
+
+Hast du ein iPhone schon verkauft oder verschenkt und ist es noch an dich gebunden, kannst du es laut Apple in einem Browser aus deinem Account entfernen. Wer es gekauft hat, kann das nicht für dich erledigen.[^apple-al]
+</Tip>
+
+## Das Gerät löschen
+
+<Tip id="erase-phone" priority="essential" effort={15} title="Lösch dein Handy über seine eigenen Einstellungen">
+<Platforms>
+<Platform name="ios">
+Geh zu <Path>Einstellungen --> Allgemein --> iPhone übertragen/zurücksetzen</Path>, tipp auf „Alle Inhalte & Einstellungen löschen“ und gib deinen Code ein. Wenn du gefragt wirst, ob auch die eSIM gelöscht werden soll, entscheide dich dafür, denn das Handy geht ja an jemand anderen.[^apple-iphone] Beim Löschen werden auch deine Karten aus Apple Pay entfernt, aus iCloud wird aber nichts gelöscht.[^apple-iphone]
+</Platform>
+<Platform name="android">
+Geh auf einem Pixel zu <Path>Einstellungen --> System --> Optionen zum Zurücksetzen --> Alle Daten löschen (zurücksetzen)</Path>, tipp auf „Alle Daten löschen“, gib deine PIN ein, falls du danach gefragt wirst, und tipp noch einmal auf „Alle Daten löschen“.[^pixel-reset] Wenn du „eSIMs löschen“ siehst, schalte es ein, damit auch die eSIM gelöscht wird. Dein Mobilfunkvertrag wird dadurch nicht gekündigt.[^aosp-strings] Auf anderen Handys steckt das Zurücksetzen an einer anderen Stelle in den Einstellungen, und Google rät, in der Hilfe des Herstellers nachzusehen.[^android-reset] Lad das Handy vorher auf mindestens 70 % auf, denn das Zurücksetzen kann bis zu einer Stunde dauern.[^android-reset]
+</Platform>
+</Platforms>
+
+Nimm die SIM-Karte und eine eventuelle Speicherkarte heraus, bevor das Handy weggeht, denn die bleiben bei dir.[^apple-iphone]
+
+Laut dem NCSC sorgt das eingebaute Löschen am zuverlässigsten dafür, dass deine Daten weg sind (wobei es dazusagt, dass Fachleute mit Spezialwerkzeug, die es wirklich darauf anlegen, vielleicht trotzdem noch etwas retten können).[^ncsc] Auf einem iPhone vernichtet das Löschen die Schlüssel, mit denen deine Daten <Term slug="encryption-at-rest">verschlüsselt</Term> waren, und damit sind die Daten darauf nicht mehr lesbar.[^apple-erase] Apps, die gründlicheres Löschen versprechen, indem sie den Speicher überschreiben, schaffen kaum mehr, denn Flash-Speicher hat Reservebereiche, an die sie nicht herankommen.[^nist]
+</Tip>
+
+<Tip id="erase-computer" priority="essential" effort={60} title="Setz den Laptop zurück und lösch dabei das Laufwerk">
+<Platforms>
+<Platform name="macos">
+Auf einem Mac mit Apple-Chip oder T2-Chip und macOS Monterey oder neuer wählst du <Path>Apple-Menü --> Systemeinstellungen --> Allgemein --> Übertragen oder zurücksetzen</Path> und klickst auf „Alle Inhalte und Einstellungen löschen“. Der Mac fragt nach deinem Anmeldepasswort und danach nach dem Passwort für deinen Apple Account und meldet dich dann von den Apple-Diensten ab. Wenn dir eine Meldung anbietet, dich wieder anzumelden, ignorier sie und klick auf „Alle Inhalte und Einstellungen löschen“.[^apple-mac-erase] Wie beim iPhone vernichtet das Löschen die Schlüssel, sodass sich die Daten auf dem Laufwerk nicht mehr lesen lassen.[^apple-erase] Wenn der Mac danach neu startet und die Einrichtung zeigt, halte den Ein-/Ausschalter gedrückt, bis er sich ausschaltet. So startet er beim nächsten Einschalten wieder mit der Einrichtung.[^apple-mac-erase]
+
+Ältere Macs haben „Alle Inhalte und Einstellungen löschen“ nicht. Melde dich dort von iCloud und iMessage ab, lösch dann das Laufwerk mit dem Festplattendienstprogramm aus der macOS-Wiederherstellung und installier macOS neu. Wenn der Mac danach mit der Einrichtung startet, drück Befehlstaste-Q, um ihn auszuschalten. So ist er bereit für die Person, die ihn als Nächstes einrichtet.[^apple-mac-sell]
+</Platform>
+<Platform name="windows">
+Geh zu <Path>Einstellungen --> System --> Wiederherstellung</Path>, wähl „PC zurücksetzen“ und dann „Alles entfernen“, und schalte die Option „Daten bereinigen“ ein. Das dauert länger, aber laut Microsoft ist das die richtige Wahl, wenn du einen PC verkaufst oder verschenkst, weil sich gelöschte Dateien dann schwerer wiederherstellen lassen. Microsoft sagt allerdings auch, dass diese Option nicht die Standards von Behörden und Industrie für das Löschen von Daten erfüllt.[^ms-reset]
+
+Wenn der PC verschlüsselt ist, leg dir vorher deinen BitLocker-Wiederherstellungsschlüssel bereit. Während des Zurücksetzens kann der Bildschirm 15 Minuten oder länger schwarz bleiben, und wenn du den PC dann selbst neu startest, kann das Zurücksetzen fehlschlagen. Lass ihn also einfach in Ruhe.[^ms-reset]
+</Platform>
+</Platforms>
+</Tip>
+
+## Alte Festplatten und USB-Sticks
+
+<Tip id="old-hard-drives" priority="advanced" effort={120} title="Überschreib-Tools nur für alte Magnetfestplatten">
+Überschreib-Tools schreiben Datenmüll über jeden Bereich eines Laufwerks, damit nichts von dem übrig bleibt, was vorher dort stand. Laut der US-Standardbehörde NIST lassen sich die Daten auf einer Festplatte mit Magnetscheiben danach in der Regel nicht mehr wiederherstellen, nicht einmal mit Labormethoden.[^nist] Für einen alten Computer oder eine externe Festplatte, die beide nie verschlüsselt waren, lohnt sich das also. Diese zwei Apps aus der Liste von Awesome Privacy löschen ein ganzes Laufwerk:
+
+<Picks section="Data Erasers" skip={['eraser', 'sdelete', 'ow-shredder', 'shred', 'secure-remove', 'mr-phone']} level={4} />
+
+Nutz sie nicht bei Flash-Speicher, also bei SSDs, Handys, USB-Sticks und Speicherkarten. Flash-Speicher hat Reservebereiche und verschiebt Daten, wenn er sich abnutzt, deshalb kommt ein Tool nicht an alles heran, und laut NIST bringt Überschreiben dort nur sehr wenig Schutz.[^nist] Für einen Laptop mit SSD nimm das Zurücksetzen von oben. USB-Sticks und Speicherkarten, auf denen etwas war, das Fremde auf keinen Fall lesen sollen, behältst du besser, statt sie zu verkaufen, und [die nächsten verschlüsselst du](/de/ratgeber/encrypt-your-devices/#backups-and-drives) gleich von Anfang an.
+</Tip>
+
+## Wenn es weg ist
+
+<Tip id="remove-from-account" priority="essential" effort={5} title="Entferne es aus der Geräteliste deines Kontos">
+Sobald es gelöscht ist, entferne das alte Gerät aus deinen Konten. Ein Gerät in deinem Apple Account kann deine Codes für die Zwei-Faktor-Authentifizierung empfangen und dein Passwort ändern. Nach dem Entfernen kann es weder iCloud nutzen noch deine Codes anzeigen.[^apple-devices] Öffne auf einem iPhone die Einstellungen oder auf einem Mac die Systemeinstellungen, tipp oder klick auf deinen Namen, scroll nach unten zum Gerät und wähl „Vom Account entfernen“.[^apple-devices] Bei einem Google-Konto geh zu <Path>myaccount.google.com --> Sicherheit und Anmeldung --> Alle Geräte verwalten</Path>, wähl das Handy aus und dann „Abmelden“.[^google-devices]
+
+Wenn du ein Gerät schon weitergegeben hast, ohne das alles zu erledigen, bitte die Person, die es jetzt hat, das Gerät zu löschen, entferne es wie oben beschrieben aus deiner Geräteliste und ändere das Passwort für deinen Apple Account. Dann kann diese Person nichts mehr aus deiner iCloud löschen.[^apple-iphone]
+</Tip>
+
+Auch Smart-TVs, smarte Lautsprecher, Fitness-Tracker und Spielkonsolen speichern persönliche Daten. Schau also nach, wie der Hersteller das Zurücksetzen auf die Werkseinstellungen beschreibt, bevor du so ein Gerät verkaufst oder verschenkst.[^ncsc]
+
+Im Dezember 2026 geprüft anhand von Apples Hilfe für iOS 26 oder neuer und macOS Monterey oder neuer, Googles Android- und Pixel-Hilfe, Microsofts Hilfe für Windows 11 und NIST SP 800-88 Rev. 2.
+
+[^ncsc]: [NCSC: Gebrauchte Geräte kaufen, verkaufen und weitergeben](https://www.ncsc.gov.uk/guidance/buying-selling-second-hand-devices)
+[^apple-iphone]: [Apple Support: Was zu tun ist, bevor du dein iPhone oder iPad verkaufst, weitergibst oder in Zahlung gibst](https://support.apple.com/de-de/109511)
+[^apple-watch]: [Apple Support: Apple Watch entkoppeln und löschen](https://support.apple.com/de-de/108372)
+[^apple-al]: [Apple Support: Aktivierungssperre für iPhone und iPad](https://support.apple.com/de-de/108794)
+[^google-frp]: [Android-Hilfe: Verhindern, dass andere ohne deine Erlaubnis dein Gerät nutzen](https://support.google.com/android/answer/9459346?hl=de)
+[^apple-signout]: [Apple Support: Was passiert, wenn du „Abmelden, aber nicht löschen“ wählst?](https://support.apple.com/de-de/122682)
+[^android-accounts]: [Android-Hilfe: Konten auf Android-Geräten hinzufügen oder entfernen](https://support.google.com/android/answer/7664951?hl=de)
+[^pixel-reset]: [Pixel-Hilfe: Google Pixel auf die Werkseinstellungen zurücksetzen](https://support.google.com/pixelphone/answer/4596836?hl=de)
+[^samsung]: [Samsung Support: Wie entferne ich Konten und Displaysperren von meinem Galaxy-Smartphone?](https://www.samsung.com/au/support/mobile-devices/remove-accounts-and-screen-lock/)
+[^aosp-strings]: [Android Open Source Project: Texte der Einstellungen-App](https://android.googlesource.com/platform/packages/apps/Settings/+/refs/heads/android17-release/res/values/strings.xml)
+[^android-reset]: [Android-Hilfe: Android-Gerät auf Werkseinstellungen zurücksetzen](https://support.google.com/android/answer/6088915?hl=de)
+[^apple-erase]: [Implementierung von Apple-Plattformen: Apple-Geräte löschen](https://support.apple.com/de-de/guide/deployment/dep0a819891e/web)
+[^nist]: [NIST SP 800-88 Rev. 2: Richtlinien für die Bereinigung von Datenträgern](https://csrc.nist.gov/pubs/sp/800/88/r2/final)
+[^apple-mac-erase]: [Apple Support: Deinen Mac löschen und auf die Werkseinstellungen zurücksetzen](https://support.apple.com/de-de/102664)
+[^apple-mac-sell]: [Apple Support: Bevor du deinen Mac verkaufst, weitergibst, in Zahlung gibst oder recycelst](https://support.apple.com/de-de/102773)
+[^ms-reset]: [Microsoft Support: PC zurücksetzen](https://support.microsoft.com/de-de/windows/reset-your-pc-0ef73740-b927-549b-b7c9-e6f2b48d275e)
+[^apple-devices]: [Apple Support: Geräte überprüfen, die bei deinem Apple Account angemeldet sind](https://support.apple.com/de-de/102649)
+[^google-devices]: [Google-Konto-Hilfe: Geräte mit Kontozugriff ansehen](https://support.google.com/accounts/answer/3067630?hl=de)
