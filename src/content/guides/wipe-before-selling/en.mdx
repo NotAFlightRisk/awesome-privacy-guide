@@ -1,0 +1,131 @@
+---
+title: How to wipe your phone or laptop before you sell it
+description: A phone or laptop's own reset is enough to wipe it. Here's how to move your login codes, sign out so the buyer can use it, and erase it properly.
+type: tips
+topic: devices
+sections: [Data Erasers]
+terms: [encryption-at-rest, totp]
+related: [backups, encrypt-your-devices, two-factor, passkeys]
+further:
+  - url: https://www.ncsc.gov.uk/guidance/buying-selling-second-hand-devices
+    label: "NCSC: Buying, selling and donating second-hand devices"
+  - url: https://digital-defense.io/checklist/mobile-devices
+    label: The full mobile devices checklist
+published: 2026-12-21
+checked: 2026-12-21
+---
+
+<Short>
+The NCSC says a phone's own reset is the best way to wipe it, and laptops have one built in too. On an iPhone or a recent Mac, erasing throws away the keys your data is encrypted with, so what's left can't be read. Most of the work is either side of the reset: [move your login codes](#two-factor) before they're wiped, [sign out properly](#locks) so the buyer isn't locked out, and [erase it from its own settings](#erase-phone), eSIM included. Overwriting tools are only worth it on [old spinning hard drives](#old-hard-drives).
+</Short>
+
+## Before you erase it
+
+<Tip id="backup" priority="essential" effort={30} title="Back it up, and don't delete things one by one">
+Erasing removes everything on the device, so back up whatever you want to keep before you start.[^ncsc] The [backups guide](/guides/backups/) covers how, including how to check that a backup actually restores.
+
+Don't tidy up first by deleting photos and messages one at a time. If you're signed in to iCloud, deleting something on your iPhone deletes it from iCloud and from your other devices as well, while erasing the whole phone leaves your iCloud copy alone.[^apple-iphone]
+
+The NCSC also suggests checking that you know the passwords for the accounts your phone keeps you signed in to, like your bank and your email. If your phone runs any smart devices at home, make sure you can manage them from another device too.[^ncsc]
+</Tip>
+
+<Tip id="two-factor" priority="essential" effort={15} title="Move your login codes off it first">
+If your phone gets the codes you need to log in, set them up somewhere else before you erase it, and check that they work there.[^ncsc] A reset uninstalls every app along with its data,[^android-reset] so an <Term slug="totp">authenticator app</Term> that only keeps its codes on the phone loses them. Move those codes to your new phone first. The [two-factor guide](/guides/two-factor/#leave-google-authenticator) shows how to get them out of Google Authenticator.
+
+If your number's changing too, put the new one on any account that texts you codes, and check it works, before you take the old SIM out.[^ncsc] For your Apple Account, Apple says you must add another trusted phone number, or you could lose access to it.[^apple-iphone] If you use passkeys, check where they're kept before you erase anything, as the [passkeys guide](/guides/passkeys/#find-yours) explains.
+</Tip>
+
+<Tip id="watch" priority="optional" effort={5} title="Unpair your Apple Watch before the iPhone goes">
+Apple says to unpair your watch before you erase your iPhone.[^apple-iphone] Unpairing erases the watch and removes its Activation Lock. Erasing the watch on its own leaves Activation Lock on, so do it from the phone while you've still got it.[^apple-watch]
+
+Open the Watch app on your iPhone, go to <Path>My Watch --> All Watches</Path>, tap the info button next to the watch, then tap Unpair Apple Watch. If you're selling the watch as well and it has its own mobile plan, remove the plan when it asks.[^apple-watch]
+</Tip>
+
+## Make sure the buyer can use it
+
+<Tip id="locks" priority="essential" effort={5} title="Sign out properly, or the buyer can't set it up">
+iPhones and Android phones stay tied to your account even after a reset, so a thief can't set one up as their own. On an iPhone it's Activation Lock, which asks for your Apple Account password before anyone can erase the phone or set it up again.[^apple-al] On Android, a protected phone that's been reset can only be used by someone with your Google Account or your screen lock.[^google-frp] Apple tells anyone buying a used iPhone to hand it straight back if it's still locked.[^apple-al]
+
+<Platforms>
+<Platform name="ios">
+Erase it from the iPhone's own settings (in the next tip) with your Apple Account password to hand, since that turns off Find My and Activation Lock as it goes.[^apple-iphone] After an erase done remotely, from Find Devices on iCloud.com, Activation Lock can stay on.[^apple-al] And if you sign out of your Apple Account first, don't choose Sign Out But Don't Erase, which leaves most of your data on the phone, including your photos, passwords and health data.[^apple-signout]
+</Platform>
+<Platform name="android">
+Remove your Google Account from the phone before you reset it, which turns this protection off.[^google-frp] Go to <Path>Settings --> Passwords and accounts</Path> (some phones call it Users and accounts, or Manage accounts), tap your Google Account and tap Remove account.[^android-accounts] Google's Pixel help warns that removing your Google Account deletes your backup, so do it once your new phone has restored from it.[^pixel-reset] On a Samsung phone, remove your Samsung account as well, from <Path>Settings --> Accounts and backup --> Manage accounts</Path>, as Samsung asks before you hand a phone in for repair.[^samsung] Even Apple's trade-in scheme says an Android phone that's still signed in may not be accepted.[^apple-iphone]
+</Platform>
+</Platforms>
+
+If an iPhone's already gone and it's still locked to you, Apple says you can remove it from your account in a browser, which the buyer can't do for you.[^apple-al]
+</Tip>
+
+## Erase it
+
+<Tip id="erase-phone" priority="essential" effort={15} title="Erase your phone from its own settings">
+<Platforms>
+<Platform name="ios">
+Go to <Path>Settings --> General --> Transfer or Reset iPhone</Path>, tap Erase All Content and Settings and enter your passcode. When it asks whether to erase the eSIM too, choose to erase it, since the phone's going to someone else.[^apple-iphone] Erasing also takes your cards off Apple Pay, but it doesn't delete anything from iCloud.[^apple-iphone]
+</Platform>
+<Platform name="android">
+On a Pixel, go to <Path>Settings --> System --> Reset options --> Erase all data (factory reset)</Path>, then tap Erase all data, enter your PIN if it asks, and tap Erase all data again.[^pixel-reset] If you see Erase eSIMs, turn it on so the eSIM is erased too. That doesn't cancel your mobile plan.[^aosp-strings] Other phones put the reset somewhere else in Settings, and Google suggests checking the maker's help.[^android-reset] Charge it to at least 70% first, because a reset can take up to an hour.[^android-reset]
+</Platform>
+</Platforms>
+
+Take out the SIM card and any memory card before it goes, since those leave with you, not the buyer.[^apple-iphone]
+
+The NCSC calls the built-in erase the best way to make sure your data is gone (though it adds that a determined expert with specialist tools may still recover some).[^ncsc] On an iPhone, erasing destroys the keys that your data was <Term slug="encryption-at-rest">encrypted</Term> with, which leaves your data on it unreadable.[^apple-erase] Apps that promise a more thorough wipe by writing over the storage can't do much better, because flash storage keeps spare space that they can't reach.[^nist]
+</Tip>
+
+<Tip id="erase-computer" priority="essential" effort={60} title="Reset your laptop with the option that wipes the drive">
+<Platforms>
+<Platform name="macos">
+On a Mac with Apple silicon or a T2 chip, running macOS Monterey or later, choose <Path>Apple menu --> System Settings --> General --> Transfer or Reset</Path> and click Erase All Content and Settings. It asks for your login password, then your Apple Account password, and signs you out of Apple's services. If a message offers to sign you back in, ignore it and click Erase All Content & Settings.[^apple-mac-erase] As on an iPhone, erasing destroys the keys, so the data on the drive can't be read.[^apple-erase] When it restarts into setup, press and hold the power button until it turns off, so the new owner starts from the setup screen.[^apple-mac-erase]
+
+Older Macs don't have Erase All Content and Settings. On those, sign out of iCloud and iMessage, then erase the disk with Disk Utility from macOS Recovery and reinstall macOS. When it restarts into setup, press Command-Q to shut it down, which leaves it ready for the new owner.[^apple-mac-sell]
+</Platform>
+<Platform name="windows">
+Go to <Path>Settings --> System --> Recovery</Path>, select Reset PC and choose Remove everything, then turn on its Clean data option. That takes longer, but Microsoft says it's the one to use when you're selling or giving a PC away, because it makes deleted files harder to recover. Microsoft also says it doesn't meet government and industry standards for erasing data.[^ms-reset]
+
+If the PC is encrypted, have your BitLocker recovery key to hand before you start. The screen can go black for 15 minutes or more during the reset, and restarting it yourself can make the reset fail, so leave it be.[^ms-reset]
+</Platform>
+</Platforms>
+</Tip>
+
+## Old hard drives and USB sticks
+
+<Tip id="old-hard-drives" priority="advanced" effort={120} title="Only use an overwriting tool on an old spinning hard drive">
+Overwriting tools write junk over every part of a drive to replace what was there. On a spinning hard drive, NIST says that typically stops the data being recovered even with lab techniques,[^nist] so it's worth doing for an old computer or an external hard drive that was never encrypted. These two apps from the Awesome Privacy list wipe a whole drive:
+
+<Picks section="Data Erasers" skip={['eraser', 'sdelete', 'ow-shredder', 'shred', 'secure-remove', 'mr-phone']} level={4} />
+
+Don't use them on anything with flash storage, which means an SSD, a phone, a USB stick or a memory card. Flash keeps spare space and moves data around as it wears, so a tool can't reach all of it, and NIST says overwriting it gives very little protection.[^nist] For a laptop with an SSD, use the reset above. And if a USB stick or memory card has held anything you'd hate a stranger to read, keep it rather than sell it, and [encrypt the next one](/guides/encrypt-your-devices/#backups-and-drives) from the start.
+</Tip>
+
+## After it's gone
+
+<Tip id="remove-from-account" priority="essential" effort={5} title="Take it off your account's device list">
+Once it's erased, remove the old device from your accounts. A device on your Apple Account can get your two-factor codes and change your password, and once it's removed, it can't use iCloud or show your codes.[^apple-devices] Open Settings on an iPhone, or System Settings on a Mac, tap or click your name, scroll down to the device and choose Remove from Account.[^apple-devices] For a Google Account, go to <Path>myaccount.google.com --> Security --> Your devices</Path>, pick the phone and choose Sign out.[^pixel-reset]
+
+If you've already handed one over without doing all this, ask the new owner to erase it, take it off your device list as above, and change your Apple Account password, which stops them deleting anything from your iCloud.[^apple-iphone]
+</Tip>
+
+Smart TVs, speakers, fitness trackers and games consoles hold personal data too, so look up the maker's factory reset before you sell or give one away.[^ncsc]
+
+Checked in December 2026 against Apple's help for iOS 26 and later and macOS Monterey and later, Google's Android and Pixel help, Microsoft's help for Windows 11, and NIST SP 800-88 Rev. 2.
+
+[^ncsc]: [NCSC: Buying, selling and donating second-hand devices](https://www.ncsc.gov.uk/guidance/buying-selling-second-hand-devices)
+[^apple-iphone]: [Apple Support: What to do before you sell, give away or trade in your iPhone or iPad](https://support.apple.com/en-gb/109511)
+[^apple-watch]: [Apple Support: Unpair and erase your Apple Watch](https://support.apple.com/en-gb/108372)
+[^apple-al]: [Apple Support: Activation Lock for iPhone and iPad](https://support.apple.com/en-gb/108794)
+[^google-frp]: [Android Help: Prevent others from using your device without permission](https://support.google.com/android/answer/9459346)
+[^apple-signout]: [Apple Support: What happens after you choose Sign Out But Don't Erase](https://support.apple.com/en-gb/122682)
+[^android-accounts]: [Android Help: Add or remove an account on Android](https://support.google.com/android/answer/7664951)
+[^pixel-reset]: [Pixel Phone Help: How to factory reset your Google Pixel phone](https://support.google.com/pixelphone/answer/4596836)
+[^samsung]: [Samsung Support: How do I remove accounts and screen locks from my Galaxy phone?](https://www.samsung.com/au/support/mobile-devices/remove-accounts-and-screen-lock/)
+[^aosp-strings]: [Android Open Source Project: Settings app strings](https://android.googlesource.com/platform/packages/apps/Settings/+/refs/heads/android17-release/res/values/strings.xml)
+[^android-reset]: [Android Help: Reset your Android device to factory settings](https://support.google.com/android/answer/6088915)
+[^apple-erase]: [Apple Platform Deployment: Erase Apple devices](https://support.apple.com/en-gb/guide/deployment/dep0a819891e/web)
+[^nist]: [NIST SP 800-88 Rev. 2: Guidelines for Media Sanitization](https://csrc.nist.gov/pubs/sp/800/88/r2/final)
+[^apple-mac-erase]: [Apple Support: Erase your Mac and reset it to factory settings](https://support.apple.com/en-gb/102664)
+[^apple-mac-sell]: [Apple Support: What to do before you sell, give away, trade in or recycle your Mac](https://support.apple.com/en-gb/102773)
+[^ms-reset]: [Microsoft Support: Reset your PC](https://support.microsoft.com/en-us/windows/reset-your-pc-0ef73740-b927-549b-b7c9-e6f2b48d275e)
+[^apple-devices]: [Apple Support: Review devices signed in to your Apple Account](https://support.apple.com/en-gb/102649)
