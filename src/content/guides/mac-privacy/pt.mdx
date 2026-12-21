@@ -6,7 +6,7 @@ sha: "8864b13e0e2e5e41ef6c8f866802a40488a0d75d"
 ---
 
 <Short>
-Confira quais apps podem [ler todos os seus arquivos](#full-disk-access) e quais podem [controlar o Mac, gravar a sua tela ou ver o que você digita](#screen-and-keyboard). A partir do macOS 27.3, você vai poder dar a alguns apps acesso só às pastas de que eles precisam. Páginas de golpe também enganam as pessoas para que elas mesmas rodem malware no próprio Mac, então [nunca cole no Terminal um comando tirado de uma página da web](#terminal) e não [clique em “Abrir Mesmo Assim”](#open-anyway) para um app que você não procurou. Sobre o FileVault, veja o [guia de criptografia](/pt/guias/encrypt-your-devices/).
+Confira quais apps podem [ler todos os seus arquivos](#full-disk-access) e quais podem [controlar o Mac, gravar a sua tela ou ver o que você digita](#screen-and-keyboard). A partir do macOS 27.3, você pode dar a alguns apps acesso só às pastas de que eles precisam. Páginas de golpe também enganam as pessoas para que elas mesmas rodem malware no próprio Mac, então [nunca cole no Terminal um comando tirado de uma página da web](#terminal) e não [clique em “Abrir Mesmo Assim”](#open-anyway) para um app que você não procurou. Sobre o FileVault, veja o [guia de criptografia](/pt/guias/encrypt-your-devices/).
 </Short>
 
 ## Apps que veem tudo
@@ -16,7 +16,7 @@ Um app com Acesso Total ao Disco pode ler, alterar, apagar e exportar qualquer a
 
 Vá em <Path>Ajustes do Sistema --> Privacidade e Segurança --> Acesso Total ao Disco</Path> e dê uma olhada na lista. Selecione o que você não reconhecer ou não usar mais e clique no botão “Remover” (−) para tirar o acesso desse app. Se algum app deixar de funcionar direito depois disso, devolva o acesso com o botão “Adicionar” (+).[^fda]
 
-A partir do macOS 27.3, que ainda não tinha saído em dezembro de 2026, quando alguns apps pedem Acesso Total ao Disco, você ganha uma segunda opção, “Escolher Pasta”. Com ela, o app só entra nas pastas protegidas que você escolher, e o resto dos seus arquivos continua protegido. Prefira essa opção, a menos que as instruções de configuração do próprio app digam que ele precisa de mais. Se não tiver certeza do que ele precisa, a Apple diz para perguntar a quem desenvolve o app e esperar até saber antes de liberar o acesso. Para limitar um app que já tem Acesso Total ao Disco, tire o acesso dele e depois adicione o app de novo com o botão “Adicionar” (+), e o Mac oferece a escolha. Os apps que você liberou para pastas específicas aparecem em “Arquivos e Pastas”, onde o botão “Informações” (i) ao lado de cada um mostra quais são essas pastas.[^fda]
+A partir do macOS 27.3, quando alguns apps pedem Acesso Total ao Disco, você ganha uma segunda opção, “Escolher Pasta”. Com ela, o app só entra nas pastas protegidas que você escolher, e o resto dos seus arquivos continua protegido. Prefira essa opção, a menos que as instruções de configuração do próprio app digam que ele precisa de mais. Se não tiver certeza do que ele precisa, a Apple diz para perguntar a quem desenvolve o app e esperar até saber antes de liberar o acesso. Para limitar um app que já tem Acesso Total ao Disco, tire o acesso dele e depois adicione o app de novo com o botão “Adicionar” (+), e o Mac oferece a escolha. Os apps que você liberou para pastas específicas aparecem em “Arquivos e Pastas”, onde o botão “Informações” (i) ao lado de cada um mostra quais são essas pastas.[^fda]
 </Tip>
 
 <Tip id="screen-and-keyboard" priority="essential" effort={5} title="Confira quais apps podem ver a sua tela e o que você digita">
@@ -64,9 +64,9 @@ Para configurar o LuLu, você precisa aprovar a extensão de sistema e o filtro 
 ## O que a Apple e a OpenAI recebem
 
 <Tip id="chatgpt" priority="optional" effort={2} title="Decida se a Siri pode mandar seus pedidos para o ChatGPT">
-A Apple Intelligence pode repassar pedidos para o ChatGPT. O Mac pergunta toda vez antes de enviar qualquer coisa, mas desativar “Confirmar Pedidos” deixa a Siri mandar os pedidos sem perguntar. O seu pedido e os anexos vão para a OpenAI junto com o seu fuso horário, país, tipo de dispositivo e idioma, e a Apple esconde o seu endereço IP da OpenAI, mas informa a sua localização geral.[^chatgpt]
+A Apple Intelligence pode repassar pedidos para o ChatGPT. O Mac pergunta toda vez antes de enviar qualquer coisa, mas desativar “Confirmar Pedidos” deixa a Siri mandar os pedidos sem perguntar.[^chatgpt] O seu pedido e os anexos vão para a OpenAI junto com o seu fuso horário, país, tipo de dispositivo e idioma, e a Apple esconde o seu endereço IP da OpenAI, mas informa a sua localização geral.[^ai-privacy]
 
-Sem uma conta do ChatGPT, a OpenAI não pode guardar os seus pedidos, a menos que a lei exija, nem usá-los para treinar os modelos dela. Depois que você inicia a sessão, passam a valer os ajustes da sua conta do ChatGPT e a política de privacidade da própria OpenAI,[^chatgpt] então, se iniciar a sessão, desative também o treinamento com as suas conversas, como mostra o [guia de chatbots de IA](/pt/guias/ai-chatbots/#training-off). Para a Siri não usar o ChatGPT de jeito nenhum, vá em <Path>Ajustes do Sistema --> Siri --> ChatGPT</Path> e desative “Usar o ChatGPT”. Com a Siri AI, o ChatGPT fica em “Extensões”, e a opção se chama “Usar extensão”.[^chatgpt]
+Sem uma conta do ChatGPT, a OpenAI não pode guardar os seus pedidos, a menos que a lei exija, nem usá-los para treinar os modelos dela. Depois que você inicia a sessão, passam a valer os ajustes da sua conta do ChatGPT e a política de privacidade da própria OpenAI,[^ai-privacy] então, se iniciar a sessão, desative também o treinamento com as suas conversas, como mostra o [guia de chatbots de IA](/pt/guias/ai-chatbots/#training-off). Para a Siri não usar o ChatGPT de jeito nenhum, vá em <Path>Ajustes do Sistema --> Siri --> ChatGPT</Path> e desative “Usar o ChatGPT”. Com a Siri AI, o ChatGPT fica em “Extensões”, e a opção se chama “Usar extensão”.[^chatgpt]
 </Tip>
 
 <Tip id="analytics" priority="optional" effort={2} title="Pare de compartilhar dados de análise com a Apple e com desenvolvedores de apps">
@@ -90,4 +90,5 @@ Ajustes conferidos no Manual de Uso do Mac (macOS 27) em dezembro de 2026.
 [^firewall-settings]: [Manual de Uso do Mac: Altere o ajuste Firewall no Mac](https://support.apple.com/pt-br/guide/mac-help/mh11783/mac)
 [^lulu]: [Objective-See: LuLu](https://objective-see.org/products/lulu.html)
 [^chatgpt]: [Manual de Uso do Mac: Ative o ChatGPT no Mac](https://support.apple.com/pt-br/guide/mac-help/mchlfc5cf131/mac)
+[^ai-privacy]: [Manual de Uso do Mac: Apple Intelligence e privacidade no Mac](https://support.apple.com/pt-br/guide/mac-help/mchlfc0d4779/mac)
 [^analytics]: [Manual de Uso do Mac: Compartilhe dados de análise do Mac com a Apple](https://support.apple.com/pt-br/guide/mac-help/mh27990/mac)
