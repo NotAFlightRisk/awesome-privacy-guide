@@ -175,6 +175,13 @@ Pick one from the list, move your browser's saved passwords in without leaving a
 <a href="https://awesomeprivacy.peng.ly/guides/wipe-before-selling/"><b>How to wipe your phone or laptop before you sell it</b></a><br>
 A phone or laptop's own reset is enough to wipe it. Here's how to move your login codes, sign out so the buyer can use it, and erase it properly.<br>
 <sub>8 min read · 8 tips · devices · checked 21 Dec 2026</sub><br>
+<a href="https://awesomeprivacy.peng.ly/de/ratgeber/wipe-before-selling/" title="Deutsch: Handy oder Laptop vor dem Verkauf richtig zurücksetzen"><img src="https://flagcdn.com/40x30/de.png" width="20" alt="Deutsch"></a>
+<a href="https://awesomeprivacy.peng.ly/es/guias/wipe-before-selling/" title="Español: Cómo borrar tu teléfono o tu portátil antes de venderlo"><img src="https://flagcdn.com/40x30/es.png" width="20" alt="Español"></a>
+<a href="https://awesomeprivacy.peng.ly/fr/guides/wipe-before-selling/" title="Français: Réinitialiser son téléphone ou son ordinateur avant de le vendre"><img src="https://flagcdn.com/40x30/fr.png" width="20" alt="Français"></a>
+<a href="https://awesomeprivacy.peng.ly/pt/guias/wipe-before-selling/" title="Português: Como apagar tudo do celular ou notebook antes de vender"><img src="https://flagcdn.com/40x30/br.png" width="20" alt="Português"></a>
+<a href="https://awesomeprivacy.peng.ly/it/guide/wipe-before-selling/" title="Italiano: Come resettare il telefono o il portatile prima di venderlo"><img src="https://flagcdn.com/40x30/it.png" width="20" alt="Italiano"></a>
+<a href="https://awesomeprivacy.peng.ly/ru/guides/wipe-before-selling/" title="Русский: Как сбросить телефон или ноутбук перед продажей"><img src="https://flagcdn.com/40x30/ru.png" width="20" alt="Русский"></a>
+<a href="https://awesomeprivacy.peng.ly/ja/guides/wipe-before-selling/" title="日本語: スマホやPCを売る前の初期化"><img src="https://flagcdn.com/40x30/jp.png" width="20" alt="日本語"></a>
 </td>
 </tr>
 <tr>
