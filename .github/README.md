@@ -242,7 +242,7 @@ Turn on the backup that's already built in, keep a copy unplugged and another aw
 <td valign="top">
 <a href="https://awesomeprivacy.peng.ly/guides/ai-chatbots/"><b>How to stop AI chatbots training on your chats</b></a><br>
 ChatGPT, Gemini, Claude and Meta AI all learn from your chats by default. Where to turn that off, and what still gets kept, read or shared once you have.<br>
-<sub>10 min read · 8 tips · basics · checked 9 Dec 2026</sub><br>
+<sub>11 min read · 8 tips · basics · checked 9 Dec 2026</sub><br>
 <a href="https://awesomeprivacy.peng.ly/de/ratgeber/ai-chatbots/" title="Deutsch: KI-Training mit deinen Chats deaktivieren"><img src="https://flagcdn.com/40x30/de.png" width="20" alt="Deutsch"></a>
 <a href="https://awesomeprivacy.peng.ly/es/guias/ai-chatbots/" title="Español: Cómo evitar que ChatGPT y otras IA se entrenen con tus chats"><img src="https://flagcdn.com/40x30/es.png" width="20" alt="Español"></a>
 <a href="https://awesomeprivacy.peng.ly/fr/guides/ai-chatbots/" title="Français: Empêcher les IA de s’entraîner sur vos conversations"><img src="https://flagcdn.com/40x30/fr.png" width="20" alt="Français"></a>
