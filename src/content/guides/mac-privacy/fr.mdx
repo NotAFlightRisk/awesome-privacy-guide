@@ -1,12 +1,12 @@
 ---
 title: "Confidentialité sur Mac : les réglages à modifier"
 description: "Les réglages du Mac qui déterminent quelles apps peuvent lire tous vos fichiers, voir votre écran et enregistrer ce que vous tapez, et la ruse du Terminal qui permet de tous les contourner."
-source: "7eb9f1ced8751ada"
-sha: "8864b13e0e2e5e41ef6c8f866802a40488a0d75d"
+source: "2511f5c7e2129069"
+sha: "de8b9ad744abf79c9cf8baf9790792fbe02e0c40"
 ---
 
 <Short>
-Vérifiez quelles apps peuvent [lire tous vos fichiers](#full-disk-access), et lesquelles peuvent [contrôler votre Mac, enregistrer votre écran ou surveiller ce que vous tapez](#screen-and-keyboard). À partir de macOS 27.3, vous pourrez limiter certaines apps aux seuls dossiers dont elles ont besoin. Des pages frauduleuses poussent aussi les gens à lancer eux-mêmes des logiciels malveillants sur leur Mac, alors [ne collez jamais dans Terminal une commande trouvée sur une page web](#terminal), et [ne cliquez pas sur « Ouvrir quand même »](#open-anyway) pour une app que vous n’avez pas cherchée vous-même. FileVault est traité dans le [guide sur le chiffrement](/fr/guides/encrypt-your-devices/).
+Vérifiez quelles apps peuvent [lire tous vos fichiers](#full-disk-access), et lesquelles peuvent [contrôler votre Mac, enregistrer votre écran ou surveiller ce que vous tapez](#screen-and-keyboard). À partir de macOS 27.3, vous pouvez limiter certaines apps aux seuls dossiers dont elles ont besoin. Des pages frauduleuses poussent aussi les gens à lancer eux-mêmes des logiciels malveillants sur leur Mac, alors [ne collez jamais dans Terminal une commande trouvée sur une page web](#terminal), et [ne cliquez pas sur « Ouvrir quand même »](#open-anyway) pour une app que vous n’avez pas cherchée vous-même. FileVault est traité dans le [guide sur le chiffrement](/fr/guides/encrypt-your-devices/).
 </Short>
 
 ## Les apps qui peuvent tout voir
@@ -16,7 +16,7 @@ Une app qui dispose de l’accès complet au disque peut lire, modifier, supprim
 
 Ouvrez <Path>Réglages Système --> Confidentialité et sécurité --> Accès complet au disque</Path> et parcourez la liste. Sélectionnez chaque app que vous ne reconnaissez pas ou n’utilisez plus, puis cliquez sur le bouton moins (−) pour lui retirer cet accès. Si une app ne fonctionne plus correctement ensuite, rajoutez-la à la liste avec le bouton plus (+).[^fda]
 
-À partir de macOS 27.3, qui n’était pas encore sorti en décembre 2026, lorsque certaines apps demandent l’accès complet au disque, vous avez une deuxième option : « Choisir un dossier ». L’app n’a alors accès qu’aux dossiers protégés que vous sélectionnez, et tous vos autres fichiers restent protégés. Choisissez cette option, sauf si les instructions d’installation de l’app indiquent qu’elle a besoin de plus. Si vous ne savez pas de quoi elle a besoin, Apple conseille de poser la question à son équipe de développement, et d’attendre de le savoir avec certitude avant de lui donner accès. Pour limiter une app qui a déjà l’accès complet au disque, retirez-lui cet accès, puis rajoutez-la avec le bouton plus (+), et votre Mac vous proposera ce choix. Les apps limitées à certains dossiers apparaissent dans « Fichiers et dossiers », où le bouton (i) à côté de chacune indique lesquels.[^fda]
+À partir de macOS 27.3, lorsque certaines apps demandent l’accès complet au disque, vous avez une deuxième option : « Choisir un dossier ». L’app n’a alors accès qu’aux dossiers protégés que vous sélectionnez, et tous vos autres fichiers restent protégés. Choisissez cette option, sauf si les instructions d’installation de l’app indiquent qu’elle a besoin de plus. Si vous ne savez pas de quoi elle a besoin, Apple conseille de poser la question à son équipe de développement, et d’attendre de le savoir avec certitude avant de lui donner accès. Pour limiter une app qui a déjà l’accès complet au disque, retirez-lui cet accès, puis rajoutez-la avec le bouton plus (+), et votre Mac vous proposera ce choix. Les apps limitées à certains dossiers apparaissent dans « Fichiers et dossiers », où le bouton (i) à côté de chacune indique lesquels.[^fda]
 </Tip>
 
 <Tip id="screen-and-keyboard" priority="essential" effort={5} title="Vérifiez quelles apps peuvent voir votre écran et ce que vous tapez">
@@ -64,9 +64,9 @@ Pour l’installer, il faut approuver son extension système et son filtre rése
 ## Ce que reçoivent Apple et OpenAI
 
 <Tip id="chatgpt" priority="optional" effort={2} title="Décidez si Siri peut envoyer vos requêtes à ChatGPT">
-Apple Intelligence peut transmettre des requêtes à ChatGPT. Votre Mac vous demande votre accord à chaque fois avant d’envoyer quoi que ce soit, mais si vous désactivez « Confirmer les requêtes », Siri les envoie sans rien vous demander. Votre requête et ses éventuelles pièces jointes partent chez OpenAI avec votre fuseau horaire, votre pays, votre type d’appareil et votre langue, et Apple masque votre adresse IP à OpenAI, mais lui transmet votre position générale.[^chatgpt]
+Apple Intelligence peut transmettre des requêtes à ChatGPT. Votre Mac vous demande votre accord à chaque fois avant d’envoyer quoi que ce soit, mais si vous désactivez « Confirmer les requêtes », Siri les envoie sans rien vous demander.[^chatgpt] Votre requête et ses éventuelles pièces jointes partent chez OpenAI avec votre fuseau horaire, votre pays, votre type d’appareil et votre langue, et Apple masque votre adresse IP à OpenAI, mais lui transmet votre position générale.[^ai-privacy]
 
-Sans compte ChatGPT, OpenAI n’a le droit ni de conserver vos requêtes, sauf si la loi l’exige, ni de s’en servir pour entraîner ses modèles. Dès que vous vous connectez, ce sont les réglages de votre compte ChatGPT et la politique de confidentialité d’OpenAI qui s’appliquent,[^chatgpt] alors si vous vous connectez, désactivez aussi l’entraînement sur vos conversations, comme l’explique le [guide sur les chatbots IA](/fr/guides/ai-chatbots/#training-off). Pour que Siri n’utilise plus du tout ChatGPT, ouvrez <Path>Réglages Système --> Siri --> ChatGPT</Path> et désactivez « Utiliser ChatGPT ». Avec Siri AI, ChatGPT se trouve sous « Extensions », et l’option s’appelle « Utiliser l’extension ».[^chatgpt]
+Sans compte ChatGPT, OpenAI n’a le droit ni de conserver vos requêtes, sauf si la loi l’exige, ni de s’en servir pour entraîner ses modèles. Dès que vous vous connectez, ce sont les réglages de votre compte ChatGPT et la politique de confidentialité d’OpenAI qui s’appliquent,[^ai-privacy] alors dans ce cas, désactivez aussi l’entraînement sur vos conversations, comme l’explique le [guide sur les chatbots IA](/fr/guides/ai-chatbots/#training-off). Pour que Siri n’utilise plus du tout ChatGPT, ouvrez <Path>Réglages Système --> Siri --> ChatGPT</Path> et désactivez « Utiliser ChatGPT ». Avec Siri AI, ChatGPT se trouve sous « Extensions », et l’option s’appelle « Utiliser l’extension ».[^chatgpt]
 </Tip>
 
 <Tip id="analytics" priority="optional" effort={2} title="Arrêtez de partager vos données d’analyse avec Apple et les développeurs">
@@ -90,4 +90,5 @@ Réglages vérifiés en décembre 2026 d’après le guide d’utilisation de ma
 [^firewall-settings]: [Guide d’utilisation du Mac : Modifier les réglages Coupe-feu sur Mac](https://support.apple.com/fr-fr/guide/mac-help/mh11783/mac)
 [^lulu]: [Objective-See : LuLu](https://objective-see.org/products/lulu.html) (en anglais)
 [^chatgpt]: [Guide d’utilisation du Mac : Activer ChatGPT sur Mac](https://support.apple.com/fr-fr/guide/mac-help/mchlfc5cf131/mac)
+[^ai-privacy]: [Guide d’utilisation du Mac : Apple Intelligence et confidentialité sur Mac](https://support.apple.com/fr-fr/guide/mac-help/mchlfc0d4779/mac)
 [^analytics]: [Guide d’utilisation du Mac : Partager des informations d’analyse de votre Mac avec Apple](https://support.apple.com/fr-fr/guide/mac-help/mh27990/mac)

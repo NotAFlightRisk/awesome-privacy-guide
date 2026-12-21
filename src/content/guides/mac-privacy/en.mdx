@@ -10,11 +10,11 @@ further:
   - url: https://digital-defense.io/checklist/personal-computers
     label: The full personal computers checklist
 published: 2026-12-14
-checked: 2026-12-14
+checked: 2026-12-21
 ---
 
 <Short>
-Check which apps can [read every file](#full-disk-access), and which can [control your Mac, record your screen or watch your typing](#screen-and-keyboard). From macOS 27.3, you'll be able to give some apps only the folders they need. Scam pages also get people to run Mac malware themselves, so [never paste a command from a web page into Terminal](#terminal), and don't [click Open Anyway](#open-anyway) for an app you didn't go looking for. FileVault is covered in the [encryption guide](/guides/encrypt-your-devices/).
+Check which apps can [read every file](#full-disk-access), and which can [control your Mac, record your screen or watch your typing](#screen-and-keyboard). From macOS 27.3, you can give some apps only the folders they need. Scam pages also get people to run Mac malware themselves, so [never paste a command from a web page into Terminal](#terminal), and don't [click Open Anyway](#open-anyway) for an app you didn't go looking for. FileVault is covered in the [encryption guide](/guides/encrypt-your-devices/).
 </Short>
 
 ## Apps that can see everything
@@ -24,7 +24,7 @@ An app with Full Disk Access can read, change, delete and export every file on y
 
 Go to <Path>System Settings --> Privacy & Security --> Full Disk Access</Path> and look down the list. Select anything you don't recognise or don't use any more and click the minus button to take its access away. If an app stops working properly after that, add it back with the plus button.[^fda]
 
-From macOS 27.3, which wasn't out yet in December 2026, when some apps ask for Full Disk Access, you get a second option, Choose Folder. That lets the app into only the protected folders you pick, and the rest of your files stay protected. Pick that unless the app's own setup instructions say it needs more. If you're not sure what it needs, Apple says to ask the developer, and to wait until you know before giving it access. To limit an app that already has Full Disk Access, take its access away, then add it back with the plus button, and your Mac offers the choice. Apps you've let into particular folders are listed under Files & Folders, where the (i) button next to each one shows which.[^fda]
+From macOS 27.3, when some apps ask for Full Disk Access, you get a second option, Choose Folder. That lets the app into only the protected folders you pick, and the rest of your files stay protected. Pick that unless the app's own setup instructions say it needs more. If you're not sure what it needs, Apple says to ask the developer, and to wait until you know before giving it access. To limit an app that already has Full Disk Access, take its access away, then add it back with the plus button, and your Mac offers the choice. Apps you've let into particular folders are listed under Files & Folders, where the (i) button next to each one shows which.[^fda]
 </Tip>
 
 <Tip id="screen-and-keyboard" priority="essential" effort={5} title="Check which apps can see your screen and your typing">
@@ -72,9 +72,9 @@ Setting it up means approving its system extension and network filter in System 
 ## What Apple and OpenAI get
 
 <Tip id="chatgpt" priority="optional" effort={2} title="Decide whether Siri can send your requests to ChatGPT">
-Apple Intelligence can pass requests on to ChatGPT. Your Mac asks you each time before it sends anything, but turning off Confirm Requests lets Siri send them without asking. Your request and any attachments go to OpenAI along with your time zone, country, device type and language, and Apple hides your IP address from OpenAI but passes on your general location.[^chatgpt]
+Apple Intelligence can pass requests on to ChatGPT. Your Mac asks you each time before it sends anything, but turning off Confirm Requests lets Siri send them without asking.[^chatgpt] Your request and any attachments go to OpenAI along with your time zone, country, device type and language, and Apple hides your IP address from OpenAI but passes on your general location.[^ai-privacy]
 
-Without a ChatGPT account, OpenAI isn't allowed to keep your requests unless the law requires it, or to train on them. Once you sign in, your ChatGPT account settings and OpenAI's own privacy policy apply instead,[^chatgpt] so if you sign in, turn off training on your chats too, as the [AI chatbots guide](/guides/ai-chatbots/#training-off) shows. To stop Siri using ChatGPT at all, go to <Path>System Settings --> Siri --> ChatGPT</Path> and turn off Use ChatGPT. With Siri AI, it's under Extensions, and the switch is called Use Extension.[^chatgpt]
+Without a ChatGPT account, OpenAI isn't allowed to keep your requests unless the law requires it, or to train on them. Once you sign in, your ChatGPT account settings and OpenAI's own privacy policy apply instead,[^ai-privacy] so if you sign in, turn off training on your chats too, as the [AI chatbots guide](/guides/ai-chatbots/#training-off) shows. To stop Siri using ChatGPT at all, go to <Path>System Settings --> Siri --> ChatGPT</Path> and turn off Use ChatGPT. With Siri AI, it's under Extensions, and the switch is called Use Extension.[^chatgpt]
 </Tip>
 
 <Tip id="analytics" priority="optional" effort={2} title="Stop sharing analytics with Apple and app developers">
@@ -98,4 +98,5 @@ Settings checked against Apple's macOS 27 guide in December 2026.
 [^firewall-settings]: [Mac User Guide: Change Firewall settings on Mac](https://support.apple.com/en-gb/guide/mac-help/mh11783/mac)
 [^lulu]: [Objective-See: LuLu](https://objective-see.org/products/lulu.html)
 [^chatgpt]: [Mac User Guide: Turn on ChatGPT on Mac](https://support.apple.com/en-gb/guide/mac-help/mchlfc5cf131/mac)
+[^ai-privacy]: [Mac User Guide: Apple Intelligence and privacy on Mac](https://support.apple.com/en-gb/guide/mac-help/mchlfc0d4779/mac)
 [^analytics]: [Mac User Guide: Share analytics information from your Mac with Apple](https://support.apple.com/en-gb/guide/mac-help/mh27990/mac)
