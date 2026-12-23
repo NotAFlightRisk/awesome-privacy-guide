@@ -24,9 +24,9 @@ None of the apps below can import a Discord server, so what moves is the people,
 
 ## What moving fixes, and what it doesn't
 
-The <Swap product="discord">Discord alternatives page</Swap> covers the encryption and the 2025 breach. If it's the age checks that are putting you off, find out whether you'd be asked at all. Discord says it works out most people's age group from how they use their account, without asking them for anything. The UK is an exception, so there you'll be asked before you can open anything age-restricted.[^age][^age-uk] The ID photos that may have leaked in 2025 were ones people had sent in to appeal a decision about their age, and a support company was holding them.[^breach] Discord says ID scans now go to outside companies that delete them once your age group's confirmed.[^age]
+The <Swap product="discord">Discord alternatives page</Swap> covers the encryption and the 2025 breach. If it's the age checks that are putting you off, find out whether you'd be asked at all. Discord says it works out most people's age group from how they use their account, without asking them for anything. There are exceptions, like the UK, where you'll be asked before you can open anything age-restricted.[^age][^age-uk] The ID photos that may have leaked in 2025 were ones people had sent in to appeal a decision about their age, and a support company was holding them.[^breach] Discord says ID scans now go to outside companies that delete them once your age group's confirmed.[^age]
 
-Moving to another app doesn't always get you away from age checks. Element runs on a network called Matrix, and the foundation behind Matrix says public servers on it have to follow the same laws. Its own server, matrix.org, is for over-18s only, and in February 2026 it was still working out how to check.[^matrix-welcome][^matrix-terms]
+Moving to another app doesn't always get you away from age checks. Element runs on a network called Matrix, and the foundation behind Matrix says that anyone who runs a public server on it has to follow the same laws as Discord. Its own server, matrix.org, is for over-18s only, and in February 2026 the foundation was still working out how to check people's ages.[^matrix-welcome][^matrix-terms]
 
 ## Pick where you're going
 
@@ -55,11 +55,11 @@ Since the middle of December 2026, messages from your public channels can turn u
 
 The owner or an administrator can turn it off, on a computer. Go to <Path>Server Settings --> Community --> Web Presence</Path> and turn off both Channel Summaries and Channel Messages. Turning them off only stops new messages and summaries from going up, so anything that's already on the web can stay there until you remove it. To take down the server's whole web page, turn off Discoverable in <Path>Server Settings --> Access</Path>.[^web-presence]
 
-If you're a member and not an admin, you can still keep your own messages off the web from now on. In <Path>User Settings --> Data & Privacy</Path>, turn off Show my message content from Discoverable channels on web pages. It's off by default in the EU, the UK, Canada, Brazil, Australia and South Korea, and on by default nearly everywhere else.[^web-content]
+If you're a member and not an admin, you can still keep what you write off the web from now on. On a computer, go to <Path>User Settings --> Data & Privacy</Path> and turn off Show my message content from Discoverable channels on web pages. It's off by default in the EU, the UK, Canada, Brazil, Australia and South Korea, and on by default nearly everywhere else.[^web-content] That setting doesn't cover the automatic summaries, so turn off Use data to improve Discord as well, which is on the same page.[^web-content][^improve-data]
 </Tip>
 
 <Tip id="save-the-best" priority="essential" effort={60} title="Copy out the things people would miss">
-Discord lets you request a copy of your own data, but that's your messages and not the server's.[^data-package] We couldn't find anything in its help pages about exporting a whole server. So go through the pinned messages, the rules, the FAQ and the threads that people are always being pointed to, and paste those into the new place. It's a dull hour, but those are the bits people will go looking for, and hardly anyone's going to scroll back through four years of general chat.
+Discord lets you request a copy of your own data, but the only messages in it are your own.[^data-package] We couldn't find anything in its help pages about exporting a whole server. So go through the pinned messages, the rules, the FAQ and the threads that people are always being pointed to, and paste those into the new place. It's a dull hour, but those are the bits people will go looking for, and hardly anyone's going to scroll back through four years of general chat.
 
 Download any files you want to keep and upload them again, rather than pasting the link. Discord's file links have an expiry time built in and only get renewed inside Discord, so a pasted one stops working.[^file-links]
 
@@ -69,13 +69,13 @@ If you do need whole channels, there are exporters made by other people. None of
 <Tip id="start-small" priority="essential" effort={30} title="Start with a few channels">
 Forty empty channels make a new place look dead. Set up the three or four that get used every day, then add others when people ask for them. On Zulip you'll need fewer anyway, because of the topics.[^zulip-moving]
 
-You'll have to set up roles and bots again from scratch. On Zulip, user groups can do the job of roles.[^zulip-moving] Start with whatever bot deals with spam, and have that working before you let everyone in.
+You'll have to set up the roles again from scratch, and find new bots. On Zulip, user groups can do the job of roles.[^zulip-moving] Start with whatever bot deals with spam, and have that working before you let everyone in.
 
 If you've picked Element, leave encryption off in your public rooms. Anyone can join those and read them anyway, a bridge can't work in an encrypted room, and people who join an encrypted room from your space can't see anything from before they arrived.[^bridge][^element-history] Matrix's own guide says not to encrypt big public rooms either, because it makes them slower and less stable.[^matrix-mod] Keep it on for the private ones, like the moderators' room.
 </Tip>
 
 <Tip id="bridge" priority="optional" effort={30} title="On Element, set up a bridge for the first few weeks">
-A bridge copies messages in both directions, so the people who've moved and the people who haven't can still talk to each other. [Matrix's docs](https://matrix.org/docs/communities/bridging/) point to a free one that somebody else runs. You add its bot to your Discord server and to a Matrix room, and it links one channel to one room.[^bridge] Try it with one quiet channel before you announce anything.
+A bridge copies messages in both directions, so the people who've moved and the people who haven't can still talk to each other. [Matrix's docs](https://matrix.org/docs/communities/bridging/) point to a free one that's already running, so you don't have to host anything. You add its bot to your Discord server and to a Matrix room, and it links one channel to one room.[^bridge] Try it with one quiet channel before you announce anything.
 
 The bridge only handles text, and it doesn't bring over anything that was said before you set it up.[^bridge] Everything in a linked channel also goes through a service that's run by one person, so tell people it's there and don't link anything private. Turn it off on the day the old server goes read-only.
 </Tip>
@@ -99,7 +99,7 @@ Server Boosts are subscriptions that your members pay for, and each person has t
 <Tip id="read-only" priority="essential" effort={15} title="Make it read-only before you delete it">
 On the date you gave, open Discord on a computer, right-click each category, choose Edit Category and open Permissions. For @everyone, turn off Send Messages, Send Messages in Threads and Create Public Threads. Channels that are synced with their category change with it, and any that aren't need doing one by one.[^categories][^permissions] Then ask someone who isn't a moderator to try posting, in case one of your roles still lets them.
 
-Next, pause the invites in <Path>Server Settings --> Invites</Path>. Your old links will still be out there, but nobody new can join through them.[^pause-invites] Pin the link to the new place in the busiest channels, then leave the server up for a few months, so that people who don't look in very often still find it.
+Next, pause the invites in <Path>Server Settings --> Invites</Path>. Your old links will still be out there, but nobody new can join through them.[^pause-invites] Pin the link to the new place in the busiest channels, then leave the server up for a few months, so that people who don't look in very often still see it.
 </Tip>
 
 <Tip id="delete-server" priority="optional" effort={5} title="Delete the server if you want the messages gone">
@@ -114,11 +114,11 @@ Only the owner can do it, from <Path>Server Settings --> Delete Server</Path>, a
 Deleting your account doesn't delete what you've written. Discord keeps showing your messages to everyone else, just without your name on them, and it tells you to delete anything you want gone before the account goes.[^retention] Start with the data, since it's the slow part:
 
 <Steps>
-1. Go to <Path>User Settings --> Data & Privacy --> Request your data</Path>. It can take up to 30 days to arrive, and deleting your account cancels it, so wait until you've got it.[^data-copy]
+1. Go to <Path>User Settings --> Data & Privacy --> Request my data</Path>. It can take up to 30 days to arrive, and deleting your account cancels it, so wait until you've got it.[^data-copy]
 2. Delete the messages you don't want to leave behind.
 3. If you use Discord to sign in anywhere else, give those accounts another way in.
 4. Hand over any servers you own, or delete them. Discord won't let you go until you have.[^delete-account]
-5. Go to <Path>User Settings --> My Account</Path> and choose Delete Account. On a phone, it's under Account. You've got 15 days to change your mind, and it cancels Nitro and any boosts you're paying for.[^delete-account]
+5. Go to <Path>User Settings --> Account</Path> and choose Delete Account. You've got 15 days to change your mind, and it cancels Nitro and any boosts you're paying for.[^delete-account]
 </Steps>
 </Tip>
 
@@ -144,6 +144,7 @@ Deleting your account doesn't delete what you've written. Discord keeps showing 
 [^ofcom-small]: [Ofcom: Helping small services navigate the Online Safety Act](https://www.ofcom.org.uk/online-safety/illegal-and-harmful-content/helping-small-services-navigate-the-online-safety-act)
 [^web-presence]: [Discord Support: Discoverable server web presence](https://support.discord.com/hc/en-us/articles/44049845164823)
 [^web-content]: [Discord Support: Discoverable content on the web](https://support.discord.com/hc/en-us/articles/44302319454359)
+[^improve-data]: [Discord Support: Data used to improve Discord](https://support.discord.com/hc/en-us/articles/21864805694999)
 [^server-types]: [Discord Support: Clarifying server types](https://support.discord.com/hc/en-us/articles/14078261239831)
 [^data-package]: [Discord Support: Your Discord data package](https://support.discord.com/hc/en-us/articles/360004957991)
 [^file-links]: [Discord Developer Docs: Signed attachment CDN URLs](https://docs.discord.com/developers/reference#signed-attachment-cdn-urls)

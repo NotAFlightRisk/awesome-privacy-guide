@@ -1,0 +1,150 @@
+---
+title: "Discordからコミュニティを移す方法"
+description: "Discordのサーバーを取り込めるアプリはありません。先に保存しておくもの、コミュニティ向きの移行先、メンバーを置き去りにせず元のサーバーを閉じる手順を説明します。"
+source: "06f04f6e6eb929fc"
+sha: "622b7abdd89baae6799a9e6a4f2ef6fa81b295ea"
+---
+
+<Short>
+下で紹介するアプリに、Discordのサーバーを取り込めるものはありません。移るのはメンバーと、[手作業でコピーしたもの](#save-the-best)だけです。サーバーが「サーバーディスカバリー」に載っているなら、まず[「ウェブ上のプレゼンス」をオフにしてください](#web-presence)。Discordが、そうしたサーバーのメッセージをウェブに公開するようになったからです。次に[移行先にチャンネルをいくつか作り](#start-small)、[招待リンクと期日を知らせて](#link-and-date)、その日が来たら[元のサーバーを閲覧専用にします](#read-only)。自分のアカウントも削除するなら、[消したいメッセージを先に削除してください](#your-account)。アカウントがなくなっても、メッセージはDiscordに残るからです。
+</Short>
+
+## 移れば解決すること、しないこと
+
+Discordの暗号化と2025年の情報漏洩については、<Swap product="discord">Discordの代わりになるアプリのページ</Swap>で説明しています。年齢確認がいやで離れたいのなら、そもそも自分が確認を求められるのかを先に調べてみてください。Discordによると、ほとんどの人の年齢層はアカウントの使い方から推定されるので、本人が何かを求められることはありません。ただし例外もあり、たとえば英国では、年齢制限のあるものを開く前に確認を求められます[^age][^age-uk]。2025年に漏洩した可能性がある身分証の写真は、年齢の判定に異議を申し立てた人たちが送ったもので、サポート業務の委託先が保管していました[^breach]。現在は、身分証のスキャンは外部の会社に送られ、年齢層の確認が済むとその会社が削除する、とDiscordは説明しています[^age]。
+
+別のアプリに移っても、年齢確認を避けられるとは限りません。たとえばElementは、Matrixというネットワークの上で動いています。Matrixを支える財団によれば、一般に公開されたMatrixのサーバー（コミュニティではなく、裏で動くコンピューターのほうです）を運営する人は、誰であってもDiscordと同じ法律に従わなければなりません。財団自身のサーバーであるmatrix.orgは18歳以上しか使えず、2026年2月の時点では、年齢をどう確認するかをまだ検討しているところでした[^matrix-welcome][^matrix-terms]。
+
+## 移行先を選ぶ
+
+サーバーといっても、実際には十数人の友達の集まりなら、新しいサーバーはたぶんいりません。<App name="Signal" />のグループのほうが手間がかかりません。リンクを使って移ってもらう方法は[WhatsAppのガイド](/ja/guides/leave-whatsapp/#group-link)で説明しています。それより大きな集まりなら、Awesome Privacyのリストのなかでコミュニティに向いているのは次のアプリです。
+
+<Picks section="Team Collaboration" skip={['xeres']} />
+
+ZulipとMattermostには、ほかのサービスからデータを取り込む機能がありますが、どちらもDiscordには対応していません[^zulip-import][^mattermost-import]。いちばん近いのはCSVファイルを取り込めるRocket.Chatですが、そのファイルは自分で作ることになります[^rocket-import]。
+
+<App name="Zulip" />は、開発元の会社が無料でコミュニティをホスティングしてくれるので、アプリを動かすサーバーを自分で用意する必要がありません。Discordのアカウントでログインでき、会話には1つずつ、メールの件名のような「トピック」が付きます[^zulip-moving]。無料プランで見られるのは直近1万件のメッセージだけです。それで足りなければ、ほとんどのコミュニティは、有料のStandardプランを無料で使えるように申請できます[^zulip-billing][^zulip-plans]。<Term slug="e2ee">エンドツーエンド暗号化</Term>はされていないので、Zulipが動いているサーバーの運用者は、そこにある内容を読めます[^zulip-secure]。
+
+<App name="Element" />は画面の作りがDiscordに近く、Discordのサーバーにあたるものを「スペース」、チャンネルにあたるものを「ルーム」と呼びます[^matrix-start]。非公開のルームは、自分でオフにしない限りエンドツーエンド暗号化されます[^matrix-private]。みんなが移り終わるまで、[「ブリッジ」でDiscordとつないでおく](#bridge)こともできます。ただし、2026年2月にDiscordの利用者が流れてきたとき、Matrixの財団は、Discordの代わりを完全に務められるMatrixのアプリはまだないと伝えました。足りないものとして挙げたのは、ボイスチャンネル、プッシュトゥトーク、ゲーム配信、カスタム絵文字などです[^matrix-welcome]。
+
+<App name="Rocket.Chat" />と<App name="Mattermost" />は職場向けのアプリで、無料版を使うには、自分でサーバーを用意して<Term slug="self-hosting">セルフホスト</Term>しなければなりません。Rocket.Chatの無料プランは2種類あり、片方はユーザー50人まで、もう片方は同時接続100人までです[^rocket-plans]。Mattermostのオープンソース版は250人未満での利用を想定したもので、グループ通話には有料プランが必要です[^mattermost-editions][^mattermost-calls]。メンバーが数百人いるなら、残る候補はZulipかElementです。Rocket.ChatやMattermostを選べるのは、誰かが費用を出してくれる場合だけです。
+
+ゲームをしながら話すのが中心のサーバーなら、そのままDiscordの代わりになるものは、この4つの中にはありません。<App name="Mumble" />は音声通話のほかにはほとんど何もできませんが、遅延を小さく抑えるように作られていて、100人を超える人が同時に話すゲームでも使われています[^mumble]。ただし、誰かがMumbleのサーバーを自分で動かすか、有料のホスティングを契約する必要があります。
+
+<Region place="uk">
+移行先のアプリを自分でホスティングするなら、Online Safety Act（オンライン安全法）を守る義務は、あなたにあるかもしれません。この法律は、運営している場所に関係なく、英国に利用者がいるサービスに適用されます。規制当局のOfcomによれば、ごく小さなコミュニティの掲示板も例外ではありません[^ofcom-guide][^ofcom-small]。リスクの低いサービスにOfcomが求めているのは、わかりやすい利用規約があること、利用者が問題を通報できること、違法なコンテンツに気づいたらすぐに削除すること、そして責任者を1人決めておくことです。Ofcomは、法律を守ろうとしている小規模なサービスを罰するつもりはないとも述べています[^ofcom-small]。自分のサービスが対象になりそうかどうかは、Ofcomの[確認ツール](https://www.ofcom.org.uk/online-safety/illegal-and-harmful-content/check)で調べられます。
+</Region>
+
+## メンバーに知らせる前に
+
+<Tip id="web-presence" priority="essential" effort={5} title="発見対象のサーバーなら「ウェブ上のプレゼンス」をオフに">
+2026年12月中旬以降、公開チャンネルのメッセージはウェブに載ることがあり、検索エンジンでも見つけられます。これは「発見対象」のサーバー、つまり「サーバーディスカバリー」に載っているサーバーだけの話で、発見対象になるには通常1,000人以上のメンバーが必要です。該当するサーバーでは、Discordがこの機能を最初からオンにしています。ユーザー名とプロフィール画像は出ませんが、書いた内容はそのまま出ます[^web-presence][^web-content][^server-types]。
+
+オフにできるのはサーバーのオーナーか管理者で、パソコンで操作します。<Path>サーバー設定 --> コミュニティ --> ウェブ上のプレゼンス</Path>を開き、「チャンネル概要」と「チャンネルメッセージ」の両方をオフにしてください。これで止まるのは新しいメッセージと要約の公開だけなので、すでにウェブに載っているものは、削除するまで残ることがあります。サーバーのウェブページを丸ごと消すには、<Path>サーバー設定 --> アクセス</Path>で「発見対象」をオフにします[^web-presence]。
+
+管理者ではないメンバーも、自分がこれから書くものをウェブに載せないように設定できます。パソコンで<Path>ユーザー設定 --> データ&プライバシー</Path>を開き、「発見対象チャンネルの私のメッセージ内容をウェブページに表示」をオフにしてください。EU、英国、カナダ、ブラジル、オーストラリア、韓国では最初からオフですが、それ以外のほとんどの地域では最初からオンになっています[^web-content]。ただし、自動で作られる要約はこの設定では止まらないので、同じページにある「Discordを改善するためにデータを使用」もオフにしておきましょう[^web-content][^improve-data]。
+</Tip>
+
+<Tip id="save-the-best" priority="essential" effort={60} title="なくなると困るものをコピーしておく">
+Discordには自分のデータのコピーをリクエストする機能がありますが、もらえるのは自分のメッセージで、サーバー全体のものではありません[^data-package]。サーバーを丸ごとエクスポートする方法は、Discordのヘルプページを探しても見つかりませんでした。そこで、ピン留めしたメッセージ、ルール、よくある質問、いつも「これを読んで」と案内しているスレッドをひととおり見て、移行先に貼り付けておきましょう。1時間ほどの退屈な作業ですが、あとでみんなが探すのはそういうものです。雑談チャンネルを4年分もさかのぼる人は、まずいません。
+
+残したいファイルは、リンクを貼るのではなく、ダウンロードしてからアップロードし直してください。Discordのファイルのリンクには有効期限があり、更新されるのはDiscordの中だけなので、ほかの場所に貼ったリンクはいずれ開けなくなります[^file-links]。
+
+チャンネルを丸ごと残す必要があるなら、第三者が作ったエクスポートツールがあります。ただ、Awesome Privacyのリストに載っているものは1つもないので、私たちからはどれもおすすめできません。どれを検討するにしても、自分のアカウントのトークン（ログインに使われる秘密の文字列）は渡さないでください。トークンがあればアカウントを自由に操作できてしまいますし、そうやって自動操作されているアカウントは、Discordに閉鎖されることがあります。そのため、比較的安全なツールは、サーバーに追加したBotを使う仕組みになっています[^self-bots][^exporter]。エクスポートしたデータにはほかの人のメッセージも入ります。エクスポートする前にみんなに知らせ、誰でも見られる場所には置かないでください。
+</Tip>
+
+<Tip id="start-small" priority="essential" effort={30} title="少ないチャンネルで始める">
+空のチャンネルが40個も並んでいると、移行先がさびれて見えます。毎日使われている3つか4つだけを作り、あとはほしいと言われたときに足しましょう。Zulipにはトピックがあるので、チャンネルはもともと少なくて済みます[^zulip-moving]。
+
+ロールとBotは、一から設定し直すことになります。Zulipでは、ユーザーグループがロールの代わりになります[^zulip-moving]。Botはスパム対策のものから入れて、全員を招く前に動くようにしておいてください。
+
+Elementを選んだなら、公開ルームの暗号化はオフのままにします。公開ルームはどのみち誰でも入って読めますし、暗号化したルームではブリッジが使えません。スペースから暗号化されたルームに入った人には、自分が来る前のやりとりも見えません[^bridge][^element-history]。Matrixのガイドも、大きな公開ルームは暗号化すると遅く不安定になるため、暗号化しないように勧めています[^matrix-mod]。モデレーター用のルームのような非公開のルームでは、オンのままにしておきましょう。
+</Tip>
+
+<Tip id="bridge" priority="optional" effort={30} title="Elementなら、最初の数週間はブリッジでつなぐ">
+ブリッジは、2つのサービスの間でメッセージを双方向にコピーするソフトです。これがあれば、もう移った人とまだ移っていない人が、これまでどおり話せます。[Matrixのドキュメント](https://matrix.org/docs/communities/bridging/)では、第三者が運営している無料のブリッジが紹介されています。そのBotをDiscordのサーバーとMatrixのルームに追加すると、チャンネル1つとルーム1つがつながります[^bridge]。みんなに知らせる前に、あまり動きのないチャンネル1つで試してみてください。
+
+このブリッジで送れるのはテキストだけで、設定する前の発言は引き継がれません[^bridge]。また、つないだチャンネルの内容はすべて、個人が1人で運営しているサービスを通ります。ブリッジを使っていることをメンバーに伝え、人に見られて困るチャンネルはつながないでください。元のサーバーを閲覧専用にする日に、ブリッジも止めましょう。
+</Tip>
+
+## メンバーに移ってもらう
+
+<Tip id="link-and-date" priority="essential" effort={15} title="招待リンクと期日を知らせる">
+まず、モデレーターと、毎日書き込んでいる人たちに移ってもらいます。スマホの通知や、誰がどこに書き込めるかなど、うまくいっていないところはこの人たちが見つけてくれますし、ほかの人が来るころには会話も始まっています。それから告知を投稿し、元のサーバーをいつ閲覧専用にするかを伝えましょう。日付を書かないと、みんな移行先が定着するかどうか様子を見てしまい、何か月も両方を運営することになりかねません。
+
+ウェブサイトやSNSのプロフィールなど、ほかの場所に載せた招待リンクも差し替えておきましょう。
+
+Zulipでは、パスワードを増やさずに済むように、Discordでのログインをオンにしておきます。ただし、メールでのログインもオンのままにしてください。どの方法で登録した人も、許可されている方法ならどれでもログインできるので、あとでDiscordのアカウントを削除しても締め出されずに済みます[^zulip-moving]。
+</Tip>
+
+<Tip id="boosts" priority="optional" effort={5} title="ブースト中の人に解約を呼びかける">
+サーバーブーストは、メンバーがそれぞれお金を払っているサブスクリプションで、解約も本人にしかできません。しかも、購入したときと同じ種類の端末で解約する必要があり、スマホアプリで買ったブーストはパソコンでは解約できません[^boost]。告知にひとこと書いておかないと、誰もいないサーバーをブーストするためにお金を払い続ける人が出てしまいます。
+</Tip>
+
+## 元のサーバーを閉じる
+
+<Tip id="read-only" priority="essential" effort={15} title="削除する前に閲覧専用にする">
+知らせておいた日が来たら、パソコンでDiscordを開き、カテゴリーを1つずつ右クリックして「カテゴリーの編集」を選び、「権限」を開きます。@everyoneの「メッセージを送信」「スレッドでメッセージを送信」「公開スレッドの作成」をオフにしてください。カテゴリーと同期しているチャンネルは一緒に変わりますが、同期していないチャンネルは1つずつ変える必要があります[^categories][^permissions]。終わったら、モデレーターではない人に書き込みを試してもらいましょう。ロールの設定によっては、まだ書き込めてしまうことがあるからです。
+
+次に、<Path>サーバー設定 --> 招待</Path>を開き、「招待を停止」を押します。以前のリンクはあちこちに残っていますが、そこから新しく参加することはできなくなります[^pause-invites]。人の多いチャンネルに移行先のリンクをピン留めしたら、サーバーは数か月そのままにしておいてください。たまにしかのぞかない人も、それで移行先にたどり着けます。
+</Tip>
+
+<Tip id="delete-server" priority="optional" effort={5} title="メッセージも消すならサーバーを削除">
+閲覧専用にしたサーバーにはメッセージがすべて残っていて、Discordにも保存されたままです。サーバーを削除すれば、もう誰もメッセージを見られません。Discordは、法律で保存しなければならない場合を除き、削除されたコンテンツは自社のシステムからも消えるとしています。ただし公開された投稿については、規約違反を見つけるソフトの学習などのために、最長2年間保持することがあります[^retention]。
+
+削除できるのはオーナーだけで、<Path>サーバー設定 --> サーバーを削除</Path>から行います。削除したサーバーは、誰にも元に戻せません[^delete-server]。
+</Tip>
+
+## 自分のアカウントも削除するなら
+
+<Tip id="your-account" priority="optional" effort={20} title="データ、メッセージ、アカウントの順に">
+アカウントを削除しても、自分が書いたものは消えません。名前が外れるだけで、メッセージはほかの人に表示され続けます。Discordも、消したいものはアカウントより先に削除するように案内しています[^retention]。時間がかかるのはデータの受け取りなので、そこから始めましょう。
+
+<Steps>
+1. <Path>ユーザー設定 --> データ&プライバシー --> 個人データをリクエスト</Path>を選びます。届くまでに最大30日かかることがあり、アカウントを削除するとリクエストも取り消されるので、受け取るまで待ってください[^data-copy]。
+2. 残していきたくないメッセージを削除します。
+3. Discordのアカウントでログインしているほかのサービスがあれば、別のログイン方法を設定します。
+4. 自分がオーナーのサーバーは、誰かに譲るか、削除します。それが済むまで、アカウントは削除できません[^delete-account]。
+5. <Path>ユーザー設定 --> アカウント</Path>を開き、「アカウントを削除する」を選びます。15日以内なら取り消せます。Nitroや、お金を払っているブーストも、あわせて解約されます[^delete-account]。
+</Steps>
+</Tip>
+
+[^age]: [Discordサポート：Discordで年齢層を確認する方法](https://support.discord.com/hc/ja/articles/30326565624343)
+[^age-uk]: [Discordサポート：英国における未成年ユーザーのDiscord体験](https://support.discord.com/hc/ja/articles/33362401287959)
+[^breach]: [Discord：外部委託のカスタマーサービスに関わるセキュリティインシデントについて](https://discord.com/press-releases/update-on-security-incident-involving-third-party-customer-service)
+[^matrix-welcome]: [Matrix.org：年齢確認の問題のなかでDiscordユーザーを迎えるにあたって](https://matrix.org/blog/2026/02/welcome-discord/)
+[^matrix-terms]: [Matrix.org：ホームサーバーの利用規約](https://matrix.org/legal/terms-and-conditions/)
+[^zulip-import]: [Zulipヘルプ：Zulipへの移行](https://zulip.com/help/moving-to-zulip)
+[^mattermost-import]: [Mattermostドキュメント：移行ガイド](https://docs.mattermost.com/administration-guide/onboard/migrating-to-mattermost)
+[^rocket-import]: [Rocket.Chatドキュメント：データの移行](https://docs.rocket.chat/docs/data-migration)
+[^zulip-moving]: [Zulipヘルプ：Discordからの移行](https://zulip.com/help/moving-from-discord)
+[^zulip-plans]: [Zulip：プランと料金](https://zulip.com/plans/)
+[^zulip-billing]: [Zulipヘルプ：Zulip Cloudの請求](https://zulip.com/help/zulip-cloud-billing)
+[^zulip-secure]: [Zulipドキュメント：Zulipサーバーを安全に保つ](https://zulip.readthedocs.io/en/latest/production/securing-your-zulip-server.html)
+[^matrix-start]: [Matrix.orgドキュメント：コミュニティの始め方](https://matrix.org/docs/communities/getting-started/)
+[^matrix-private]: [Matrix.orgドキュメント：非公開のグループチャット](https://matrix.org/docs/chat_basics/private-group-chat/)
+[^rocket-plans]: [Rocket.Chatドキュメント：プラン一覧](https://docs.rocket.chat/docs/our-plans)
+[^mattermost-editions]: [Mattermostドキュメント：エディションとプラン](https://docs.mattermost.com/product-overview/editions-and-offerings)
+[^mattermost-calls]: [Mattermostドキュメント：通話と画面共有](https://docs.mattermost.com/end-user-guide/collaborate/make-calls)
+[^mumble]: [Mumble](https://www.mumble.info/)
+[^ofcom-guide]: [Ofcom：オンラインサービス事業者向けOnline Safety Act順守ガイド](https://www.ofcom.org.uk/online-safety/illegal-and-harmful-content/guide-for-services)
+[^ofcom-small]: [Ofcom：小規模なサービスのためのOnline Safety Act対応支援](https://www.ofcom.org.uk/online-safety/illegal-and-harmful-content/helping-small-services-navigate-the-online-safety-act)
+[^web-presence]: [Discordサポート：発見対象のサーバーウェブプレゼンス](https://support.discord.com/hc/ja/articles/44049845164823)
+[^web-content]: [Discordサポート：ウェブ上の発見対象コンテンツ](https://support.discord.com/hc/ja/articles/44302319454359)
+[^improve-data]: [Discordサポート：Discordの改善に使用されるデータ](https://support.discord.com/hc/ja/articles/21864805694999)
+[^server-types]: [Discordサポート：サーバータイプ](https://support.discord.com/hc/ja/articles/14078261239831)
+[^data-package]: [Discordサポート：Discord データパッケージ](https://support.discord.com/hc/ja/articles/360004957991)
+[^file-links]: [Discord開発者向けドキュメント：添付ファイルの署名付きCDN URL](https://docs.discord.com/developers/reference#signed-attachment-cdn-urls)
+[^self-bots]: [Discordサポート：自動ユーザーアカウント（Self-Bot）](https://support.discord.com/hc/ja/articles/115002192352)
+[^exporter]: [DiscordChatExporter：トークンの取得方法](https://github.com/Tyrrrz/DiscordChatExporter/blob/prime/.docs/Token-and-IDs.md)
+[^bridge]: [t2bot.io：Discordブリッジ](https://t2bot.io/discord/)
+[^element-history]: [Elementヘルプ](https://element.io/en/help)
+[^matrix-mod]: [Matrix.orgドキュメント：コミュニティのモデレーション](https://matrix.org/docs/communities/moderation/)
+[^boost]: [Discordサポート：サーバーブーストサブスクリプションをキャンセルする方法](https://support.discord.com/hc/ja/articles/26729525788695)
+[^categories]: [Discordサポート：チャンネルカテゴリー101](https://support.discord.com/hc/ja/articles/115001580171)
+[^permissions]: [Discordサポート：チャンネルの権限設定101](https://support.discord.com/hc/ja/articles/10543994968087)
+[^pause-invites]: [Discordサポート：招待の一時停止に関するFAQ](https://support.discord.com/hc/ja/articles/8458903738647)
+[^retention]: [Discordサポート：Discordがユーザー情報を保持する期間](https://support.discord.com/hc/ja/articles/5431812448791)
+[^delete-server]: [Discordサポート：サーバーを削除するには？](https://support.discord.com/hc/ja/articles/213595197)
+[^data-copy]: [Discordサポート：データコピーのリクエスト](https://support.discord.com/hc/ja/articles/360004027692)
+[^delete-account]: [Discordサポート：Discordアカウントを削除する方法](https://support.discord.com/hc/ja/articles/212500837)

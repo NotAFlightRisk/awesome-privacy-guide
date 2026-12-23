@@ -1,0 +1,150 @@
+---
+title: "Como migrar do Discord e levar a sua comunidade junto"
+description: "Nenhum app importa um servidor do Discord. Veja o que salvar antes, quais apps servem para uma comunidade e como fechar o servidor antigo sem perder gente."
+source: "06f04f6e6eb929fc"
+sha: "622b7abdd89baae6799a9e6a4f2ef6fa81b295ea"
+---
+
+<Short>
+Nenhum dos apps abaixo consegue importar um servidor do Discord, então o que você leva são as pessoas, além do que [copiar à mão](#save-the-best). Se o seu servidor está listado no “Descobrir”, [desative a Presença na Web](#web-presence) antes de tudo, porque agora o Discord publica na web mensagens desses servidores. Depois, [comece no novo app com poucos canais](#start-small), [mande um link e marque uma data](#link-and-date) e, quando a data chegar, [deixe o servidor antigo só para leitura](#read-only). Se você também vai excluir a sua conta, [apague antes as mensagens que não quer deixar lá](#your-account), porque, depois que você sai, o Discord continua mostrando o que ficou.
+</Short>
+
+## O que a mudança resolve e o que não resolve
+
+A <Swap product="discord">página de alternativas ao Discord</Swap> fala da criptografia e do vazamento de 2025. Se o que incomoda você é a verificação de idade, veja primeiro se ela vai mesmo ser pedida no seu caso. O Discord diz que deduz a faixa etária da maioria das pessoas pelo jeito como elas usam a conta, sem pedir nada. Há exceções, como o Reino Unido, onde a confirmação é pedida antes de você abrir qualquer coisa com restrição de idade.[^age][^age-uk] As fotos de documentos que podem ter vazado em 2025 tinham sido enviadas por pessoas que contestavam uma decisão sobre a própria idade, e quem as guardava era uma empresa de suporte.[^breach] O Discord diz que agora as imagens dos documentos vão para empresas externas, que as apagam assim que a sua faixa etária é confirmada.[^age]
+
+Mudar de app nem sempre livra você da verificação de idade. O Element funciona numa rede chamada Matrix, e a fundação por trás dela diz que quem hospeda um servidor aberto ao público nessa rede precisa seguir as mesmas leis. O servidor que a própria fundação hospeda, o matrix.org, é só para maiores de 18 anos e, em fevereiro de 2026, ela ainda estava decidindo como verificar isso.[^matrix-welcome][^matrix-terms]
+
+## Escolha para onde ir
+
+Se o seu servidor é, na prática, uma dúzia de amigos, você provavelmente não precisa de outro. Um grupo no <App name="Signal" /> dá menos trabalho, e o [guia do WhatsApp](/pt/guias/leave-whatsapp/#group-link) mostra como levar as pessoas para lá com um link. Se for mais gente, estes são os apps da lista do Awesome Privacy que servem para uma comunidade:
+
+<Picks section="Team Collaboration" skip={['xeres']} />
+
+O Zulip e o Mattermost têm importadores, mas nenhum para o Discord.[^zulip-import][^mattermost-import] O Rocket.Chat é o que chega mais perto, porque consegue importar um arquivo CSV, só que montar esse arquivo fica por sua conta.[^rocket-import]
+
+Com o <App name="Zulip" />, você não precisa cuidar da hospedagem, porque a empresa por trás dele hospeda a sua comunidade de graça. As pessoas podem entrar com a conta do Discord, e cada conversa tem o seu próprio tópico, mais ou menos como o assunto de um e-mail.[^zulip-moving] O plano gratuito só mostra as últimas 10.000 mensagens, mas, se isso for pouco, a maioria das comunidades pode pedir o plano pago Standard sem pagar nada.[^zulip-billing][^zulip-plans] Ele não é <Term slug="e2ee">criptografado de ponta a ponta</Term>, então quem cuida da hospedagem consegue ler o que está lá.[^zulip-secure]
+
+O <App name="Element" /> é organizado de um jeito mais parecido com o Discord, com um “espaço” no lugar do servidor e salas no lugar dos canais.[^matrix-start] As salas privadas são criptografadas de ponta a ponta, a não ser que você desative isso,[^matrix-private] e dá para [conectar o Element ao Discord com uma ponte](#bridge) enquanto o pessoal migra. Mas, quando usuários do Discord começaram a chegar em fevereiro de 2026, a fundação do Matrix avisou que nenhum app da rede ainda substituía o Discord por completo. Entre o que faltava, ela citou canais de voz, push-to-talk (apertar para falar), transmissão de jogos e emojis personalizados.[^matrix-welcome]
+
+O <App name="Rocket.Chat" /> e o <App name="Mattermost" /> são feitos para o ambiente de trabalho, e as versões gratuitas precisam ser <Term slug="self-hosting">auto-hospedadas</Term>. Um dos planos gratuitos do Rocket.Chat vai até 50 usuários, e o outro, até 100 pessoas online ao mesmo tempo.[^rocket-plans] A edição de código aberto do Mattermost é pensada para menos de 250 pessoas, e as chamadas em grupo exigem um plano pago.[^mattermost-editions][^mattermost-calls] Com várias centenas de membros, sobram o Zulip e o Element, a não ser que alguém tope pagar por um dos outros dois.
+
+Se o seu servidor é principalmente gente conversando por voz enquanto joga, nenhum dos quatro é um substituto à altura. O <App name="Mumble" /> serve para conversar por voz e pouco mais que isso, mas foi criado para ter pouco atraso, e tem gente que usa o app em jogos com mais de 100 pessoas falando ao mesmo tempo.[^mumble] Só que alguém precisa cuidar da hospedagem dele ou pagar um serviço que faça isso.
+
+<Region place="uk">
+Se a hospedagem do novo app ficar por sua conta, talvez caiba a você cumprir a Online Safety Act, a lei britânica de segurança online. Ela vale para serviços com usuários no Reino Unido, não importa de onde eles sejam operados, e a Ofcom, o órgão britânico que fiscaliza a lei, diz que isso inclui até o menor fórum de comunidade.[^ofcom-guide][^ofcom-small] De um serviço de baixo risco, ela espera termos claros, um jeito de as pessoas fazerem denúncias, a remoção rápida de conteúdo ilegal assim que você souber dele e uma pessoa específica como responsável. A Ofcom também diz que a intenção não é punir serviços pequenos que estão tentando cumprir a lei.[^ofcom-small] O [verificador da Ofcom](https://www.ofcom.org.uk/online-safety/illegal-and-harmful-content/check) mostra se é provável que a lei se aplique ao seu caso.
+</Region>
+
+## Antes de avisar o pessoal
+
+<Tip id="web-presence" priority="essential" effort={5} title="Desative a Presença na Web se o servidor estiver no Descobrir">
+Desde meados de dezembro de 2026, as mensagens dos seus canais públicos podem aparecer na web, onde os buscadores conseguem encontrá-las. Isso só acontece nos chamados Servidores do Descobrir, os que aparecem na área “Descobrir” do Discord, e eles normalmente precisam ter pelo menos 1.000 membros. Neles, o Discord já deixou isso ativado por padrão. Os nomes de usuário e as fotos de perfil ficam de fora, mas o que as pessoas escreveram, não.[^web-presence][^web-content][^server-types]
+
+Quem tem a propriedade do servidor ou permissão de administrador pode desativar isso, mas só pelo computador. Vá em <Path>Configurações do servidor --> Comunidade --> Presença na Web</Path> e desative tanto os “Resumos de Canais” quanto as “Mensagens do canal”. Isso só impede que mensagens e resumos novos sejam publicados, então o que já está na web pode continuar lá até você remover. Para tirar do ar a página inteira do servidor na web, desative “Descobrível” em <Path>Configurações do servidor --> Acesso</Path>.[^web-presence]
+
+Se você é só membro, sem acesso de admin, ainda dá para manter o que você escreve fora da web daqui para a frente. No computador, vá em <Path>Configurações de usuário --> Dados e privacidade</Path> e desative “Mostrar o conteúdo das minhas mensagens em canais públicos em páginas da web”. Essa opção já vem desativada no Brasil, na União Europeia, no Reino Unido, no Canadá, na Austrália e na Coreia do Sul, e vem ativada em quase todo o resto do mundo.[^web-content] Ela não vale para os resumos automáticos, então desative também “Utilizar dados para melhorar o Discord”, que fica na mesma tela.[^web-content][^improve-data]
+</Tip>
+
+<Tip id="save-the-best" priority="essential" effort={60} title="Copie o que faria falta para as pessoas">
+O Discord permite pedir uma cópia dos seus dados, mas ela traz as suas mensagens, e não as do servidor.[^data-package] Não encontramos nada nas páginas de ajuda dele sobre exportar um servidor inteiro. Então junte as mensagens fixadas, as regras, as perguntas frequentes e os tópicos que todo mundo vive indicando, e cole tudo no novo app. É uma hora de trabalho chato, mas é isso que as pessoas vão procurar, e quase ninguém vai rolar a tela por quatro anos de conversa no chat geral.
+
+Baixe os arquivos que você quer manter e envie-os de novo, em vez de colar o link. Os links de arquivos do Discord já vêm com prazo de validade e só são renovados dentro do próprio Discord, então um link colado em outro lugar para de funcionar.[^file-links]
+
+Se você precisa mesmo de canais inteiros, existem exportadores feitos por terceiros. Nenhum deles está na lista do Awesome Privacy, então não temos como recomendar um. Seja qual for o que você testar, não dê a ele o token da sua própria conta. Um token dá acesso total à conta, e o Discord pode encerrar contas automatizadas desse jeito. É por isso que os exportadores mais seguros funcionam com um bot que você adiciona ao servidor.[^self-bots][^exporter] A exportação traz mensagens de outras pessoas, então avise todo mundo antes de fazer uma e não deixe o arquivo em nenhum lugar público.
+</Tip>
+
+<Tip id="start-small" priority="essential" effort={30} title="Comece com poucos canais">
+Quarenta canais vazios fazem qualquer comunidade nova parecer abandonada. Crie os três ou quatro que são usados todo dia e adicione outros quando as pessoas pedirem. No Zulip, você vai precisar de menos canais de qualquer forma, por causa dos tópicos.[^zulip-moving]
+
+Os cargos e os bots você vai ter que configurar de novo, do zero. No Zulip, os grupos de usuários podem fazer o papel dos cargos.[^zulip-moving] Comece pelo bot que cuida do spam e só deixe todo mundo entrar quando ele estiver funcionando.
+
+Se você escolheu o Element, deixe a criptografia desativada nas salas públicas. Qualquer pessoa pode entrar nelas e ler tudo de qualquer jeito, uma ponte não funciona numa sala criptografada, e quem vem do seu espaço e entra numa sala criptografada não vê nada do que foi dito antes.[^bridge][^element-history] O guia do próprio Matrix também diz para não criptografar salas públicas grandes, porque isso as deixa mais lentas e menos estáveis.[^matrix-mod] Mantenha a criptografia nas salas privadas, como a da moderação.
+</Tip>
+
+<Tip id="bridge" priority="optional" effort={30} title="No Element, use uma ponte nas primeiras semanas">
+Uma ponte (“bridge”, em inglês) copia as mensagens nos dois sentidos, então quem já migrou e quem ainda não migrou continuam conversando. A [documentação do Matrix](https://matrix.org/docs/communities/bridging/) indica uma gratuita, mantida por terceiros. Você adiciona o bot dela ao seu servidor do Discord e a uma sala do Matrix, e ele conecta um canal a uma sala.[^bridge] Teste com um canal pouco movimentado antes de anunciar qualquer coisa.
+
+A ponte só funciona com texto e não traz nada do que foi dito antes de você configurá-la.[^bridge] Além disso, tudo o que é dito num canal conectado passa por um serviço mantido por uma única pessoa, então avise que a ponte está ali e não conecte nada privado. Desative-a no dia em que o servidor antigo ficar só para leitura.
+</Tip>
+
+## Leve o pessoal junto
+
+<Tip id="link-and-date" priority="essential" effort={15} title="Mande um link e marque uma data">
+Leve primeiro a equipe de moderação e quem conversa todo dia. São essas pessoas que vão descobrir o que não está funcionando, como as notificações no celular ou quem pode postar onde, e já vai ter conversa rolando quando o resto chegar. Depois publique o anúncio e diga em que dia o servidor antigo vai ficar só para leitura. Sem uma data, as pessoas esperam para ver se o novo app pega, e você pode acabar cuidando dos dois por meses.
+
+Troque também o link de convite em todos os outros lugares em que você o colocou, como o seu site e os seus perfis nas redes sociais.
+
+No Zulip, ative o login com o Discord para que ninguém precise de mais uma senha, mas deixe o login por e-mail ativado também. As pessoas podem usar qualquer método que você permitir, não importa com qual tenham se cadastrado, então ninguém fica sem acesso se excluir a conta do Discord mais tarde.[^zulip-moving]
+</Tip>
+
+<Tip id="boosts" priority="optional" effort={5} title="Lembre o pessoal de cancelar os impulsos">
+Os Impulsos de Servidor (os “boosts”) são assinaturas pagas pelos membros, e cada pessoa precisa cancelar a sua. O cancelamento só pode ser feito no mesmo tipo de aparelho em que o impulso foi comprado, então não dá para cancelar no computador um que foi comprado no app do celular.[^boost] Coloque um lembrete no anúncio, senão vai ter gente pagando para impulsionar um servidor vazio.
+</Tip>
+
+## Feche o servidor antigo
+
+<Tip id="read-only" priority="essential" effort={15} title="Deixe o servidor só para leitura antes de excluir">
+Na data que você anunciou, abra o Discord no computador, clique com o botão direito em cada categoria, escolha “Editar categoria” e abra “Permissões”. Em @everyone, desative “Enviar mensagens”, “Enviar mensagens em tópicos” e “Criar tópicos públicos”. Os canais sincronizados com a categoria mudam junto com ela, e os que não estiverem sincronizados precisam ser ajustados um por um.[^categories][^permissions] Depois peça a alguém de fora da moderação para tentar postar, porque pode ser que algum cargo do servidor ainda permita.
+
+Em seguida, pause os convites em <Path>Configurações do servidor --> Convites</Path>. Os links antigos vão continuar circulando, mas ninguém novo consegue entrar por eles.[^pause-invites] Fixe o link do novo app nos canais mais movimentados e deixe o servidor no ar por alguns meses, para que quem aparece pouco também tenha tempo de ver.
+</Tip>
+
+<Tip id="delete-server" priority="optional" effort={5} title="Exclua o servidor se quiser que as mensagens sumam">
+Um servidor só para leitura ainda tem todas as mensagens, e o Discord também continua com elas. Quando você exclui o servidor, ninguém mais consegue vê-las, e o Discord diz que o conteúdo excluído também sai dos sistemas dele, a menos que a lei obrigue a guardá-lo. Mesmo assim, ele pode manter postagens públicas por até dois anos, para coisas como treinar o software que procura violações das regras.[^retention]
+
+Só quem tem a propriedade do servidor pode excluí-lo, em <Path>Configurações do servidor --> Excluir servidor</Path>, e depois ninguém consegue recuperá-lo.[^delete-server]
+</Tip>
+
+## Se você também vai excluir a sua conta
+
+<Tip id="your-account" priority="optional" effort={20} title="Primeiro os dados, depois as mensagens e, por fim, a conta">
+Excluir a conta não apaga o que você escreveu. O Discord continua mostrando as suas mensagens para todo mundo, só que sem o seu nome, e orienta você a apagar antes tudo o que quiser que suma.[^retention] Comece pelos dados, que são a parte demorada:
+
+<Steps>
+1. Vá em <Path>Configurações de usuário --> Dados e privacidade --> Solicitar meus dados</Path>. Os seus dados podem levar até 30 dias para chegar, e excluir a conta cancela o pedido, então espere até recebê-los.[^data-copy]
+2. Apague as mensagens que você não quer deixar para trás.
+3. Se você usa o Discord para entrar em outros serviços, configure outra forma de login nessas contas.
+4. Transfira os servidores que são seus para outra pessoa ou exclua-os. O Discord não deixa você ir embora antes disso.[^delete-account]
+5. Vá em <Path>Configurações de usuário --> Conta</Path> e escolha “Excluir conta”. Você tem 15 dias para mudar de ideia, e a exclusão cancela o Nitro e os impulsos que você estiver pagando.[^delete-account]
+</Steps>
+</Tip>
+
+[^age]: [Suporte do Discord: Como confirmar seu grupo etário no Discord](https://support.discord.com/hc/pt-br/articles/30326565624343)
+[^age-uk]: [Suporte do Discord: Como os adolescentes usam o Discord no Reino Unido](https://support.discord.com/hc/pt-br/articles/33362401287959)
+[^breach]: [Discord: Atualização sobre um incidente de segurança no atendimento ao cliente terceirizado](https://discord.com/press-releases/update-on-security-incident-involving-third-party-customer-service)
+[^matrix-welcome]: [Matrix.org: Boas-vindas aos usuários do Discord em meio ao desafio da verificação de idade](https://matrix.org/blog/2026/02/welcome-discord/)
+[^matrix-terms]: [Matrix.org: Termos de uso do servidor matrix.org](https://matrix.org/legal/terms-and-conditions/)
+[^zulip-import]: [Ajuda do Zulip: Como migrar para o Zulip](https://zulip.com/help/moving-to-zulip)
+[^mattermost-import]: [Documentação do Mattermost: Guia de migração](https://docs.mattermost.com/administration-guide/onboard/migrating-to-mattermost)
+[^rocket-import]: [Documentação do Rocket.Chat: Migração de dados](https://docs.rocket.chat/docs/data-migration)
+[^zulip-moving]: [Ajuda do Zulip: Como migrar do Discord](https://zulip.com/help/moving-from-discord)
+[^zulip-plans]: [Zulip: Planos e preços](https://zulip.com/plans/)
+[^zulip-billing]: [Ajuda do Zulip: Cobrança do Zulip Cloud](https://zulip.com/help/zulip-cloud-billing)
+[^zulip-secure]: [Documentação do Zulip: Como proteger o seu servidor Zulip](https://zulip.readthedocs.io/en/latest/production/securing-your-zulip-server.html)
+[^matrix-start]: [Documentação do Matrix.org: Primeiros passos com uma comunidade](https://matrix.org/docs/communities/getting-started/)
+[^matrix-private]: [Documentação do Matrix.org: Conversas privadas em grupo](https://matrix.org/docs/chat_basics/private-group-chat/)
+[^rocket-plans]: [Documentação do Rocket.Chat: Nossos planos](https://docs.rocket.chat/docs/our-plans)
+[^mattermost-editions]: [Documentação do Mattermost: Edições e ofertas](https://docs.mattermost.com/product-overview/editions-and-offerings)
+[^mattermost-calls]: [Documentação do Mattermost: Chamadas e compartilhamento de tela](https://docs.mattermost.com/end-user-guide/collaborate/make-calls)
+[^mumble]: [Mumble](https://www.mumble.info/)
+[^ofcom-guide]: [Ofcom: Guia de conformidade com a Online Safety Act para provedores de serviços online](https://www.ofcom.org.uk/online-safety/illegal-and-harmful-content/guide-for-services)
+[^ofcom-small]: [Ofcom: Ajuda para serviços pequenos se orientarem na Online Safety Act](https://www.ofcom.org.uk/online-safety/illegal-and-harmful-content/helping-small-services-navigate-the-online-safety-act)
+[^web-presence]: [Suporte do Discord: Presença na web do Servidor do Descobrir](https://support.discord.com/hc/pt-br/articles/44049845164823)
+[^web-content]: [Suporte do Discord: Conteúdo encontrável na web](https://support.discord.com/hc/pt-br/articles/44302319454359)
+[^improve-data]: [Suporte do Discord: Dados utilizados para aprimorar o Discord](https://support.discord.com/hc/pt-br/articles/21864805694999)
+[^server-types]: [Suporte do Discord: Diferenciando Tipos de Servidores](https://support.discord.com/hc/pt-br/articles/14078261239831)
+[^data-package]: [Suporte do Discord: Seu pacote de dados do Discord](https://support.discord.com/hc/pt-br/articles/360004957991)
+[^file-links]: [Documentação do Discord para desenvolvedores: URLs assinadas de anexos na CDN](https://docs.discord.com/developers/reference#signed-attachment-cdn-urls)
+[^self-bots]: [Suporte do Discord: Contas de Usuário Automatizadas (Self-Bots)](https://support.discord.com/hc/pt-br/articles/115002192352)
+[^exporter]: [DiscordChatExporter: Como obter um token](https://github.com/Tyrrrz/DiscordChatExporter/blob/prime/.docs/Token-and-IDs.md)
+[^bridge]: [t2bot.io: Ponte para o Discord](https://t2bot.io/discord/)
+[^element-history]: [Ajuda do Element](https://element.io/en/help)
+[^matrix-mod]: [Documentação do Matrix.org: Moderação de comunidades](https://matrix.org/docs/communities/moderation/)
+[^boost]: [Suporte do Discord: Como cancelar sua assinatura de Impulso de Servidor](https://support.discord.com/hc/pt-br/articles/26729525788695)
+[^categories]: [Suporte do Discord: Introdução às Categorias de canal](https://support.discord.com/hc/pt-br/articles/115001580171)
+[^permissions]: [Suporte do Discord: Introdução às configurações de permissões de canal](https://support.discord.com/hc/pt-br/articles/10543994968087)
+[^pause-invites]: [Suporte do Discord: Perguntas frequentes sobre pausa de convites](https://support.discord.com/hc/pt-br/articles/8458903738647)
+[^retention]: [Suporte do Discord: Por quanto tempo o Discord mantém suas informações](https://support.discord.com/hc/pt-br/articles/5431812448791)
+[^delete-server]: [Suporte do Discord: Como excluir um servidor?](https://support.discord.com/hc/pt-br/articles/213595197)
+[^data-copy]: [Suporte do Discord: Solicitando uma cópia dos seus dados](https://support.discord.com/hc/pt-br/articles/360004027692)
+[^delete-account]: [Suporte do Discord: Como excluir sua conta do Discord](https://support.discord.com/hc/pt-br/articles/212500837)
