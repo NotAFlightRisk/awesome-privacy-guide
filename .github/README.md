@@ -68,6 +68,13 @@ Find out what leaked, change any password you reused, and watch for the scam tha
 <a href="https://awesomeprivacy.peng.ly/guides/leave-discord/"><b>How to leave Discord and bring your community with you</b></a><br>
 No app will import a Discord server for you. Here's what to save first, which apps suit a community and how to close the old server without losing people.<br>
 <sub>10 min read · 9 tips · messaging · checked 23 Dec 2026</sub><br>
+<a href="https://awesomeprivacy.peng.ly/de/ratgeber/leave-discord/" title="Deutsch: Discord verlassen und deine Community mitnehmen"><img src="https://flagcdn.com/40x30/de.png" width="20" alt="Deutsch"></a>
+<a href="https://awesomeprivacy.peng.ly/es/guias/leave-discord/" title="Español: Cómo dejar Discord y llevarte contigo a tu comunidad"><img src="https://flagcdn.com/40x30/es.png" width="20" alt="Español"></a>
+<a href="https://awesomeprivacy.peng.ly/fr/guides/leave-discord/" title="Français: Comment quitter Discord et emmener votre communauté"><img src="https://flagcdn.com/40x30/fr.png" width="20" alt="Français"></a>
+<a href="https://awesomeprivacy.peng.ly/pt/guias/leave-discord/" title="Português: Como migrar do Discord e levar a sua comunidade junto"><img src="https://flagcdn.com/40x30/br.png" width="20" alt="Português"></a>
+<a href="https://awesomeprivacy.peng.ly/it/guide/leave-discord/" title="Italiano: Come lasciare Discord e portarti dietro la community"><img src="https://flagcdn.com/40x30/it.png" width="20" alt="Italiano"></a>
+<a href="https://awesomeprivacy.peng.ly/ru/guides/leave-discord/" title="Русский: Как уйти из Discord вместе со своим сообществом"><img src="https://flagcdn.com/40x30/ru.png" width="20" alt="Русский"></a>
+<a href="https://awesomeprivacy.peng.ly/ja/guides/leave-discord/" title="日本語: Discordからコミュニティを移す方法"><img src="https://flagcdn.com/40x30/jp.png" width="20" alt="日本語"></a>
 </td>
 </tr>
 <tr>
