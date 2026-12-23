@@ -1,0 +1,162 @@
+---
+title: How to leave Discord and bring your community with you
+description: No app will import a Discord server for you. Here's what to save first, which apps suit a community and how to close the old server without losing people.
+type: switch
+topic: messaging
+sections: [Team Collaboration]
+products: [discord]
+terms: [e2ee, self-hosting]
+related: [leave-whatsapp, two-factor, delete-facebook]
+further:
+  - url: https://enshittification.peng.ly/discord
+    label: How Discord has changed over the years, with dates
+  - url: https://zulip.com/help/moving-from-discord
+    label: Zulip's own guide to moving from Discord
+  - url: https://matrix.org/docs/communities/moderation/
+    label: Matrix's guide to running and moderating a community
+published: 2026-12-23
+checked: 2026-12-23
+---
+
+<Short>
+None of the apps below can import a Discord server, so what moves is the people, plus whatever you [copy out by hand](#save-the-best). If your server's listed in Discovery, [turn off Web Presence](#web-presence) first, because Discord now puts messages from those servers on the web. Then [set up the new place with a few channels](#start-small), [give people a link and a date](#link-and-date), and when the date comes, [make the old server read-only](#read-only). If you're deleting your account as well, [delete any messages you want gone first](#your-account), because Discord keeps them up after you've left.
+</Short>
+
+## What moving fixes, and what it doesn't
+
+The <Swap product="discord">Discord alternatives page</Swap> covers the encryption and the 2025 breach. If it's the age checks that are putting you off, find out whether you'd be asked at all. Discord says it works out most people's age group from how they use their account, without asking them for anything. The UK is an exception, so there you'll be asked before you can open anything age-restricted.[^age][^age-uk] The ID photos that may have leaked in 2025 were ones people had sent in to appeal a decision about their age, and a support company was holding them.[^breach] Discord says ID scans now go to outside companies that delete them once your age group's confirmed.[^age]
+
+Moving to another app doesn't always get you away from age checks. Element runs on a network called Matrix, and the foundation behind Matrix says public servers on it have to follow the same laws. Its own server, matrix.org, is for over-18s only, and in February 2026 it was still working out how to check.[^matrix-welcome][^matrix-terms]
+
+## Pick where you're going
+
+If your server is really a dozen friends, you probably don't need another server. A <App name="Signal" /> group is less work, and the [WhatsApp guide](/guides/leave-whatsapp/#group-link) shows how to move people into one with a link. For anything bigger, these are the apps on the Awesome Privacy list that suit a community:
+
+<Picks section="Team Collaboration" skip={['xeres']} />
+
+Zulip and Mattermost both have importers, but not for Discord.[^zulip-import][^mattermost-import] Rocket.Chat gets closest, because it can import a CSV file, though you'd have to build that file yourself.[^rocket-import]
+
+<App name="Zulip" /> doesn't need a server of your own, because the company behind it will host your community for free. People can sign in with their Discord account, and each conversation gets its own topic, a bit like the subject line on an email.[^zulip-moving] The free plan only shows you the last 10,000 messages, but if that's not enough, most communities can ask for the paid Standard plan at no cost.[^zulip-billing][^zulip-plans] It isn't <Term slug="e2ee">end-to-end encrypted</Term>, so whoever runs the server can read what's on it.[^zulip-secure]
+
+<App name="Element" /> is laid out more like Discord, with a "space" in place of the server and rooms in place of channels.[^matrix-start] Private rooms are end-to-end encrypted unless you switch that off,[^matrix-private] and you can [bridge it to Discord](#bridge) while people move. But when Discord users started turning up in February 2026, the Matrix foundation told them that no Matrix app was a full replacement yet, and listed voice channels, push-to-talk, game streaming and custom emoji among the gaps.[^matrix-welcome]
+
+<App name="Rocket.Chat" /> and <App name="Mattermost" /> are built for workplaces, and the free versions have to be <Term slug="self-hosting">self-hosted</Term>. One of Rocket.Chat's free plans stops at 50 users, and the other at 100 people online at once.[^rocket-plans] Mattermost's open source edition is meant for fewer than 250 people, and group calls need a paid plan.[^mattermost-editions][^mattermost-calls] With several hundred members, that leaves you with Zulip or Element, unless someone's willing to pay for one of the others.
+
+If your server is mostly people talking while they play games, none of the four is a straight swap. <App name="Mumble" /> does voice and not much else, but it was built to keep the delay low, and people use it for games with over 100 of them talking at once.[^mumble] Someone has to host it or pay for a hosted one, though.
+
+<Region place="uk">
+If you host the new place yourself, you may be the one who has to follow the Online Safety Act. It covers services with users in the UK wherever they're run from, and Ofcom says that goes right down to the smallest community forum.[^ofcom-guide][^ofcom-small] For a low-risk one, it expects clear terms, a way for people to report things, taking illegal content down quickly once you know about it, and one named person who's responsible. Ofcom also says it isn't out to penalise small services that are trying to comply.[^ofcom-small] Its [scope checker](https://www.ofcom.org.uk/online-safety/illegal-and-harmful-content/check) tells you whether yours is likely to be covered.
+</Region>
+
+## Before you tell anyone
+
+<Tip id="web-presence" priority="essential" effort={5} title="Turn off Web Presence if your server's in Discovery">
+Since the middle of December 2026, messages from your public channels can turn up on the web, where search engines can find them. This only happens on Discoverable servers, which are the ones listed in Discovery, and they normally need at least 1,000 members. Discord turned it on for them by default. Usernames and profile pictures are left out, but people's words aren't.[^web-presence][^web-content][^server-types]
+
+The owner or an administrator can turn it off, on a computer. Go to <Path>Server Settings --> Community --> Web Presence</Path> and turn off both Channel Summaries and Channel Messages. Turning them off only stops new messages and summaries from going up, so anything that's already on the web can stay there until you remove it. To take down the server's whole web page, turn off Discoverable in <Path>Server Settings --> Access</Path>.[^web-presence]
+
+If you're a member and not an admin, you can still keep your own messages off the web from now on. In <Path>User Settings --> Data & Privacy</Path>, turn off Show my message content from Discoverable channels on web pages. It's off by default in the EU, the UK, Canada, Brazil, Australia and South Korea, and on by default nearly everywhere else.[^web-content]
+</Tip>
+
+<Tip id="save-the-best" priority="essential" effort={60} title="Copy out the things people would miss">
+Discord lets you request a copy of your own data, but that's your messages and not the server's.[^data-package] We couldn't find anything in its help pages about exporting a whole server. So go through the pinned messages, the rules, the FAQ and the threads that people are always being pointed to, and paste those into the new place. It's a dull hour, but those are the bits people will go looking for, and hardly anyone's going to scroll back through four years of general chat.
+
+Download any files you want to keep and upload them again, rather than pasting the link. Discord's file links have an expiry time built in and only get renewed inside Discord, so a pasted one stops working.[^file-links]
+
+If you do need whole channels, there are exporters made by other people. None of them is on the Awesome Privacy list, so we can't recommend one. Whichever you look at, don't give it the token for your own account. A token gives full access to the account, and Discord can close accounts that are automated that way, which is why the safer exporters work through a bot you've added to your server.[^self-bots][^exporter] An export has other people's messages in it, so tell them before you make one, and don't put it anywhere public.
+</Tip>
+
+<Tip id="start-small" priority="essential" effort={30} title="Start with a few channels">
+Forty empty channels make a new place look dead. Set up the three or four that get used every day, then add others when people ask for them. On Zulip you'll need fewer anyway, because of the topics.[^zulip-moving]
+
+You'll have to set up roles and bots again from scratch. On Zulip, user groups can do the job of roles.[^zulip-moving] Start with whatever bot deals with spam, and have that working before you let everyone in.
+
+If you've picked Element, leave encryption off in your public rooms. Anyone can join those and read them anyway, a bridge can't work in an encrypted room, and people who join an encrypted room from your space can't see anything from before they arrived.[^bridge][^element-history] Matrix's own guide says not to encrypt big public rooms either, because it makes them slower and less stable.[^matrix-mod] Keep it on for the private ones, like the moderators' room.
+</Tip>
+
+<Tip id="bridge" priority="optional" effort={30} title="On Element, set up a bridge for the first few weeks">
+A bridge copies messages in both directions, so the people who've moved and the people who haven't can still talk to each other. [Matrix's docs](https://matrix.org/docs/communities/bridging/) point to a free one that somebody else runs. You add its bot to your Discord server and to a Matrix room, and it links one channel to one room.[^bridge] Try it with one quiet channel before you announce anything.
+
+The bridge only handles text, and it doesn't bring over anything that was said before you set it up.[^bridge] Everything in a linked channel also goes through a service that's run by one person, so tell people it's there and don't link anything private. Turn it off on the day the old server goes read-only.
+</Tip>
+
+## Bring people across
+
+<Tip id="link-and-date" priority="essential" effort={15} title="Give people a link and a date">
+Get your moderators and the people who talk every day across first. They'll find out what's broken, like notifications on a phone or who can post where, and there'll be a conversation going when everyone else arrives. Then post the announcement, and say which day the old server's going read-only. If you leave the date out, people wait to see whether the new place catches on, and you can end up running both of them for months.
+
+Change the invite link everywhere else you've put it too, like your website and your social profiles.
+
+On Zulip, turn on signing in with Discord so that nobody needs another password, but keep email sign-in turned on as well. People can use any method you allow, whichever one they joined with, so they won't be locked out if they delete their Discord account later.[^zulip-moving]
+</Tip>
+
+<Tip id="boosts" priority="optional" effort={5} title="Remind your boosters to cancel">
+Server Boosts are subscriptions that your members pay for, and each person has to cancel their own. A boost has to be cancelled on the same kind of device it was bought on, so one from the phone app can't be cancelled on a computer.[^boost] Put a reminder in the announcement, or people will carry on paying to boost an empty server.
+</Tip>
+
+## Close the old server
+
+<Tip id="read-only" priority="essential" effort={15} title="Make it read-only before you delete it">
+On the date you gave, open Discord on a computer, right-click each category, choose Edit Category and open Permissions. For @everyone, turn off Send Messages, Send Messages in Threads and Create Public Threads. Channels that are synced with their category change with it, and any that aren't need doing one by one.[^categories][^permissions] Then ask someone who isn't a moderator to try posting, in case one of your roles still lets them.
+
+Next, pause the invites in <Path>Server Settings --> Invites</Path>. Your old links will still be out there, but nobody new can join through them.[^pause-invites] Pin the link to the new place in the busiest channels, then leave the server up for a few months, so that people who don't look in very often still find it.
+</Tip>
+
+<Tip id="delete-server" priority="optional" effort={5} title="Delete the server if you want the messages gone">
+A read-only server still has every message in it, and Discord still has them too. Once you delete the server, nobody can see them, and Discord says deleted content goes from its own systems as well, unless the law says it has to keep it. It can still hold on to public posts for up to two years, to do things like train the software that looks for rule-breaking.[^retention]
+
+Only the owner can do it, from <Path>Server Settings --> Delete Server</Path>, and nobody can bring it back afterwards.[^delete-server]
+</Tip>
+
+## If you're deleting your own account too
+
+<Tip id="your-account" priority="optional" effort={20} title="Get your data, then your messages, then the account">
+Deleting your account doesn't delete what you've written. Discord keeps showing your messages to everyone else, just without your name on them, and it tells you to delete anything you want gone before the account goes.[^retention] Start with the data, since it's the slow part:
+
+<Steps>
+1. Go to <Path>User Settings --> Data & Privacy --> Request your data</Path>. It can take up to 30 days to arrive, and deleting your account cancels it, so wait until you've got it.[^data-copy]
+2. Delete the messages you don't want to leave behind.
+3. If you use Discord to sign in anywhere else, give those accounts another way in.
+4. Hand over any servers you own, or delete them. Discord won't let you go until you have.[^delete-account]
+5. Go to <Path>User Settings --> My Account</Path> and choose Delete Account. On a phone, it's under Account. You've got 15 days to change your mind, and it cancels Nitro and any boosts you're paying for.[^delete-account]
+</Steps>
+</Tip>
+
+[^age]: [Discord Support: How to confirm your age group on Discord](https://support.discord.com/hc/en-us/articles/30326565624343)
+[^age-uk]: [Discord Support: How teens experience Discord in the UK](https://support.discord.com/hc/en-us/articles/33362401287959)
+[^breach]: [Discord: Update on a security incident involving third-party customer service](https://discord.com/press-releases/update-on-security-incident-involving-third-party-customer-service)
+[^matrix-welcome]: [Matrix.org: Welcoming Discord users amidst the challenge of age verification](https://matrix.org/blog/2026/02/welcome-discord/)
+[^matrix-terms]: [Matrix.org homeserver terms](https://matrix.org/legal/terms-and-conditions/)
+[^zulip-import]: [Zulip Help: Moving to Zulip](https://zulip.com/help/moving-to-zulip)
+[^mattermost-import]: [Mattermost Docs: Migration guide](https://docs.mattermost.com/administration-guide/onboard/migrating-to-mattermost)
+[^rocket-import]: [Rocket.Chat Docs: Data migration](https://docs.rocket.chat/docs/data-migration)
+[^zulip-moving]: [Zulip Help: Moving from Discord](https://zulip.com/help/moving-from-discord)
+[^zulip-plans]: [Zulip: Plans and pricing](https://zulip.com/plans/)
+[^zulip-billing]: [Zulip Help: Zulip Cloud billing](https://zulip.com/help/zulip-cloud-billing)
+[^zulip-secure]: [Zulip Docs: Securing your Zulip server](https://zulip.readthedocs.io/en/latest/production/securing-your-zulip-server.html)
+[^matrix-start]: [Matrix.org Docs: Getting started with a community](https://matrix.org/docs/communities/getting-started/)
+[^matrix-private]: [Matrix.org Docs: Private group chat](https://matrix.org/docs/chat_basics/private-group-chat/)
+[^rocket-plans]: [Rocket.Chat Docs: Our plans](https://docs.rocket.chat/docs/our-plans)
+[^mattermost-editions]: [Mattermost Docs: Editions and offerings](https://docs.mattermost.com/product-overview/editions-and-offerings)
+[^mattermost-calls]: [Mattermost Docs: Calls and screen sharing](https://docs.mattermost.com/end-user-guide/collaborate/make-calls)
+[^mumble]: [Mumble](https://www.mumble.info/)
+[^ofcom-guide]: [Ofcom: Online Safety Act compliance guide for providers of online services](https://www.ofcom.org.uk/online-safety/illegal-and-harmful-content/guide-for-services)
+[^ofcom-small]: [Ofcom: Helping small services navigate the Online Safety Act](https://www.ofcom.org.uk/online-safety/illegal-and-harmful-content/helping-small-services-navigate-the-online-safety-act)
+[^web-presence]: [Discord Support: Discoverable server web presence](https://support.discord.com/hc/en-us/articles/44049845164823)
+[^web-content]: [Discord Support: Discoverable content on the web](https://support.discord.com/hc/en-us/articles/44302319454359)
+[^server-types]: [Discord Support: Clarifying server types](https://support.discord.com/hc/en-us/articles/14078261239831)
+[^data-package]: [Discord Support: Your Discord data package](https://support.discord.com/hc/en-us/articles/360004957991)
+[^file-links]: [Discord Developer Docs: Signed attachment CDN URLs](https://docs.discord.com/developers/reference#signed-attachment-cdn-urls)
+[^self-bots]: [Discord Support: Automated user accounts (self-bots)](https://support.discord.com/hc/en-us/articles/115002192352)
+[^exporter]: [DiscordChatExporter: Getting a token](https://github.com/Tyrrrz/DiscordChatExporter/blob/prime/.docs/Token-and-IDs.md)
+[^bridge]: [t2bot.io: Discord bridge](https://t2bot.io/discord/)
+[^element-history]: [Element Help](https://element.io/en/help)
+[^matrix-mod]: [Matrix.org Docs: Community moderation](https://matrix.org/docs/communities/moderation/)
+[^boost]: [Discord Support: How to cancel your Server Boost subscription](https://support.discord.com/hc/en-us/articles/26729525788695)
+[^categories]: [Discord Support: Channel categories 101](https://support.discord.com/hc/en-us/articles/115001580171)
+[^permissions]: [Discord Support: Channel permissions settings 101](https://support.discord.com/hc/en-us/articles/10543994968087)
+[^pause-invites]: [Discord Support: Pause invites FAQ](https://support.discord.com/hc/en-us/articles/8458903738647)
+[^retention]: [Discord Support: How long Discord keeps your information](https://support.discord.com/hc/en-us/articles/5431812448791)
+[^delete-server]: [Discord Support: How do I delete a server?](https://support.discord.com/hc/en-us/articles/213595197)
+[^data-copy]: [Discord Support: Requesting a copy of your data](https://support.discord.com/hc/en-us/articles/360004027692)
+[^delete-account]: [Discord Support: How to delete your Discord account](https://support.discord.com/hc/en-us/articles/212500837)
