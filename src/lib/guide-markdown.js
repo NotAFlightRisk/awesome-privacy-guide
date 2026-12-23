@@ -47,7 +47,7 @@ export function guideMarkdown(guide) {
     tag('Term', inline(({ slug }) => glossary.find((entry) => entry.slug === slug), to.term, (entry) => entry.term)),
     [/<Path>([\s\S]*?)<\/Path>/g, (_, path) => `**${path.replaceAll('-->', '>')}**`],
     [new RegExp(`<Tip((?:\\s+\\w+=${VALUE})*)\\s*>`, 'g'), tip],
-    [/<Platform name=["'](\w+)["']>/g, (_, name) => `**${t('en', `platform.${name}`)}:**`],
+    [/<Platform name=["']([\w-]+)["']>/g, (_, name) => `**${t('en', `platform.${name}`)}:**`],
     [/<Region place=["'](\w+)["']>/g, (_, place) => `**${t('en', `guide.region.${place}`)}:**`],
     [/<Note kind=["'](\w+)["']>/g, (_, kind) => `**${t('en', `guide.note.${kind}`)}:**`],
     [/<\/?[A-Z]\w*[^>]*>/g, ''],

@@ -235,7 +235,7 @@ const jsonLd = [
       scroll-margin-block-start: var(--space-xl);
     }
 
-    & :global(sup + sup)::before {
+    & :global(sup[data-next])::before {
       content: ',';
     }
   }
