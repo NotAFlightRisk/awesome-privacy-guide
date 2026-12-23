@@ -62,6 +62,16 @@ Find out what leaked, change any password you reused, and watch for the scam tha
 <table>
 <tr>
 <td width="260" valign="top">
+<a href="https://awesomeprivacy.peng.ly/guides/leave-discord/"><img src="https://awesomeprivacy.peng.ly/og/d/leave-discord.jpg" width="260" alt="How to leave Discord and bring your community with you"></a>
+</td>
+<td valign="top">
+<a href="https://awesomeprivacy.peng.ly/guides/leave-discord/"><b>How to leave Discord and bring your community with you</b></a><br>
+No app will import a Discord server for you. Here's what to save first, which apps suit a community and how to close the old server without losing people.<br>
+<sub>10 min read · 9 tips · messaging · checked 23 Dec 2026</sub><br>
+</td>
+</tr>
+<tr>
+<td width="260" valign="top">
 <a href="https://awesomeprivacy.peng.ly/guides/cloud-storage/"><img src="https://awesomeprivacy.peng.ly/og/d/cloud-storage.jpg" width="260" alt="How to move your files to encrypted cloud storage"></a>
 </td>
 <td valign="top">
