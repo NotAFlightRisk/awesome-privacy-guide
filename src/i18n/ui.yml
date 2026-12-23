@@ -174,6 +174,9 @@ platform.gemini: Gemini
 platform.claude: Claude
 platform.meta-ai: Meta AI
 platform.copilot: Copilot
+platform.alexa: Alexa
+platform.google-home: Google Home
+platform.homepod: HomePod
 
 compare.title: "{a} vs {b}: privacy compared"
 compare.description: "{a} or {b}? Both are {section} picks on the Awesome Privacy list. Here's how they compare on source code, audits, terms and platforms."
