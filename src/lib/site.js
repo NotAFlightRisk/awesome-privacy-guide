@@ -33,7 +33,7 @@ export const moreApps = [
   app('security-reporting-toolbox', 'Security Reporting Toolbox', 'https://security-reporting-toolbox.peng.ly'),
   app('statusquo', 'statusquo', 'https://statusquo.peng.ly'),
   app('patchcall', 'Patchcall', 'https://patchcall.peng.ly'),
-  app('portainer-templates-extras', 'Portainer Templates Extras', 'https://portainer-templates-extras.peng.ly'),
+  app('selfhosted-templates', 'Selfhosted Templates', 'https://selfhosted-templates.peng.ly'),
   app('git-star-ranking', 'git-star-ranking', 'https://git-star-ranking.com'),
 ];
 
