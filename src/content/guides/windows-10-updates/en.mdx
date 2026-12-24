@@ -14,7 +14,7 @@ checked: 2026-12-24
 ---
 
 <Short>
-Microsoft stopped updating Windows 10 in October 2025, except on PCs that are [enrolled in Extended Security Updates](#enrol). You can still enrol now, it runs until 12 October 2027, and most people can do it for free. In the UK, the US and most other places, the free option also sends some of your settings to Microsoft, including your Wi-Fi passwords, so [turn that part off](#password-sync) afterwards. Then [check your build number](#check), which tells you whether the updates are really arriving.
+Windows 10 stopped getting security updates in October 2025, except on PCs that are [enrolled in Extended Security Updates](#enrol). You can still enrol now, without paying, and it runs until 12 October 2027. In the UK and the US, the free option also syncs some of your settings to Microsoft, including your Wi-Fi passwords, so [turn that part off](#password-sync) afterwards. Then [check your build number](#check), which tells you whether the updates are really arriving.
 </Short>
 
 ## Get the updates
@@ -26,9 +26,9 @@ Go to <Path>Settings --> Update & Security --> Windows Update</Path> and choose 
 </Tip>
 
 <Tip id="no-link" priority="optional" effort={30} title="If there's no Enroll now link, install the older updates first">
-The link only appears once your PC is ready for it.[^esu] A PC that's been in a cupboard since before October 2025 needs that month's update first, and then a small one called KB5126256, which installs by itself and restarts the PC.[^prep] So choose Check for updates, restart, and keep doing that until there's nothing left to install. Then look for the link again.
+The link only appears once your PC is ready for it.[^esu] A PC that's been in a cupboard since before October 2025 needs an update from that month or later first, and then a small one called KB5126256, which installs by itself and restarts the PC.[^prep] So choose Check for updates, restart, and keep doing that until there's nothing left to install. Then look for the link again.
 
-It's only for version 22H2 of Windows 10 Home and Pro.[^esu] You can see which one you've got in <Path>Settings --> System --> About</Path>.[^about] If a workplace or school manages the PC, you can't enrol it yourself,[^esu] so ask their IT department what they're doing about it.
+It's only for the personal editions of Windows 10, like Home and Pro, and they have to be on version 22H2.[^esu] You can see what you've got in <Path>Settings --> System --> About</Path>.[^about] If a workplace or school manages the PC, you can't enrol it yourself,[^esu] so ask their IT department what they're doing about it.
 </Tip>
 
 ## What each option costs you
@@ -41,7 +41,7 @@ It's free across the European Economic Area, as long as you keep signing in to W
 </Region>
 
 <Region place="uk">
-The UK isn't in the European Economic Area, so the news stories about Europe getting it with no strings attached don't apply here. You can sync your PC's settings to Microsoft for free, spend 1,000 Microsoft Rewards points, or pay once.[^esu-uk] Which? puts the price at £24.99.[^which]
+The UK isn't in the European Economic Area, so if you've read that people in Europe get it without syncing anything, that doesn't include you. You can sync your PC's settings to Microsoft for free, spend 1,000 Microsoft Rewards points, or pay once.[^esu-uk] Which? puts the price at £24.99.[^which]
 </Region>
 
 <Region place="us">
@@ -50,19 +50,19 @@ You can sync your PC's settings to Microsoft for free, spend 1,000 Microsoft Rew
 
 If you already sign in to Windows with a Microsoft account, take the free option and [turn off the password syncing](#password-sync). You earn the points by doing things like searching with Bing,[^which] so they're only worth spending if you've already got them.
 
-If you use a local account and want to keep it, paying is the better bet. Microsoft only says that you can go back to a local account afterwards on its European page, though.[^esu-eea] The UK and US ones don't say either way.
+If you use a local account and want to keep it, paying is the better bet. Microsoft's European page says that you can carry on using one afterwards.[^esu-eea] Its UK and US pages don't say either way.
 </Tip>
 
 <Tip id="password-sync" priority="essential" effort={5} title="Turn off password syncing after you enrol for free">
 Choosing the free option turns on the switches in <Path>Settings --> Accounts --> Windows backup</Path> for you.[^which] Most of what they send is harmless, like your mouse speed and your wallpaper. But they also cover the list of apps you've installed, your Wi-Fi passwords and the web logins that Windows has saved.[^sync-list]
 
-So once you're enrolled, go to that page, which Microsoft's help also calls Sync your settings, and turn off the switch for Wi-Fi networks and passwords.[^sync-list] A [password manager](/guides/password-manager/) is a better place for those. Microsoft doesn't say which switches have to stay on to keep the free updates, so leave the others as they are, and check that the Windows Update page still says you're enrolled.
+So once you're enrolled, go to that page, which Microsoft's help also calls Sync your settings, and turn off the switch for Wi-Fi networks and passwords.[^sync-list] A [password manager](/guides/password-manager/) is a better place for those. Microsoft doesn't say which switches have to stay on to keep the free updates, so leave the others as they are, and check that the Windows Update page still says you're enrolled. If it ever stops saying that, turn the switch back on and enrol again.
 
 It doesn't need your files. Which? says that the free option leaves them alone,[^which] and copying your Documents, Pictures and Desktop folders to OneDrive is a separate setting on the same page.[^backup] The [backups guide](/guides/backups/) covers better ways to do that.
 </Tip>
 
 <Tip id="recovery-key" priority="optional" effort={5} title="See if your PC has encrypted itself">
-If you've always used a local account, enrolling could be the first time you've signed in to Windows with a Microsoft one. On a PC that supports it, that turns on <Term slug="encryption-at-rest">device encryption</Term> and saves the recovery key to your Microsoft account.[^device-encryption] It's a good thing to have if the PC gets stolen. But if Windows ever asks for that key and you can't get into the account, you've lost your files.
+If you've always used a local account, enrolling could be the first time you've signed in to Windows with a Microsoft one. On a PC that supports it, that turns on <Term slug="encryption-at-rest">device encryption</Term> and saves the recovery key to your Microsoft account.[^device-encryption] It's a good thing to have if the PC gets stolen. But if Windows ever asks for that key and you can't get into the account, you could lose your files.
 
 Sign in at [aka.ms/myrecoverykey](https://aka.ms/myrecoverykey) to see whether there's a key there.[^find-key] If there is, [make your own copy](/guides/windows-privacy/#recovery-key) and keep it away from the PC.
 </Tip>
@@ -78,13 +78,13 @@ New ones come out in the second week of each month,[^builds] so yours should cat
 </Tip>
 
 <Tip id="apps" priority="optional" effort={10} title="Check your browser and Office are still supported too">
-ESU only covers Windows, and your other software has its own dates. Browsers are in good shape. Edge gets updates on Windows 10 until at least October 2028, even if you haven't enrolled.[^edge] Mozilla says it'll support Firefox on it for the foreseeable future,[^firefox] and Google hasn't set an end date for Chrome.[^chrome]
+ESU only covers Windows, and your other software has its own dates. The big browsers all still support Windows 10. Edge gets updates on it until at least October 2028, even if you haven't enrolled.[^edge] Mozilla says it'll carry on with Firefox for the foreseeable future,[^firefox] and Google hasn't set an end date for Chrome.[^chrome]
 
 Office is more of a problem. Office 2016 and 2019 stopped being supported in October 2025, and Office 2021 followed a year later. The Microsoft 365 apps get security updates on Windows 10 until 10 October 2028.[^eos] If you've got one of the old ones and you open documents that other people send you, <App name="LibreOffice" /> is free, still updated, and opens Word and Excel files.
 </Tip>
 
 <Tip id="scams" priority="optional" effort={1} title="Hang up on anyone who calls about it">
-You only ever enrol in Settings. Microsoft doesn't make unsolicited calls to offer tech support, and its error messages never include a phone number,[^scams] so a pop-up saying that your Windows 10 has expired and giving you a number to call is a scam. Close the browser with Alt+F4, or restart the PC if that doesn't work.[^scams] The [phishing guide](/guides/phishing/) has more on spotting these.
+You enrol in Settings on your own PC, and nobody needs to ring you about it. Microsoft doesn't make unsolicited calls to offer tech support, and its error messages never include a phone number,[^scams] so a pop-up saying that your Windows 10 has expired and giving you a number to call is a scam. Close the browser with Alt+F4, or restart the PC if that doesn't work.[^scams] The [phishing guide](/guides/phishing/) has more on spotting these.
 </Tip>
 
 ## Before October 2027
@@ -95,10 +95,10 @@ The upgrade is free if your PC meets the requirements.[^eos] Microsoft's PC Heal
 There are ways to force Windows 11 onto a PC that doesn't meet the requirements, but Microsoft says that a PC like that isn't entitled to updates,[^unsupported] so you could end up back where you started. If yours does upgrade, the [Windows privacy guide](/guides/windows-privacy/) covers which settings to change.
 </Tip>
 
-<Tip id="next-pc" priority="optional" effort={30} title="If it can't, work out what you'll do next">
-Linux is free, still gets updates, and runs on most PCs that are too old for Windows 11. Which? has [a guide to switching from Windows 10](https://www.which.co.uk/news/article/should-you-switch-your-windows-10-pc-to-linux-aLUJQ1c4MKpy) that's honest about who it won't suit, mostly people who rely on a particular Windows program or don't like fiddling with computers.[^which-linux] The systems on the Awesome Privacy list, like Tails and Qubes OS, are made for people with much bigger things to worry about, so they're not the place to start.
+<Tip id="next-pc" priority="optional" effort={30} title="If it can't run Windows 11, plan what comes next">
+Linux is free, and doesn't need the TPM chip that stops Windows 11 from installing on a lot of older PCs.[^which-linux] Which? has [a guide to switching from Windows 10](https://www.which.co.uk/news/article/should-you-switch-your-windows-10-pc-to-linux-aLUJQ1c4MKpy), and it's honest that Linux won't suit you if you rely on a particular Windows program or don't like fiddling with computers. The systems on the Awesome Privacy list, like Tails and Qubes OS, are made for people with much bigger things to worry about, so they're not the place to start.
 
-If you're buying a new PC, [back up the old one](/guides/backups/) and then [wipe it](/guides/wipe-before-selling/) before you pass it on. And if you keep a Windows 10 PC going for an old game or a scanner after October 2027, keep it off the internet.
+If you're buying a new PC, [back up the old one](/guides/backups/) and check that the backup opens on the new one, then [wipe the old one](/guides/wipe-before-selling/) before you pass it on. If you'd rather keep it going for an old game or a scanner after October 2027, take it off the internet, because nobody will be fixing it any more.
 </Tip>
 
 Checked in December 2026 against Microsoft's help for Windows 10 version 22H2, and its UK, US and Irish pages for Extended Security Updates.
