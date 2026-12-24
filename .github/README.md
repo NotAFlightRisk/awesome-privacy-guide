@@ -191,7 +191,7 @@ Pick one from the list, move your browser's saved passwords in without leaving a
 <td valign="top">
 <a href="https://awesomeprivacy.peng.ly/guides/smart-speakers/"><b>Alexa and Google Home privacy settings worth changing</b></a><br>
 What the privacy settings on Alexa, Google Home and HomePod speakers really do, which old tricks have stopped working, and how to have less of what you say kept.<br>
-<sub>8 min read · 6 tips · devices · checked 23 Dec 2026</sub><br>
+<sub>9 min read · 6 tips · devices · checked 23 Dec 2026</sub><br>
 </td>
 </tr>
 <tr>
