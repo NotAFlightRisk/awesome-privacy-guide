@@ -1,0 +1,125 @@
+---
+title: "Windows 10 : recevoir les mises à jour jusqu’en octobre 2027"
+description: "Windows 10 reçoit encore des mises à jour de sécurité si vous inscrivez votre PC. Comment faire sans payer, ce qui part chez Microsoft et comment vérifier."
+source: "09334342e223a4d8"
+sha: "1156b299ec384bfffa78b011862c034b7f6474e5"
+---
+
+<Short>
+Windows 10 ne reçoit plus de mises à jour de sécurité depuis octobre 2025, sauf sur les PC [inscrits aux mises à jour de sécurité étendues](#enrol). Vous pouvez encore vous inscrire, sans payer, et le programme dure jusqu’au 12 octobre 2027. En dehors de l’Espace économique européen, l’option gratuite synchronise aussi certains de vos paramètres avec Microsoft, y compris vos mots de passe Wi-Fi, alors [désactivez l’envoi des mots de passe](#password-sync) juste après l’inscription. Enfin, [vérifiez votre numéro de build](#check) : c’est lui qui vous dira si les mises à jour arrivent vraiment.
+</Short>
+
+## Comment recevoir les mises à jour
+
+<Tip id="enrol" priority="essential" effort={10} title="Inscrivez-vous, même avec un an de retard">
+Un PC sous Windows 10 continue de fonctionner sans mises à jour, mais plus personne ne corrige les failles de sécurité qu’on y découvre.[^eos] Selon Microsoft, un antivirus ne suffit pas à combler ce manque.[^eos-faq] Les mises à jour de sécurité étendues, ou ESU (Extended Security Updates), vous apportent les correctifs de sécurité importants, sans nouvelles fonctionnalités ni assistance technique. Vous pouvez vous inscrire à tout moment avant la fin du programme, le 12 octobre 2027, et vous recevrez aussi les correctifs que vous avez manqués. Si votre inscription remonte à l’époque où tout devait s’arrêter en octobre 2026, l’année supplémentaire vous a été accordée automatiquement.[^esu]
+
+Allez dans <Path>Paramètres --> Mise à jour et sécurité --> Windows Update</Path> et choisissez « S’inscrire maintenant ». Il faut ouvrir une session sur le PC avec un compte administrateur, et avoir un compte Microsoft qui ne soit pas un compte enfant. Une seule inscription couvre toutes les personnes qui utilisent ce PC, et vous pouvez y ajouter d’autres PC, jusqu’à 10 en tout.[^esu]
+</Tip>
+
+<Tip id="no-link" priority="optional" effort={30} title="Pas de lien « S’inscrire maintenant » ? Installez d’abord les mises à jour manquantes">
+Le lien n’apparaît que lorsque votre PC est prêt.[^esu] Un PC rangé dans un placard avant octobre 2025 doit d’abord installer une mise à jour de ce mois-là ou plus récente, puis une autre, toute petite, nommée KB5126256, qui s’installe toute seule et redémarre le PC.[^prep] Choisissez donc « Rechercher des mises à jour », redémarrez, et recommencez jusqu’à ce qu’il n’y ait plus rien à installer. Regardez ensuite si le lien est apparu.
+
+Le programme est réservé aux éditions grand public de Windows 10, comme Famille et Professionnel, et il faut la version 22H2.[^esu] Vous trouverez votre édition et votre version dans <Path>Paramètres --> Système --> À propos de</Path>.[^about] Si le PC est géré par une entreprise ou un établissement scolaire, vous ne pouvez pas l’inscrire vous-même,[^esu] alors demandez au service informatique ce qui est prévu.
+</Tip>
+
+## Ce que coûte chaque option
+
+<Tip id="options" priority="essential" effort={5} title="Choisissez une option, car « gratuit » n’a pas le même sens partout">
+Il vous faut un compte Microsoft dans tous les cas, même si vous payez.[^esu] Le reste dépend de l’endroit où vous vivez. Si votre pays n’entre dans aucun des cas ci-dessous, fiez-vous aux options affichées au moment de l’inscription, car selon Microsoft, elles varient d’une région à l’autre, et les ESU ne sont peut-être pas proposées dans la vôtre.[^esu]
+
+<Region place="eu">
+C’est gratuit dans tout l’Espace économique européen (EEE), et vous n’avez rien à synchroniser, à condition de continuer à vous connecter à Windows avec le compte Microsoft qui a servi à l’inscription. Si vous arrêtez, les mises à jour s’arrêtent aussi, au bout de 60 jours au maximum, et il faut vous réinscrire pour les retrouver. Si vous préférez utiliser un compte local, vous pouvez aussi payer une seule fois (30 $ ou à peu près l’équivalent dans votre devise, plus les taxes), et ne vous connecter à Microsoft que pour cet achat.[^esu-eea]
+</Region>
+
+<Region place="uk">
+Le Royaume-Uni ne fait pas partie de l’Espace économique européen, donc si vous avez lu que l’inscription est gratuite en Europe sans rien synchroniser, cela ne vaut pas pour vous. Vous pouvez synchroniser gratuitement les paramètres de votre PC avec Microsoft, dépenser 1 000 points Microsoft Rewards ou payer une seule fois.[^esu-uk] Which?, une association britannique de consommateurs, donne un prix de 24,99 £.[^which]
+</Region>
+
+<Region place="us">
+Vous pouvez synchroniser gratuitement les paramètres de votre PC avec Microsoft, dépenser 1 000 points Microsoft Rewards ou payer 30 $ une seule fois, plus les taxes.[^esu]
+</Region>
+
+<Local>
+La Suisse ne fait pas partie de l’EEE, mais la page suisse de Microsoft ne montre que les options de l’EEE,[^esu-ch] et le blog de l’entreprise cite la Suisse parmi les pays qui suivent les mêmes règles.[^esu-blog] Si vous y habitez, vous devriez donc bénéficier des mêmes conditions, mais vérifiez ce qui vous est proposé en vous inscrivant.
+</Local>
+
+Si vous vous connectez déjà à Windows avec un compte Microsoft, prenez l’option gratuite et [désactivez la synchronisation des mots de passe](#password-sync). Les points se gagnent par exemple en faisant des recherches sur Bing,[^which] donc cette option n’a d’intérêt que si vous les avez déjà.
+
+Si vous utilisez un compte local et que vous tenez à le garder, mieux vaut payer. D’après la page européenne de Microsoft, vous pouvez continuer à l’utiliser ensuite.[^esu-eea] Les pages britannique et américaine ne disent rien à ce sujet.
+</Tip>
+
+<Tip id="password-sync" priority="essential" effort={5} title="Après l’inscription gratuite, arrêtez d’envoyer vos mots de passe à Microsoft">
+En dehors de l’Espace économique européen, choisir l’option gratuite active d’office les boutons de la page <Path>Paramètres --> Comptes --> Sauvegarde Windows</Path>.[^which] La plupart des données envoyées sont anodines, comme la vitesse de la souris ou le fond d’écran. Mais il y a aussi la liste des applications que vous avez installées, vos mots de passe Wi-Fi et les identifiants de sites web que Windows a enregistrés.[^sync-list] Si vous êtes dans l’EEE, vous n’avez besoin d’aucun de ces boutons pour recevoir les mises à jour, mais jetez-y quand même un œil, car Windows sauvegarde certains paramètres par défaut.[^backup]
+
+Une fois l’inscription terminée, ouvrez donc cette page, que l’aide de Microsoft appelle aussi « Synchroniser vos paramètres », et désactivez le bouton dont le nom contient « mots de passe ». Sur certains PC, c’est « Comptes, réseaux Wi-Fi et mots de passe »,[^backup] sur d’autres « Réseaux Wi-Fi et mots de passe »[^sync-list] ou simplement « Mots de passe ». Pour garder vos mots de passe, un [gestionnaire de mots de passe](/fr/guides/password-manager/) est mieux adapté. Microsoft ne précise pas quels boutons doivent rester activés pour conserver les mises à jour gratuites, alors ne touchez pas aux autres, et vérifiez que la page Windows Update indique toujours que votre PC est inscrit. Si un jour ce n’est plus le cas, réactivez le bouton des mots de passe et inscrivez-vous de nouveau.
+
+Vos fichiers, eux, n’ont pas besoin d’être envoyés. Selon Which?, l’option gratuite n’y touche pas,[^which] et la copie de vos dossiers Documents, Images et Bureau sur OneDrive est un réglage à part, sur la même page.[^backup] Le [guide sur les sauvegardes](/fr/guides/backups/) présente de meilleures façons de les mettre à l’abri.
+</Tip>
+
+<Tip id="recovery-key" priority="optional" effort={5} title="Vérifiez si Windows a activé le chiffrement tout seul">
+Si vous avez toujours utilisé un compte local, c’est peut-être en vous inscrivant que vous vous connecterez à Windows avec un compte Microsoft pour la première fois. Sur un PC qui le prend en charge, cela active le <Term slug="encryption-at-rest">chiffrement de l’appareil</Term> et enregistre la clé de récupération dans votre compte Microsoft.[^device-encryption] C’est une bonne protection en cas de vol. Mais si un jour Windows vous demande cette clé et que vous n’avez plus accès au compte, vous risquez de perdre vos fichiers.
+
+Connectez-vous sur [aka.ms/myrecoverykey](https://aka.ms/myrecoverykey) pour voir si une clé y est enregistrée.[^find-key] Si c’est le cas, [faites-en votre propre copie](/fr/guides/windows-privacy/#recovery-key) et rangez-la loin du PC.
+</Tip>
+
+## Vérifiez que tout fonctionne
+
+<Tip id="check" priority="essential" effort={5} title="Comparez votre numéro de build à la liste de Microsoft">
+La page Windows Update vous indique si votre PC est inscrit.[^esu] Vérifiez aussi que les mises à jour s’installent bien, car l’une d’elles peut échouer ou rester en pause sans que vous le remarquiez.
+
+Allez dans <Path>Paramètres --> Système --> À propos de</Path> et cherchez « Build du système d’exploitation ». Le numéro commence par 19045, suivi d’un point et d’un second nombre qui augmente à chaque mise à jour. Microsoft les liste toutes avec leur date sur sa page [Informations sur les versions de Windows 10](https://learn.microsoft.com/fr-fr/windows/release-health/release-information). Quand nous avons vérifié, la plus récente était la 19045.7943, du 10 décembre 2026.[^builds] Si vous avez la 19045.6466 ou un numéro inférieur, vous n’avez reçu aucune des mises à jour étendues, car c’est la dernière que les PC ont reçue sans inscription.[^last-free]
+
+Les mises à jour habituelles sortent la deuxième semaine de chaque mois,[^builds] et votre PC devrait donc rattraper la liste dans les jours qui suivent. S’il a plus de retard que cela, choisissez « Rechercher des mises à jour » et redémarrez-le.
+</Tip>
+
+<Tip id="apps" priority="optional" effort={10} title="Vérifiez que votre navigateur et Office sont encore pris en charge, eux aussi">
+Les ESU ne concernent que Windows, et vos autres logiciels ont leur propre calendrier. Tous les grands navigateurs prennent encore en charge Windows 10. Edge y recevra des mises à jour au moins jusqu’en octobre 2028, même si votre PC n’est pas inscrit.[^edge] Selon Mozilla, Firefox n’y sera pas abandonné de sitôt,[^firefox] et Google n’a pas fixé de date de fin pour Chrome.[^chrome]
+
+C’est plus compliqué pour Office. Depuis octobre 2025, Microsoft ne prend plus en charge Office 2016, 2019, 2021 et 2024 sur Windows 10, même si toutes ces versions fonctionnent encore.[^eos] Si vous avez l’une d’elles et que vous ouvrez des documents envoyés par d’autres personnes, <App name="LibreOffice" /> est gratuit, toujours mis à jour, et ouvre les fichiers Word et Excel. Les applications Microsoft 365, elles, reçoivent des mises à jour de sécurité sur Windows 10 jusqu’au 10 octobre 2028.[^eos]
+</Tip>
+
+<Tip id="scams" priority="optional" effort={1} title="Raccrochez si on vous appelle à propos de Windows 10">
+L’inscription se fait dans les Paramètres de votre propre PC, et personne n’a donc de raison de vous téléphoner à ce sujet. Microsoft n’appelle jamais à l’improviste pour proposer une assistance technique, et ses messages d’erreur ne contiennent jamais de numéro de téléphone.[^scams] Une fenêtre qui prétend que votre Windows 10 a expiré et vous donne un numéro à appeler est donc une arnaque. Fermez le navigateur avec Alt+F4, ou redémarrez le PC si cela ne suffit pas.[^scams] Le [guide sur l’hameçonnage](/fr/guides/phishing/) explique plus en détail comment repérer ces pièges.
+</Tip>
+
+## Avant octobre 2027
+
+<Tip id="windows-11" priority="optional" effort={20} title="Voyez si votre PC peut finalement passer à Windows 11">
+La mise à niveau est gratuite si votre PC respecte la configuration requise.[^eos] L’application Contrôle d’intégrité du PC (PC Health Check) de Microsoft vous dit si c’est le cas et, sinon, ce qui bloque.[^health-check] Si c’est le TPM 2.0, creusez un peu avant d’abandonner. Le TPM est un dispositif de sécurité que Windows 11 exige, et certains PC en ont un qui est simplement désactivé à la livraison. La [page de Microsoft sur le TPM](https://support.microsoft.com/fr-fr/windows/enable-tpm-2-0-on-your-pc-1fd5a332-360d-4f46-a1e7-ae6b0c90645c) montre comment vérifier et renvoie aux instructions des grands fabricants de PC.[^tpm]
+
+Il existe des moyens d’installer Windows 11 de force sur un PC qui ne respecte pas la configuration requise, mais selon Microsoft, un tel PC n’a pas droit aux mises à jour,[^unsupported] et vous pourriez donc vous retrouver au point de départ. Si le vôtre passe à Windows 11, le [guide sur la confidentialité de Windows](/fr/guides/windows-privacy/) indique quels paramètres changer.
+</Tip>
+
+<Tip id="next-pc" priority="optional" effort={30} title="S’il ne peut pas passer à Windows 11, préparez la suite">
+Linux est gratuit et n’exige pas de puce TPM, contrairement à Windows 11, qui refuse pour cette raison de s’installer sur beaucoup de vieux PC.[^which-linux] Which? propose [un guide pour passer de Windows 10 à Linux](https://www.which.co.uk/news/article/should-you-switch-your-windows-10-pc-to-linux-aLUJQ1c4MKpy) (en anglais), qui dit franchement que Linux ne vous conviendra pas si vous dépendez d’un logiciel Windows en particulier ou si vous n’aimez pas bidouiller votre ordinateur. Les systèmes de la liste Awesome Privacy, comme Tails et Qubes OS, s’adressent à des personnes qui font face à des menaces bien plus sérieuses, et ce n’est pas par eux qu’il faut commencer.
+
+Si vous achetez un nouveau PC, [sauvegardez l’ancien](/fr/guides/backups/) et vérifiez que la sauvegarde s’ouvre sur le nouveau, puis [effacez l’ancien](/fr/guides/wipe-before-selling/) avant de le donner ou de le vendre. Si vous préférez le garder après octobre 2027 pour un vieux jeu ou un scanner, déconnectez-le d’Internet, car plus personne n’en corrigera les failles.
+</Tip>
+
+Informations vérifiées en décembre 2026 d’après l’aide de Microsoft pour Windows 10 version 22H2 et ses pages française, britannique et américaine sur les mises à jour de sécurité étendues.
+
+[^eos]: [Support Microsoft : La prise en charge de Windows 10 a pris fin le 14 octobre 2025](https://support.microsoft.com/fr-fr/windows/windows-10-support-has-ended-on-october-14-2025-2ca8b313-1946-43d3-b55c-2b95b107f281)
+[^eos-faq]: [Microsoft : Fin du support de Windows 10](https://www.microsoft.com/fr-fr/windows/end-of-support)
+[^esu]: [Microsoft : Mises à jour de sécurité étendues de Windows 10 pour le grand public](https://www.microsoft.com/en-us/windows/extended-security-updates) (page américaine, en anglais)
+[^prep]: [Support Microsoft : Package de préparation aux licences ESU pour Windows 10 (KB5126256)](https://support.microsoft.com/fr-fr/help/5126256)
+[^about]: [Support Microsoft : Rechercher des informations sur votre appareil Windows](https://support.microsoft.com/fr-fr/windows/which-version-of-windows-operating-system-am-i-running-628bec99-476a-2c13-5296-9dd081cdd808)
+[^esu-eea]: [Microsoft France : Mises à jour de sécurité étendues de Windows 10 pour le grand public](https://www.microsoft.com/fr-fr/windows/extended-security-updates)
+[^esu-uk]: [Microsoft Royaume-Uni : Mises à jour de sécurité étendues de Windows 10 pour le grand public](https://www.microsoft.com/en-gb/windows/extended-security-updates) (en anglais)
+[^which]: [Which? : Les mises à jour de sécurité de Windows 10 s’arrêtent désormais en octobre 2027](https://www.which.co.uk/news/article/windows-10-is-losing-security-support-in-october-aZV723o24RP9) (en anglais)
+[^sync-list]: [Support Microsoft : Catalogue des paramètres de Sauvegarde Windows](https://support.microsoft.com/fr-fr/windows/windows-backup-settings-catalog-deebcba2-5bc0-4e63-279a-329926955708)
+[^backup]: [Support Microsoft : Sauvegarder et restaurer avec Sauvegarde Windows](https://support.microsoft.com/fr-fr/windows/back-up-and-restore-with-windows-backup-87a81f8a-78fa-456e-b521-ac0560e32338)
+[^device-encryption]: [Support Microsoft : Chiffrement d’appareil dans Windows](https://support.microsoft.com/fr-fr/windows/device-encryption-in-windows-cf7e2b6f-3e70-4882-9532-18633605b7df)
+[^find-key]: [Support Microsoft : Rechercher votre clé de récupération BitLocker](https://support.microsoft.com/fr-fr/windows/security/encryption/find-your-bitlocker-recovery-key)
+[^builds]: [Microsoft Learn : Informations sur les versions de Windows 10](https://learn.microsoft.com/fr-fr/windows/release-health/release-information)
+[^last-free]: [Support Microsoft : Mise à jour du 11 novembre 2025 pour les PC non inscrits (KB5071959)](https://support.microsoft.com/fr-fr/help/5071959)
+[^edge]: [Microsoft Learn : Systèmes d’exploitation prenant en charge Microsoft Edge](https://learn.microsoft.com/fr-fr/deployedge/microsoft-edge-supported-operating-systems)
+[^firefox]: [Mozilla : Firefox sur Windows 10 après la fin du support](https://www.firefox.com/en-US/blog/windows-10-updates-support/) (en anglais)
+[^chrome]: [Aide Chrome Enterprise : Configuration système requise pour le navigateur Chrome](https://support.google.com/chrome/a/answer/7100626?hl=fr)
+[^scams]: [Support Microsoft : Protégez-vous contre les escroqueries et les attaques en ligne](https://support.microsoft.com/fr-fr/support/protect-yourself-from-online-scams-and-attacks)
+[^health-check]: [Support Microsoft : Comment utiliser l’application Contrôle d’intégrité du PC](https://support.microsoft.com/fr-fr/windows/how-to-use-the-pc-health-check-app-9c8abd9b-03ba-4e67-81ef-36f37caa7844)
+[^tpm]: [Support Microsoft : Activer TPM 2.0 sur votre PC](https://support.microsoft.com/fr-fr/windows/enable-tpm-2-0-on-your-pc-1fd5a332-360d-4f46-a1e7-ae6b0c90645c)
+[^unsupported]: [Support Microsoft : Windows 11 sur les appareils qui n’ont pas la configuration minimale requise](https://support.microsoft.com/fr-fr/windows/installing-windows-11-on-devices-that-don-t-meet-minimum-system-requirements-0b2dc4a2-5933-4ad4-9c09-ef0a331518f1)
+[^which-linux]: [Which? : Faut-il passer son PC Windows 10 à Linux ?](https://www.which.co.uk/news/article/should-you-switch-your-windows-10-pc-to-linux-aLUJQ1c4MKpy) (en anglais)
+[^esu-ch]: [Microsoft Suisse : Mises à jour de sécurité étendues de Windows 10 pour le grand public](https://www.microsoft.com/fr-ch/windows/extended-security-updates)
+[^esu-blog]: [Blog Windows Experience : Rester en sécurité avant la fin du support de Windows 10](https://blogs.windows.com/windowsexperience/2025/06/24/stay-secure-with-windows-11-copilot-pcs-and-windows-365-before-support-ends-for-windows-10/) (en anglais)
