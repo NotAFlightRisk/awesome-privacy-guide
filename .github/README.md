@@ -192,6 +192,13 @@ Pick one from the list, move your browser's saved passwords in without leaving a
 <a href="https://awesomeprivacy.peng.ly/guides/windows-10-updates/"><b>How to keep getting Windows 10 updates until October 2027</b></a><br>
 Windows 10 still gets security updates if you enrol for them. Here's how to do it, what the free option shares with Microsoft, and how to check it's working.<br>
 <sub>8 min read · 10 tips · devices · checked 24 Dec 2026</sub><br>
+<a href="https://awesomeprivacy.peng.ly/de/ratgeber/windows-10-updates/" title="Deutsch: Windows 10: So bekommst du bis Oktober 2027 weiter Updates"><img src="https://flagcdn.com/40x30/de.png" width="20" alt="Deutsch"></a>
+<a href="https://awesomeprivacy.peng.ly/es/guias/windows-10-updates/" title="Español: Windows 10 sin soporte: cómo recibir parches hasta 2027"><img src="https://flagcdn.com/40x30/es.png" width="20" alt="Español"></a>
+<a href="https://awesomeprivacy.peng.ly/fr/guides/windows-10-updates/" title="Français: Windows 10 : recevoir les mises à jour jusqu’en octobre 2027"><img src="https://flagcdn.com/40x30/fr.png" width="20" alt="Français"></a>
+<a href="https://awesomeprivacy.peng.ly/pt/guias/windows-10-updates/" title="Português: Windows 10: como receber atualizações até outubro de 2027"><img src="https://flagcdn.com/40x30/br.png" width="20" alt="Português"></a>
+<a href="https://awesomeprivacy.peng.ly/it/guide/windows-10-updates/" title="Italiano: Windows 10: come avere gli aggiornamenti fino a ottobre 2027"><img src="https://flagcdn.com/40x30/it.png" width="20" alt="Italiano"></a>
+<a href="https://awesomeprivacy.peng.ly/ru/guides/windows-10-updates/" title="Русский: Как продлить обновления Windows 10 до октября 2027 года"><img src="https://flagcdn.com/40x30/ru.png" width="20" alt="Русский"></a>
+<a href="https://awesomeprivacy.peng.ly/ja/guides/windows-10-updates/" title="日本語: Windows 10の更新を2027年10月まで続ける方法"><img src="https://flagcdn.com/40x30/jp.png" width="20" alt="日本語"></a>
 </td>
 </tr>
 <tr>
