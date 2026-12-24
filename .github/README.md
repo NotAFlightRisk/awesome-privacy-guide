@@ -192,6 +192,13 @@ Pick one from the list, move your browser's saved passwords in without leaving a
 <a href="https://awesomeprivacy.peng.ly/guides/smart-speakers/"><b>Alexa and Google Home privacy settings worth changing</b></a><br>
 What the privacy settings on Alexa, Google Home and HomePod speakers really do, which old tricks have stopped working, and how to have less of what you say kept.<br>
 <sub>9 min read · 6 tips · devices · checked 23 Dec 2026</sub><br>
+<a href="https://awesomeprivacy.peng.ly/de/ratgeber/smart-speakers/" title="Deutsch: Datenschutz-Einstellungen für Alexa und Google Home"><img src="https://flagcdn.com/40x30/de.png" width="20" alt="Deutsch"></a>
+<a href="https://awesomeprivacy.peng.ly/es/guias/smart-speakers/" title="Español: Privacidad en Alexa y Google Home: qué ajustes cambiar"><img src="https://flagcdn.com/40x30/es.png" width="20" alt="Español"></a>
+<a href="https://awesomeprivacy.peng.ly/fr/guides/smart-speakers/" title="Français: Alexa et Google Home : les réglages de confidentialité à changer"><img src="https://flagcdn.com/40x30/fr.png" width="20" alt="Français"></a>
+<a href="https://awesomeprivacy.peng.ly/pt/guias/smart-speakers/" title="Português: Alexa e Google Home: o que mudar nas configurações de privacidade"><img src="https://flagcdn.com/40x30/br.png" width="20" alt="Português"></a>
+<a href="https://awesomeprivacy.peng.ly/it/guide/smart-speakers/" title="Italiano: Privacy di Alexa e Google Home: le impostazioni da cambiare"><img src="https://flagcdn.com/40x30/it.png" width="20" alt="Italiano"></a>
+<a href="https://awesomeprivacy.peng.ly/ru/guides/smart-speakers/" title="Русский: Настройки приватности умных колонок Alexa и Google Home"><img src="https://flagcdn.com/40x30/ru.png" width="20" alt="Русский"></a>
+<a href="https://awesomeprivacy.peng.ly/ja/guides/smart-speakers/" title="日本語: AlexaとGoogle Homeのプライバシー設定"><img src="https://flagcdn.com/40x30/jp.png" width="20" alt="日本語"></a>
 </td>
 </tr>
 <tr>
