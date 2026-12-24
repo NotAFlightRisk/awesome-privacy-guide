@@ -1,0 +1,123 @@
+---
+title: "Privacidad en Alexa y Google Home: qué ajustes cambiar"
+description: "Qué hacen de verdad los ajustes de privacidad de Alexa, Google Home y el HomePod, qué trucos ya no funcionan y cómo limitar lo que se guarda de tus peticiones."
+source: "bb580d83f009b6e8"
+sha: "6c2c2e913343dfc24ad194c905149b013ff58f59"
+---
+
+<Short>
+Cuando no quieras que tu altavoz te oiga, [apaga el micrófono](#microphone), porque es el único control que hace exactamente lo que promete. También vale la pena cambiar los [ajustes de la app](#recordings), pero aun así se quedan cosas guardadas: con la opción «No guardar grabaciones» de Alexa, el texto de lo que has dicho se conserva al menos 30 días, y en un altavoz de Google, Gemini guarda tus peticiones hasta 24 horas aunque desactives su historial. Si te has pasado a Alexa+, ya no puedes borrar tu historial [pidiéndoselo en voz alta](#delete), y si además tienes un Echo Show, [cualquiera que esté en casa puede leer tus chats](#visitors) en la pantalla mientras no lo cambies en los ajustes.
+</Short>
+
+## ¿Tu altavoz inteligente te escucha siempre?
+
+Siempre está atento a la palabra de activación, pero de eso se encarga el propio altavoz. Amazon dice que un Echo no guarda ni envía ningún audio hasta que oye la palabra de activación o pulsas su botón de acción[^amazon-privacy]. Un equipo de investigación de Boston y Londres lo puso a prueba en 2020: reprodujo 134 horas de series de televisión delante de varios Echo, un Google Home Mini y un HomePod, y no encontró pruebas de que grabaran todo el tiempo[^pets].
+
+Lo que sí comprobó el equipo es que los altavoces se activan por error. Con «El ala oeste de la Casa Blanca», el Google Home Mini lo hizo más o menos una vez por hora[^pets]. Amazon dice que puede pasar con un nombre como «Alex» o si alguien dice «Alexa» en la tele. Cuando el audio le llega, Amazon vuelve a comprobarlo y deja de procesarlo si no oye la palabra de activación, pero los errores que se le escapan se guardan en tu historial con todo lo demás[^amazon-faq]. En enero de 2026, Google aceptó pagar 68 millones de dólares para zanjar las acusaciones de que su asistente grababa así a la gente, sin admitir que hubiera hecho nada malo[^google-settlement]. En marzo de 2026, un tribunal de Estados Unidos desestimó parte de una demanda parecida contra Amazon, pero dejó seguir adelante algunas de las reclamaciones, todas de personas que vivían con un Echo en casa pero no eran quienes lo habían configurado[^courthouse].
+
+Además, ya no hay ningún ajuste que impida que tu voz llegue a los servidores de Amazon. En Estados Unidos, tres modelos de Echo tenían uno, llamado «No enviar grabaciones de voz» (Do Not Send Voice Recordings), y Amazon lo eliminó en marzo de 2025[^ap]. Si una guía te dice que lo actives, es que está desactualizada.
+
+## Qué conviene cambiar
+
+<Tip id="microphone" priority="essential" effort={1} title="Apaga el micrófono cuando hables de algo privado">
+El botón del micrófono de un Echo corta la corriente a los micrófonos y enciende una luz roja, así que el altavoz no puede oír nada, ni siquiera la palabra de activación[^amazon-privacy]. Si tiene cámara, el mismo botón la deja también sin corriente[^amazon-faq]. Los altavoces de Google tienen un interruptor para el micrófono, y una luz naranja indica que está apagado[^google-lights].
+
+En un HomePod, en cambio, Siri se desactiva en la app Casa. Toca el HomePod, abre sus ajustes y baja hasta la sección de Siri. Ahí, desactiva Siri para ese HomePod en «Al oír», y desactiva también «Mantener pulsado para Siri»[^apple-siri-settings].
+
+Lo malo es que el altavoz no te responderá hasta que vuelvas a activar el micrófono (o Siri), y en un Echo o en un altavoz de Google eso significa ir hasta él. Si tienes uno en un dormitorio o en la habitación donde atiendes las llamadas de trabajo, prueba a dejar el micrófono apagado y encenderlo solo cuando lo necesites.
+</Tip>
+
+<Tip id="recordings" priority="essential" effort={5} title="Limita lo que se guarda de tus peticiones">
+Elige tu altavoz para ver qué ajustes cambiar y qué se sigue guardando después de cambiarlos.
+
+<Platforms>
+<Platform name="alexa">
+En la app de Alexa, ve a <Path>Más --> Privacidad de Alexa --> Gestionar tus datos de Alexa --> Solicitudes de voz y escritas (Voice and Typed Requests)</Path> y elige «No guardar grabaciones»[^amazon-voice-delete]. Eso borra las grabaciones que Amazon ya tiene y, a partir de ahí, cada grabación nueva se borra en cuanto Alexa te ha respondido[^amazon-privacy].
+
+Pero eso es solo el audio. Amazon sigue guardando una copia por escrito de lo que pides, hasta que pasan 30 días sin actividad en ese chat. También te quedas sin el ID de voz, así que Alexa no podrá saber quién le habla[^amazon-auto]. Si no quieres perderlo, puedes hacer que todo se borre a los 3 o a los 18 meses, aunque puede que el ID de voz deje de funcionar cuando desaparezcan las grabaciones con las que aprendió[^amazon-privacy].
+
+Ya que estás en esa pantalla, desactiva el ajuste que permite a Amazon usar tus grabaciones de voz para mejorar sus servicios, porque va aparte[^amazon-faq]. Amazon entrena su IA con lo que la gente le dice a Alexa, y hay personas que revisan una muestra muy pequeña[^amazon-privacy].
+</Platform>
+<Platform name="google-home">
+Google está cambiando el Asistente de Google por Gemini en sus altavoces de forma gradual, no en todas las casas a la vez. Si los tuyos ya han cambiado, ve a [myactivity.google.com/product/home](https://myactivity.google.com/product/home) y desactiva «Historial de Home». También puedes llegar desde la app Google Home: toca tu imagen de perfil y ve a <Path>Configuración de la casa --> Privacidad --> Historial de Home</Path>. Mientras el historial está activado, Google guarda tus peticiones durante 18 meses, a menos que cambies el plazo, y las usa para entrenar su IA[^google-history]. Si lo desactivas, se siguen guardando en tu cuenta hasta 24 horas[^google-hub]. Google dice que hay personas que leen parte de lo que recopila, pero que no reciben tu audio a menos que lo hayas aceptado aparte[^google-hub]. Eso se acepta en una casilla de la misma página de «Historial de Home», la que empieza por «Mejora los servicios de Google», y está desmarcada a menos que la hayas marcado tú[^google-history].
+
+Si los tuyos siguen con el Asistente de Google, tus peticiones están en «Actividad en la Web y en Aplicaciones». Las grabaciones solo se guardan si además has activado la opción de guardar el audio[^google-audio], pero Google puede usar el texto de lo que dices para elegir los anuncios que ves, a menos que desactives los anuncios personalizados en toda tu cuenta de Google[^google-nest]. En cambio, dice que no usa para los anuncios lo que le dices a Gemini para Home[^google-hub].
+</Platform>
+<Platform name="homepod">
+Apple no guarda el audio a menos que hayas aceptado ayudar a mejorar Siri[^apple-siri]. Lo que elegiste al configurar tu iPhone también se aplica a cualquier HomePod nuevo, así que puede que lo hayas aceptado sin saberlo[^apple-improve]. Para comprobarlo, toca el HomePod en la app Casa, abre sus ajustes, entra en «Análisis y mejoras» y desactiva «Mejorar Siri y Dictado»[^apple-homepod].
+
+Aunque lo desactives, Apple guarda lo que has pedido si cuenta como una búsqueda, y poner un álbum cuenta. Su página de privacidad dice que en un iPhone puedes evitarlo en <Path>Ajustes --> Búsqueda</Path>, desactivando «Ayudar a mejorar la búsqueda», pero no aclara si eso vale también para el HomePod. Apple también puede conservar hasta dos años algunos datos de cualquier petición, como de qué tipo era, si funcionó y, si Siri tiene permiso para usar tu ubicación, dónde estabas más o menos. Dice que nada de eso está vinculado a tu cuenta de Apple[^apple-siri].
+</Platform>
+</Platforms>
+</Tip>
+
+<Tip id="visitors" priority="essential" effort={5} title="Evita que el altavoz comparta tus chats y correos con toda la casa">
+Si tienes Alexa+ y un Echo Show, cualquiera que pueda tocar la pantalla puede leer tus chats con Alexa. Se incluyen los que has tenido en el teléfono y en la web, y también los de cualquier otra persona que tenga un perfil en tu cuenta. Eso viene activado por defecto, así que desactiva la visibilidad del historial de chat en los ajustes del propio Echo Show, o en los de ese Echo Show dentro de la app de Alexa[^alexa-plus].
+
+Alexa también permite comprar por voz a menos que lo cambies. En los ajustes de la app de Alexa, busca «Compras por voz» y desactívalas, o pon un código que haya que decir en voz alta[^amazon-faq]. Esto importa más si elegiste «No guardar grabaciones», porque entonces Alexa ya no puede reconocer tu voz.
+
+En un altavoz de Google, revisa «Resultados personales», que le permite leer en voz alta cosas de tu Gmail y de tu calendario. Si está activado y Voice Match está desactivado, cualquiera que esté en la habitación puede pedírselas. Puedes desactivarlo altavoz por altavoz en <Path>Configuración de la casa</Path>, dentro de «Asistente de Google» o de «Asistente de voz de Gemini para Home», según cuál tengas[^google-personal].
+
+Cuando tengas visita, di «Hey Google, activa el Modo invitados». Todo lo que se le pida al altavoz se borra automáticamente de tu cuenta, y no da resultados personales. Este modo no está disponible en todos los idiomas ni en todos los países, no cubre los demás servicios que uses a través del altavoz, como una app de música, y cualquiera puede volver a desactivarlo de la misma manera[^google-guest].
+</Tip>
+
+<Tip id="delete" priority="optional" effort={3} title="Borra tu historial en la app, no por voz">
+Muchas guías siguen recomendando decir «Alexa, elimina todo lo que dije hoy». En Alexa+ eso no funciona, y en la Alexa anterior solo funciona si antes lo has activado en la app[^amazon-voice-delete]. Así que hazlo tú, en <Path>Más --> Privacidad de Alexa --> Revisar historial de Alexa</Path>. Ahí también puedes escuchar las grabaciones, incluidas las que se hicieron sin que nadie dijera «Alexa». Si hay muchas de esas, aleja el altavoz de la tele.
+
+Las peticiones de los niños también están ahí, y Amazon las usa igualmente para entrenar su IA[^amazon-faq]. En un altavoz con Amazon Kids tampoco puedes borrarlas por voz[^amazon-voice-delete]. En 2023, Amazon aceptó pagar 25 millones de dólares para zanjar en Estados Unidos las acusaciones de que guardaba durante años las grabaciones de menores y no lo borraba todo cuando se lo pedían sus padres[^pbs].
+
+Borrar no lo deshace todo. Si has puntuado una respuesta con un pulgar abajo o le has dicho a Alexa que tienes comentarios, Amazon se queda con su propia copia de ese chat. Los desarrolladores de las skills que hayas usado también pueden conservar lo que se les envió[^amazon-privacy].
+
+En el caso de Gemini para Home, borra tu historial en [myactivity.google.com/product/home](https://myactivity.google.com/product/home)[^google-history].
+</Tip>
+
+<Tip id="follow-up" priority="optional" effort={2} title="Desactiva la escucha después de cada respuesta">
+Con el Modo Continuo, el altavoz sigue escuchando un momento después de que Alexa responda, para que puedas seguir hablando sin repetir «Alexa». Se activa al pasarte a Alexa+, y sigue activado aunque la dejes. Amazon dice que Alexa puede confundir lo que le dices a otra persona de la habitación con una petición más[^amazon-faq]. Dile «Alexa, desactiva el Modo Continuo» a cada altavoz, o hazlo en sus ajustes en la app.
+
+La versión de Google se llama «Conversación continua». Si tienes Gemini para Home, está en la app Google Home, en <Path>Configuración de la casa --> Asistente de voz de Gemini para Home</Path>[^google-gemini]. Si un altavoz de Google se activa por su cuenta una y otra vez, baja la sensibilidad de «Hey Google» en «Configuración de la casa», algo que también puedes hacer con el Asistente de Google[^google-sensitivity].
+
+<Note kind="warning">
+Una vez que aceptas Gemini para Home, no puedes volver al Asistente de Google. El cambio afecta a todos los altavoces de tu casa que sean compatibles, y también a los que pasen a serlo más adelante[^google-gemini].
+</Note>
+</Tip>
+
+<Tip id="sidewalk" priority="optional" effort={5} title="Desactiva Amazon Sidewalk y los anuncios personalizados">
+Al menos en Estados Unidos y Canadá, los dispositivos Echo y Ring comparten un poco de tu conexión a internet con aparatos cercanos de otras personas, para que se pueda encontrar, por ejemplo, un localizador que haya perdido alguien del vecindario. Esa red se llama Amazon Sidewalk. También usa la ubicación aproximada de tus dispositivos, y está activada a menos que la hayas desactivado[^amazon-faq][^sidewalk-canada]. Para salir de ella, ve a <Path>Más --> Configuración --> Administración de cuentas --> Amazon Sidewalk</Path> en la app de Alexa. Si no tienes la app, el ajuste está en la web de Amazon, en <Path>Administrar contenido y dispositivos (Manage Your Content and Devices) --> Preferencias</Path>[^amazon-sidewalk].
+
+Los anuncios basados en tus intereses tienen dos interruptores, los dos en <Path>Más --> Privacidad de Alexa</Path>. El de los anuncios de la propia Amazon está en «Gestionar tus datos de Alexa», y el de las skills y las emisoras de radio está en «Gestionar permisos de skills y preferencias de anuncios»[^amazon-faq]. Esa segunda pantalla también muestra qué skills pueden ver cosas como tu nombre y tu dirección de correo electrónico, así que quítales el permiso a las que no reconozcas.
+
+Seguirás viendo anuncios, pero menos personales. Los que ocupan toda la pantalla de un Echo Show no se pueden desactivar, solo puedes pasarlos deslizando el dedo[^amazon-ads].
+</Tip>
+
+## Si prefieres no tener un altavoz inteligente
+
+Si usas el tuyo sobre todo para las luces y los enchufes, <App name="Gladys Assistant" /> es una app de domótica de código abierto que puedes instalar en un equipo propio, como una Raspberry Pi. Eso sí, te llevará mucho más tiempo ponerla en marcha que un Echo.
+
+Ajustes comprobados en diciembre de 2026 con las páginas de ayuda de Amazon, Google y Apple. Las de Amazon son las de Estados Unidos, así que puede que algunas cosas se llamen de otra forma en otros países.
+
+[^amazon-privacy]: [Amazon: Alexa, los dispositivos Echo y tu privacidad](https://www.amazon.com/gp/help/customer/display.html?nodeId=GVP69FUJ48X9DK8V)
+[^amazon-faq]: [Amazon: Preguntas frecuentes sobre Alexa y los dispositivos Alexa](https://www.amazon.com/gp/help/customer/display.html?nodeId=201602230)
+[^alexa-plus]: [Amazon: Confiabilidad y privacidad de Alexa+](https://www.amazon.com/-/es/b?node=203453976011)
+[^pets]: [Northeastern University e Imperial College London: Cuando los altavoces son todo oídos](https://moniotrlab.khoury.northeastern.edu/publications/smart-speakers-study-pets20/)
+[^google-settlement]: [TechCrunch: Google paga 68 millones de dólares para cerrar las acusaciones de que su asistente de voz espiaba a los usuarios](https://techcrunch.com/2026/01/26/google-pays-68-million-to-settle-claims-its-voice-assistant-spied-on-users/)
+[^courthouse]: [Courthouse News: Amazon logra que se desestime en parte la demanda colectiva por las escuchas de Alexa](https://www.courthousenews.com/amazon-wins-partial-dismissal-in-alexa-wiretapping-class-action/)
+[^ap]: [AP, vía Spectrum News: Amazon elimina una función de privacidad poco usada que permitía no enviar las grabaciones del Echo a la empresa](https://ny1.com/nyc/all-boroughs/ap-top-news/2025/03/19/amazon-ends-little-used-privacy-feature-that-let-echo-users-opt-out-of-sending-recordings-to-company)
+[^google-lights]: [Ayuda de Google Home: Información sobre las luces de tu altavoz](https://support.google.com/googlehome/answer/7073219?hl=es)
+[^apple-siri-settings]: [Apple: Cambiar los ajustes de Siri en el HomePod](https://support.apple.com/es-es/guide/homepod/fk4zlkp1c5mq/homepod)
+[^amazon-auto]: [Amazon: Eliminar automáticamente las grabaciones de voz y las transcripciones de Alexa](https://www.amazon.com/gp/help/customer/display.html?nodeId=G68KUKTXN92WY3C3)
+[^google-history]: [Ayuda de Google Home: Gestionar y eliminar tu actividad de Gemini para Home](https://support.google.com/googlehome/answer/16613583?hl=es)
+[^google-hub]: [Google: Centro de privacidad de Google Home y Nest](https://support.google.com/googlehome/answer/9415830?hl=es)
+[^google-audio]: [Ayuda de Cuenta de Google: Gestionar grabaciones de audio en Actividad en la Web y en Aplicaciones](https://support.google.com/accounts/answer/6030020?hl=es)
+[^google-nest]: [Google: Compromiso de Google Nest con la privacidad del hogar](https://support.google.com/googlehome/answer/9849262?hl=es)
+[^apple-siri]: [Apple: Siri, Dictado y la privacidad](https://www.apple.com/legal/privacy/data/es/ask-siri-dictation/)
+[^apple-improve]: [Apple: «Mejorar Siri y Apple Intelligence» y la privacidad](https://www.apple.com/legal/privacy/data/es/improve-intelligence/)
+[^apple-homepod]: [Apple: Ajustar los ajustes de privacidad y seguridad en el HomePod](https://support.apple.com/es-es/guide/homepod/apd99ee29027/homepod)
+[^amazon-voice-delete]: [Amazon: Pedirle a Alexa que elimine tu historial de voz](https://www.amazon.com/gp/help/customer/display.html?nodeId=GYRPHMGANH7M2BNH)
+[^pbs]: [PBS News: Amazon pagará 31 millones de dólares en multas por vulnerar la privacidad con el asistente de voz Alexa y las cámaras Ring](https://www.pbs.org/newshour/politics/amazon-to-pay-31-million-in-fines-for-alexa-voice-assistant-and-ring-camera-privacy-violations)
+[^google-gemini]: [Ayuda de Google Home: Información sobre el asistente de voz de Gemini para Home](https://support.google.com/googlehome/answer/16618650?hl=es)
+[^google-sensitivity]: [Ayuda de Google Home: Ajustar la sensibilidad de «Hey Google» en un altavoz o una pantalla](https://support.google.com/googlehome/answer/16765977?hl=es)
+[^google-personal]: [Ayuda de Google Home: Permitir resultados personales en tus altavoces y pantallas](https://support.google.com/googlehome/answer/16687976?hl=es)
+[^google-guest]: [Ayuda de Google Home: Controlar la privacidad en los dispositivos compartidos con el modo Invitado](https://support.google.com/googlehome/answer/10217706?hl=es)
+[^sidewalk-canada]: [iPhone in Canada: Amazon Sidewalk llega a Canadá](https://www.iphoneincanada.ca/2026/01/27/amazon-sidewalk-arrives-in-canada-feb-26-how-to-opt-out-of-the-shared-network/)
+[^amazon-sidewalk]: [Amazon: Activar o desactivar Amazon Sidewalk en tu cuenta](https://www.amazon.com/gp/help/customer/display.html?nodeId=GZ4VSNFMBDHLRJUK)
+[^amazon-ads]: [Amazon: Gestionar los anuncios y otros contenidos sugeridos en los dispositivos Echo con pantalla](https://www.amazon.com/gp/help/customer/display.html?nodeId=TqC5ruU7Qjys2SnYt8)
