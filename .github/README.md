@@ -191,7 +191,7 @@ Pick one from the list, move your browser's saved passwords in without leaving a
 <td valign="top">
 <a href="https://awesomeprivacy.peng.ly/guides/windows-10-updates/"><b>How to keep getting Windows 10 updates until October 2027</b></a><br>
 Windows 10 still gets security updates if you enrol for them. Here's how to do it, what the free option shares with Microsoft, and how to check it's working.<br>
-<sub>7 min read · 10 tips · devices · checked 24 Dec 2026</sub><br>
+<sub>8 min read · 10 tips · devices · checked 24 Dec 2026</sub><br>
 </td>
 </tr>
 <tr>
