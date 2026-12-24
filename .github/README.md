@@ -186,6 +186,16 @@ Pick one from the list, move your browser's saved passwords in without leaving a
 <table>
 <tr>
 <td width="260" valign="top">
+<a href="https://awesomeprivacy.peng.ly/guides/windows-10-updates/"><img src="https://awesomeprivacy.peng.ly/og/d/windows-10-updates.jpg" width="260" alt="How to keep getting Windows 10 updates until October 2027"></a>
+</td>
+<td valign="top">
+<a href="https://awesomeprivacy.peng.ly/guides/windows-10-updates/"><b>How to keep getting Windows 10 updates until October 2027</b></a><br>
+Windows 10 still gets security updates if you enrol for them. Here's how to do it, what the free option shares with Microsoft, and how to check it's working.<br>
+<sub>7 min read · 10 tips · devices · checked 24 Dec 2026</sub><br>
+</td>
+</tr>
+<tr>
+<td width="260" valign="top">
 <a href="https://awesomeprivacy.peng.ly/guides/smart-speakers/"><img src="https://awesomeprivacy.peng.ly/og/d/smart-speakers.jpg" width="260" alt="Alexa and Google Home privacy settings worth changing"></a>
 </td>
 <td valign="top">
