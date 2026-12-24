@@ -1,0 +1,125 @@
+---
+title: "Windows 10の更新を2027年10月まで続ける方法"
+description: "Windows 10は、拡張セキュリティ更新プログラム（ESU）に登録すれば2027年10月までセキュリティ更新を受け取れます。登録の手順と、無料で登録したときにMicrosoftへ送られるデータ、更新が本当に届いているかの確かめ方を説明します。"
+source: "09334342e223a4d8"
+sha: "1156b299ec384bfffa78b011862c034b7f6474e5"
+---
+
+<Short>
+Windows 10のセキュリティ更新は2025年10月で終わり、今も受け取れるのは[拡張セキュリティ更新プログラムに登録した](#enrol)PCだけです。今からでもお金をかけずに登録でき、更新は2027年10月12日まで続きます。欧州経済領域（EEA）以外では、無料で登録すると、Wi-Fiのパスワードを含む一部の設定がMicrosoftに同期されるようになるので、登録後に[パスワードの同期をオフにしておきましょう](#password-sync)。そのあと[ビルド番号を確認すれば](#check)、更新が本当に届いているかどうかがわかります。
+</Short>
+
+## 更新を受け取る
+
+<Tip id="enrol" priority="essential" effort={10} title="1年遅れでも登録しておく">
+Windows 10のPCは更新がなくても動き続けますが、新しく見つかったセキュリティの穴は、ふさがれないまま残ります[^eos]。Microsoftによると、ウイルス対策ソフトを入れていても、それだけでは不十分です[^eos-faq]。拡張セキュリティ更新プログラム（ESU）に登録すると、重要なセキュリティの修正が届くようになります。新機能や技術サポートは付きません。2027年10月12日に終了するまではいつでも登録でき、それまでに受け取れなかった修正も届きます。2026年10月に終わる予定だったころに登録した人は、何もしなくても1年延長されています[^esu]。
+
+<Path>設定 --> 更新とセキュリティ --> Windows Update</Path>を開き、「今すぐ登録」を選びます。PCには管理者としてサインインしておいてください。Microsoftアカウントも必要ですが、子ども用のアカウントは使えません。一度登録すれば、そのPCを使う人全員が対象になります。同じ登録を最大10台のPCで使えます[^esu]。
+</Tip>
+
+<Tip id="no-link" priority="optional" effort={30} title="「今すぐ登録」がなければ先に更新する">
+「今すぐ登録」のリンクは、PCの準備が整うまで表示されません[^esu]。2025年10月より前からしまい込んでいたPCなら、まず2025年10月以降の更新プログラムを入れ、そのあとKB5126256という小さな更新プログラムを入れる必要があります。KB5126256は自動でインストールされ、PCが再起動します[^prep]。「更新プログラムのチェック」を選んで、PCを再起動します。インストールするものがなくなるまでこれを繰り返してから、もう一度リンクを探してください。
+
+対象はHomeやProなど個人向けのWindows 10だけで、バージョンが22H2である必要があります[^esu]。エディションとバージョンは、<Path>設定 --> システム --> 詳細情報</Path>で確認できます[^about]。職場や学校が管理しているPCは自分では登録できないので[^esu]、どう対応する予定なのか、IT部門に聞いてみてください。
+</Tip>
+
+## 登録方法ごとの条件
+
+<Tip id="options" priority="essential" effort={5} title="無料の条件は地域で違う">
+どの方法で登録するにも、Microsoftアカウントが必要です。お金を払う場合も変わりません[^esu]。それ以外の条件は、住んでいる地域によって違います。ここに自分の国が載っていなければ、登録するときに表示される選択肢に従ってください。Microsoftによると、選択肢は地域によって異なり、ESUを利用できない地域もあります[^esu]。
+
+<Region place="eu">
+欧州経済領域（EEA）ではどの国でも、何も同期せずに無料で使えます。ただし、登録に使ったMicrosoftアカウントでWindowsにサインインし続けることが条件です。サインインをやめると、遅くとも60日後には更新も止まり、再開するには登録し直さなければなりません。ローカルアカウントを使いたい場合は、代わりに一度だけ料金（30ドルか現地通貨での相当額、税別）を払う方法もあります。その場合、Microsoftにサインインするのは支払いのときだけです[^esu-eea]。
+</Region>
+
+<Region place="uk">
+英国はEEAに入っていないので、「ヨーロッパでは何も同期しなくても無料」という話は当てはまりません。PCの設定をMicrosoftに同期して無料で登録するか、Microsoft Rewardsの1,000ポイントを使うか、一度だけ料金を払うかを選びます[^esu-uk]。英国の消費者団体Which?によると、料金は24.99ポンドです[^which]。
+</Region>
+
+<Region place="us">
+PCの設定をMicrosoftに同期して無料で登録するか、Microsoft Rewardsの1,000ポイントを使うか、30ドル（税別）を一度だけ払うかを選びます[^esu]。
+</Region>
+
+<Local>
+日本で選べるのも、米国と同じ3つの方法です[^esu-jp]。一度だけ払う場合の料金は、2025年10月の時点で3,500円（税込み）でした[^forest-watch]。
+</Local>
+
+すでにMicrosoftアカウントでWindowsにサインインしているなら、無料の方法で登録して、[パスワードの同期をオフにする](#password-sync)のがいいでしょう。ポイントはBingで検索するなどして貯めるものなので[^which]、使う意味があるのは、もう貯まっている場合だけです。
+
+今ローカルアカウントを使っていて、これからも使い続けたいなら、料金を払うほうが向いています。MicrosoftのEEA向けのページには、料金を払えば、そのあともローカルアカウントを使い続けられると書かれています[^esu-eea]。英国向けと米国向けのページは、この点に触れていません。
+</Tip>
+
+<Tip id="password-sync" priority="essential" effort={5} title="無料で登録したらパスワードの同期をオフに">
+EEA以外では、無料の方法で登録すると、<Path>設定 --> アカウント --> Windows バックアップ</Path>にあるスイッチが自動でオンになります[^which]。送られるもののほとんどは、マウスの速度や壁紙など、知られても困らない設定です。ただ、インストールしたアプリの一覧や、Wi-Fiのパスワード、Windowsに保存されているウェブサイトのログイン情報も送られます[^sync-list]。EEAに住んでいるなら、更新を受け取るためにこれらのスイッチをオンにする必要はありません。それでも、Windowsが最初からバックアップしている設定もあるので、一度見ておきましょう[^backup]。
+
+登録が済んだら、この画面を開きます。Microsoftのヘルプでは「設定の同期」と呼ばれていることもあります。ここで、名前に「パスワード」が入っているスイッチをオフにしましょう。PCによって、「アカウント、WiFi ネットワーク、パスワード」[^backup]、「Wi-Fi ネットワークとパスワード」[^sync-list]、または単に「パスワード」と表示されます。パスワードの保存には、[パスワードマネージャー](/ja/guides/password-manager/)のほうが向いています。無料の更新を続けるためにどのスイッチをオンにしておく必要があるのか、Microsoftは説明していません。ほかのスイッチはそのままにしておき、Windows Updateの画面に、登録済みという表示が残っていることを確かめてください。もし表示が消えたら、スイッチをオンに戻して登録し直します。
+
+ファイルまで預ける必要はありません。Which?によると、無料の方法で登録してもファイルはバックアップされません[^which]。「ドキュメント」「ピクチャ」「デスクトップ」の各フォルダをOneDriveにコピーする機能は、同じ画面にある別の設定です[^backup]。ファイルのバックアップには、[バックアップのガイド](/ja/guides/backups/)で紹介している方法のほうが向いています。
+</Tip>
+
+<Tip id="recovery-key" priority="optional" effort={5} title="「デバイスの暗号化」がオンか確かめる">
+ずっとローカルアカウントを使ってきた人は、ESUに登録するときに初めて、MicrosoftアカウントでWindowsにサインインすることになるかもしれません。PCが対応していれば、これをきっかけにWindowsの<Term slug="encryption-at-rest">デバイスの暗号化</Term>がオンになり、回復キーがMicrosoftアカウントに保存されます[^device-encryption]。PCを盗まれても中身を読まれずに済む、あると安心な機能です。ただし、Windowsから回復キーの入力を求められたときに、そのアカウントに入れないと、ファイルを失うおそれがあります。
+
+回復キーが保存されているかどうかは、[aka.ms/myrecoverykey](https://aka.ms/myrecoverykey)にサインインするとわかります[^find-key]。保存されていたら、[自分でもコピーを取って](/ja/guides/windows-privacy/#recovery-key)、PCとは別の場所に保管してください。
+</Tip>
+
+## 更新が届いているか確かめる
+
+<Tip id="check" priority="essential" effort={5} title="ビルド番号をMicrosoftの一覧と比べる">
+登録できているかどうかは、Windows Updateの画面に表示されます[^esu]。ただ、更新に失敗していたり、一時停止したままになっていたりしても、気づかないことがあります。更新が実際に入っているかどうかも確かめておきましょう。
+
+<Path>設定 --> システム --> 詳細情報</Path>を開いて、「OS ビルド」を見てください。「19045.」に続く数字は、更新のたびに大きくなります。これまでの番号と公開日は、すべてMicrosoftの[Windows 10 リリース情報](https://learn.microsoft.com/ja-jp/windows/release-health/release-information)のページに載っています。確認した時点での最新は、2026年12月10日に公開された19045.7943でした[^builds]。自分のPCの番号が19045.6466以下なら、ESUの更新は1つも入っていません。登録していないPCにも配布されたのは、19045.6466が最後だからです[^last-free]。
+
+定例の更新は毎月第2週に公開されるので[^builds]、その数日後には一覧の最新の番号に追いついているはずです。それより遅れているなら、「更新プログラムのチェック」を選び、PCを再起動してください。
+</Tip>
+
+<Tip id="apps" priority="optional" effort={10} title="ブラウザとOfficeのサポートも確認する">
+ESUの対象はWindowsだけで、ほかのソフトのサポート期限はそれぞれ違います。主要なブラウザは、今もすべてWindows 10に対応しています。Edgeは、ESUに登録していなくても、少なくとも2028年10月までは更新が続きます[^edge]。Mozillaは当面のあいだFirefoxの対応を続けるとしていて[^firefox]、GoogleはChromeの対応をいつ終えるか、まだ決めていません[^chrome]。
+
+気をつけたいのはOfficeです。Office 2016、2019、2021、2024は今も動きますが、Windows 10でのサポートは2025年10月にすべて終わりました[^eos]。このどれかを使っていて、人から送られてきた文書を開くことがあるなら、<App name="LibreOffice" />という選択肢があります。無料で、今も更新が続いていて、WordやExcelのファイルも開けます。Microsoft 365のアプリには、Windows 10でも2028年10月10日までセキュリティ更新が届きます[^eos]。
+</Tip>
+
+<Tip id="scams" priority="optional" effort={1} title="Windows 10の件で電話が来たら切る">
+ESUへの登録は、自分のPCの「設定」でするものです。この件で本物の電話がかかってくることはありません。Microsoftのほうから突然電話をかけて技術サポートを持ちかけることはなく、Microsoftのエラーメッセージに電話番号が表示されることもありません[^scams]。「Windows 10の期限が切れました」と表示して電話をかけさせようとするポップアップは、サポート詐欺です。Alt+F4でブラウザを閉じ、それで閉じなければPCを再起動してください[^scams]。こうした詐欺の見分け方は、[フィッシングのガイド](/ja/guides/phishing/)で詳しく説明しています。
+</Tip>
+
+## 2027年10月までに
+
+<Tip id="windows-11" priority="optional" effort={20} title="Windows 11にできないか見直す">
+PCが要件を満たしていれば、Windows 11には無料でアップグレードできます[^eos]。Microsoftの「PC 正常性チェック」（PC Health Check）アプリを使うと、要件を満たしているかどうかと、満たしていない場合は何が引っかかっているのかがわかります[^health-check]。それがTPM 2.0なら、あきらめる前に調べてみてください。TPMはWindows 11に必須のセキュリティ機能で、搭載されているのに最初はオフになっているPCもあります。Microsoftの[TPMのページ](https://support.microsoft.com/en-us/windows/enable-tpm-2-0-on-your-pc-1fd5a332-360d-4f46-a1e7-ae6b0c90645c)（英語）に、確認のしかたと、大手PCメーカーの手順へのリンクがあります[^tpm]。
+
+要件を満たさないPCに無理やりWindows 11を入れる方法もありますが、Microsoftは、そうしたPCは更新の対象外だとしています[^unsupported]。せっかく入れても、振り出しに戻ってしまうかもしれません。アップグレードできたら、変えておきたい設定を[Windowsのプライバシーのガイド](/ja/guides/windows-privacy/)で確認してください。
+</Tip>
+
+<Tip id="next-pc" priority="optional" effort={30} title="Windows 11が無理なら次を考える">
+Linuxは無料で、TPMチップも必要ありません。古いPCの多くにWindows 11を入れられないのは、このチップが必須だからです[^which-linux]。Which?には[Windows 10から乗り換えるためのガイド](https://www.which.co.uk/news/article/should-you-switch-your-windows-10-pc-to-linux-aLUJQ1c4MKpy)（英語）があり、特定のWindows用ソフトが手放せない人や、パソコンをいじるのが好きではない人にはLinuxは向かないと、正直に書いています。Awesome Privacyのリストに載っているTailsやQubes OSなどは、もっとずっと大きな危険を抱えた人のために作られたものなので、最初に試すものではありません。
+
+新しいPCを買うなら、[古いPCのバックアップを取り](/ja/guides/backups/)、それが新しいPCで開けることを確かめます。古いPCを手放すのは、[データを消去してから](/ja/guides/wipe-before-selling/)にしてください。古いゲームやスキャナーのために2027年10月以降も使い続けたいなら、インターネットから切り離しましょう。そのころには、セキュリティの穴をふさいでくれる人はもういないからです。
+</Tip>
+
+2026年12月に、Windows 10 バージョン22H2向けのMicrosoftのヘルプと、拡張セキュリティ更新プログラムの英国・米国・アイルランド・日本向けのページで確認しました。
+
+[^eos]: [Microsoft サポート：Windows 10のサポートは2025年10月14日に終了](https://support.microsoft.com/en-us/windows/windows-10-support-has-ended-on-october-14-2025-2ca8b313-1946-43d3-b55c-2b95b107f281)
+[^eos-faq]: [Microsoft：Windows 10のサポート終了](https://www.microsoft.com/ja-jp/windows/end-of-support)
+[^esu]: [Microsoft米国：Windows 10 コンシューマー向け拡張セキュリティ更新（ESU）](https://www.microsoft.com/en-us/windows/extended-security-updates)
+[^prep]: [Microsoft サポート：Windows 10用ESUライセンス準備パッケージ（KB5126256）](https://support.microsoft.com/help/5126256)
+[^about]: [Microsoft サポート：Windowsデバイスの情報を確認する](https://support.microsoft.com/en-us/windows/which-version-of-windows-operating-system-am-i-running-628bec99-476a-2c13-5296-9dd081cdd808)
+[^esu-eea]: [Microsoftアイルランド：Windows 10 コンシューマー向け拡張セキュリティ更新（ESU）](https://www.microsoft.com/en-ie/windows/extended-security-updates)
+[^esu-uk]: [Microsoft英国：Windows 10 コンシューマー向け拡張セキュリティ更新（ESU）](https://www.microsoft.com/en-gb/windows/extended-security-updates)
+[^which]: [Which?：Windows 10のセキュリティサポートは2027年10月に終了](https://www.which.co.uk/news/article/windows-10-is-losing-security-support-in-october-aZV723o24RP9)
+[^sync-list]: [Microsoft サポート：Windows バックアップ設定カタログ](https://support.microsoft.com/en-us/windows/windows-backup-settings-catalog-deebcba2-5bc0-4e63-279a-329926955708)
+[^backup]: [Microsoft サポート：Windows バックアップを使用したバックアップと復元](https://support.microsoft.com/ja-jp/windows/experience/backup-recovery/back-up-and-restore-with-windows-backup)
+[^device-encryption]: [Microsoft サポート：Windows でのデバイスの暗号化](https://support.microsoft.com/ja-jp/windows/device-encryption-in-windows-cf7e2b6f-3e70-4882-9532-18633605b7df)
+[^find-key]: [Microsoft サポート：BitLocker 回復キーの検索](https://support.microsoft.com/ja-jp/windows/security/encryption/find-your-bitlocker-recovery-key)
+[^builds]: [Microsoft Learn：Windows 10 リリース情報](https://learn.microsoft.com/ja-jp/windows/release-health/release-information)
+[^last-free]: [Microsoft サポート：未登録のPC向けの2025年11月11日の更新プログラム（KB5071959）](https://support.microsoft.com/help/5071959)
+[^edge]: [Microsoft Learn：Microsoft Edge でサポートされているオペレーティング システム](https://learn.microsoft.com/ja-jp/deployedge/microsoft-edge-supported-operating-systems)
+[^firefox]: [Mozilla：サポート終了後のWindows 10でのFirefox](https://www.firefox.com/en-US/blog/windows-10-updates-support/)
+[^chrome]: [Chrome Enterprise ヘルプ：Chromeブラウザのシステム要件](https://support.google.com/chrome/a/answer/7100626)
+[^scams]: [Microsoft サポート：オンラインの詐欺や攻撃から身を守る](https://support.microsoft.com/en-us/support/protect-yourself-from-online-scams-and-attacks)
+[^health-check]: [Microsoft サポート：PC 正常性チェックアプリの使い方](https://support.microsoft.com/en-us/windows/how-to-use-the-pc-health-check-app-9c8abd9b-03ba-4e67-81ef-36f37caa7844)
+[^tpm]: [Microsoft サポート：PCでTPM 2.0を有効にする](https://support.microsoft.com/en-us/windows/enable-tpm-2-0-on-your-pc-1fd5a332-360d-4f46-a1e7-ae6b0c90645c)
+[^unsupported]: [Microsoft サポート：最小システム要件を満たしていないデバイスでのWindows 11](https://support.microsoft.com/en-us/windows/installing-windows-11-on-devices-that-don-t-meet-minimum-system-requirements-0b2dc4a2-5933-4ad4-9c09-ef0a331518f1)
+[^which-linux]: [Which?：Windows 10のPCをLinuxに乗り換えるべき？](https://www.which.co.uk/news/article/should-you-switch-your-windows-10-pc-to-linux-aLUJQ1c4MKpy)
+[^esu-jp]: [Microsoft日本：Windows 10 コンシューマー向け拡張セキュリティ更新（ESU）](https://www.microsoft.com/ja-jp/windows/extended-security-updates)
+[^forest-watch]: [窓の杜：Windows 10のESU、個人向けをMicrosoft Storeからも購入可能に](https://forest.watch.impress.co.jp/docs/news/2055307.html)
