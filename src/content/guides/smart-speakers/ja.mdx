@@ -1,0 +1,123 @@
+---
+title: "AlexaとGoogle Homeのプライバシー設定"
+description: "スマートスピーカーのプライバシー設定で実際に何が変わるのか、もう通用しない対策はどれか、録音や履歴をなるべく残さないにはどうすればいいかを、Alexa、Google Home、HomePodについて説明します。"
+source: "bb580d83f009b6e8"
+sha: "6c2c2e913343dfc24ad194c905149b013ff58f59"
+---
+
+<Short>
+聞かれたくないときは、[マイクを切ってください](#microphone)。本当に説明どおりに働くのは、この操作だけだからです。[アプリの設定](#recordings)も変えておく価値はありますが、それでも残るものがあります。Alexaで「録音を保存しない」を選んでも、話した内容のテキストは少なくとも30日間保存されます。また、Googleのスピーカーで使うGeminiは、履歴をオフにしていても、リクエストを最長24時間保存します。Alexa+に移行していると、[声で頼んで](#delete)履歴を削除することはもうできません。さらにEcho Showもあるなら、設定をオフにするまで、その画面で[家にいる人なら誰でもあなたのチャットを読めます](#visitors)。
+</Short>
+
+## スピーカーは常に聞いているのか
+
+スマートスピーカーは常に聞いてはいますが、待ち受けているのは「アレクサ」などのウェイクワードで、その処理はスピーカーの中で行われています。Amazonによれば、Echoは、ウェイクワードを検出するかアクションボタンが押されるまで、音声を保存も送信もしません[^amazon-privacy]。ボストンとロンドンの研究者が2020年にこれを検証し、EchoやGoogle Home Mini、HomePodに134時間分のテレビ番組を聞かせたところ、常時録音している証拠は見つかりませんでした[^pets]。
+
+ただし、スピーカーが誤って起動することは確認されました。Google Home Miniは、ドラマ『ザ・ホワイトハウス』を流している間、1時間に1回ほど起動しました[^pets]。Amazonによれば、「アレックス」のような名前や、テレビから聞こえた「アレクサ」という言葉に反応することもあります。音声が届くとAmazon側でもう一度確認し、ウェイクワードが聞き取れなければそこで止めますが、その確認をすり抜けた誤反応は、ほかの記録と一緒に履歴に残ります[^amazon-faq]。Googleは2026年1月、アシスタントがこうして人の声を録音していたという訴えをめぐり、不正行為は認めないまま、6,800万ドルを支払って和解することに合意しました[^google-settlement]。2026年3月には、Amazonに対する同じような訴訟で、米国の判事が請求の一部を退ける一方、一部については審理の継続を認めました。認められたのはいずれも、Echoのある家で暮らしていて、自分では設定していない人たちの請求です[^courthouse]。
+
+自分の声をAmazonのサーバーに送らせない設定も、もうありません。米国ではEchoの3機種に「音声録音を送信しない（Do Not Send Voice Recordings）」という設定がありましたが、Amazonは2025年3月に廃止しました[^ap]。これをオンにするよう勧めるガイドがあったら、その情報はもう古くなっています。
+
+## 見直したい設定
+
+<Tip id="microphone" priority="essential" effort={1} title="聞かれたくない話の前にマイクを切る">
+Echoのマイクボタンを押すと、マイクの電源が切れて赤いライトが点灯し、ウェイクワードも含めて何も聞き取れなくなります[^amazon-privacy]。カメラ付きの機種なら、同じボタンでカメラの電源も切れます[^amazon-faq]。Googleのスピーカーにはマイクのスイッチがあり、オフにするとオレンジ色のライトが点灯します[^google-lights]。
+
+HomePodの場合は、ホームアプリでSiriをオフにします。HomePodをタップして設定を開き、Siriの項目を探します。「次を聞き取る」でそのHomePodのSiriをオフにし、「タッチして押さえてSiriを起動」もオフにしてください[^apple-siri-settings]。
+
+難点は、オンに戻すまで話しかけても答えてくれないことです。EchoやGoogleのスピーカーでは、オンに戻すのにスピーカーのところまで行く必要もあります。寝室や、仕事の電話をする部屋に置いているなら、ふだんはマイクを切っておき、必要なときだけオンにしてみてください。
+</Tip>
+
+<Tip id="recordings" priority="essential" effort={5} title="話した内容をなるべく残さない">
+お使いのスピーカーを選ぶと、変えておきたい設定と、変えたあとも残るものがわかります。
+
+<Platforms>
+<Platform name="alexa">
+Alexaアプリで<Path>その他 --> Alexaプライバシー --> Alexaデータを管理 --> 音声録音</Path>に進み、録音を保存する期間として「録音を保存しない」を選びます[^amazon-voice-delete]。すると、Amazonがすでに保存している録音が削除され、それ以降の録音も、Alexaが応答するとすぐに削除されるようになります[^amazon-privacy]。
+
+ただし、消えるのは音声だけです。話した内容のテキストは、そのチャットでの最後のやり取りから30日たつまで保存されます。音声IDも使えなくなるので、Alexaは誰が話しているのかを聞き分けられなくなります[^amazon-auto]。それでは困るなら、3か月後か18か月後にすべて削除する設定も選べますが、声を覚えるのに使った録音が消えると、音声IDが機能しなくなることがあります[^amazon-privacy]。
+
+同じ画面で、音声録音をAmazonのサービスの改善に使わせる設定もオフにしておきましょう。こちらは別の設定になっています[^amazon-faq]。Amazonは、利用者がAlexaに話しかけた内容をAIの学習に使っていて、そのうちごく一部を人が確認しています[^amazon-privacy]。
+</Platform>
+<Platform name="google-home">
+Googleは、スピーカーのアシスタントをGoogle アシスタントからGeminiへ、家庭ごとに順次切り替えています。すでに切り替わっているなら、[myactivity.google.com/product/home](https://myactivity.google.com/product/home)を開いて「家の履歴」をオフにします。Google Homeアプリでプロフィール写真をタップし、<Path>Google Home の設定 --> プライバシー --> 家の履歴</Path>に進んでも開けます。「家の履歴」がオンの間は、保存期間を変えない限りリクエストが18か月間保存され、GoogleのAIの学習にも使われます[^google-history]。オフにしても、アカウントに最長24時間残ります[^google-hub]。Googleによれば、集めたデータの一部は人間のレビュアーが読みますが、別途同意していない限り、音声がレビュアーに渡ることはありません[^google-hub]。その同意にあたるのが、「家の履歴」と同じページにある「声、オーディオ、Gemini Live に記録された情報を Google サービスの改良に使用する」のチェックボックスで、自分でチェックを入れていなければオフのままです[^google-history]。
+
+まだGoogle アシスタントのままなら、リクエストは「ウェブとアプリのアクティビティ」に記録されています。録音が保存されるのは、録音用の別の設定を自分でオンにした場合だけです[^google-audio]。ただし、話した内容のテキストは、Googleアカウント全体でパーソナライズド広告をオフにしない限り、表示する広告を選ぶのに使われることがあります[^google-nest]。Gemini for Homeに話した内容については、Googleは広告に使わないとしています[^google-hub]。
+</Platform>
+<Platform name="homepod">
+Siriの改善への協力に同意していない限り、Appleは音声を保存しません[^apple-siri]。ただし、iPhoneを設定したときの選択は、新しく設定するHomePodにも引き継がれるので、気づかないうちに同意しているかもしれません[^apple-improve]。確認するには、ホームアプリでHomePodをタップして設定を開き、「解析と改善」に進みます。「Siriと音声入力の改善」がオンになっていたら、オフにしてください[^apple-homepod]。
+
+オフにしていても、検索とみなされるリクエストは、その内容をAppleが保存します。アルバムの再生も検索に含まれます。プライバシーに関するAppleのページによれば、iPhoneの<Path>設定 --> 検索</Path>で「Appleの検索機能の改善に協力」をオフにすると、この保存を止められますが、HomePodにも効くのかどうかは書かれていません。また、どんなリクエストでも、その種類、うまく処理できたかどうか、Siriに位置情報の利用を許可していればおおよその場所といった情報を、Appleが最長2年間保存することがあります。Appleは、これらの情報はどれもApple Accountには結び付けられないとしています[^apple-siri]。
+</Platform>
+</Platforms>
+</Tip>
+
+<Tip id="visitors" priority="essential" effort={5} title="チャットやメールを筒抜けにしない">
+Alexa+に登録していて、Echo Showもあるなら、画面に触れられる人は誰でも、あなたとAlexaのチャットを読めます。スマホやウェブでのチャットだけでなく、同じアカウントにプロフィールがあるほかの人全員のチャットも読めます。チャット履歴の表示は初期設定でオンになっているので、Echo Show本体の設定か、Alexaアプリの端末ごとの設定でオフにしてください[^alexa-plus]。
+
+Alexaでは、設定を変えない限り、ほかの人が声で買い物をすることもできてしまいます。Alexaアプリの設定で「音声ショッピング」を探し、オフにするか、声に出して言う確認コードを設定しましょう[^amazon-faq]。「録音を保存しない」を選んだあとは、Alexaがあなたの声を聞き分けられないので、なおさら大切です。
+
+Googleのスピーカーでは、「アカウントに基づく情報」を確かめてください。Gmailやカレンダーの内容を読み上げられるようにする設定です。これがオンでVoice Matchがオフだと、その部屋にいる人なら誰でも聞き出せます。<Path>Google Home の設定</Path>を開き、「Google アシスタント」か「Gemini for Home 音声アシスタント」のうち表示されているほうに進めば、スピーカーごとにオフにできます[^google-personal]。
+
+来客があるときは、「OK Google, ゲストモードをオンにして」と話しかけましょう。その間のリクエストは、誰のものでもアカウントから自動的に削除され、スピーカーが「アカウントに基づく情報」を答えることもありません。ただし、ゲストモードを使えない言語や国もあります。また、音楽アプリなど、スピーカーを通じて使うほかのサービスは対象外で、同じように話しかければ誰でもゲストモードをオフにできます[^google-guest]。
+</Tip>
+
+<Tip id="delete" priority="optional" effort={3} title="履歴は声ではなくアプリで消す">
+「アレクサ、私が今日言ったことを全部削除して」と話しかけるよう勧めるガイドは、今もたくさんあります。しかし、Alexa+ではこの方法は使えませんし、従来のAlexaでも、先にアプリで有効にしておかないと使えません[^amazon-voice-delete]。ですから、<Path>その他 --> Alexaプライバシー --> Alexa履歴を確認</Path>（または「音声履歴を確認」）を開いて、自分で削除しましょう。ここでは、誰も「アレクサ」と言っていないのに録音されたものも含めて、録音を再生できます。そういう録音が多ければ、スピーカーをテレビから離してください。
+
+子どものリクエストもここに残っていて、AmazonはそれもAIの学習に使います[^amazon-faq]。Amazon Kidsを有効にしたスピーカーでは、声で頼んで削除することもできません[^amazon-voice-delete]。Amazonは2023年、子どもの録音を何年も保存し、保護者に求められてもすべては削除していなかったとする米当局の訴えをめぐり、2,500万ドルを支払って和解することに合意しました[^pbs]。
+
+削除しても、すべてが消えるわけではありません。回答に低評価を付けたり、Alexaにフィードバックを送りたいと伝えたりしていると、Amazonはそのチャットのコピーを別に残します。使ったことのあるスキルの開発者も、受け取った情報を持ち続けることができます[^amazon-privacy]。
+
+Gemini for Homeの履歴は、[myactivity.google.com/product/home](https://myactivity.google.com/product/home)で削除します[^google-history]。
+</Tip>
+
+<Tip id="follow-up" priority="optional" effort={2} title="応答後も聞き続ける機能をオフにする">
+会話継続モードをオンにすると、Alexaは応答したあともしばらく聞き取りを続けるので、もう一度「アレクサ」と言わなくても会話を続けられます。Alexa+に登録するとオンになり、登録をやめてもオンのままです。Amazonによれば、同じ部屋にいるほかの人に話しかけたのを、次のリクエストと取り違えることがあります[^amazon-faq]。スピーカーごとに「アレクサ、会話継続モードをオフにして」と話しかけるか、アプリでそのスピーカーの設定を開いてオフにしてください。
+
+Googleで同じ働きをするのが「続けて会話」です。Gemini for Homeを使っているなら、Google Homeアプリの<Path>Google Home の設定 --> Gemini for Home 音声アシスタント</Path>にあります[^google-gemini]。Googleのスピーカーが何度も勝手に起動するときは、「Google Home の設定」で「OK Google」の検出感度を下げましょう。こちらはGoogle アシスタントでも使えます[^google-sensitivity]。
+
+<Note kind="warning">
+Gemini for Homeへの切り替えに一度同意すると、Google アシスタントには戻せません。家にある対応スピーカーがすべて切り替わり、今は対応していないスピーカーも、対応した時点で切り替わります[^google-gemini]。
+</Note>
+</Tip>
+
+<Tip id="sidewalk" priority="optional" effort={5} title="Sidewalkと広告の最適化をオフに">
+少なくとも米国とカナダでは、EchoやRingのデバイスが、あなたのインターネット回線の一部を、近くにあるほかの人の機器と共有しています。近所の人がなくした紛失防止タグなどを見つけられるようにするためで、このネットワークはAmazon Sidewalkと呼ばれています。デバイスのおおよその位置情報も使われ、自分でオフにしていない限りオンになっています[^amazon-faq][^sidewalk-canada]。参加をやめるには、Alexaアプリで<Path>その他 --> 設定 --> アカウントの設定 --> Amazon Sidewalk</Path>に進みます。アプリがなければ、Amazonのウェブサイトの<Path>コンテンツと端末の管理（Manage Your Content and Devices） --> 設定（Preferences）</Path>で変更できます[^amazon-sidewalk]。
+
+興味や関心に合わせた広告のスイッチは2つあり、どちらも<Path>その他 --> Alexaプライバシー</Path>の中にあります。Amazon自身の広告は「Alexaデータを管理」、スキルやラジオ局の広告は「スキルの権限と広告カスタマイズ設定を管理」で切り替えます[^amazon-faq]。2つ目の画面では、名前やメールアドレスなどを見られるスキルも確認できるので、心当たりのないものからは権限を外しておきましょう。
+
+オフにしても広告そのものはなくならず、あなたに合わせた内容が減るだけです。Echo Showの画面いっぱいに出るスポンサー広告はオフにできず、スワイプして飛ばすしかありません[^amazon-ads]。
+</Tip>
+
+## スマートスピーカーを使わないなら
+
+主に照明やスマートプラグの操作に使っているなら、<App name="Gladys Assistant" />という手もあります。Raspberry Piのような自分のコンピューターで動かせる、オープンソースのスマートホームアプリです。ただし、設定にはEchoよりずっと時間がかかります。
+
+設定は、2026年12月時点のAmazon、Google、Appleのヘルプページで確認しました。Amazonについては主に米国版のページをもとにしているので、米国以外では名称などが一部異なることがあります。
+
+[^amazon-privacy]: [Amazon：Alexa、Echoシリーズ端末及びプライバシーに関するFAQ](https://www.amazon.co.jp/gp/help/customer/display.html?nodeId=GVP69FUJ48X9DK8V)
+[^amazon-faq]: [Amazon：AlexaおよびAlexa対応端末に関するFAQ](https://www.amazon.com/gp/help/customer/display.html?nodeId=201602230)
+[^alexa-plus]: [Amazon：Alexa+の信頼性とプライバシー](https://www.amazon.com/b?node=203453976011)
+[^pets]: [Northeastern University、Imperial College London：スピーカーが耳を澄ますとき](https://moniotrlab.khoury.northeastern.edu/publications/smart-speakers-study-pets20/)
+[^google-settlement]: [TechCrunch：Google、音声アシスタントが利用者を盗聴していたとの訴えで6,800万ドルを支払い和解](https://techcrunch.com/2026/01/26/google-pays-68-million-to-settle-claims-its-voice-assistant-spied-on-users/)
+[^courthouse]: [Courthouse News：Alexaの盗聴をめぐる集団訴訟、Amazonの棄却申し立てが一部認められる](https://www.courthousenews.com/amazon-wins-partial-dismissal-in-alexa-wiretapping-class-action/)
+[^ap]: [AP（Spectrum News掲載）：Amazon、Echoの録音を自社に送らないようにできる、あまり使われていなかったプライバシー機能を終了](https://ny1.com/nyc/all-boroughs/ap-top-news/2025/03/19/amazon-ends-little-used-privacy-feature-that-let-echo-users-opt-out-of-sending-recordings-to-company)
+[^google-lights]: [Google Home ヘルプ：スピーカーのライトについて](https://support.google.com/googlehome/answer/7073219?hl=ja)
+[^apple-siri-settings]: [Apple：HomePodでSiriの設定を変更する](https://support.apple.com/ja-jp/guide/homepod/fk4zlkp1c5mq/homepod)
+[^amazon-auto]: [Amazon：Alexaの音声録音とテキストデータを自動的に削除する](https://www.amazon.com/gp/help/customer/display.html?nodeId=G68KUKTXN92WY3C3)
+[^google-history]: [Google Home ヘルプ：Gemini for Home アクティビティを管理、削除する](https://support.google.com/googlehome/answer/16613583?hl=ja)
+[^google-hub]: [Google：Google Home と Google Nest のプライバシー ハブ](https://support.google.com/googlehome/answer/9415830?hl=ja)
+[^google-audio]: [Google アカウント ヘルプ：ウェブとアプリのアクティビティの音声録音を管理する](https://support.google.com/accounts/answer/6030020?hl=ja)
+[^google-nest]: [Google：ご家庭のプライバシーを保護する Google Nest の取り組み](https://support.google.com/googlehome/answer/9849262?hl=ja)
+[^apple-siri]: [Apple：Siri、音声入力とプライバシー](https://www.apple.com/legal/privacy/data/ja/ask-siri-dictation/)
+[^apple-improve]: [Apple：“SiriとApple Intelligenceの改善”とプライバシー](https://www.apple.com/legal/privacy/data/ja/improve-intelligence/)
+[^apple-homepod]: [Apple：HomePodでプライバシーとセキュリティの設定を調整する](https://support.apple.com/ja-jp/guide/homepod/apd99ee29027/homepod)
+[^amazon-voice-delete]: [Amazon：Alexaに音声履歴を削除するよう依頼する](https://www.amazon.com/gp/help/customer/display.html?nodeId=GYRPHMGANH7M2BNH)
+[^pbs]: [PBS News：Amazon、音声アシスタントAlexaとRingのカメラのプライバシー侵害で3,100万ドルを支払いへ](https://www.pbs.org/newshour/politics/amazon-to-pay-31-million-in-fines-for-alexa-voice-assistant-and-ring-camera-privacy-violations)
+[^google-gemini]: [Google Home ヘルプ：Gemini for Home 音声アシスタントの詳細](https://support.google.com/googlehome/answer/16618650?hl=ja)
+[^google-sensitivity]: [Google Home ヘルプ：スピーカーやディスプレイの「OK Google」の検出感度を調整する](https://support.google.com/googlehome/answer/16765977?hl=ja)
+[^google-personal]: [Google Home ヘルプ：スピーカーとディスプレイでアカウントに基づく情報にアクセスできるようにする](https://support.google.com/googlehome/answer/16687976?hl=ja)
+[^google-guest]: [Google Home ヘルプ：ゲストモードを使用して共有デバイスでのプライバシーを管理する](https://support.google.com/googlehome/answer/10217706?hl=ja)
+[^sidewalk-canada]: [iPhone in Canada：Amazon Sidewalkがカナダでも開始](https://www.iphoneincanada.ca/2026/01/27/amazon-sidewalk-arrives-in-canada-feb-26-how-to-opt-out-of-the-shared-network/)
+[^amazon-sidewalk]: [Amazon：アカウントのAmazon Sidewalkを有効または無効にする](https://www.amazon.com/gp/help/customer/display.html?nodeId=GZ4VSNFMBDHLRJUK)
+[^amazon-ads]: [Amazon：スクリーン付きEchoデバイスで広告やその他のおすすめコンテンツを管理する](https://www.amazon.co.jp/gp/help/customer/display.html?nodeId=TqC5ruU7Qjys2SnYt8)
