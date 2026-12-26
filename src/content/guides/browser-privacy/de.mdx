@@ -1,8 +1,8 @@
 ---
 title: "Browser-Datenschutz: Welche Einstellungen sich lohnen"
 description: "Datenschutz-Einstellungen in Chrome, Firefox und Edge: welche drei zuerst, was jede wirklich blockiert, wo du sie findest und welche Tipps du dir sparst."
-source: "346dc354cc4baab8"
-sha: "ad48074e79e2f681273abe18f026eafa2a944145"
+source: "895305ec05bd512a"
+sha: "150538c0c9e7f81e2341dd23f487a0a64d370e15"
 ---
 
 <Short>
@@ -153,6 +153,12 @@ Setz unter <Path>Einstellungen --> Datenschutz & Sicherheit</Path> im Abschnitt 
 <Platform name="chrome">
 Chrome bietet es bisher nur in Kalifornien an, und die Funktion wird noch nach und nach eingeführt. Öffne <Path>Einstellungen --> Datenschutz und Sicherheit --> Drittanbieter-Cookies und Websitedaten</Path> und schalte unter „Websiteanfragen“ die Option „Anfrage zur Ablehnung der Datennutzung an Websites senden“ ein.[^chrome-optout]
 </Platform>
+<Platform name="safari">
+Safari hat die Einstellung seit Version 27.3, und sie ist aus, bis du sie einschaltest. Apple nennt sie „Globale Datenschutzeinstellungen“. Geh auf dem iPhone oder iPad zu <Path>Einstellungen --> Apps --> Safari --> Erweitert</Path>, schalte unter „Datenschutz“ die Option „‚Globale Datenschutzeinstellungen‘ verwenden“ ein und tippe auf „Aktivieren“. Auf dem Mac öffnest du Safari und dann <Path>Safari --> Einstellungen --> Erweitert</Path>, setzt neben „Datenschutz“ das Häkchen bei derselben Option und klickst auf „Aktivieren“.[^safari-gpc]
+</Platform>
+<Platform name="edge">
+Edge bietet es bisher nur in den USA an. Öffne <Path>Einstellungen --> Datenschutz, Suche und Dienste --> Datenschutz --> Global Privacy Control</Path> und schalte es ein.[^edge-gpc]
+</Platform>
 </Platforms>
 </Tip>
 
@@ -164,7 +170,7 @@ HTTPS Everywhere wurde 2023 eingestellt, weil Browser das inzwischen selbst erle
 
 Für Erweiterungen, die die Merkmale deines Browsers fälschen, gilt dasselbe, aus den Gründen, die unter [Fingerprinting](#blend-in) stehen.
 
-Die Einstellungen wurden mit Firefox 160 und Chrome 159 geprüft.
+Die Einstellungen wurden mit Firefox 160 und Chrome 159 geprüft. Die Einstellungen für Global Privacy Control in Safari 27.3 und Edge wurden im Dezember 2026 anhand der Hilfeseiten von Apple und Microsoft geprüft.
 
 [^webkit]: [WebKit: Vollständige Blockierung von Drittanbieter-Cookies und mehr](https://webkit.org/blog/10218/full-third-party-cookie-blocking-and-more/)
 [^tcp]: [Mozilla: Firefox führt den vollständigen Cookie-Schutz für mehr Nutzer weltweit als Standard ein](https://blog.mozilla.org/en/products/firefox/firefox-rolls-out-total-cookie-protection-by-default-to-all-users-worldwide/)
@@ -196,6 +202,8 @@ Die Einstellungen wurden mit Firefox 160 und Chrome 159 geprüft.
 [^chrome-sync]: [Chrome-Hilfe: Lesezeichen, Passwörter und mehr auf allen deinen Geräten nutzen](https://support.google.com/chrome/answer/165139?hl=de)
 [^ca-ccpa]: [California Attorney General: California Consumer Privacy Act](https://oag.ca.gov/privacy/ccpa)
 [^gpc]: [Global Privacy Control](https://globalprivacycontrol.org/)
+[^safari-gpc]: [Apple Support: „Globale Datenschutzeinstellungen“ in Safari verwenden](https://support.apple.com/de-de/149195)
+[^edge-gpc]: [Microsoft Support: Globale Datenschutzkontrolle in Microsoft Edge](https://support.microsoft.com/de-de/edge/global-privacy-control-in-microsoft-edge)
 [^chrome-dnt]: [Chrome-Hilfe: „Do Not Track“ aktivieren oder deaktivieren](https://support.google.com/chrome/answer/2790761?hl=de)
 [^safari-dnt]: [Apple Developer: Versionshinweise zu Safari 12.1](https://developer.apple.com/documentation/safari-release-notes/safari-12_1-release-notes)
 [^ff-135]: [Versionshinweise zu Firefox 135](https://www.firefox.com/en-US/firefox/135.0/releasenotes/)

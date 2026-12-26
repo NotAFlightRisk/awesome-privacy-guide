@@ -1,8 +1,8 @@
 ---
 title: "Privacidade no navegador: o que vale mudar e o que ignorar"
 description: "Comece por três mudanças: o que cada configuração de privacidade bloqueia, onde ela fica no Chrome, no Firefox e no Edge e quais dicas populares ignorar."
-source: "346dc354cc4baab8"
-sha: "ad48074e79e2f681273abe18f026eafa2a944145"
+source: "895305ec05bd512a"
+sha: "150538c0c9e7f81e2341dd23f487a0a64d370e15"
 ---
 
 <Short>
@@ -153,6 +153,12 @@ Em <Path>Configurações --> Privacidade e Segurança</Path>, na seção “Pref
 <Platform name="chrome">
 Por enquanto, o Chrome só oferece essa opção na Califórnia, e ela ainda está sendo liberada aos poucos. Abra <Path>Configurações --> Privacidade e segurança --> Cookies de terceiros e dados do site</Path> e, em “Solicitações do site”, ative “Enviar aos sites uma solicitação para recusar o uso dos seus dados”.[^chrome-optout]
 </Platform>
+<Platform name="safari">
+O Safari tem essa opção desde a versão 27.3, com o nome de Controle Global de Privacidade, e ela fica desativada até você ativar. No iPhone ou iPad, vá em <Path>Ajustes --> Apps --> Safari --> Avançado</Path>, ative “Usar Controle Global de Privacidade” e toque em “Ativar”. No Mac, abra o Safari, vá em <Path>Safari --> Ajustes --> Avançado</Path>, marque “Usar Controle Global de Privacidade” e clique em “Ativar”.[^safari-gpc]
+</Platform>
+<Platform name="edge">
+Por enquanto, o Edge só oferece essa opção nos Estados Unidos. Abra <Path>Configurações --> Privacidade, pesquisa e serviços --> Privacidade --> Global Privacy Control</Path> e ative.[^edge-gpc]
+</Platform>
 </Platforms>
 </Tip>
 
@@ -164,7 +170,7 @@ O HTTPS Everywhere foi aposentado em 2023, porque agora os próprios navegadores
 
 As extensões que falsificam os detalhes do navegador estão no mesmo caso, pelos motivos explicados em [impressão digital](#blend-in).
 
-Configurações conferidas no Firefox 160 e no Chrome 159.
+Configurações conferidas no Firefox 160 e no Chrome 159. As do Global Privacy Control no Safari 27.3 e no Edge foram conferidas nas páginas de ajuda da Apple e da Microsoft em dezembro de 2026.
 
 [^webkit]: [WebKit: Bloqueio total de cookies de terceiros e mais](https://webkit.org/blog/10218/full-third-party-cookie-blocking-and-more/)
 [^tcp]: [Mozilla: O Firefox libera a proteção total contra cookies por padrão para mais usuários no mundo todo](https://blog.mozilla.org/en/products/firefox/firefox-rolls-out-total-cookie-protection-by-default-to-all-users-worldwide/)
@@ -196,6 +202,8 @@ Configurações conferidas no Firefox 160 e no Chrome 159.
 [^chrome-sync]: [Ajuda do Google Chrome: Acessar favoritos, senhas e mais em todos os seus dispositivos](https://support.google.com/chrome/answer/165139?hl=pt-BR)
 [^ca-ccpa]: [Procuradoria-Geral da Califórnia: Lei de Privacidade do Consumidor da Califórnia (CCPA)](https://oag.ca.gov/privacy/ccpa)
 [^gpc]: [Global Privacy Control](https://globalprivacycontrol.org/)
+[^safari-gpc]: [Suporte da Apple: Usar o Controle Global de Privacidade no Safari](https://support.apple.com/pt-br/149195)
+[^edge-gpc]: [Suporte da Microsoft: Controle de Privacidade Global no Microsoft Edge](https://support.microsoft.com/pt-br/edge/global-privacy-control-in-microsoft-edge)
 [^chrome-dnt]: [Ajuda do Google Chrome: Ativar ou desativar o “Do Not Track”](https://support.google.com/chrome/answer/2790761?hl=pt-BR)
 [^safari-dnt]: [Apple Developer: Notas da versão do Safari 12.1](https://developer.apple.com/documentation/safari-release-notes/safari-12_1-release-notes)
 [^ff-135]: [Notas da versão do Firefox 135](https://www.firefox.com/en-US/firefox/135.0/releasenotes/)

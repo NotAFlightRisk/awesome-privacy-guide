@@ -1,8 +1,8 @@
 ---
 title: "ブラウザのおすすめプライバシー設定と、やらなくていい対策"
 description: "まずやることは3つです。ブラウザの各設定が実際に何を防ぐのか、Chrome・Firefox・Edgeのどこにあるのか、よく勧められるのにやらなくていい対策はどれかを説明します。"
-source: "346dc354cc4baab8"
-sha: "ad48074e79e2f681273abe18f026eafa2a944145"
+source: "895305ec05bd512a"
+sha: "150538c0c9e7f81e2341dd23f487a0a64d370e15"
 ---
 
 <Short>
@@ -153,6 +153,12 @@ Chromeでは、同期した履歴がGoogleアカウントの「ウェブとア�
 <Platform name="chrome">
 Chromeでは今のところカリフォルニア州でしか提供されておらず、それもまだ順次提供中です。<Path>設定 --> プライバシーとセキュリティ --> サードパーティ Cookie とサイトデータ</Path>を開き、「サイトのリクエスト」で「データの使用に関するオプトアウト リクエストをサイトに送信する」をオンにします[^chrome-optout]。
 </Platform>
+<Platform name="safari">
+Safariで使えるのはバージョン27.3以降で、「グローバルプライバシーコントロール」という名前です。初期設定ではオフです。iPhoneやiPadでは、<Path>設定 --> アプリ --> Safari --> 詳細</Path>に進み、「グローバルプライバシーコントロールを使用」をオンにして、「オンにする」をタップします。Macでは、Safariを開いて<Path>Safari --> 設定 --> 詳細</Path>に進み、「グローバルプライバシーコントロールを使用」にチェックを入れて、「オンにする」をクリックします[^safari-gpc]。
+</Platform>
+<Platform name="edge">
+Edgeでは今のところ米国でしか提供されていません。<Path>設定 --> プライバシー/検索/サービス --> プライバシー --> Global Privacy Control</Path>を開き、オンにします[^edge-gpc]。
+</Platform>
 </Platforms>
 </Tip>
 
@@ -164,7 +170,7 @@ HTTPS Everywhereは、今ではブラウザ自体が同じことをするため�
 
 ブラウザの情報を偽る拡張機能も同じで、理由は[フィンガープリンティング](#blend-in)の項目で説明したとおりです。
 
-設定はFirefox 160とChrome 159で確認しました。
+設定はFirefox 160とChrome 159で確認しました。Safari 27.3とEdgeのGlobal Privacy Controlの設定は、2026年12月にAppleとMicrosoftのヘルプページで確認しました。
 
 [^webkit]: [WebKit：サードパーティCookieの完全ブロックなど](https://webkit.org/blog/10218/full-third-party-cookie-blocking-and-more/)
 [^tcp]: [Mozilla：Firefox、包括的 Cookie 保護を世界中のより多くのユーザーに標準で提供](https://blog.mozilla.org/en/products/firefox/firefox-rolls-out-total-cookie-protection-by-default-to-all-users-worldwide/)
@@ -196,6 +202,8 @@ HTTPS Everywhereは、今ではブラウザ自体が同じことをするため�
 [^chrome-sync]: [Google Chrome ヘルプ：すべてのデバイスで同じブックマーク、パスワード、その他の設定を利用する](https://support.google.com/chrome/answer/165139?hl=ja)
 [^ca-ccpa]: [カリフォルニア州司法長官：カリフォルニア州消費者プライバシー法](https://oag.ca.gov/privacy/ccpa)
 [^gpc]: [Global Privacy Control](https://globalprivacycontrol.org/)
+[^safari-gpc]: [Apple サポート：Safariでグローバルプライバシーコントロールを使用する](https://support.apple.com/ja-jp/149195)
+[^edge-gpc]: [Microsoft サポート：Microsoft Edge でのグローバル プライバシー制御](https://support.microsoft.com/ja-jp/edge/global-privacy-control-in-microsoft-edge)
 [^chrome-dnt]: [Google Chrome ヘルプ：「Do Not Track」をオンまたはオフにする](https://support.google.com/chrome/answer/2790761?hl=ja)
 [^safari-dnt]: [Apple Developer：Safari 12.1 リリースノート](https://developer.apple.com/documentation/safari-release-notes/safari-12_1-release-notes)
 [^ff-135]: [Firefox 135 リリースノート](https://www.firefox.com/en-US/firefox/135.0/releasenotes/)
