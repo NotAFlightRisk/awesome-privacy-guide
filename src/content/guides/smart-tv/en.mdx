@@ -13,78 +13,34 @@ checked: 2026-12-26
 ---
 
 <Short>
-[Turn off the viewing data setting](#turn-off), which has a different name on every make of TV. When researchers tested it in 2026, that was enough on LG, Amazon Fire TV, Sony's Google TV and VIDAA, which some Hisense TVs run. On Samsung and Vizio TVs, what looked like tracking carried on afterwards, and Roku's setting doesn't cover its own streaming service. If you've got one of those three, or you'd rather not rely on a setting, [take the TV off your Wi-Fi](#offline) as well and watch through a separate streaming box or stick.
+[Turn off the setting that recognises what's on screen](#turn-off), which goes by a different name on most makes of TV. When researchers tested it in 2026, that was enough on LG, Amazon Fire TV, Sony's Google TV and VIDAA, which some Hisense TVs run. On Samsung and Vizio TVs, the tracking seemed to carry on afterwards. On Roku TVs, the setting doesn't cover Roku's own streaming service. If you've got one of those three, or you'd rather not rely on a setting, [take the TV off your Wi-Fi](#offline) as well and watch through a separate streaming box or stick.
 </Short>
 
 ## What your TV knows about what you watch
 
 Most smart TVs can recognise what's on the screen. They take tiny samples of the picture or the sound, and send them, or a fingerprint made from them, to a company that matches them against a library of shows, films and adverts. It's called automatic content recognition, or ACR, and what it finds can be used to pick the ads you see or be sold on.[^neu]
 
-It doesn't only cover the TV's own apps. In a study of 12 TVs sold in the US, by Northeastern University, every system that had ACR used it on programmes from an aerial. Five of the seven used it on whatever was plugged in over HDMI, which could be a cable box, a games console or a laptop. None of them used it on Netflix or YouTube,[^neu] though those apps keep their own record of what you watch.
+It doesn't only cover the TV's own apps. Researchers at Northeastern University tested 12 TVs sold in the US, which ran eight different systems between them, and found ACR on seven of the eight. All seven used it on programmes from an aerial, and five used it on whatever was plugged in over HDMI, which could be a cable box, a games console or a laptop. None of them used it on Netflix or YouTube,[^neu] though the apps themselves can still keep track of what you watch.[^roku-ste]
 
 ## Does turning it off work?
 
-It depends on the TV. The same study ran every test again with ACR turned off:[^neu]
+It depends on the TV. The researchers ran every test again with ACR turned off, and looked at what each TV still sent:[^neu]
 
-- On LG, Fire TV, a Sony TV with Google TV, and VIDAA, it stopped.
-- On Samsung, the traffic that looked like tracking carried on in all 30 tests of Samsung's own streaming service, and in 18 of the 30 with something plugged in over HDMI.
-- On Vizio, turning it off made no difference that the researchers could see.
-- On Roku, it worked for programmes from an aerial, apart from a few tests on one of the two TVs, but the setting doesn't apply to Roku's own streaming service.
+- On LG, Fire TV, VIDAA and a Sony TV with Google TV, the ACR traffic stopped.
+- On Samsung, traffic that looked like ACR carried on in all 30 tests of Samsung's own streaming service, and in 18 of the 30 with something plugged in over HDMI.
+- On Vizio, it made no difference that the researchers could see.
+- On Roku, it doesn't apply to Roku's own streaming service. For programmes from an aerial, it worked on one of the two TVs they tried, and in nine out of ten tests on the other.
 
-Apart from VIDAA's, that traffic is encrypted, so the researchers can't say what was in it, or what the companies did with it. They also only had one or two TVs for most systems, all sold in the US. An earlier study of Samsung and LG TVs in the UK and the US, from 2024, found that turning it off did stop it on both.[^imc]
+Nearly all of these systems encrypt what they send, so the researchers can't say what was in it, or what the companies did with it. They also only had one or two TVs for most systems, all sold in the US. An earlier study of Samsung and LG TVs in the UK and the US, from 2024, found that turning it off did stop it on both.[^imc]
+
+Even where it works, it only stops the TV recognising what's on screen. Roku still collects which streaming apps you use and what you do on its home screen,[^roku-policy] and Vizio has a separate setting for what it calls Activity Data, which you can only turn off by resetting the TV and saying no to it during setup.[^vizio-viewing]
 
 Some TVs don't have it at all. The researchers found no sign of ACR on Google TVs from Hisense and TCL, on the second Sony they tried, or on a Westinghouse TV that runs Xumo.[^neu] If you can't find the setting on yours, that may be why.
 
 ## What to do
 
-<Tip id="turn-off" priority="essential" effort={5} title="Turn off the setting that recognises what's on screen">
-Hardly any TV makers call it ACR in the menus, so look for the name below. Menus move around between models and updates, so yours may be a screen or two away from these.
-
-<Platforms>
-<Platform name="samsung">
-Press Home, move left to the menu and go to <Path>Privacy Choices --> Terms & Conditions, Privacy Policy</Path>.[^samsung-path] Untick Viewing Information Services, then select OK to save it.[^which] Samsung says that you can change this whenever you like.[^samsung-acr]
-
-Then have a look at [taking it offline](#offline), because this may not stop everything.
-</Platform>
-<Platform name="lg">
-It's in two places. Turn off Live Plus in <Path>Settings --> General --> System --> Additional Settings</Path>.[^which] Then go to <Path>Settings --> All Settings --> Support --> Privacy & Terms --> User Agreements</Path> (on TVs from 2024 on),[^lg-agreements] and withdraw from the Viewing Information Agreement. LG says that it only uses ACR if you've accepted that one, and that the TV's main features work without it.[^lg-privacy]
-</Platform>
-<Platform name="hisense">
-On a Hisense with VIDAA, go to <Path>Settings --> Support --> Disclaimer and Privacy --> Data Sharing, Privacy and EULA</Path>. Untick Agree to Enhanced Viewing Service and Allow Data Sharing to see Ads relevant to you, then press Agree to save it.[^werneck]
-
-Don't stop at the Personalised Ads switch, which is in a different menu. A researcher in the UK found that his TV was still sending a fingerprint of its sound to an advertising company with that off. It stopped when he unticked Enhanced Viewing Service.[^werneck]
-</Platform>
-<Platform name="sony">
-Go to <Path>Settings --> Initial Setup --> Samba Interactive TV</Path> and disable it.[^which] Sony's own help says it's under System Preferences, so try there if you can't find it. Samba TV is a separate company that Sony works with. Turning it off stops it collecting any more, but to have your old viewing history deleted, you have to email Samba TV.[^sony]
-</Platform>
-<Platform name="fire-tv">
-Go to <Path>Settings --> Preferences --> Privacy Settings</Path> and turn off Automatic Content Recognition. While you're there, turn off Collect App and Over-the-Air Usage as well. Those are the names on Panasonic's Fire TVs, so they may differ a bit on yours.[^which]
-</Platform>
-<Platform name="roku">
-Go to <Path>Settings --> Privacy --> Smart TV Experience</Path> and untick Automatic Content Recognition (ACR).[^roku-more] Older ones call it Use info from TV inputs.[^roku-ste] Roku keeps what it's already collected.[^roku-more]
-</Platform>
-<Platform name="vizio">
-Go to <Path>All Settings --> Privacy & Legal --> Viewing Data</Path> and turn it off. On older TVs it's under Admin & Privacy. Vizio says that this also deletes the viewing data it already has from that TV.[^vizio]
-
-The researchers couldn't see any difference afterwards, so do the next tip too. They also found that WatchFree+, Vizio's free streaming service, gives away the name of what you're watching to your internet provider, and there's no setting that stops it.[^neu]
-</Platform>
-</Platforms>
-</Tip>
-
-<Tip id="offline" priority="optional" effort={15} title="Take the TV offline, and watch through a box or a stick">
-A TV that isn't connected to the internet can't send anything. Plug a streaming box or stick into it, connect that to your Wi-Fi, and use the TV as a screen. It's what the researchers suggest first,[^neu] and it doesn't rely on the TV doing what its settings say.
-
-1. Turn off the setting above first. A TV that's offline can still be collecting, and it'll send what it's got if it's ever connected again, according to RTINGS.[^rtings]
-2. In the TV's network settings, disconnect it and forget your Wi-Fi network, or unplug the cable.
-3. Use the box's own remote and apps from then on.
-
-You'll lose the TV's built-in apps, and it'll stop updating itself. Samsung, for one, lets you update from a USB stick instead.[^samsung-usb]
-
-The box can track you as well, so it's worth picking with that in mind. Roku says that even with ACR off, it still collects what you do in streaming apps.[^roku-policy] On an Apple TV, apps have to ask before they track you across other companies' apps, and you can stop them all from asking in <Path>Settings --> General --> Privacy & Security --> Tracking</Path>.[^apple-tv]
-</Tip>
-
-<Tip id="setup" priority="essential" effort={2} title="Say no when you set it up, and check again after updates">
-On a new TV, this is the easiest time to do it. The Hisense that the UK researcher looked at opens its setup screen with Select All already highlighted, which agrees to the tracking along with the terms that the TV needs.[^werneck] So go through them one at a time. The TV usually only needs the terms of use and the privacy policy, so leave out anything about viewing information, voice or ads.
+<Tip id="setup" priority="essential" effort={2} title="On a new TV, say no while you're setting it up">
+It's easier to say no now than to find the setting later. When a researcher in the UK set up a Hisense TV, the screen opened with Select All already highlighted, which agrees to the tracking along with the terms that the TV needs.[^werneck] So go through them one at a time. The TV usually only needs the terms of use and the privacy policy, so leave out anything about viewing information, voice or ads.
 
 A software update or a factory reset can bring those screens back. LG says that its TVs may ask you to go through the agreements again after either one,[^lg-agreements] so don't press Select All to make it go away.
 
@@ -96,10 +52,58 @@ Texas sued five TV makers over ACR in December 2025.[^texas-suit] Samsung and LG
 </Region>
 </Tip>
 
+<Tip id="turn-off" priority="essential" effort={5} title="Turn off the setting that recognises what's on screen">
+Hardly any TV makers call it ACR in the menus, so look for the name below. Menus move around between models and updates, so yours may be a screen or two away from these.
+
+<Platforms>
+<Platform name="samsung">
+Press Home, move left to the menu and go to <Path>Privacy Choices --> Terms & Conditions, Privacy Policy</Path>.[^samsung-path] Untick Viewing Information Services, then select OK to save it.[^which] Samsung says that you can opt out at any time.[^samsung-acr]
+
+This is the TV where the tracking seemed to carry on anyway, so it's worth [taking it offline](#offline) or [blocking the addresses](#block) as well.
+</Platform>
+<Platform name="lg">
+It's in two places. Turn off Live Plus in <Path>Settings --> General --> System --> Additional Settings</Path>.[^which] Then go to <Path>Settings --> All Settings --> Support --> Privacy & Terms --> User Agreements</Path> (on TVs from 2024 on),[^lg-agreements] and withdraw from the Viewing Information Agreement. LG says that it only uses ACR if you've accepted that one, and that the TV's main features work without it.[^lg-privacy]
+</Platform>
+<Platform name="hisense">
+This is for a Hisense that runs VIDAA, and comes from a model sold in the UK, so yours may look a bit different. Go to <Path>Settings --> Support --> Disclaimer and Privacy --> Data Sharing, Privacy and EULA</Path>. Untick Agree to Enhanced Viewing Service and Allow Data Sharing to see Ads relevant to you, then press Agree to save it.[^werneck]
+
+Don't stop at the Personalised Ads switch, which is in a different menu. The researcher who worked this out found that, with only that off, the TV was still sending out fingerprints of its sound. They stopped once Enhanced Viewing Service was unticked.[^werneck]
+
+On other Hisense TVs, Which? found it in <Path>Settings --> System --> Privacy</Path>, called Smart TV Experience or Viewing Information Services.[^which] If yours has Fire TV or Roku, use those steps instead.
+</Platform>
+<Platform name="sony">
+Go to <Path>Settings --> Initial Setup --> Samba Interactive TV</Path> and disable it.[^which] Sony's own help says it's under System Preferences, so try there if you can't find it. Samba TV is a separate company that Sony works with. Turning it off stops it collecting any more, but to have your old viewing history deleted, you have to email Samba TV.[^sony]
+</Platform>
+<Platform name="fire-tv">
+Go to <Path>Settings --> Preferences --> Privacy Settings</Path> and turn off Automatic Content Recognition. While you're there, turn off Collect App and Over-the-Air Usage as well. Those are the names on Panasonic's Fire TVs, so they may differ a bit on yours.[^which]
+</Platform>
+<Platform name="roku">
+Go to <Path>Settings --> Privacy --> Smart TV Experience</Path> and untick Automatic Content Recognition (ACR).[^roku-more] Older ones call it Use info from TV inputs.[^roku-ste] It's the same on Roku TVs from other makers, like TCL.[^which] Roku keeps what it's already collected, and as this doesn't cover its own streaming service, watch that on something else if it bothers you.[^roku-more][^neu]
+</Platform>
+<Platform name="vizio">
+Go to <Path>All Settings --> Privacy & Legal --> Viewing Data</Path> and turn it off. On older TVs it's under Admin & Privacy. Vizio says that this also deletes the viewing data that the setting had collected from that TV.[^vizio]
+
+The researchers couldn't see any difference afterwards, so do the next tip too. They also found that WatchFree+, Vizio's free streaming service, gives away the name of what you're watching to your internet provider, and there's no setting that stops it.[^neu]
+</Platform>
+</Platforms>
+</Tip>
+
+<Tip id="offline" priority="optional" effort={15} title="Take the TV offline, and watch through a box or a stick">
+While a TV isn't connected to the internet, it can't send anything back to its maker.[^rtings] So plug a streaming box or stick into it, connect that to your Wi-Fi, and use the TV as a screen. It's what the researchers suggest,[^neu] because it doesn't rely on the TV doing what its settings say.
+
+1. Turn off the tracking settings first. A TV that's offline may still be storing what you watch, and RTINGS says that it'll probably send it all as soon as it's connected again, even briefly.[^rtings]
+2. In the TV's network settings, disconnect it and forget your Wi-Fi network, or unplug the cable.
+3. Watch everything through the streaming box or stick from then on.
+
+You'll lose the TV's built-in apps, and it'll stop updating itself. Samsung, for one, lets you update from a USB stick instead.[^samsung-usb]
+
+Many streaming boxes track what you watch as well.[^rtings] Roku's do, for the apps you use on them.[^roku-policy] On an Apple TV, apps have to ask before they track you across other companies' apps, and you can stop them all from asking in <Path>Settings --> General --> Privacy & Security --> Tracking</Path>.[^apple-tv]
+</Tip>
+
 <Tip id="block" priority="advanced" effort={10} title="Block the tracking addresses on your home network">
 If you run <App name="Pi-hole" /> or <App name="AdGuard Home" />, you can stop the TV reaching the servers that ACR uses. The researchers publish [a blocklist](https://github.com/IlgarNEU/Watching-the-Watchers/tree/main/Blocklist) that you can add to either one, and in their lab it didn't break the TVs or affect the picture.[^neu] If you don't have one of those yet, there's a guide to [setting one up](/guides/block-ads-everywhere/).
 
-It's most use on a Samsung or a Roku. Sony's TVs look addresses up over an encrypted connection, which can go straight past the blocker. The main server that the researchers found on Vizio TVs belongs to Amazon's cloud, and other services use it too, so the list leaves it switched off in case it breaks something else.[^blocklist]
+Samsung and Roku TVs are where this helps most, since that's where the setting left gaps and the list covers the servers involved. It may not work on a Sony, because Sony's TVs look addresses up over an encrypted connection that your blocker can't see. The main server that the researchers found on Vizio TVs belongs to Amazon's cloud, and other services use it too, so the list leaves it switched off in case it breaks something else. The addresses change now and then too, so update the list every so often.[^blocklist]
 </Tip>
 
 <Tip id="ads" priority="optional" effort={3} title="Turn off personalised ads and the microphone separately">
@@ -123,6 +127,7 @@ Settings checked against the makers' help pages, Which? and the researchers' not
 [^roku-ste]: [Roku: Smart TV Experience](https://docs.roku.com/published/smarttvexperience/en/US)
 [^roku-policy]: [Roku: Privacy policy](https://docs.roku.com/published/userprivacypolicy/en/us)
 [^vizio]: [Vizio: Privacy policy](https://www.vizio.com/en/terms/privacy-policy)
+[^vizio-viewing]: [Vizio: Viewing Data Supplement](https://www.vizio.com/en/terms/privacy-policy/viewing-data-privacy-policy)
 [^rtings]: [RTINGS: How to use a smart TV offline](https://www.rtings.com/tv/learn/how-to-use-smart-tv-offline)
 [^samsung-usb]: [Samsung: How do I update the software on my Samsung Smart TV?](https://www.samsung.com/ie/support/tv-audio-video/how-do-i-update-the-software-on-my-samsung-smart-tv/)
 [^apple-tv]: [Apple: Adjust privacy settings on Apple TV 4K](https://support.apple.com/en-gb/guide/tv/atvb66239fa1/tvos)
