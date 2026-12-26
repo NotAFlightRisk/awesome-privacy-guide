@@ -13,7 +13,7 @@ checked: 2026-12-26
 ---
 
 <Short>
-[Turn off the setting that recognises what's on screen](#turn-off), which goes by a different name on most makes of TV. When researchers tested it in 2026, that was enough on LG, Amazon Fire TV, Sony's Google TV and VIDAA, which some Hisense TVs run. On Samsung and Vizio TVs, the tracking seemed to carry on afterwards. On Roku TVs, the setting doesn't cover Roku's own streaming service. If you've got one of those three, or you'd rather not rely on a setting, [take the TV off your Wi-Fi](#offline) as well and watch through a separate streaming box or stick.
+[Turn off the setting that recognises what's on screen](#turn-off), which goes by a different name on most makes of TV. When researchers tested it in 2026, that was enough on LG, Amazon Fire TV, Sony's Google TV and VIDAA, which some Hisense TVs run. On Samsung and Vizio TVs, the tracking seemed to carry on afterwards. On Roku TVs, it carries on in Roku's own streaming service, because the setting doesn't cover that. If you've got one of those three, or you'd rather not rely on a setting, [take the TV off your Wi-Fi](#offline) as well and watch through a separate streaming box or stick.
 </Short>
 
 ## What your TV knows about what you watch
@@ -29,7 +29,7 @@ It depends on the TV. The researchers ran every test again with ACR turned off, 
 - On LG, Fire TV, VIDAA and a Sony TV with Google TV, the ACR traffic stopped.
 - On Samsung, traffic that looked like ACR carried on in all 30 tests of Samsung's own streaming service, in 41 of the 60 with an aerial, and in 18 of the 30 with something plugged in over HDMI.
 - On Vizio, it made no difference that the researchers could see.
-- On Roku, it doesn't apply to Roku's own streaming service. For programmes from an aerial, it worked on one of the two TVs they tried, and in about 90% of the tests on the other.
+- On Roku, ACR carried on in Roku's own streaming service, which the setting doesn't cover. For programmes from an aerial, it worked on one of the two TVs they tried, and in about 90% of the tests on the other.
 
 Nearly all of these systems encrypt what they send, so the researchers can't say what was in it, or what the companies did with it. They also only had one or two TVs for most systems, all sold in the US. An earlier study of Samsung and LG TVs in the UK and the US, from 2024, found that turning it off did stop it on both makes.[^imc] The two studies disagree about Samsung, so this guide goes by the newer one.
 
@@ -78,7 +78,9 @@ Go to <Path>Settings --> Initial Setup --> Samba Interactive TV</Path> and disab
 Go to <Path>Settings --> Preferences --> Privacy Settings</Path> and turn off Automatic Content Recognition. While you're there, turn off Collect App and Over-the-Air Usage as well. Those are the names on Panasonic's Fire TVs, so they may differ a bit on yours.[^which]
 </Platform>
 <Platform name="roku">
-Go to <Path>Settings --> Privacy --> Smart TV Experience</Path> and untick Automatic Content Recognition (ACR).[^roku-more] Older ones call it Use info from TV inputs.[^roku-ste] It's the same on Roku TVs from other makers, like TCL.[^which] Roku keeps what it's already collected, and as this doesn't cover its own streaming service, watch that on something else if it bothers you.[^roku-more][^neu]
+Go to <Path>Settings --> Privacy --> Smart TV Experience</Path> and untick Automatic Content Recognition (ACR).[^roku-more] Older ones call it Use info from TV inputs.[^roku-ste] It's the same on Roku TVs from other makers, like TCL.[^which] Roku keeps what it's already collected.[^roku-more]
+
+Roku's own streaming service still gets tracked after that,[^neu] so if you use it, it's worth [taking the TV offline](#offline) or [blocking the addresses](#block) as well.
 </Platform>
 <Platform name="vizio">
 Go to <Path>All Settings --> Privacy & Legal --> Viewing Data</Path> and turn it off. On older TVs it's under Admin & Privacy. Vizio says that this also deletes the viewing data that the setting had collected from that TV.[^vizio]
