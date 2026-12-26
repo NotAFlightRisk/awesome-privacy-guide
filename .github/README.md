@@ -186,6 +186,16 @@ Pick one from the list, move your browser's saved passwords in without leaving a
 <table>
 <tr>
 <td width="260" valign="top">
+<a href="https://awesomeprivacy.peng.ly/guides/smart-tv/"><img src="https://awesomeprivacy.peng.ly/og/d/smart-tv.jpg" width="260" alt="How to stop your smart TV tracking what you watch"></a>
+</td>
+<td valign="top">
+<a href="https://awesomeprivacy.peng.ly/guides/smart-tv/"><b>How to stop your smart TV tracking what you watch</b></a><br>
+Turning off tracking fully worked on only four of the seven smart TV systems in a 2026 test. Find the setting on yours, and what to do if it isn't enough.<br>
+<sub>8 min read · 5 tips · devices · checked 26 Dec 2026</sub><br>
+</td>
+</tr>
+<tr>
+<td width="260" valign="top">
 <a href="https://awesomeprivacy.peng.ly/guides/windows-10-updates/"><img src="https://awesomeprivacy.peng.ly/og/d/windows-10-updates.jpg" width="260" alt="How to keep getting Windows 10 updates until October 2027"></a>
 </td>
 <td valign="top">
