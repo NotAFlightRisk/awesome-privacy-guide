@@ -164,6 +164,12 @@ In <Path>Settings --> Privacy and security</Path>, under Website Privacy Prefere
 <Platform name="chrome">
 Chrome only offers it in California so far, and it's still rolling out. Open <Path>Settings --> Privacy and security --> Third-party cookies and site data</Path> and, under Site requests, turn on Send an opt-out request to sites regarding use of your data.[^chrome-optout]
 </Platform>
+<Platform name="safari">
+Safari has had this since version 27.3, and it's off until you turn it on. On an iPhone or iPad, go to <Path>Settings --> Apps --> Safari --> Advanced</Path>, turn on Use Global Privacy Control and tap Turn On. On a Mac, open Safari and go to <Path>Safari --> Settings --> Advanced</Path>, tick Use Global Privacy Control and click Turn On.[^safari-gpc]
+</Platform>
+<Platform name="edge">
+Edge only offers it in the US so far. Open <Path>Settings --> Privacy, search, and services --> Privacy --> Global Privacy Control</Path> and turn it on.[^edge-gpc]
+</Platform>
 </Platforms>
 </Tip>
 
@@ -175,7 +181,7 @@ HTTPS Everywhere was retired in 2023, because browsers do the job themselves now
 
 Extensions that fake your browser's details are in the same boat, for the reasons in [fingerprinting](#blend-in).
 
-Settings checked on Firefox 160 and Chrome 159.
+Settings checked on Firefox 160 and Chrome 159, and for Safari 27.3 and Edge's Global Privacy Control on Apple's and Microsoft's help pages in December 2026.
 
 [^webkit]: [WebKit: Full third-party cookie blocking and more](https://webkit.org/blog/10218/full-third-party-cookie-blocking-and-more/)
 [^tcp]: [Mozilla: Firefox rolls out Total Cookie Protection by default to more users worldwide](https://blog.mozilla.org/en/products/firefox/firefox-rolls-out-total-cookie-protection-by-default-to-all-users-worldwide/)
@@ -207,6 +213,8 @@ Settings checked on Firefox 160 and Chrome 159.
 [^chrome-sync]: [Chrome Help: Get your bookmarks, passwords and more on all your devices](https://support.google.com/chrome/answer/165139)
 [^ca-ccpa]: [California Attorney General: California Consumer Privacy Act](https://oag.ca.gov/privacy/ccpa)
 [^gpc]: [Global Privacy Control](https://globalprivacycontrol.org/)
+[^safari-gpc]: [Apple Support: Use Global Privacy Control in Safari](https://support.apple.com/en-us/149195)
+[^edge-gpc]: [Microsoft Support: Global Privacy Control in Microsoft Edge](https://support.microsoft.com/en-us/edge/global-privacy-control-in-microsoft-edge)
 [^chrome-dnt]: [Chrome Help: Turn "Do Not Track" on or off](https://support.google.com/chrome/answer/2790761)
 [^safari-dnt]: [Apple Developer: Safari 12.1 release notes](https://developer.apple.com/documentation/safari-release-notes/safari-12_1-release-notes)
 [^ff-135]: [Firefox 135 release notes](https://www.firefox.com/en-US/firefox/135.0/releasenotes/)
