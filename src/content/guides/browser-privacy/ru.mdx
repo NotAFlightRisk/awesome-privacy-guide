@@ -1,8 +1,8 @@
 ---
 title: "Настройки приватности браузера: что менять, а что пропустить"
 description: "Как настроить приватность в Chrome, Firefox и Edge: с чего начать, от чего защищает каждая настройка и какие популярные советы лучше пропустить."
-source: "346dc354cc4baab8"
-sha: "ad48074e79e2f681273abe18f026eafa2a944145"
+source: "895305ec05bd512a"
+sha: "150538c0c9e7f81e2341dd23f487a0a64d370e15"
 ---
 
 <Short>
@@ -153,6 +153,12 @@ sha: "ad48074e79e2f681273abe18f026eafa2a944145"
 <Platform name="chrome">
 Пока Chrome предлагает эту функцию только в Калифорнии, и появляется она постепенно. Откройте <Path>Настройки --> Конфиденциальность и безопасность --> Сторонние файлы cookie и данные сайтов</Path> и в разделе «Запросы для сайтов» включите «Отправлять сайтам запрос на отказ от использования ваших данных».[^chrome-optout]
 </Platform>
+<Platform name="safari">
+В Safari эта функция есть с версии 27.3, называется «Глобальный контроль конфиденциальности» и по умолчанию выключена. На iPhone или iPad откройте <Path>Настройки --> Приложения --> Safari --> Дополнительно</Path>, включите «Использование глобального контроля конфиденциальности» и нажмите «Включить». На Mac откройте Safari, перейдите в <Path>Safari --> Настройки --> Дополнительные</Path>, отметьте «Использование глобального контроля конфиденциальности» и нажмите «Включить».[^safari-gpc]
+</Platform>
+<Platform name="edge">
+Пока Edge предлагает эту функцию только в США. Откройте <Path>Параметры --> Конфиденциальность, поиск и службы --> Конфиденциальность --> Global Privacy Control</Path> и включите её.[^edge-gpc]
+</Platform>
 </Platforms>
 </Tip>
 
@@ -164,7 +170,7 @@ sha: "ad48074e79e2f681273abe18f026eafa2a944145"
 
 Это же относится к расширениям, которые подделывают сведения о браузере, — почему, сказано в [разделе об отпечатке браузера](#blend-in).
 
-Настройки проверены в Firefox 160 и Chrome 159.
+Настройки проверены в Firefox 160 и Chrome 159. Настройки Global Privacy Control в Safari 27.3 и Edge сверены со справочными страницами Apple и Microsoft в декабре 2026 года.
 
 [^webkit]: [WebKit: Полная блокировка сторонних куки и не только](https://webkit.org/blog/10218/full-third-party-cookie-blocking-and-more/)
 [^tcp]: [Mozilla: Firefox включает полную защиту куки по умолчанию для большего числа пользователей по всему миру](https://blog.mozilla.org/en/products/firefox/firefox-rolls-out-total-cookie-protection-by-default-to-all-users-worldwide/)
@@ -196,6 +202,8 @@ sha: "ad48074e79e2f681273abe18f026eafa2a944145"
 [^chrome-sync]: [Справка Chrome: Как синхронизировать закладки, пароли и другую информацию на устройствах](https://support.google.com/chrome/answer/165139?hl=ru)
 [^ca-ccpa]: [Генеральный прокурор Калифорнии: Закон Калифорнии о защите конфиденциальности потребителей](https://oag.ca.gov/privacy/ccpa)
 [^gpc]: [Global Privacy Control](https://globalprivacycontrol.org/)
+[^safari-gpc]: [Служба поддержки Apple: Использование глобального контроля конфиденциальности в Safari](https://support.apple.com/ru-ru/149195)
+[^edge-gpc]: [Поддержка Майкрософт: Глобальный контроль конфиденциальности в Microsoft Edge](https://support.microsoft.com/ru-ru/edge/global-privacy-control-in-microsoft-edge)
 [^chrome-dnt]: [Справка Chrome: Как включить или отключить отправку Do Not Track](https://support.google.com/chrome/answer/2790761?hl=ru)
 [^safari-dnt]: [Apple Developer: Примечания к выпуску Safari 12.1](https://developer.apple.com/documentation/safari-release-notes/safari-12_1-release-notes)
 [^ff-135]: [Примечания к выпуску Firefox 135](https://www.firefox.com/en-US/firefox/135.0/releasenotes/)
