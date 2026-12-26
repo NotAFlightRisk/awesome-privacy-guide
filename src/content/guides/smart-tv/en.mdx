@@ -31,7 +31,7 @@ It depends on the TV. The researchers ran every test again with ACR turned off, 
 - On Vizio, it made no difference that the researchers could see.
 - On Roku, it doesn't apply to Roku's own streaming service. For programmes from an aerial, it worked on one of the two TVs they tried, and in nine out of ten tests on the other.
 
-Nearly all of these systems encrypt what they send, so the researchers can't say what was in it, or what the companies did with it. They also only had one or two TVs for most systems, all sold in the US. An earlier study of Samsung and LG TVs in the UK and the US, from 2024, found that turning it off did stop it on both.[^imc]
+Nearly all of these systems encrypt what they send, so the researchers can't say what was in it, or what the companies did with it. They also only had one or two TVs for most systems, all sold in the US. An earlier study of Samsung and LG TVs in the UK and the US, from 2024, found that turning it off did stop it on both,[^imc] so for Samsung, this guide goes by the newer one.
 
 Even where it works, it only stops the TV recognising what's on screen. Roku still collects which streaming apps you use and what you do on its home screen,[^roku-policy] and Vizio has a separate setting for what it calls Activity Data, which you can only turn off by resetting the TV and saying no to it during setup.[^vizio-viewing]
 
@@ -106,7 +106,7 @@ If you run <App name="Pi-hole" /> or <App name="AdGuard Home" />, you can stop t
 Samsung and Roku TVs are where this helps most, since that's where the setting left gaps and the list covers the servers involved. It may not work on a Sony, because Sony's TVs look addresses up over an encrypted connection that your blocker can't see. The main server that the researchers found on Vizio TVs belongs to Amazon's cloud, and other services use it too, so the list leaves it switched off in case it breaks something else. The addresses change now and then too, so update the list every so often.[^blocklist]
 </Tip>
 
-<Tip id="ads" priority="optional" effort={3} title="Turn off personalised ads and the microphone separately">
+<Tip id="ads" priority="optional" effort={3} title="Turn off personalised ads and the microphone too">
 Personalised ads have their own switch, so turning off ACR doesn't always turn them off as well. On a Samsung, it's on the same screen as Viewing Information Services, and on an LG it's under <Path>Additional Settings --> Advertisement</Path>.[^which] You won't get fewer ads, only ones that aren't picked for you.[^werneck]
 
 If you never talk to your TV, turn off voice recognition too. Some TVs have a microphone built into the TV itself, not just the remote, and a switch on the case that turns it off.[^which]
