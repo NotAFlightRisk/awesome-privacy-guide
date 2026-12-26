@@ -20,18 +20,18 @@ checked: 2026-12-26
 
 Most smart TVs can recognise what's on the screen. They take tiny samples of the picture or the sound, and send them, or a fingerprint made from them, to a company that matches them against a library of shows, films and adverts. It's called automatic content recognition, or ACR, and what it finds can be used to pick the ads you see or be sold on.[^neu]
 
-It doesn't only cover the TV's own apps. Researchers at Northeastern University tested 12 TVs sold in the US, which ran eight different systems between them, and found ACR on seven of the eight. All seven used it on programmes from an aerial, and five used it on whatever was plugged in over HDMI, which could be a cable box, a games console or a laptop. None of them used it on Netflix or YouTube,[^neu] though the apps themselves can still keep track of what you watch.[^roku-ste]
+It covers more than what you stream. Researchers at Northeastern University tested 12 TVs sold in the US, which ran eight different systems between them, and found ACR on seven of the eight. All seven used it on programmes from an aerial, and five used it on whatever was plugged in over HDMI, which could be a cable box, a games console or a laptop. None of them used it on Netflix or YouTube,[^neu] though the apps themselves can still keep track of what you watch.[^roku-ste]
 
 ## Does turning it off work?
 
 It depends on the TV. The researchers ran every test again with ACR turned off, and looked at what each TV still sent:[^neu]
 
 - On LG, Fire TV, VIDAA and a Sony TV with Google TV, the ACR traffic stopped.
-- On Samsung, traffic that looked like ACR carried on in all 30 tests of Samsung's own streaming service, and in 18 of the 30 with something plugged in over HDMI.
+- On Samsung, traffic that looked like ACR carried on in all 30 tests of Samsung's own streaming service, in 41 of the 60 with an aerial, and in 18 of the 30 with something plugged in over HDMI.
 - On Vizio, it made no difference that the researchers could see.
-- On Roku, it doesn't apply to Roku's own streaming service. For programmes from an aerial, it worked on one of the two TVs they tried, and in nine out of ten tests on the other.
+- On Roku, it doesn't apply to Roku's own streaming service. For programmes from an aerial, it worked on one of the two TVs they tried, and in about 90% of the tests on the other.
 
-Nearly all of these systems encrypt what they send, so the researchers can't say what was in it, or what the companies did with it. They also only had one or two TVs for most systems, all sold in the US. An earlier study of Samsung and LG TVs in the UK and the US, from 2024, found that turning it off did stop it on both,[^imc] so for Samsung, this guide goes by the newer one.
+Nearly all of these systems encrypt what they send, so the researchers can't say what was in it, or what the companies did with it. They also only had one or two TVs for most systems, all sold in the US. An earlier study of Samsung and LG TVs in the UK and the US, from 2024, found that turning it off did stop it on both makes.[^imc] The two studies disagree about Samsung, so this guide goes by the newer one.
 
 Even where it works, it only stops the TV recognising what's on screen. Roku still collects which streaming apps you use and what you do on its home screen,[^roku-policy] and Vizio has a separate setting for what it calls Activity Data, which you can only turn off by resetting the TV and saying no to it during setup.[^vizio-viewing]
 
@@ -40,7 +40,7 @@ Some TVs don't have it at all. The researchers found no sign of ACR on Google TV
 ## What to do
 
 <Tip id="setup" priority="essential" effort={2} title="On a new TV, say no while you're setting it up">
-It's easier to say no now than to find the setting later. When a researcher in the UK set up a Hisense TV, the screen opened with Select All already highlighted, which agrees to the tracking along with the terms that the TV needs.[^werneck] So go through them one at a time. The TV usually only needs the terms of use and the privacy policy, so leave out anything about viewing information, voice or ads.
+It's easier to say no now than to find the setting later. When a researcher in the UK set up a Hisense TV, the agreements screen opened with Select All highlighted, and pressing it ticks the tracking along with the terms that the TV needs.[^werneck] So go through them one at a time. The TV usually only needs the terms of use and the privacy policy, so leave out anything about viewing information, voice or ads.
 
 A software update or a factory reset can bring those screens back. LG says that its TVs may ask you to go through the agreements again after either one,[^lg-agreements] so don't press Select All to make it go away.
 
@@ -59,10 +59,10 @@ Hardly any TV makers call it ACR in the menus, so look for the name below. Menus
 <Platform name="samsung">
 Press Home, move left to the menu and go to <Path>Privacy Choices --> Terms & Conditions, Privacy Policy</Path>.[^samsung-path] Untick Viewing Information Services, then select OK to save it.[^which] Samsung says that you can opt out at any time.[^samsung-acr]
 
-This is the TV where the tracking seemed to carry on anyway, so it's worth [taking it offline](#offline) or [blocking the addresses](#block) as well.
+On the Samsung that the researchers tested, the tracking seemed to carry on anyway, so it's worth [taking it offline](#offline) or [blocking the addresses](#block) as well.
 </Platform>
 <Platform name="lg">
-It's in two places. Turn off Live Plus in <Path>Settings --> General --> System --> Additional Settings</Path>.[^which] Then go to <Path>Settings --> All Settings --> Support --> Privacy & Terms --> User Agreements</Path> (on TVs from 2024 on),[^lg-agreements] and withdraw from the Viewing Information Agreement. LG says that it only uses ACR if you've accepted that one, and that the TV's main features work without it.[^lg-privacy]
+It's in two places. On TVs from 2021 on, turn off Live Plus in <Path>Settings --> All Settings --> General --> System --> Additional Settings</Path>. Then go to <Path>Settings --> All Settings --> Support --> Privacy & Terms --> User Agreements</Path>,[^lg-ads] and withdraw from the Viewing Information Agreement. LG says that it only uses ACR if you've accepted that one, and that the TV's main features work without it.[^lg-privacy]
 </Platform>
 <Platform name="hisense">
 This is for a Hisense that runs VIDAA, and comes from a model sold in the UK, so yours may look a bit different. Go to <Path>Settings --> Support --> Disclaimer and Privacy --> Data Sharing, Privacy and EULA</Path>. Untick Agree to Enhanced Viewing Service and Allow Data Sharing to see Ads relevant to you, then press Agree to save it.[^werneck]
@@ -72,7 +72,7 @@ Don't stop at the Personalised Ads switch, which is in a different menu. The res
 On other Hisense TVs, Which? found it in <Path>Settings --> System --> Privacy</Path>, called Smart TV Experience or Viewing Information Services.[^which] If yours has Fire TV or Roku, use those steps instead.
 </Platform>
 <Platform name="sony">
-Go to <Path>Settings --> Initial Setup --> Samba Interactive TV</Path> and disable it.[^which] Sony's own help says it's under System Preferences, so try there if you can't find it. Samba TV is a separate company that Sony works with. Turning it off stops it collecting any more, but to have your old viewing history deleted, you have to email Samba TV.[^sony]
+Go to <Path>Settings --> Initial Setup --> Samba Interactive TV</Path> and disable it.[^which] If you can't see Initial Setup there, look inside System, which is where newer Sony TVs keep it.[^sony-guide] Samba TV is a separate company that Sony works with. Turning it off stops it collecting any more, but to have your old viewing history deleted, you have to email Samba TV.[^sony]
 </Platform>
 <Platform name="fire-tv">
 Go to <Path>Settings --> Preferences --> Privacy Settings</Path> and turn off Automatic Content Recognition. While you're there, turn off Collect App and Over-the-Air Usage as well. Those are the names on Panasonic's Fire TVs, so they may differ a bit on yours.[^which]
@@ -92,8 +92,8 @@ The researchers couldn't see any difference afterwards, so do the next tip too. 
 While a TV isn't connected to the internet, it can't send anything back to its maker.[^rtings] So plug a streaming box or stick into it, connect that to your Wi-Fi, and use the TV as a screen. It's what the researchers suggest,[^neu] because it doesn't rely on the TV doing what its settings say.
 
 1. Turn off the tracking settings first. A TV that's offline may still be storing what you watch, and RTINGS says that it'll probably send it all as soon as it's connected again, even briefly.[^rtings]
-2. In the TV's network settings, disconnect it and forget your Wi-Fi network, or unplug the cable.
-3. Watch everything through the streaming box or stick from then on.
+2. In the TV's network settings, disconnect it and forget your Wi-Fi network, or unplug the network cable.
+3. Do all your streaming through the box or stick from then on. Programmes from an aerial still work on the TV itself.
 
 You'll lose the TV's built-in apps, and it'll stop updating itself. Samsung, for one, lets you update from a USB stick instead.[^samsung-usb]
 
@@ -103,11 +103,11 @@ Many streaming boxes track what you watch as well.[^rtings] Roku's do, for the a
 <Tip id="block" priority="advanced" effort={10} title="Block the tracking addresses on your home network">
 If you run <App name="Pi-hole" /> or <App name="AdGuard Home" />, you can stop the TV reaching the servers that ACR uses. The researchers publish [a blocklist](https://github.com/IlgarNEU/Watching-the-Watchers/tree/main/Blocklist) that you can add to either one, and in their lab it didn't break the TVs or affect the picture.[^neu] If you don't have one of those yet, there's a guide to [setting one up](/guides/block-ads-everywhere/).
 
-Samsung and Roku TVs are where this helps most, since that's where the setting left gaps and the list covers the servers involved. It may not work on a Sony, because Sony's TVs look addresses up over an encrypted connection that your blocker can't see. The main server that the researchers found on Vizio TVs belongs to Amazon's cloud, and other services use it too, so the list leaves it switched off in case it breaks something else. The addresses change now and then too, so update the list every so often.[^blocklist]
+Samsung and Roku TVs are where this helps most, since that's where the setting left gaps and the list covers the servers involved. It may not work on a Sony, because Sony's TVs look addresses up over an encrypted connection that your blocker can't see. The main server that the researchers found on Vizio TVs belongs to Amazon's cloud, and other services use it too, so the list doesn't block that one unless you turn it on yourself, in case it breaks something else. The addresses also change now and then, so update the list every so often.[^blocklist]
 </Tip>
 
 <Tip id="ads" priority="optional" effort={3} title="Turn off personalised ads and the microphone too">
-Personalised ads have their own switch, so turning off ACR doesn't always turn them off as well. On a Samsung, it's on the same screen as Viewing Information Services, and on an LG it's under <Path>Additional Settings --> Advertisement</Path>.[^which] You won't get fewer ads, only ones that aren't picked for you.[^werneck]
+Personalised ads have their own switch, so turning off ACR doesn't always turn them off as well. On a Samsung, it's on the same screen as Viewing Information Services.[^which] On an LG from 2023 on, go to <Path>Settings --> All Settings --> Support --> Privacy & Terms --> Advertisement</Path> and turn on Limit AD Tracking. On older ones, Advertisement is next to Live Plus, in Additional Settings.[^lg-ads] You won't get fewer ads, only ones that aren't picked for you.[^werneck]
 
 If you never talk to your TV, turn off voice recognition too. Some TVs have a microphone built into the TV itself, not just the remote, and a switch on the case that turns it off.[^which]
 </Tip>
@@ -120,9 +120,11 @@ Settings checked against the makers' help pages, Which? and the researchers' not
 [^samsung-path]: [Samsung: How to adjust privacy settings on your Samsung Smart TV](https://www.samsung.com/hk_en/support/tv-audio-video/how-to-adjust-privacy-settings-on-your-samsung-smart-tv/)
 [^samsung-acr]: [Samsung: Automatic Content Recognition (ACR) feature](https://www.samsung.com/us/support/answer/ANS10010616/)
 [^lg-agreements]: [LG: How to accept the Terms of Service on an LG Smart TV](https://www.lg.com/uk/support/product-support/troubleshoot/help-library/cs-CT00008333-20155142857269/)
+[^lg-ads]: [LG Italy: Turning off adverts on your TV, in Italian](https://www.lg.com/it/supporto/supporto-prodotto/risoluzione-anomalie/help-library/cs-CT52001071-20153387508381/)
 [^lg-privacy]: [LG: Understanding privacy on LG smart TVs](https://www.lg.com/us/newsroom/corporate/statement-understanding-privacy-on-lg-smart-tvs)
 [^werneck]: [Gabriel Werneck: What my Hisense TV does in the background](https://github.com/gwerneckp/vidaa-tv-spyware)
 [^sony]: [Sony: Information about Samba TV](https://www.sony.ca/en/electronics/support/articles/00182856)
+[^sony-guide]: [Sony: Help guide for the BRAVIA 7 II and 9 II](https://helpguide.sony.net/tv/nga1/v1/en-142/print.html)
 [^roku-more]: [Roku: Using "More Ways to Watch" on your Roku TV](https://support.roku.com/article/using-more-ways-to-watch-on-your-roku-tv)
 [^roku-ste]: [Roku: Smart TV Experience](https://docs.roku.com/published/smarttvexperience/en/US)
 [^roku-policy]: [Roku: Privacy policy](https://docs.roku.com/published/userprivacypolicy/en/us)
