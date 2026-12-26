@@ -6,7 +6,7 @@ sha: "affc0f1c80795fd292995e1e98ea54648bddca66"
 ---
 
 <Short>
-[Disattiva l'impostazione che riconosce quello che c'è sullo schermo](#turn-off), che su quasi ogni marca di TV ha un nome diverso. Quando alcuni ricercatori l'hanno messa alla prova nel 2026, questo è bastato a fermare il tracciamento su LG, su Amazon Fire TV, sulla Google TV di Sony e su VIDAA, il sistema di alcune TV Hisense. Sulle TV Samsung e Vizio, invece, il tracciamento sembrava continuare anche dopo. Sulle TV Roku il tracciamento continua nel servizio di streaming della stessa Roku, che l'impostazione non copre. Se hai una di queste tre, o se preferisci non affidarti solo a un'impostazione, [scollega la TV dal Wi-Fi](#offline) e per lo streaming usa un box o una chiavetta a parte.
+[Disattiva l'impostazione che riconosce quello che c'è sullo schermo](#turn-off), che su quasi ogni marca di TV ha un nome diverso. Nei test fatti da alcuni ricercatori nel 2026, disattivarla è bastato a fermare il tracciamento sulle TV LG, su quelle con Amazon Fire TV, sulle Sony con Google TV e su quelle con VIDAA, il sistema di alcune Hisense. Sulle TV Samsung e Vizio, invece, il tracciamento sembrava continuare anche dopo. Sulle TV Roku il tracciamento continua nel servizio di streaming gratuito di Roku, che l'impostazione non copre. Se hai una di queste tre, o se preferisci non affidarti solo a un'impostazione, [scollega la TV dal Wi-Fi](#offline) e per lo streaming usa un box o una chiavetta a parte.
 </Short>
 
 ## Cosa sa la TV di quello che guardi
@@ -22,11 +22,11 @@ Dipende dalla TV. I ricercatori hanno ripetuto tutti i test con l'ACR disattivat
 - Su LG, Fire TV, VIDAA e una TV Sony con Google TV, il traffico dell'ACR si è fermato.
 - Su Samsung, il traffico che sembrava quello dell'ACR è continuato in tutti e 30 i test con il servizio di streaming della stessa Samsung, in 41 dei 60 con l'antenna e in 18 dei 30 con qualcosa collegato alla porta HDMI.
 - Su Vizio non è cambiato niente, almeno per quello che i ricercatori sono riusciti a vedere.
-- Su Roku l'ACR ha continuato a funzionare nel servizio di streaming della stessa Roku, che l'impostazione non copre. Per i programmi ricevuti con l'antenna, l'impostazione ha funzionato su una delle due TV provate, e sull'altra in circa il 90% dei test.
+- Su Roku l'ACR ha continuato a funzionare nel servizio di streaming gratuito di Roku, che l'impostazione non copre. Per i programmi ricevuti con l'antenna, disattivare l'impostazione ha fermato l'ACR su una delle due TV provate, e sull'altra in circa il 90% dei test.
 
 Quasi tutti questi sistemi cifrano quello che inviano, quindi i ricercatori non possono dire che cosa ci fosse dentro, né che cosa ne abbiano fatto le aziende. In più, per la maggior parte dei sistemi avevano solo una o due TV, tutte vendute negli Stati Uniti. Uno studio precedente, del 2024, su TV Samsung e LG nel Regno Unito e negli Stati Uniti aveva rilevato che, disattivando l'impostazione, l'ACR si fermava davvero su entrambe le marche.[^imc] Su Samsung i due studi non concordano, quindi questa guida segue il più recente.
 
-Su qualsiasi TV, questa impostazione riguarda solo il riconoscimento di quello che c'è sullo schermo. Roku continua a raccogliere dati sulle app di streaming che usi e su cosa fai nella sua schermata Home,[^roku-policy] e Vizio ha un'impostazione a parte per i dati che chiama Activity Data. L'unico modo per disattivare anche quella è riportare la TV alle impostazioni di fabbrica e dire di no durante la configurazione.[^vizio-viewing]
+Su qualsiasi TV, questa impostazione riguarda solo il riconoscimento di quello che c'è sullo schermo. Roku continua a raccogliere dati sulle app di streaming che usi e su cosa fai nella sua schermata Home,[^roku-policy] e Vizio ha un'impostazione a parte per i dati che chiama Activity Data. Sulle TV Vizio, l'unico modo per disattivare anche Activity Data è riportare la TV alle impostazioni di fabbrica e rifiutarlo durante la configurazione.[^vizio-viewing]
 
 Alcune TV l'ACR non ce l'hanno proprio. I ricercatori non hanno trovato segni dell'ACR sulle Google TV di Hisense e TCL, sulla seconda Sony che hanno provato, né su una TV Westinghouse con Xumo.[^neu] Se sulla tua non trovi l'impostazione, il motivo potrebbe essere questo.
 
@@ -55,7 +55,7 @@ Premi Home, spostati a sinistra fino al menu e vai su <Path>Scelte sulla privacy
 Sulla Samsung provata dai ricercatori il tracciamento sembrava continuare comunque, quindi vale la pena anche [scollegare la tua da internet](#offline) o [bloccare gli indirizzi](#block).
 </Platform>
 <Platform name="lg">
-L'impostazione è in due posti, e questi sono i menu delle TV dal 2021 in poi. Disattiva Live Plus in <Path>Impostazioni --> Tutte le impostazioni --> Generale --> Sistema --> Impostazioni aggiuntive</Path>. Se sulla tua non c'è il menu «Generale», vai direttamente su «Sistema».[^lg-guide] Poi vai su <Path>Impostazioni --> Tutte le impostazioni --> Sostegno --> Privacy e Termini --> Contratti utente</Path>[^lg-ads] e revoca il consenso all'«Accordo sulla visualizzazione delle informazioni» (Viewing Information Agreement). LG dice che usa l'ACR solo se hai accettato quell'accordo, e che le funzioni principali della TV vanno anche senza.[^lg-privacy]
+L'impostazione è in due posti, e questi sono i menu delle TV dal 2021 in poi. Disattiva Live Plus in <Path>Impostazioni --> Tutte le impostazioni --> Generale --> Sistema --> Impostazioni aggiuntive</Path>. Se sulla tua non c'è il menu «Generale», vai direttamente su «Sistema».[^lg-guide] Poi vai su <Path>Impostazioni --> Tutte le impostazioni --> Sostegno --> Privacy e Termini --> Contratti utente</Path>[^lg-ads] e revoca il consenso all'«Accordo sulla visualizzazione delle informazioni» (Viewing Information Agreement), che riguarda i dati su quello che guardi. LG dice che usa l'ACR solo se hai accettato quell'accordo, e che le funzioni principali della TV vanno anche senza.[^lg-privacy]
 </Platform>
 <Platform name="hisense">
 Questi passaggi sono per una Hisense con VIDAA e vengono da un modello venduto nel Regno Unito, quindi sulla tua potrebbe essere un po' diverso. Vai su <Path>Impostazioni --> Supporto --> Esclusione di responsabilità e privacy (Disclaimer and Privacy) --> Condivisione dei dati, privacy ed EULA (Data Sharing, Privacy and EULA)</Path>. Togli la spunta da «Accetto il servizio di visualizzazione avanzata» (Agree to Enhanced Viewing Service) e da «Consenti la condivisione dei dati per vedere annunci pertinenti» (Allow Data Sharing to see Ads relevant to you), poi premi «Accetto» (Agree) per salvare.[^werneck]
@@ -73,7 +73,7 @@ Vai su <Path>Impostazioni --> Preferenze --> Impostazioni privacy</Path> e disat
 <Platform name="roku">
 Vai su <Path>Impostazioni --> Privacy --> Esperienza Smart TV (Smart TV Experience)</Path> e togli la spunta da «Riconoscimento automatico dei contenuti» (Automatic Content Recognition, ACR).[^roku-more] Sulle TV più vecchie si chiama «Utilizza informazioni dagli ingressi TV» (Use info from TV inputs).[^roku-ste] I passaggi sono gli stessi sulle TV Roku di altre marche, come TCL.[^which] Roku conserva quello che ha già raccolto.[^roku-more]
 
-Nel servizio di streaming della stessa Roku il tracciamento continua comunque,[^neu] quindi, se lo usi, conviene anche [scollegare la TV da internet](#offline) o [bloccare gli indirizzi](#block).
+Nel servizio di streaming gratuito di Roku il tracciamento continua comunque,[^neu] quindi, se lo usi, conviene anche [scollegare la TV da internet](#offline) o [bloccare gli indirizzi](#block).
 </Platform>
 <Platform name="vizio">
 Vai su <Path>All Settings --> Privacy & Legal --> Viewing Data</Path> e disattiva l'opzione. Sulle TV più vecchie si trova in Admin & Privacy. Vizio dice che così vengono eliminati anche i dati di visione che l'impostazione aveva raccolto da quella TV.[^vizio]
@@ -92,13 +92,13 @@ Finché una TV non è connessa a internet, non può inviare niente a chi l'ha pr
 
 Perderai le app integrate nella TV, che non si aggiornerà più da sola. Samsung, per esempio, permette comunque di aggiornarla con una chiavetta USB.[^samsung-usb]
 
-Anche molti box per lo streaming tengono traccia di quello che guardi.[^rtings] Quelli di Roku raccolgono dati sulle app che ci usi.[^roku-policy] Su Apple TV le app devono chiederti il permesso prima di tracciarti nelle app di altre aziende, e puoi impedire a tutte di chiedertelo in <Path>Impostazioni --> Generali --> Privacy e sicurezza --> Tracciamento</Path>.[^apple-tv]
+Anche molti box per lo streaming tengono traccia di quello che guardi.[^rtings] Quelli di Roku raccolgono dati sulle app che ci usi.[^roku-policy] Su Apple TV le app devono chiederti il permesso prima di tracciarti nelle app di altre aziende, e puoi bloccare tutte queste richieste in una volta in <Path>Impostazioni --> Generali --> Privacy e sicurezza --> Tracciamento</Path>.[^apple-tv]
 </Tip>
 
 <Tip id="block" priority="advanced" effort={10} title="Blocca gli indirizzi del tracciamento sulla rete di casa">
 Se usi <App name="Pi-hole" /> o <App name="AdGuard Home" />, puoi impedire alla TV di raggiungere i server usati dall'ACR. I ricercatori pubblicano [una lista di blocco](https://github.com/IlgarNEU/Watching-the-Watchers/tree/main/Blocklist) che puoi aggiungere a entrambi, e nel loro laboratorio non ha creato problemi alle TV né all'immagine.[^neu] Se non hai ancora nessuno dei due, c'è una guida per [configurarne uno](/it/guide/block-ads-everywhere/).
 
-La lista serve soprattutto con le TV Samsung e Roku, perché è lì che l'impostazione lascia dei buchi e la lista copre i server in questione. Con una Sony potrebbe non funzionare, perché le TV Sony cercano gli indirizzi su una connessione cifrata che il tuo ad blocker non può vedere. Il server principale che i ricercatori hanno trovato sulle TV Vizio appartiene al cloud di Amazon e lo usano anche altri servizi, quindi, per evitare che qualcos'altro smetta di funzionare, la lista non lo blocca, a meno che non sia tu ad attivare la riga corrispondente. Inoltre ogni tanto gli indirizzi cambiano, perciò ricordati di aggiornare la lista.[^blocklist]
+La lista serve soprattutto con le TV Samsung e Roku, perché lì l'impostazione lascia dei buchi e la lista copre proprio i server in questione. Con una Sony potrebbe non funzionare, perché le TV Sony chiedono gli indirizzi dei server attraverso una connessione cifrata, che il tuo ad blocker non può leggere. Il server principale che i ricercatori hanno trovato sulle TV Vizio appartiene al cloud di Amazon e lo usano anche altri servizi, quindi, per evitare che qualcos'altro smetta di funzionare, la lista non lo blocca, a meno che non sia tu ad attivare la riga corrispondente. Inoltre ogni tanto gli indirizzi cambiano, perciò ricordati di aggiornare la lista.[^blocklist]
 </Tip>
 
 <Tip id="ads" priority="optional" effort={3} title="Disattiva anche gli annunci personalizzati e il microfono">

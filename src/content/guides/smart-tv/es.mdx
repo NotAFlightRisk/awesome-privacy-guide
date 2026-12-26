@@ -6,7 +6,7 @@ sha: "affc0f1c80795fd292995e1e98ea54648bddca66"
 ---
 
 <Short>
-[Desactiva el ajuste que reconoce lo que hay en pantalla](#turn-off), que casi cada marca llama de una forma distinta. Cuando un equipo de investigación lo puso a prueba en 2026, eso bastó para detener el rastreo en los televisores LG, en los Fire TV de Amazon, en el Google TV de Sony y en VIDAA, el sistema que llevan algunos Hisense. En los Samsung y los Vizio, en cambio, el rastreo pareció continuar. Y en los Roku TV, el rastreo sigue en el servicio de streaming de la propia Roku, porque el ajuste no lo incluye. Si tienes uno de esos tres, o si prefieres no depender de un ajuste, [desconecta también el televisor de tu red Wi-Fi](#offline) y usa un dispositivo de streaming aparte.
+[Desactiva el ajuste que reconoce lo que hay en pantalla](#turn-off), que casi cada marca llama de una forma distinta. Cuando un equipo de investigación lo puso a prueba en 2026, eso bastó para detener el rastreo en los televisores LG, en los Fire TV de Amazon, en el Google TV de Sony y en VIDAA, el sistema que llevan algunos Hisense. En los Samsung y los Vizio, en cambio, el rastreo pareció continuar. Y en los Roku TV, el rastreo sigue en el servicio de streaming gratuito de la propia Roku, porque el ajuste no lo incluye. Si tienes uno de esos tres, o si prefieres no depender de un ajuste, [desconecta también el televisor de tu red Wi-Fi](#offline) y usa un dispositivo de streaming aparte.
 </Short>
 
 ## Qué sabe tu televisor sobre lo que ves
@@ -22,11 +22,11 @@ Depende del televisor. El equipo repitió todas las pruebas con el ACR desactiva
 - En LG, Fire TV, VIDAA y un televisor Sony con Google TV, el tráfico del ACR se detuvo.
 - En Samsung, siguió saliendo tráfico que parecía de ACR en las 30 pruebas hechas con el servicio de streaming de la propia Samsung, en 41 de las 60 hechas con la antena y en 18 de las 30 hechas con algo conectado por HDMI.
 - En Vizio, desactivarlo no cambió nada que el equipo pudiera ver.
-- En Roku, el ACR siguió activo en el servicio de streaming de la propia Roku, que el ajuste no incluye. Con los programas que llegan por antena, el ajuste funcionó en uno de los dos televisores que probó el equipo y, en el otro, en cerca del 90 % de las pruebas.
+- En Roku, el ACR siguió activo en el servicio de streaming gratuito de la propia Roku, que el ajuste no incluye. Con los programas que llegan por antena, desactivar el ajuste detuvo el ACR en uno de los dos televisores que probó el equipo y, en el otro, en cerca del 90 % de las pruebas.
 
 Casi todos estos sistemas cifran lo que envían, así que el equipo no puede decir qué contenía ese tráfico ni qué hicieron con él las empresas. Además, de la mayoría de los sistemas solo tenía uno o dos televisores, todos vendidos en Estados Unidos. Un estudio anterior, de 2024, con televisores Samsung y LG del Reino Unido y de Estados Unidos, concluyó que desactivar el ACR sí funcionaba en las dos marcas[^imc]. Los dos estudios no coinciden en el caso de Samsung, así que esta guía se queda con el más reciente.
 
-En cualquier televisor, este ajuste solo afecta al reconocimiento de lo que hay en pantalla. Roku sigue recopilando datos sobre qué apps de streaming usas y lo que haces en su pantalla de inicio[^roku-policy], y Vizio tiene un ajuste aparte para lo que llama Activity Data, que solo puedes desactivar si restableces el televisor y dices que no al volver a configurarlo[^vizio-viewing].
+En cualquier televisor, este ajuste solo afecta al reconocimiento de lo que hay en pantalla. Roku sigue recopilando datos sobre qué apps de streaming usas y lo que haces en su pantalla de inicio[^roku-policy], y Vizio tiene un ajuste aparte para lo que llama Activity Data, que solo puedes desactivar si devuelves el televisor a los ajustes de fábrica y dices que no al volver a configurarlo[^vizio-viewing].
 
 Algunos televisores ni siquiera tienen ACR. El equipo no encontró indicios de ACR en los Google TV de Hisense y TCL, en el segundo Sony que probó ni en un televisor Westinghouse que usa Xumo[^neu]. Si no encuentras el ajuste en el tuyo, puede que sea por eso.
 
@@ -73,7 +73,7 @@ Ve a <Path>Configuración --> Preferencias --> Configuración de privacidad</Pat
 <Platform name="roku">
 Ve a <Path>Configuración --> Privacidad --> Experiencia Smart TV</Path> y desmarca «Reconocimiento automático de contenido» (Automatic Content Recognition, ACR)[^roku-more]. En los más antiguos se llama «Usar información de las entradas de TV» (Use info from TV inputs)[^roku-ste]. Es igual en los Roku TV de otras marcas, como TCL[^which]. Roku se queda con lo que ya haya recopilado[^roku-more].
 
-Aun así, el rastreo sigue en el servicio de streaming de la propia Roku[^neu], así que, si lo usas, conviene también [dejar el televisor sin internet](#offline) o [bloquear las direcciones](#block).
+Aun así, el rastreo sigue en el servicio de streaming gratuito de la propia Roku[^neu], así que, si lo usas, conviene también [dejar el televisor sin internet](#offline) o [bloquear las direcciones](#block).
 </Platform>
 <Platform name="vizio">
 Ve a <Path>All Settings --> Privacy & Legal --> Viewing Data</Path> y desactívalo. En los televisores más antiguos está en Admin & Privacy. Vizio dice que así también se borran los datos de visualización que se habían recopilado de ese televisor con el ajuste activado[^vizio].
@@ -92,7 +92,7 @@ Mientras un televisor no esté conectado a internet, no puede enviarle nada a su
 
 Te quedarás sin las apps integradas en el televisor, y dejará de actualizarse solo. Samsung, por ejemplo, permite actualizarlo con una memoria USB[^samsung-usb].
 
-Muchos dispositivos de streaming también registran lo que ves[^rtings]. Los de Roku recopilan datos sobre las apps que usas en ellos[^roku-policy]. En un Apple TV, las apps tienen que pedirte permiso antes de rastrear lo que haces en las apps de otras empresas, y puedes impedir que te lo pidan en <Path>Ajustes --> General --> Privacidad y seguridad --> Rastreo</Path>[^apple-tv].
+Muchos dispositivos de streaming también registran lo que ves[^rtings]. Los de Roku recopilan datos sobre las apps que usas en ellos[^roku-policy]. En un Apple TV, las apps tienen que pedirte permiso antes de rastrear lo que haces en las apps de otras empresas, y puedes bloquear todas esas peticiones a la vez en <Path>Ajustes --> General --> Privacidad y seguridad --> Rastreo</Path>[^apple-tv].
 </Tip>
 
 <Tip id="block" priority="advanced" effort={10} title="Bloquea las direcciones de rastreo en tu red de casa">

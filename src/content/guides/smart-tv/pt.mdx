@@ -6,7 +6,7 @@ sha: "affc0f1c80795fd292995e1e98ea54648bddca66"
 ---
 
 <Short>
-[Desative a opção que reconhece o que está na tela](#turn-off), que tem um nome diferente em quase toda marca de TV. Num teste feito em 2026, isso bastou nas TVs da LG, nas Fire TV da Amazon, nas da Sony com Google TV e nas que usam o VIDAA, como algumas da Hisense. Nas TVs da Samsung e da Vizio, o rastreamento pareceu continuar mesmo assim. Nas TVs com Roku, o rastreamento continua no serviço de streaming da própria Roku, que a opção não cobre. Se a sua está num desses três casos, ou se você prefere não depender de uma opção no menu, [tire também a TV do Wi-Fi](#offline) e assista por um aparelho de streaming separado, daqueles que se ligam na entrada HDMI.
+[Desative a opção que reconhece o que está na tela](#turn-off), que tem um nome diferente em quase toda marca de TV. Num teste feito em 2026, isso bastou para parar o rastreamento nas TVs da LG, nas Fire TV da Amazon, nas da Sony com Google TV e nas que usam o VIDAA, como algumas da Hisense. Nas TVs da Samsung e da Vizio, o rastreamento pareceu continuar mesmo assim. Nas TVs com sistema Roku, o rastreamento continua no serviço de streaming gratuito da própria Roku, que a opção não cobre. Se a sua TV é Samsung, Vizio ou tem sistema Roku, ou se você prefere não depender de uma opção no menu, [tire também a TV do Wi-Fi](#offline) e assista por um aparelho de streaming separado, daqueles que se ligam na entrada HDMI.
 </Short>
 
 ## O que a sua TV sabe sobre o que você assiste
@@ -22,7 +22,7 @@ Depende da TV. Os pesquisadores repetiram todos os testes com o ACR desativado e
 - Na LG, na Fire TV, no VIDAA e numa TV da Sony com Google TV, o tráfego do ACR parou.
 - Na Samsung, um tráfego parecido com o do ACR continuou em todos os 30 testes do serviço de streaming da própria Samsung, em 41 dos 60 com a antena e em 18 dos 30 com algo ligado na HDMI.
 - Na Vizio, desativar o ACR não fez nenhuma diferença que os pesquisadores conseguissem ver.
-- Na Roku, o ACR continuou no serviço de streaming da própria Roku, que a opção não cobre. Nos programas que chegam pela antena, a opção funcionou em uma das duas TVs testadas e em cerca de 90% dos testes na outra.
+- Na Roku, o ACR continuou no serviço de streaming gratuito da própria Roku, que a opção não cobre. Nos programas que chegam pela antena, desativar a opção parou o ACR em uma das duas TVs testadas e, na outra, em cerca de 90% dos testes.
 
 Quase todos esses sistemas criptografam o que enviam, então os pesquisadores não têm como dizer o que havia ali nem o que as empresas fizeram com isso. Eles também só tinham uma ou duas TVs da maioria dos sistemas, todas vendidas nos Estados Unidos. Um estudo anterior, de 2024, com TVs da Samsung e da LG no Reino Unido e nos Estados Unidos, constatou que desativar o ACR interrompia o envio nas duas marcas.[^imc] Os dois estudos discordam sobre a Samsung, então este guia segue o mais recente.
 
@@ -71,9 +71,9 @@ Vá em <Path>Configurações --> Configuração inicial --> Samba Interactive TV
 Vá em <Path>Configurações --> Preferências --> Configurações de Privacidade</Path> e desative Reconhecimento Automático de Conteúdo (Automatic Content Recognition). Aproveite para desativar também Coletar Dados de Uso de Apps e da TV Aberta (Collect App and Over-the-Air Usage). Os nomes em inglês são os das Fire TV da Panasonic, então podem mudar um pouco na sua.[^which]
 </Platform>
 <Platform name="roku">
-Vá em <Path>Configurações --> Privacidade --> Experiência de Smart TV (Smart TV Experience)</Path> e desmarque Reconhecimento Automático de Conteúdo (Automatic Content Recognition, ou ACR).[^roku-more] Nas TVs mais antigas, a opção se chama Usar informações das entradas da TV (Use info from TV inputs).[^roku-ste] O caminho é o mesmo nas TVs com Roku de outras marcas, como a TCL.[^which] A Roku guarda o que já coletou.[^roku-more]
+Vá em <Path>Configurações --> Privacidade --> Experiência de Smart TV (Smart TV Experience)</Path> e desmarque Reconhecimento Automático de Conteúdo (Automatic Content Recognition, ou ACR).[^roku-more] Nas TVs mais antigas, a opção se chama Usar informações das entradas da TV (Use info from TV inputs).[^roku-ste] O caminho é o mesmo nas TVs com sistema Roku de outras marcas, como a TCL.[^which] A Roku guarda o que já coletou.[^roku-more]
 
-Mesmo assim, o rastreamento continua no serviço de streaming da própria Roku.[^neu] Se você usa esse serviço, vale a pena também [deixar a TV sem internet](#offline) ou [bloquear os endereços](#block).
+Mesmo assim, o rastreamento continua no serviço de streaming gratuito da própria Roku.[^neu] Se você usa esse serviço, vale a pena também [deixar a TV sem internet](#offline) ou [bloquear os endereços](#block).
 
 <Local>
 O manual da Roku TV para o Brasil (versão 15.0) explica as configurações de privacidade sem mencionar essa opção nem o ACR.[^roku-br] Isso não quer dizer que a sua TV não tenha a opção, então confira o menu mesmo assim.
@@ -96,13 +96,13 @@ Enquanto uma TV não está conectada à internet, ela não consegue enviar nada 
 
 Você vai perder os apps que vêm na TV, e ela vai parar de se atualizar sozinha. Mas dá para atualizar algumas por um pen drive, como as da Samsung.[^samsung-usb]
 
-Muitos aparelhos de streaming também rastreiam o que você assiste.[^rtings] Os da Roku coletam dados sobre os apps que você usa neles.[^roku-policy] Na Apple TV, os apps precisam pedir permissão antes de rastrear você em apps de outras empresas, e dá para impedir que qualquer um deles peça em <Path>Ajustes --> Geral --> Privacidade e Segurança --> Rastreamento</Path>.[^apple-tv]
+Muitos aparelhos de streaming também rastreiam o que você assiste.[^rtings] Os da Roku coletam dados sobre os apps que você usa neles.[^roku-policy] Na Apple TV, os apps precisam pedir permissão antes de rastrear você em apps de outras empresas, e dá para bloquear todos esses pedidos de uma vez em <Path>Ajustes --> Geral --> Privacidade e Segurança --> Rastreamento</Path>.[^apple-tv]
 </Tip>
 
 <Tip id="block" priority="advanced" effort={10} title="Bloqueie os endereços de rastreamento na sua rede">
 Se você usa o <App name="Pi-hole" /> ou o <App name="AdGuard Home" />, dá para impedir que a TV chegue aos servidores que o ACR usa. Os pesquisadores publicam [uma lista de bloqueio](https://github.com/IlgarNEU/Watching-the-Watchers/tree/main/Blocklist) que você pode adicionar a qualquer um dos dois, e, no laboratório deles, ela não causou problemas nas TVs nem afetou a imagem.[^neu] Se você ainda não tem nenhum dos dois, há um guia que ensina a [instalar um](/pt/guias/block-ads-everywhere/).
 
-É nas TVs da Samsung e nas que usam Roku que isso mais ajuda, já que foi nelas que a opção deixou brechas e a lista cobre os servidores envolvidos. Numa TV da Sony, pode não funcionar, porque as TVs da marca consultam os endereços por uma conexão criptografada que o seu bloqueador não consegue ver. O principal servidor que os pesquisadores encontraram nas TVs da Vizio fica na nuvem da Amazon, e outros serviços também o usam. Para não correr o risco de atrapalhar outra coisa, a lista não bloqueia esse servidor, a menos que você mesmo ative a linha dele na lista. Os endereços também mudam de vez em quando, então atualize a lista de tempos em tempos.[^blocklist]
+É nas TVs da Samsung e nas que usam Roku que isso mais ajuda, já que nelas a opção deixa brechas e a lista cobre os servidores envolvidos. Numa TV da Sony, pode não funcionar, porque as TVs da marca consultam os endereços por uma conexão criptografada que o seu bloqueador não consegue ver. O principal servidor que os pesquisadores encontraram nas TVs da Vizio fica na nuvem da Amazon, e outros serviços também o usam. Para não correr o risco de atrapalhar outra coisa, a lista não bloqueia esse servidor, a menos que você mesmo ative a linha dele na lista. Os endereços também mudam de vez em quando, então atualize a lista de tempos em tempos.[^blocklist]
 </Tip>
 
 <Tip id="ads" priority="optional" effort={3} title="Desative também os anúncios personalizados e o microfone">
