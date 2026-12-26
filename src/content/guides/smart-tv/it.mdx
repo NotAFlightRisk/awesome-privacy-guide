@@ -1,0 +1,141 @@
+---
+title: "Come impedire alla smart TV di tracciare quello che guardi"
+description: "In un test del 2026, disattivare l'ACR ha funzionato del tutto solo su 4 dei 7 sistemi per smart TV che lo usano. Ecco come si fa e cosa fare se non basta."
+source: "76bbe4a76ac595e1"
+sha: "affc0f1c80795fd292995e1e98ea54648bddca66"
+---
+
+<Short>
+[Disattiva l'impostazione che riconosce quello che c'è sullo schermo](#turn-off), che su quasi ogni marca di TV ha un nome diverso. Quando alcuni ricercatori l'hanno messa alla prova nel 2026, questo è bastato a fermare il tracciamento su LG, su Amazon Fire TV, sulla Google TV di Sony e su VIDAA, il sistema di alcune TV Hisense. Sulle TV Samsung e Vizio, invece, il tracciamento sembrava continuare anche dopo. Sulle TV Roku il tracciamento continua nel servizio di streaming della stessa Roku, che l'impostazione non copre. Se hai una di queste tre, o se preferisci non affidarti solo a un'impostazione, [scollega la TV dal Wi-Fi](#offline) e per lo streaming usa un box o una chiavetta a parte.
+</Short>
+
+## Cosa sa la TV di quello che guardi
+
+La maggior parte delle smart TV è in grado di riconoscere quello che c'è sullo schermo. Preleva minuscoli campioni dell'immagine o dell'audio e li invia, oppure ne invia un'impronta, a un'azienda che li confronta con un archivio di programmi, film e pubblicità. Si chiama riconoscimento automatico dei contenuti, o ACR dalla sigla inglese, e quello che scopre può servire a scegliere gli annunci che vedi oppure essere rivenduto.[^neu]
+
+Non riguarda solo quello che guardi in streaming. I ricercatori della Northeastern University hanno provato 12 TV vendute negli Stati Uniti, con otto sistemi diversi in tutto, e hanno trovato l'ACR su sette degli otto. Tutti e sette lo usavano sui programmi ricevuti con l'antenna, e cinque lo usavano su qualunque cosa fosse collegata alla porta HDMI, che può essere un decoder, una console o un portatile. Nessuno lo usava su Netflix o YouTube,[^neu] anche se le app stesse possono comunque tenere traccia di quello che guardi.[^roku-ste]
+
+## Disattivare l'ACR funziona?
+
+Dipende dalla TV. I ricercatori hanno ripetuto tutti i test con l'ACR disattivato e hanno guardato che cosa inviava ancora ogni TV:[^neu]
+
+- Su LG, Fire TV, VIDAA e una TV Sony con Google TV, il traffico dell'ACR si è fermato.
+- Su Samsung, il traffico che sembrava quello dell'ACR è continuato in tutti e 30 i test con il servizio di streaming della stessa Samsung, in 41 dei 60 con l'antenna e in 18 dei 30 con qualcosa collegato alla porta HDMI.
+- Su Vizio non è cambiato niente, almeno per quello che i ricercatori sono riusciti a vedere.
+- Su Roku l'ACR ha continuato a funzionare nel servizio di streaming della stessa Roku, che l'impostazione non copre. Per i programmi ricevuti con l'antenna, l'impostazione ha funzionato su una delle due TV provate, e sull'altra in circa il 90% dei test.
+
+Quasi tutti questi sistemi cifrano quello che inviano, quindi i ricercatori non possono dire che cosa ci fosse dentro, né che cosa ne abbiano fatto le aziende. In più, per la maggior parte dei sistemi avevano solo una o due TV, tutte vendute negli Stati Uniti. Uno studio precedente, del 2024, su TV Samsung e LG nel Regno Unito e negli Stati Uniti aveva rilevato che, disattivando l'impostazione, l'ACR si fermava davvero su entrambe le marche.[^imc] Su Samsung i due studi non concordano, quindi questa guida segue il più recente.
+
+Su qualsiasi TV, questa impostazione riguarda solo il riconoscimento di quello che c'è sullo schermo. Roku continua a raccogliere dati sulle app di streaming che usi e su cosa fai nella sua schermata Home,[^roku-policy] e Vizio ha un'impostazione a parte per i dati che chiama Activity Data. L'unico modo per disattivare anche quella è riportare la TV alle impostazioni di fabbrica e dire di no durante la configurazione.[^vizio-viewing]
+
+Alcune TV l'ACR non ce l'hanno proprio. I ricercatori non hanno trovato segni dell'ACR sulle Google TV di Hisense e TCL, sulla seconda Sony che hanno provato, né su una TV Westinghouse con Xumo.[^neu] Se sulla tua non trovi l'impostazione, il motivo potrebbe essere questo.
+
+## Cosa fare
+
+<Tip id="setup" priority="essential" effort={2} title="Se la TV è nuova, di' di no mentre la configuri">
+Dire di no subito è più facile che andare a cercare l'impostazione dopo. In un'analisi fatta nel Regno Unito su una TV Hisense, la schermata degli accordi si apriva con la voce «Seleziona tutto» evidenziata, e premerla vuol dire mettere la spunta al tracciamento insieme alle condizioni di cui la TV ha bisogno.[^werneck] Quindi scorri le voci una per una. Di solito alla TV servono solo le condizioni d'uso e l'informativa sulla privacy, perciò lascia fuori tutto quello che riguarda le informazioni di visualizzazione, il riconoscimento vocale o gli annunci.
+
+Un aggiornamento software o un ripristino di fabbrica possono far ricomparire quelle schermate. LG dice che, dopo l'uno o l'altro, le sue TV potrebbero chiederti di rivedere gli accordi,[^lg-agreements] quindi non premere «Seleziona tutto» solo per farle sparire.
+
+<Region place="uk">
+Secondo l'ICO, l'autorità britannica per la privacy, un produttore di TV ha bisogno del tuo consenso per usare l'ACR a scopi pubblicitari. Nel suo esempio di come si fa correttamente, l'ACR resta disattivato finché non dici di sì, e il sì e il no hanno la stessa evidenza.[^ico-guidance] A giugno 2026 ha annunciato che avrebbe controllato se i produttori di TV rispettano la legge.[^ico-news]
+</Region>
+<Region place="us">
+A dicembre 2025 il Texas ha fatto causa a cinque produttori di TV per l'ACR.[^texas-suit] Da allora Samsung e LG hanno raggiunto ciascuna un accordo con lo Stato, impegnandosi a non raccogliere i dati di visione dei texani senza il loro consenso informato.[^texas-samsung][^texas-lg] Se sulla tua TV compare una nuova schermata sulla privacy, leggila prima di premere OK.
+</Region>
+</Tip>
+
+<Tip id="turn-off" priority="essential" effort={5} title="Disattiva l'impostazione che riconosce cosa c'è sullo schermo">
+Quasi nessun produttore la chiama ACR nei menu, quindi cerca il nome che trovi qui sotto. I menu cambiano da un modello all'altro e con gli aggiornamenti, perciò sulla tua TV la voce potrebbe essere una o due schermate più in là.
+
+<Platforms>
+<Platform name="samsung">
+Premi Home, spostati a sinistra fino al menu e vai su <Path>Scelte sulla privacy (Privacy Choices) --> Termini e condizioni, Informativa sulla privacy</Path>.[^samsung-path] Togli la spunta da «Servizi basati sulle informazioni di visualizzazione», poi seleziona OK per salvare.[^which] Samsung dice che puoi revocare il consenso in qualsiasi momento.[^samsung-acr]
+
+Sulla Samsung provata dai ricercatori il tracciamento sembrava continuare comunque, quindi vale la pena anche [scollegare la tua da internet](#offline) o [bloccare gli indirizzi](#block).
+</Platform>
+<Platform name="lg">
+L'impostazione è in due posti, e questi sono i menu delle TV dal 2021 in poi. Disattiva Live Plus in <Path>Impostazioni --> Tutte le impostazioni --> Generale --> Sistema --> Impostazioni aggiuntive</Path>. Se sulla tua non c'è il menu «Generale», vai direttamente su «Sistema».[^lg-guide] Poi vai su <Path>Impostazioni --> Tutte le impostazioni --> Sostegno --> Privacy e Termini --> Contratti utente</Path>[^lg-ads] e revoca il consenso all'«Accordo sulla visualizzazione delle informazioni» (Viewing Information Agreement). LG dice che usa l'ACR solo se hai accettato quell'accordo, e che le funzioni principali della TV vanno anche senza.[^lg-privacy]
+</Platform>
+<Platform name="hisense">
+Questi passaggi sono per una Hisense con VIDAA e vengono da un modello venduto nel Regno Unito, quindi sulla tua potrebbe essere un po' diverso. Vai su <Path>Impostazioni --> Supporto --> Esclusione di responsabilità e privacy (Disclaimer and Privacy) --> Condivisione dei dati, privacy ed EULA (Data Sharing, Privacy and EULA)</Path>. Togli la spunta da «Accetto il servizio di visualizzazione avanzata» (Agree to Enhanced Viewing Service) e da «Consenti la condivisione dei dati per vedere annunci pertinenti» (Allow Data Sharing to see Ads relevant to you), poi premi «Accetto» (Agree) per salvare.[^werneck]
+
+Non fermarti all'interruttore degli «Annunci personalizzati» (Personalised Ads), che è in un altro menu. L'analisi da cui arrivano questi passaggi mostra che, con solo quello disattivato, la TV continuava a inviare impronte dell'audio. Gli invii si sono fermati una volta tolta la spunta dal servizio di visualizzazione avanzata.[^werneck]
+
+Su altre TV Hisense, l'associazione britannica di consumatori Which? ha trovato l'impostazione in <Path>Impostazioni --> Sistema --> Privacy</Path>, con il nome «Esperienza Smart TV» (Smart TV Experience) o «Servizi di informazioni sulla visualizzazione» (Viewing Information Services).[^which] Se la tua ha Fire TV o Roku, segui invece i passaggi per quelle.
+</Platform>
+<Platform name="sony">
+Vai su <Path>Impostazioni --> Configurazione iniziale --> Samba Interactive TV</Path> e disattiva la funzione.[^which] Se lì non vedi «Configurazione iniziale», cercala in «Sistema», dove si trova sulle TV Sony più recenti.[^sony-guide] Samba TV è un'azienda a parte con cui Sony collabora. Se disattivi la funzione, Samba TV smette di raccogliere altri dati, ma per far cancellare la vecchia cronologia di visione devi scriverle un'email.[^sony]
+</Platform>
+<Platform name="fire-tv">
+Vai su <Path>Impostazioni --> Preferenze --> Impostazioni privacy</Path> e disattiva «Riconoscimento automatico dei contenuti» (Automatic Content Recognition). Già che ci sei, disattiva anche «Raccogli dati di utilizzo di app e over-the-air» (Collect App and Over-the-Air Usage), che riguarda le app e i programmi ricevuti con l'antenna. Sono i nomi che si trovano sulle Fire TV di Panasonic, quindi sulla tua potrebbero cambiare un po'.[^which]
+</Platform>
+<Platform name="roku">
+Vai su <Path>Impostazioni --> Privacy --> Esperienza Smart TV (Smart TV Experience)</Path> e togli la spunta da «Riconoscimento automatico dei contenuti» (Automatic Content Recognition, ACR).[^roku-more] Sulle TV più vecchie si chiama «Utilizza informazioni dagli ingressi TV» (Use info from TV inputs).[^roku-ste] I passaggi sono gli stessi sulle TV Roku di altre marche, come TCL.[^which] Roku conserva quello che ha già raccolto.[^roku-more]
+
+Nel servizio di streaming della stessa Roku il tracciamento continua comunque,[^neu] quindi, se lo usi, conviene anche [scollegare la TV da internet](#offline) o [bloccare gli indirizzi](#block).
+</Platform>
+<Platform name="vizio">
+Vai su <Path>All Settings --> Privacy & Legal --> Viewing Data</Path> e disattiva l'opzione. Sulle TV più vecchie si trova in Admin & Privacy. Vizio dice che così vengono eliminati anche i dati di visione che l'impostazione aveva raccolto da quella TV.[^vizio]
+
+I ricercatori non hanno visto nessuna differenza dopo averla disattivata, quindi segui anche il prossimo consiglio. Hanno scoperto inoltre che WatchFree+, il servizio di streaming gratuito di Vizio, rivela al tuo provider internet il titolo di quello che stai guardando, e non c'è nessuna impostazione che lo impedisca.[^neu]
+</Platform>
+</Platforms>
+</Tip>
+
+<Tip id="offline" priority="optional" effort={15} title="Scollega la TV da internet e usa un box o una chiavetta">
+Finché una TV non è connessa a internet, non può inviare niente a chi l'ha prodotta.[^rtings] Quindi attacca alla TV un box o una chiavetta per lo streaming, collega al Wi-Fi solo quello e usa la TV come schermo. È quello che suggeriscono i ricercatori,[^neu] perché così non devi fidarti che la TV rispetti le sue stesse impostazioni.
+
+1. Prima disattiva le impostazioni di tracciamento. Anche da scollegata, una TV potrebbe continuare a memorizzare quello che guardi, e secondo RTINGS probabilmente invierà tutto appena torna online, anche solo per un attimo.[^rtings]
+2. Nelle impostazioni di rete della TV, disconnettila e falle dimenticare la tua rete Wi-Fi, oppure stacca il cavo di rete.
+3. Da quel momento usa il box o la chiavetta per tutto lo streaming. I programmi ricevuti con l'antenna puoi continuare a vederli direttamente sulla TV.
+
+Perderai le app integrate nella TV, che non si aggiornerà più da sola. Samsung, per esempio, permette comunque di aggiornarla con una chiavetta USB.[^samsung-usb]
+
+Anche molti box per lo streaming tengono traccia di quello che guardi.[^rtings] Quelli di Roku raccolgono dati sulle app che ci usi.[^roku-policy] Su Apple TV le app devono chiederti il permesso prima di tracciarti nelle app di altre aziende, e puoi impedire a tutte di chiedertelo in <Path>Impostazioni --> Generali --> Privacy e sicurezza --> Tracciamento</Path>.[^apple-tv]
+</Tip>
+
+<Tip id="block" priority="advanced" effort={10} title="Blocca gli indirizzi del tracciamento sulla rete di casa">
+Se usi <App name="Pi-hole" /> o <App name="AdGuard Home" />, puoi impedire alla TV di raggiungere i server usati dall'ACR. I ricercatori pubblicano [una lista di blocco](https://github.com/IlgarNEU/Watching-the-Watchers/tree/main/Blocklist) che puoi aggiungere a entrambi, e nel loro laboratorio non ha creato problemi alle TV né all'immagine.[^neu] Se non hai ancora nessuno dei due, c'è una guida per [configurarne uno](/it/guide/block-ads-everywhere/).
+
+La lista serve soprattutto con le TV Samsung e Roku, perché è lì che l'impostazione lascia dei buchi e la lista copre i server in questione. Con una Sony potrebbe non funzionare, perché le TV Sony cercano gli indirizzi su una connessione cifrata che il tuo ad blocker non può vedere. Il server principale che i ricercatori hanno trovato sulle TV Vizio appartiene al cloud di Amazon e lo usano anche altri servizi, quindi, per evitare che qualcos'altro smetta di funzionare, la lista non lo blocca, a meno che non sia tu ad attivare la riga corrispondente. Inoltre ogni tanto gli indirizzi cambiano, perciò ricordati di aggiornare la lista.[^blocklist]
+</Tip>
+
+<Tip id="ads" priority="optional" effort={3} title="Disattiva anche gli annunci personalizzati e il microfono">
+Gli annunci personalizzati hanno un interruttore a parte, quindi disattivare l'ACR non sempre basta a disattivare anche quelli. Su una Samsung è nella stessa schermata di «Servizi basati sulle informazioni di visualizzazione».[^which] Su una LG dal 2023 in poi, vai su <Path>Impostazioni --> Tutte le impostazioni --> Sostegno --> Privacy e Termini --> Pubblicità</Path> e attiva «Limita il monitoraggio pubblicitario». Sulle LG più vecchie, «Pubblicità» è accanto a Live Plus, in «Impostazioni aggiuntive».[^lg-ads] Non vedrai meno annunci, solo annunci che non sono stati scelti per te.[^werneck]
+
+Se non parli mai con la TV, disattiva anche il riconoscimento vocale. Alcune hanno un microfono anche nella TV stessa, non solo nel telecomando, e un interruttore sulla scocca per spegnerlo.[^which]
+
+<Local>
+Anche i singoli canali italiani possono raccogliere dati, tramite HbbTV, la tecnologia che c'è dietro ai servizi interattivi e ai banner che ti chiedono il consenso mentre guardi il digitale terrestre. In uno studio con test fatti tra il 2021 e il 2022, 15 canali italiani su 20 si collegavano ad almeno un servizio di tracciamento prima ancora che si potesse accettare o rifiutare.[^hbbtv] È una cosa separata dall'ACR, quindi, se non usi i servizi interattivi, cerca HbbTV nelle impostazioni della TV e disattivalo.
+</Local>
+</Tip>
+
+Impostazioni verificate sulle pagine di assistenza dei produttori, su Which? e sulle note dei ricercatori a dicembre 2026.
+[^neu]: [Northeastern University: Watching the Watchers](https://watchingthewatchers.github.io/watchingthewatchers/)
+[^imc]: [UCL: il tracciamento delle smart TV solleva dubbi sulla privacy](https://www.ucl.ac.uk/news/2024/nov/smart-tv-tracking-raises-privacy-concerns)
+[^which]: [Which?: come impedire alla TV di spiarti](https://www.which.co.uk/news/article/how-to-stop-your-tv-spying-on-you-aM3mf4j04vU2)
+[^samsung-path]: [Samsung: come modificare le impostazioni della privacy sulla Samsung Smart TV](https://www.samsung.com/hk_en/support/tv-audio-video/how-to-adjust-privacy-settings-on-your-samsung-smart-tv/)
+[^samsung-acr]: [Samsung: la funzione di riconoscimento automatico dei contenuti (ACR)](https://www.samsung.com/us/support/answer/ANS10010616/)
+[^lg-agreements]: [LG: come accettare le condizioni del servizio su una smart TV LG](https://www.lg.com/uk/support/product-support/troubleshoot/help-library/cs-CT00008333-20155142857269/)
+[^lg-guide]: [LG: guida utente delle TV webOS](http://kr.eguide.lgappstv.com/manual/w26_tv/w26_eu02/ita.html)
+[^lg-ads]: [LG: Appaiono messaggi o immagini pubblicitarie mentre guardo la TV](https://www.lg.com/it/supporto/supporto-prodotto/risoluzione-anomalie/help-library/cs-CT52001071-20153387508381/)
+[^lg-privacy]: [LG: la privacy sulle smart TV LG](https://www.lg.com/us/newsroom/corporate/statement-understanding-privacy-on-lg-smart-tvs)
+[^werneck]: [Gabriel Werneck: cosa fa la mia TV Hisense in background](https://github.com/gwerneckp/vidaa-tv-spyware)
+[^sony]: [Sony: informazioni su Samba TV](https://www.sony.ca/en/electronics/support/articles/00182856)
+[^sony-guide]: [Sony: la guida delle BRAVIA 7 II e 9 II](https://helpguide.sony.net/tv/nga1/v1/en-142/print.html)
+[^roku-more]: [Roku: usare «More Ways to Watch» sulla TV Roku](https://support.roku.com/article/using-more-ways-to-watch-on-your-roku-tv)
+[^roku-ste]: [Roku: Smart TV Experience](https://docs.roku.com/published/smarttvexperience/en/US)
+[^roku-policy]: [Roku: informativa sulla privacy](https://docs.roku.com/published/userprivacypolicy/en/us)
+[^vizio]: [Vizio: informativa sulla privacy](https://www.vizio.com/en/terms/privacy-policy)
+[^vizio-viewing]: [Vizio: supplemento sui dati di visione (Viewing Data)](https://www.vizio.com/en/terms/privacy-policy/viewing-data-privacy-policy)
+[^rtings]: [RTINGS: come usare una smart TV offline](https://www.rtings.com/tv/learn/how-to-use-smart-tv-offline)
+[^samsung-usb]: [Samsung: Come aggiorno il mio Smart TV Samsung?](https://www.samsung.com/it/support/tv-audio-video/come-aggiornare-uno-smart-tv-samsung/)
+[^apple-tv]: [Apple: Regolare le impostazioni della privacy su Apple TV 4K](https://support.apple.com/it-it/guide/tv/atvb66239fa1/tvos)
+[^ico-guidance]: [ICO: quali informazioni usano i prodotti IoT?](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/online-tracking/guidance-for-consumer-internet-of-things-products-and-services/what-information-do-iot-products-use/)
+[^ico-news]: [ICO: cosa ci aspettiamo dal settore dei dispositivi smart](https://ico.org.uk/about-the-ico/media-centre/news-and-blogs/2026/06/setting-out-our-expectations-for-the-smart-device-industry/)
+[^texas-suit]: [Procuratore generale del Texas: Paxton fa causa a cinque grandi aziende di TV](https://www.texasattorneygeneral.gov/news/releases/attorney-general-paxton-sues-five-major-tv-companies-including-some-ties-ccp-spying-texans)
+[^texas-samsung]: [Procuratore generale del Texas: l'accordo con Samsung](https://www.texasattorneygeneral.gov/news/releases/attorney-general-paxton-secures-major-agreement-samsung-ensure-texans-are-protected-smart-tvs)
+[^texas-lg]: [Procuratore generale del Texas: l'accordo con LG](https://www.texasattorneygeneral.gov/news/releases/attorney-general-ken-paxton-secures-major-agreement-lg-protect-texans-privacy-and-stop-data-being)
+[^blocklist]: [Northeastern University: la lista di blocco per l'ACR](https://github.com/IlgarNEU/Watching-the-Watchers/blob/main/Blocklist/Blocklist.txt)
+[^hbbtv]: [NDSS Symposium: la privacy del protocollo HbbTV nel panorama europeo delle smart TV](https://www.ndss-symposium.org/wp-content/uploads/2023/02/ndss2023_f102_paper.pdf)

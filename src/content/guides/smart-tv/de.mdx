@@ -1,0 +1,142 @@
+---
+title: "So schaltest du das Tracking am Smart-TV aus"
+description: "Wo du ACR bei Samsung, LG, Sony und anderen findest. In einem Test von 2026 reichte das Ausschalten nur bei vier von sieben Systemen. Was sonst noch hilft."
+source: "76bbe4a76ac595e1"
+sha: "affc0f1c80795fd292995e1e98ea54648bddca66"
+---
+
+<Short>
+[Schalte die Einstellung aus, die erkennt, was auf dem Bildschirm läuft](#turn-off). Sie heißt bei fast jedem Hersteller anders. Als Forschende das 2026 getestet haben, stoppte das Ausschalten die Erkennung bei LG, Amazon Fire TV, Sonys Google TV und VIDAA, dem System auf manchen Fernsehern von Hisense. Bei Samsung und Vizio schien das Tracking danach weiterzugehen. Bei Fernsehern mit Roku geht es in Rokus eigenem Streamingdienst weiter, denn für den gilt die Einstellung nicht. Wenn du einen von diesen dreien hast oder dich nicht auf eine Einstellung verlassen willst, [nimm den Fernseher zusätzlich aus dem WLAN](#offline) und schau über eine separate Streaming-Box oder einen Streaming-Stick.
+</Short>
+
+## Was dein Fernseher mitbekommt
+
+Die meisten Smart-TVs können erkennen, was auf dem Bildschirm läuft. Sie nehmen winzige Proben vom Bild oder vom Ton und schicken sie, oder einen daraus berechneten Fingerabdruck, an eine Firma, die sie mit einer Sammlung von Sendungen, Filmen und Werbespots abgleicht. Das nennt sich automatische Inhaltserkennung, kurz ACR (vom englischen Automatic Content Recognition). Mit dem Ergebnis lässt sich Werbung für dich aussuchen, und es kann auch weiterverkauft werden.[^neu]
+
+ACR erfasst mehr als das, was du streamst. Forschende der Northeastern University haben 12 Fernseher aus dem US-Handel getestet, auf denen insgesamt acht verschiedene Systeme liefen, und bei sieben davon ACR gefunden. Alle sieben nutzten es beim Fernsehen über Antenne und fünf auch bei allem, was per HDMI angeschlossen war, ob Kabelreceiver, Spielkonsole oder Laptop. Bei Netflix oder YouTube nutzte es keins,[^neu] aber die Apps selbst können trotzdem festhalten, was du schaust.[^roku-ste]
+
+## Bringt das Ausschalten etwas?
+
+Das hängt vom Fernseher ab. Die Forschenden haben jeden Test mit ausgeschaltetem ACR wiederholt und sich angesehen, was die Fernseher dann noch verschickten:[^neu]
+
+- Bei LG, Fire TV, VIDAA und einem Sony-Fernseher mit Google TV hörte der ACR-Datenverkehr auf.
+- Bei Samsung lief Datenverkehr, der nach ACR aussah, in allen 30 Tests mit Samsungs eigenem Streamingdienst weiter, außerdem in 41 von 60 Tests mit Antenne und in 18 von 30 Tests, bei denen etwas per HDMI angeschlossen war.
+- Bei Vizio machte es keinen Unterschied, den die Forschenden erkennen konnten.
+- Bei Roku lief ACR in Rokus eigenem Streamingdienst weiter, denn für den gilt die Einstellung nicht. Beim Fernsehen über Antenne wirkte die Einstellung auf einem der beiden getesteten Geräte, auf dem anderen in etwa 90 % der Tests.
+
+Fast alle diese Systeme verschlüsseln, was sie verschicken. Die Forschenden können deshalb nicht sagen, was darin stand oder was die Firmen damit gemacht haben. Außerdem hatten sie von den meisten Systemen nur ein oder zwei Geräte, und alle waren für den US-Markt. Eine frühere Studie von 2024 hat Fernseher von Samsung und LG in Großbritannien und den USA untersucht, und dort hörte ACR nach dem Ausschalten bei beiden Herstellern auf.[^imc] Bei Samsung widersprechen sich die beiden Studien, deshalb richtet sich dieser Ratgeber nach der neueren.
+
+Bei allen Fernsehern geht es in dieser Einstellung nur darum, was auf dem Bildschirm erkannt wird. Roku erfasst weiterhin, welche Streaming-Apps du nutzt und was du auf dem Startbildschirm machst,[^roku-policy] und Vizio hat eine eigene Einstellung für das, was es Activity Data nennt. Diese Einstellung kannst du nur ausschalten, indem du den Fernseher zurücksetzt und bei der Einrichtung Nein dazu sagst.[^vizio-viewing]
+
+Manche Fernseher haben gar kein ACR. Keine Anzeichen von ACR fanden die Forschenden bei den Google-TV-Geräten von Hisense und TCL, bei dem zweiten Sony, den sie getestet haben, und bei einem Westinghouse-Fernseher mit Xumo.[^neu] Wenn du die Einstellung bei deinem nicht findest, kann das der Grund sein.
+
+## Was du tun kannst
+
+<Tip id="setup" priority="essential" effort={2} title="Sag bei einem neuen Fernseher gleich beim Einrichten Nein">
+Jetzt Nein zu sagen ist leichter, als die Einstellung später zu suchen. Eine Analyse aus Großbritannien beschreibt, wie das bei einem Hisense-Fernseher aussah: Als der Bildschirm mit den Vereinbarungen aufging, stand die Auswahl schon auf „Alle auswählen“ (Select All). Wer dort drückt, setzt das Häkchen nicht nur bei den Bedingungen, die der Fernseher braucht, sondern auch beim Tracking.[^werneck] Geh die Punkte also einzeln durch. Meistens braucht der Fernseher nur die Nutzungsbedingungen und die Datenschutzerklärung, also lass alles weg, was mit Sehgewohnheiten, Spracherkennung oder Werbung zu tun hat.
+
+Nach einem Software-Update oder dem Zurücksetzen auf die Werkseinstellungen können diese Bildschirme wieder auftauchen. LG schreibt, dass seine Fernseher dich nach beidem noch einmal durch die Vereinbarungen schicken können.[^lg-agreements] Drück dann nicht auf „Alle auswählen“, nur damit die Meldung verschwindet.
+
+<Region place="uk">
+Laut der britischen Datenschutzbehörde ICO braucht ein TV-Hersteller deine Einwilligung, um ACR für Werbung zu nutzen. In ihrem Beispiel dafür, wie es richtig geht, ist ACR aus, bis du Ja sagst, und Ja und Nein sind gleich deutlich zu sehen.[^ico-guidance] Im Juni 2026 kündigte sie an, zu prüfen, ob sich die TV-Hersteller an das Gesetz halten.[^ico-news]
+</Region>
+<Region place="us">
+Texas hat im Dezember 2025 fünf TV-Hersteller wegen ACR verklagt.[^texas-suit] Samsung und LG haben sich inzwischen mit dem Bundesstaat geeinigt und zugesagt, Sehdaten von Menschen in Texas nur mit deren informierter Einwilligung zu sammeln.[^texas-samsung][^texas-lg] Wenn auf deinem Fernseher ein neuer Datenschutzhinweis auftaucht, lies ihn, bevor du auf OK drückst.
+</Region>
+</Tip>
+
+<Tip id="turn-off" priority="essential" effort={5} title="Schalte die Einstellung aus, die erkennt, was läuft">
+Kaum ein Hersteller nennt sie im Menü ACR, such also nach dem Namen, der hier steht. Die Menüs unterscheiden sich je nach Modell und Update, deshalb kann sie bei dir ein, zwei Bildschirme weiter liegen.
+
+<Platforms>
+<Platform name="samsung">
+Drück die Home-Taste, geh nach links ins Menü und dann zu <Path>Datenschutzoptionen --> Geschäftsbedingungen, Datenschutzrichtlinie</Path>.[^samsung-path] Nimm das Häkchen bei den „Anzeigeinformationsdiensten“ (Viewing Information Services) weg und wähl „OK“, um das zu speichern.[^which] Laut Samsung kannst du den Dienst jederzeit abwählen.[^samsung-acr]
+
+Bei dem Samsung, den die Forschenden getestet haben, schien das Tracking trotzdem weiterzugehen. Es lohnt sich also, deinen zusätzlich [vom Internet zu trennen](#offline) oder [die Adressen zu blockieren](#block).
+</Platform>
+<Platform name="lg">
+Hier musst du an zwei Stellen ran, und so heißen die Menüs bei Fernsehern ab 2021. Schalte zuerst „Live Plus“ aus, unter <Path>Einstellungen --> Alle Einstellungen --> Allgemein --> System --> Zusätzliche Einstellungen</Path>. Gibt es bei dir kein Menü „Allgemein“, geh direkt zu „System“.[^lg-guide] Geh dann zu <Path>Einstellungen --> Alle Einstellungen --> Support --> Datenschutz und Allgemeine Geschäftsbedingungen --> Benutzervereinbarungen</Path>[^lg-ads] und zieh deine Zustimmung zur „Vereinbarung zu Sehgewohnheiten“ (Viewing Information Agreement) zurück. Laut LG läuft ACR nur, wenn du ihr zugestimmt hast, und die grundlegenden Funktionen des Fernsehers gehen auch ohne sie.[^lg-privacy]
+</Platform>
+<Platform name="hisense">
+Diese Schritte gelten für Hisense-Fernseher mit VIDAA. Sie stammen von einem Modell, das in Großbritannien verkauft wird, deshalb kann es bei dir etwas anders aussehen. Geh zu <Path>Einstellungen --> Support --> Haftungsausschluss und Datenschutz --> Datenfreigabe, Datenschutz und EULA</Path> (Data Sharing, Privacy and EULA). Nimm die Häkchen bei „Einem besseren erweiterten Anzeigedienst zustimmen“ (Agree to Enhanced Viewing Service) und „Datenfreigabe für relevante Werbung erlauben“ (Allow Data Sharing to see Ads relevant to you) weg und drück dann auf „Zustimmen“ (Agree), um das zu speichern.[^werneck]
+
+Hör nicht beim Schalter „Personalisierte Werbung“ auf, der in einem anderen Menü steckt. Die Analyse, aus der diese Schritte stammen, hat gezeigt, dass der Fernseher weiter Fingerabdrücke von seinem Ton verschickte, solange nur die personalisierte Werbung ausgeschaltet war. Erst als das Häkchen beim erweiterten Anzeigedienst weg war, hörte das auf.[^werneck]
+
+Auf anderen Hisense-Fernsehern hat Which? die Einstellung unter <Path>Einstellungen --> System --> Datenschutz</Path> gefunden. Dort heißt sie „Smart-TV-Erlebnis“ (Smart TV Experience) oder „Anzeigeinformationsdienste“ (Viewing Information Services).[^which] Läuft dein Hisense mit Fire TV oder Roku, nimm stattdessen die Schritte für dieses System.
+</Platform>
+<Platform name="sony">
+Geh zu <Path>Einstellungen --> Ersteinrichtung --> Samba Interactive TV</Path> und deaktiviere es.[^which] Wenn du dort keine „Ersteinrichtung“ siehst, schau unter „System“ nach. Bei neueren Sony-Fernsehern steht sie da.[^sony-guide] Samba TV ist eine eigenständige Firma, mit der Sony zusammenarbeitet. Nach dem Ausschalten sammelt sie keine weiteren Daten. Soll auch dein bisheriger Sehverlauf gelöscht werden, musst du Samba TV eine E-Mail schreiben.[^sony]
+</Platform>
+<Platform name="fire-tv">
+Geh zu <Path>Einstellungen --> Präferenzen --> Datenschutzeinstellungen</Path> und schalte „Automatische Inhaltserkennung“ aus. Wenn du schon mal da bist, schalte auch „App- und Übertragungsnutzung erfassen“ (Collect App and Over-the-Air Usage) aus. Which? hat das auf Panasonic-Fernsehern mit Fire TV nachgesehen, bei deinem können die Namen also etwas anders lauten.[^which]
+</Platform>
+<Platform name="roku">
+Geh zu <Path>Einstellungen --> Datenschutz --> Smart-TV-Erlebnis</Path> und nimm das Häkchen bei „Automatische Inhaltserkennung (ACR)“ weg.[^roku-more] Auf älteren Geräten heißt der Punkt „Informationen von TV-Eingängen verwenden“.[^roku-ste] Bei Roku-Fernsehern anderer Hersteller, etwa von TCL, ist es genauso.[^which] Was Roku schon gesammelt hat, behält es.[^roku-more]
+
+In Rokus eigenem Streamingdienst läuft das Tracking danach trotzdem weiter.[^neu] Wenn du ihn nutzt, lohnt es sich also, den Fernseher zusätzlich [vom Internet zu trennen](#offline) oder [die Adressen zu blockieren](#block).
+</Platform>
+<Platform name="vizio">
+Geh zu <Path>All Settings --> Privacy & Legal --> Viewing Data</Path> und schalte es aus. Auf älteren Fernsehern steht es unter „Admin & Privacy“. Laut Vizio werden damit auch die Sehdaten gelöscht, die über diese Einstellung von dem Fernseher gesammelt wurden.[^vizio]
+
+Die Forschenden konnten danach keinen Unterschied erkennen, setz also auch den nächsten Tipp um. Außerdem haben sie herausgefunden, dass WatchFree+, der kostenlose Streamingdienst von Vizio, deinem Internetanbieter den Namen der Sendung verrät, die du gerade schaust. Eine Einstellung, die das verhindert, gibt es nicht.[^neu]
+</Platform>
+</Platforms>
+</Tip>
+
+<Tip id="offline" priority="optional" effort={15} title="Trenn den Fernseher vom Internet und schau über eine Box oder einen Stick">
+Solange ein Fernseher nicht mit dem Internet verbunden ist, kann er nichts an seinen Hersteller schicken.[^rtings] Schließ also eine Streaming-Box oder einen Streaming-Stick an, verbinde die Box oder den Stick mit deinem WLAN und nutz den Fernseher als Bildschirm. Dazu raten auch die Forschenden,[^neu] denn so musst du dich nicht darauf verlassen, dass der Fernseher tut, was in seinen Einstellungen steht.
+
+1. Schalte zuerst die Tracking-Einstellungen aus. Auch ohne Internet speichert der Fernseher vielleicht weiter, was du schaust, und laut RTINGS schickt er wahrscheinlich alles ab, sobald er wieder verbunden ist, und sei es nur kurz.[^rtings]
+2. Trenn in den Netzwerkeinstellungen des Fernsehers die Verbindung und lösch dein WLAN aus den gespeicherten Netzwerken, oder zieh das Netzwerkkabel ab.
+3. Streame ab dann nur noch über die Box oder den Stick. Sendungen über Antenne kannst du weiterhin direkt am Fernseher schauen.
+
+Die eingebauten Apps des Fernsehers fallen damit weg, und er aktualisiert sich nicht mehr von selbst. Bei Samsung zum Beispiel kannst du Updates stattdessen mit einem USB-Stick installieren.[^samsung-usb]
+
+Viele Streaming-Boxen halten ebenfalls fest, was du schaust.[^rtings] Die von Roku sammeln Daten über die Apps, die du darauf nutzt.[^roku-policy] Auf einem Apple TV müssen Apps dich fragen, bevor sie dich über die Apps anderer Firmen hinweg tracken, und unter <Path>Einstellungen --> Allgemein --> Datenschutz & Sicherheit --> Tracking</Path> kannst du allen Apps schon das Fragen verbieten.[^apple-tv]
+</Tip>
+
+<Tip id="block" priority="advanced" effort={10} title="Blockier die Tracking-Adressen in deinem Heimnetz">
+Wenn bei dir <App name="Pi-hole" /> oder <App name="AdGuard Home" /> läuft, kannst du verhindern, dass der Fernseher die Server erreicht, die ACR nutzt. Die Forschenden veröffentlichen [eine Blockliste](https://github.com/IlgarNEU/Watching-the-Watchers/tree/main/Blocklist), die du in beiden eintragen kannst. In ihrem Labor funktionierten die Fernseher damit normal weiter, und auch das Bild litt nicht darunter.[^neu] Falls du noch keins von beiden hast, steht im [Ratgeber zum Werbeblocker fürs ganze WLAN](/de/ratgeber/block-ads-everywhere/), wie du es einrichtest.
+
+Am meisten bringt das bei Samsung und Roku, denn dort hatte die Einstellung Lücken, und die Liste deckt die Server ab, um die es dabei geht. Bei einem Sony klappt es womöglich nicht, weil Sonys Fernseher die Adressen über eine verschlüsselte Verbindung nachschlagen, in die dein Blocker nicht hineinsehen kann. Der wichtigste Server, den die Forschenden bei Vizio gefunden haben, gehört zu Amazons Cloud, und auch andere Dienste nutzen ihn. Damit nicht noch etwas anderes ausfällt, blockiert die Liste ihn nur, wenn du den Eintrag selbst aktivierst. Außerdem ändern sich die Adressen ab und zu, also aktualisier die Liste gelegentlich.[^blocklist]
+</Tip>
+
+<Tip id="ads" priority="optional" effort={3} title="Schalte auch personalisierte Werbung und das Mikrofon aus">
+Personalisierte Werbung hat einen eigenen Schalter und geht deshalb nicht immer mit aus, wenn du ACR ausschaltest. Bei Samsung ist er auf demselben Bildschirm wie die Anzeigeinformationsdienste.[^which] Bei LG-Fernsehern ab 2023 gehst du zu <Path>Einstellungen --> Alle Einstellungen --> Support --> Datenschutz und Allgemeine Geschäftsbedingungen --> Werbung</Path> und schaltest „Eingeschränktes AD-Tracking“ ein. Bei älteren steht „Werbung“ neben „Live Plus“ unter „Zusätzliche Einstellungen“.[^lg-ads] Du bekommst dann nicht weniger Werbung, sie wird nur nicht mehr für dich ausgesucht.[^werneck]
+
+Wenn du nie mit deinem Fernseher sprichst, schalte auch die Spracherkennung aus. Bei manchen Fernsehern steckt nicht nur in der Fernbedienung ein Mikrofon, sondern auch im Gerät selbst, und am Gehäuse ist ein Schalter, mit dem du es ausschaltest.[^which]
+
+<Local>
+In Deutschland ist auch HbbTV weit verbreitet, die Technik hinter dem roten Knopf auf der Fernbedienung. Darüber können die Sender selbst Daten über dich sammeln. Eine Studie hat 391 europäische HbbTV-Kanäle untersucht und im Schnitt rund vier Cookies pro Kanal gefunden. Ein Teil dieser Cookies dient dem Tracking.[^hbbtv] Wenn du den roten Knopf nie drückst, schalte HbbTV in den Einstellungen deines Fernsehers aus.
+</Local>
+</Tip>
+
+Die Einstellungen wurden im Dezember 2026 anhand der Hilfeseiten der Hersteller, der Anleitung von Which? und der Notizen der Forschenden geprüft.
+
+[^neu]: [Northeastern University: Watching the Watchers](https://watchingthewatchers.github.io/watchingthewatchers/)
+[^imc]: [UCL: Tracking durch Smart-TVs weckt Datenschutzbedenken](https://www.ucl.ac.uk/news/2024/nov/smart-tv-tracking-raises-privacy-concerns)
+[^which]: [Which?: So hältst du deinen Fernseher davon ab, dich auszuspionieren](https://www.which.co.uk/news/article/how-to-stop-your-tv-spying-on-you-aM3mf4j04vU2)
+[^samsung-path]: [Samsung: Datenschutzeinstellungen auf deinem Samsung Smart TV anpassen](https://www.samsung.com/hk_en/support/tv-audio-video/how-to-adjust-privacy-settings-on-your-samsung-smart-tv/)
+[^samsung-acr]: [Samsung: Die automatische Inhaltserkennung (ACR)](https://www.samsung.com/us/support/answer/ANS10010616/)
+[^lg-agreements]: [LG: Den Nutzungsbedingungen auf einem LG Smart TV zustimmen](https://www.lg.com/uk/support/product-support/troubleshoot/help-library/cs-CT00008333-20155142857269/)
+[^lg-guide]: [LG: Benutzeranleitung für webOS-Fernseher](http://kr.eguide.lgappstv.com/manual/w26_tv/w26_eu02/ger.html)
+[^lg-ads]: [LG Italien: Werbung am Fernseher ausschalten, auf Italienisch](https://www.lg.com/it/supporto/supporto-prodotto/risoluzione-anomalie/help-library/cs-CT52001071-20153387508381/)
+[^lg-privacy]: [LG: Datenschutz- und Sicherheitsgrundsatzerklärung](https://www.lg.com/de/newsroom/LG-Datenschutz--und-Sicherheitsgrundsatzerklaerung/)
+[^werneck]: [Gabriel Werneck: Was mein Hisense-Fernseher im Hintergrund macht](https://github.com/gwerneckp/vidaa-tv-spyware)
+[^sony]: [Sony: Informationen zu Samba TV](https://www.sony.ca/en/electronics/support/articles/00182856)
+[^sony-guide]: [Sony: Hilfe für den BRAVIA 7 II und 9 II](https://helpguide.sony.net/tv/nga1/v1/en-142/print.html)
+[^roku-more]: [Roku: „More Ways to Watch“ auf deinem Roku TV nutzen](https://support.roku.com/article/using-more-ways-to-watch-on-your-roku-tv)
+[^roku-ste]: [Roku: Smart TV-Erfahrung](https://docs.roku.com/published/smarttvexperience/de/US)
+[^roku-policy]: [Roku: Datenschutzrichtlinie](https://docs.roku.com/published/userprivacypolicy/en/us)
+[^vizio]: [Vizio: Datenschutzrichtlinie](https://www.vizio.com/en/terms/privacy-policy)
+[^vizio-viewing]: [Vizio: Zusatzerklärung zu Viewing Data](https://www.vizio.com/en/terms/privacy-policy/viewing-data-privacy-policy)
+[^rtings]: [RTINGS: Einen Smart-TV offline nutzen](https://www.rtings.com/tv/learn/how-to-use-smart-tv-offline)
+[^samsung-usb]: [Samsung: Software-Update am Smart TV durchführen](https://www.samsung.com/de/support/tv-audio-video/smart-tv-software-update/)
+[^apple-tv]: [Apple: Datenschutzeinstellungen auf dem Apple TV 4K anpassen](https://support.apple.com/de-de/guide/tv/atvb66239fa1/tvos)
+[^ico-guidance]: [ICO: Welche Informationen nutzen IoT-Produkte?](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/online-tracking/guidance-for-consumer-internet-of-things-products-and-services/what-information-do-iot-products-use/)
+[^ico-news]: [ICO: Was wir von den Herstellern smarter Geräte erwarten](https://ico.org.uk/about-the-ico/media-centre/news-and-blogs/2026/06/setting-out-our-expectations-for-the-smart-device-industry/)
+[^texas-suit]: [Generalstaatsanwalt von Texas: Paxton verklagt fünf große TV-Hersteller](https://www.texasattorneygeneral.gov/news/releases/attorney-general-paxton-sues-five-major-tv-companies-including-some-ties-ccp-spying-texans)
+[^texas-samsung]: [Generalstaatsanwalt von Texas: Einigung mit Samsung](https://www.texasattorneygeneral.gov/news/releases/attorney-general-paxton-secures-major-agreement-samsung-ensure-texans-are-protected-smart-tvs)
+[^texas-lg]: [Generalstaatsanwalt von Texas: Einigung mit LG](https://www.texasattorneygeneral.gov/news/releases/attorney-general-ken-paxton-secures-major-agreement-lg-protect-texans-privacy-and-stop-data-being)
+[^blocklist]: [Northeastern University: Die ACR-Blockliste](https://github.com/IlgarNEU/Watching-the-Watchers/blob/main/Blocklist/Blocklist.txt)
+[^hbbtv]: [Norbert Pohlmann: HbbTV und die Datensammelwut](https://norbert-pohlmann.com/artikel/hbbtv-und-die-datensammelwut-wie-sender-tracking-und-cookies-einsetzen/)

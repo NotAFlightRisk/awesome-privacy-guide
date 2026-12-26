@@ -1,0 +1,143 @@
+---
+title: "スマートテレビの追跡機能を止める"
+description: "スマートテレビが視聴内容を認識する機能（ACR）をオフにする方法を、メーカー別に紹介します。2026年の検証で完全に止まったOSは7種類中4種類だけなので、ほかの対策も説明します。"
+source: "76bbe4a76ac595e1"
+sha: "affc0f1c80795fd292995e1e98ea54648bddca66"
+---
+
+<Short>
+[画面の内容を認識する機能をオフにしてください](#turn-off)。機能の呼び名は、メーカーによって違います。研究者が2026年に検証したところ、LG、Amazon Fire TV、SonyのGoogle TV、そしてHisenseの一部の機種が使うVIDAAでは、これだけで十分でした。SamsungとVizioのテレビでは、オフにしたあとも、視聴内容の追跡が続いているようでした。Rokuのテレビでは、Roku自身の無料動画配信サービスがこの設定の対象外なので、そこでは追跡が続きます。この3つのどれかを使っている場合や、設定だけに頼りたくない場合は、オフにしたうえで[テレビのWi-Fi接続を切り](#offline)、外付けのストリーミング端末で見るようにしましょう。
+</Short>
+
+## テレビに知られていること
+
+スマートテレビのほとんどは、画面に映っているものを認識できます。映像や音声からごく小さなサンプルを取り、そのサンプルか、そこから作ったフィンガープリント（内容を見分けるための、指紋のようなデータ）を企業に送ります。企業は、それを番組や映画、広告のデータベースと照合します。これが自動コンテンツ認識（ACR）と呼ばれる技術で、わかった内容は、表示する広告を選ぶのに使われたり、ほかの会社に売られたりすることがあります[^neu]。
+
+対象は、ネットで配信されている動画だけではありません。Northeastern Universityの研究者が、米国で販売されているテレビ12台を調べたところ、使われていた8種類のOSのうち、7種類でACRが見つかりました。7種類ともアンテナで受信した番組に使っていて、うち5種類は、HDMIでつないだ機器の映像にも使っていました。つないだものがケーブルテレビのチューナーでも、ゲーム機でも、ノートパソコンでも同じです。NetflixやYouTubeに使っているものはありませんでしたが[^neu]、アプリのほうが視聴内容を記録していることはあります[^roku-ste]。
+
+## オフにすれば止まるのか
+
+テレビによります。研究者は、ACRをオフにしてすべてのテストをやり直し、それぞれのテレビがまだ何を送っているかを調べました[^neu]。
+
+- LG、Fire TV、VIDAAと、Google TVを搭載したSonyの1台では、ACRの通信が止まりました。
+- Samsungでは、ACRらしき通信が続きました。Samsung自身の無料動画配信サービスを使ったテストでは30回すべて、アンテナで受信した番組では60回のうち41回、HDMIで機器をつないだときは30回のうち18回です。
+- Vizioでは、研究者が見た限り、オフにしても何も変わりませんでした。
+- Rokuでは、設定の対象外であるRoku自身の無料動画配信サービスで、ACRが動き続けていました。アンテナで受信した番組については、試した2台のうち1台では止まり、もう1台では約90%のテストで止まりました。
+
+ほぼすべてのOSが送信するデータを暗号化しているので、中身が何だったのか、企業がそれをどう使ったのかは、研究者にもわかりません。また、ほとんどのOSについては1台か2台しか調べておらず、どれも米国で販売されているテレビです。英国と米国でSamsungとLGのテレビを調べた2024年の研究では、どちらのメーカーのテレビも、オフにすれば止まっていました[^imc]。Samsungについては2つの研究の結果が食い違っているため、このガイドでは新しいほうに従っています。
+
+どのテレビでも、この設定が関わるのは画面の内容の認識だけです。Rokuはその後も、どの配信アプリを使ったか、ホーム画面で何をしたかといった情報を集めます[^roku-policy]。Vizioには、Activity Dataと呼ばれるデータについて別の設定があり、これをオフにするには、テレビをリセットして、初期設定のときに断るしかありません[^vizio-viewing]。
+
+そもそもACRがないテレビもあります。HisenseとTCLのGoogle TV搭載テレビ、研究者が試したもう1台のSony、Xumoを搭載したWestinghouseのテレビでは、ACRの形跡は見つかりませんでした[^neu]。お使いのテレビで設定が見つからないなら、そのためかもしれません。
+
+## 追跡を止めるには
+
+<Tip id="setup" priority="essential" effort={2} title="新しいテレビなら初期設定で断る">
+あとで設定を探すより、最初に断っておくほうが簡単です。英国で、ある研究者がHisenseのテレビを設定したときは、「すべて選択（Select All）」にカーソルが合った状態で規約の画面が開きました。そのまま決定ボタンを押すと、テレビを使うのに必要な規約と一緒に、追跡の項目にもチェックが入ります[^werneck]。ですから、規約は1つずつ確認しましょう。テレビを使うのに必要なのは、たいてい利用規約とプライバシーポリシーだけなので、視聴情報や音声認識、広告に関するものには同意しないでおきます。
+
+ソフトウェアのアップデートや初期化をきっかけに、同じ画面がまた出てくることもあります。LGは、どちらのあとにも、規約の確認をもう一度求める場合があるとしています[^lg-agreements]。早く先に進みたいからといって、「すべて選択」を押さないようにしてください。
+
+<Region place="uk">
+英国のデータ保護当局であるICO（情報コミッショナー事務局）は、テレビメーカーがACRを広告に使うには、利用者の同意が必要だとしています。適切な例として示しているのは、利用者が「はい」を選ぶまでACRがオフになっていて、「はい」と「いいえ」が同じくらい目立つように表示される画面です[^ico-guidance]。2026年6月には、テレビメーカーが法律を守っているかどうかを確認していくと発表しました[^ico-news]。
+</Region>
+<Region place="us">
+テキサス州は2025年12月、ACRをめぐってテレビメーカー5社を提訴しました[^texas-suit]。このうちSamsungとLGはその後和解し、十分な説明に基づく同意がない限り、テキサス州民の視聴データを集めないことに合意しています[^texas-samsung][^texas-lg]。プライバシーに関する新しい画面がテレビに出てきたら、OKを押す前に内容を読んでください。
+</Region>
+</Tip>
+
+<Tip id="turn-off" priority="essential" effort={5} title="画面の内容を認識する機能をオフに">
+メニューに「ACR」と書いているメーカーはほとんどないので、下にある名前を探してください。メニューの場所は機種やアップデートによって変わるため、お使いのテレビでは、ここに書いた場所から1、2画面ほどずれているかもしれません。
+
+<Platforms>
+<Platform name="samsung">
+ホームボタンを押し、左に移動してメニューを開き、<Path>プライバシーの選択（Privacy Choices） --> 利用規約とプライバシーポリシー（Terms & Conditions, Privacy Policy）</Path>に進みます[^samsung-path]。「視聴情報サービス（Viewing Information Services）」のチェックを外し、OKを選んで保存してください[^which]。Samsungは、同意はいつでも取り消せるとしています[^samsung-acr]。
+
+ただし、研究者が調べたSamsungのテレビでは、オフにしても追跡が続いているようでした。[ネットから切り離す](#offline)か、[追跡用サーバーをブロックする](#block)対策も併せてしておくといいでしょう。
+</Platform>
+<Platform name="lg">
+設定は2か所にあり、ここで紹介するのは2021年以降のテレビのメニューです。まず<Path>設定 --> 詳細設定 --> 機器設定 --> システム --> 追加システム設定</Path>でLive Plusをオフにします。「機器設定」がない機種では、直接「システム」に進んでください[^lg-guide]。次に、<Path>設定 --> 詳細設定 --> サポート --> 利用規約 & 法的情報 --> 利用規約</Path>に進み[^lg-ads]、「視聴情報に関する同意（Viewing Information Agreement）」を取り消します。LGは、これに同意している場合にしかACRを使わず、同意しなくてもテレビの主な機能は使えるとしています[^lg-privacy]。
+</Platform>
+<Platform name="hisense">
+VIDAAを搭載したHisenseのテレビ向けの手順です。英国で販売されている機種をもとにしているので、お使いのテレビでは少し違うかもしれません。<Path>設定（Settings） --> サポート（Support） --> 免責事項とプライバシー（Disclaimer and Privacy） --> データ共有、プライバシー、EULA（Data Sharing, Privacy and EULA）</Path>に進みます。「視聴体験向上サービスに同意する（Agree to Enhanced Viewing Service）」と「興味に合った広告を表示するためのデータ共有を許可する（Allow Data Sharing to see Ads relevant to you）」のチェックを外し、「同意する（Agree）」を押して保存してください[^werneck]。
+
+別のメニューにある「パーソナライズド広告（Personalised Ads）」のスイッチを切るだけでは足りません。上の手順を突き止めた調査では、広告のスイッチだけをオフにしても、テレビは音声のフィンガープリントを送り続けていました。止まったのは、視聴体験向上サービスのチェックを外してからです[^werneck]。
+
+ほかのHisenseのテレビについては、英国の消費者団体Which?が、<Path>設定（Settings） --> システム（System） --> プライバシー（Privacy）</Path>に「Smart TV Experience」か「視聴情報サービス（Viewing Information Services）」という名前の設定があるのを確認しています[^which]。Fire TVやRokuを搭載した機種なら、それぞれの手順に従ってください。
+</Platform>
+<Platform name="sony">
+<Path>設定 --> かんたん初期設定 --> Samba Interactive TV</Path>に進み、無効にします[^which]。「かんたん初期設定」が見当たらなければ、「システム」の中を探してください。新しいSonyのテレビでは、そちらに入っています[^sony-guide]。Samba TVは、Sonyが提携している別の会社です。オフにすれば、それ以上情報を集められることはなくなりますが、これまでの視聴履歴を削除してもらうには、Samba TVにメールで依頼する必要があります[^sony]。
+</Platform>
+<Platform name="fire-tv">
+<Path>設定 --> 環境設定 --> プライバシー設定</Path>に進み、「自動コンテンツ認識（Automatic Content Recognition）」をオフにします。ついでに「アプリおよび地上波の使用状況のデータ」もオフにしておきましょう。どちらもPanasonicのFire TV搭載テレビでの名前なので、ほかのテレビでは少し違うかもしれません[^which]。
+</Platform>
+<Platform name="roku">
+<Path>設定（Settings） --> プライバシー（Privacy） --> Smart TV Experience</Path>に進み、「Automatic Content Recognition (ACR)」のチェックを外します[^roku-more]。古い機種では「テレビ入力の情報を使用（Use info from TV inputs）」という名前です[^roku-ste]。TCLなど、ほかのメーカーのRoku TVでも同じです[^which]。すでに集めた情報は、オフにしてもRokuに残ります[^roku-more]。
+
+オフにしても、Roku自身の無料動画配信サービスでは追跡が続きます[^neu]。このサービスを使うなら、[テレビをネットから切り離す](#offline)か、[通信先をブロックする](#block)ことも考えてみてください。
+</Platform>
+<Platform name="vizio">
+<Path>All Settings --> Privacy & Legal --> Viewing Data</Path>に進み、オフにします。古いテレビでは、Admin & Privacyの中にあります。Vizioによれば、オフにすると、この設定でそのテレビから集めた視聴データも削除されます[^vizio]。
+
+ただし、研究者が調べた限りでは、オフにしても違いは見られなかったので、次の対策もしておきましょう。また、Vizioの無料動画配信サービスWatchFree+では、見ている番組の名前がインターネットプロバイダーにもわかってしまい、それを止める設定がないことも確認されています[^neu]。
+</Platform>
+</Platforms>
+
+<Local>
+日本では、SonyとREGZAも、プライバシーポリシーに同意した人の視聴履歴を集め、広告などに使うことがあります。止めるには、SonyのBRAVIAなら「かんたん初期設定」、REGZAなら「レグザプライバシー設定」からプライバシーポリシーの画面に進み、「同意しない」を選びます[^sony-jp][^regza-jp]。
+</Local>
+</Tip>
+
+<Tip id="offline" priority="optional" effort={15} title="ネットにつながず、外付け端末で見る">
+インターネットにつながっていない間は、テレビはメーカーに何も送れません[^rtings]。そこで、Apple TVやFire TV Stickのようなストリーミング端末をテレビに挿し、Wi-Fiにはその端末をつないで、テレビはただの画面として使います。テレビが設定どおりに動くかどうかに左右されないので、研究者もこの方法を勧めています[^neu]。
+
+1. 先に、追跡に関する設定をオフにします。オフラインのテレビも視聴内容をためている可能性があり、RTINGSによれば、少しの間でもつなぎ直せば、たまった分がおそらくすぐにすべて送られます[^rtings]。
+2. テレビのネットワーク設定で接続を切り、登録してあるWi-Fiを削除します。有線なら、LANケーブルを抜きます。
+3. それからは、ネットの動画はすべてストリーミング端末で見ます。アンテナで受信する番組は、これまでどおりテレビ本体で見られます。
+
+テレビに入っているアプリは使えなくなり、ソフトウェアも自動では更新されなくなります。たとえばSamsungのテレビなら、代わりにUSBメモリで更新できます[^samsung-usb]。
+
+ストリーミング端末にも、視聴内容を追跡するものが多くあります[^rtings]。Rokuの端末も、使っているアプリについて情報を集めています[^roku-policy]。Apple TVでは、アプリがほかの会社のアプリをまたいであなたの行動をトラッキングするには、先に許可を求めなければなりません。<Path>設定 --> 一般 --> プライバシーとセキュリティ --> トラッキング</Path>では、どのアプリからも許可を求められないようにすることもできます[^apple-tv]。
+</Tip>
+
+<Tip id="block" priority="advanced" effort={10} title="追跡用サーバーへの通信をブロック">
+<App name="Pi-hole" />か<App name="AdGuard Home" />を家で動かしているなら、ACRが使うサーバーにテレビがつながらないようにできます。どちらにも、研究者が公開している[ブロックリスト](https://github.com/IlgarNEU/Watching-the-Watchers/tree/main/Blocklist)を追加できます。研究室での検証では、これでテレビが動かなくなったり、映像に影響が出たりすることはありませんでした[^neu]。まだどちらも使っていないなら、[設定方法のガイド](/ja/guides/block-ads-everywhere/)をご覧ください。
+
+いちばん効果があるのは、SamsungとRokuのテレビです。設定をオフにしても止まらない部分があり、関係するサーバーがリストに入っているからです。Sonyのテレビでは、効かないかもしれません。接続先のアドレスを調べる通信が暗号化されていて、ブロッカーからは見えないためです。Vizioのテレビで研究者が見つけた主なサーバーは、Amazonのクラウドのもので、ほかのサービスにも使われています。そのため、ほかの何かが動かなくなる場合に備えて、このサーバーは、リストの該当する行を自分で有効にしない限り、ブロックされません。また、アドレスはときどき変わるので、リストもたまに更新してください[^blocklist]。
+</Tip>
+
+<Tip id="ads" priority="optional" effort={3} title="広告の最適化とマイクもオフに">
+パーソナライズド広告には専用のスイッチがあるので、ACRをオフにしても、一緒にオフになるとは限りません。Samsungでは、視聴情報サービスと同じ画面にあります[^which]。2023年以降のLGのテレビでは、<Path>設定 --> 詳細設定 --> サポート --> 利用規約 & 法的情報 --> 広告</Path>に進み、「広告トラッキングの制限」をオンにします。それより古いテレビでは、Live Plusと同じ「追加システム設定」の中に「広告」があります[^lg-ads]。設定を変えても広告の数は減らず、あなたに合わせて選ばれたものではなくなるだけです[^werneck]。
+
+テレビに話しかけることがないなら、音声認識もオフにしておきましょう。リモコンだけでなくテレビ本体にもマイクが付いていて、本体のスイッチで切れるようになっている機種もあります[^which]。
+</Tip>
+
+設定は、2026年12月に、メーカーのヘルプページ、Which?の記事、研究者の記録で確認しました。
+
+[^neu]: [Northeastern University：Watching the Watchers](https://watchingthewatchers.github.io/watchingthewatchers/)
+[^imc]: [UCL：スマートテレビによる追跡にプライバシー上の懸念](https://www.ucl.ac.uk/news/2024/nov/smart-tv-tracking-raises-privacy-concerns)
+[^which]: [Which?：テレビに監視されないようにする方法](https://www.which.co.uk/news/article/how-to-stop-your-tv-spying-on-you-aM3mf4j04vU2)
+[^samsung-path]: [Samsung：Samsungスマートテレビのプライバシー設定を調整する方法](https://www.samsung.com/hk_en/support/tv-audio-video/how-to-adjust-privacy-settings-on-your-samsung-smart-tv/)
+[^samsung-acr]: [Samsung：自動コンテンツ認識（ACR）機能](https://www.samsung.com/us/support/answer/ANS10010616/)
+[^lg-agreements]: [LG：LGスマートテレビで利用規約に同意する方法](https://www.lg.com/uk/support/product-support/troubleshoot/help-library/cs-CT00008333-20155142857269/)
+[^lg-guide]: [LG：webOSテレビのユーザーガイド（英語）](http://kr.eguide.lgappstv.com/manual/w26_tv/w26_eu02/eng.html)
+[^lg-ads]: [LGイタリア：テレビの広告をオフにする方法（イタリア語）](https://www.lg.com/it/supporto/supporto-prodotto/risoluzione-anomalie/help-library/cs-CT52001071-20153387508381/)
+[^lg-privacy]: [LG：LGスマートテレビのプライバシーについて](https://www.lg.com/us/newsroom/corporate/statement-understanding-privacy-on-lg-smart-tvs)
+[^werneck]: [Gabriel Werneck：うちのHisenseのテレビが裏でしていること](https://github.com/gwerneckp/vidaa-tv-spyware)
+[^sony]: [Sony：Samba TVについて](https://www.sony.ca/en/electronics/support/articles/00182856)
+[^sony-guide]: [Sony：BRAVIA 9 IIと7 IIのヘルプガイド](https://helpguide.sony.net/tv/njp1/v1/ja/print.html)
+[^roku-more]: [Roku：Roku TVで「More Ways to Watch」を使う](https://support.roku.com/article/using-more-ways-to-watch-on-your-roku-tv)
+[^roku-ste]: [Roku：Smart TV Experience](https://docs.roku.com/published/smarttvexperience/en/US)
+[^roku-policy]: [Roku：プライバシーポリシー](https://docs.roku.com/published/userprivacypolicy/en/us)
+[^vizio]: [Vizio：プライバシーポリシー](https://www.vizio.com/en/terms/privacy-policy)
+[^vizio-viewing]: [Vizio：Viewing Dataに関する補足](https://www.vizio.com/en/terms/privacy-policy/viewing-data-privacy-policy)
+[^rtings]: [RTINGS：スマートテレビをオフラインで使う方法](https://www.rtings.com/tv/learn/how-to-use-smart-tv-offline)
+[^samsung-usb]: [Samsung：Samsungスマートテレビのソフトウェアを更新するには](https://www.samsung.com/ie/support/tv-audio-video/how-do-i-update-the-software-on-my-samsung-smart-tv/)
+[^apple-tv]: [Apple：Apple TV 4Kでプライバシー設定を調整する](https://support.apple.com/ja-jp/guide/tv/atvb66239fa1/tvos)
+[^ico-guidance]: [ICO：IoT製品はどんな情報を使うのか](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/online-tracking/guidance-for-consumer-internet-of-things-products-and-services/what-information-do-iot-products-use/)
+[^ico-news]: [ICO：スマート機器業界に求めること](https://ico.org.uk/about-the-ico/media-centre/news-and-blogs/2026/06/setting-out-our-expectations-for-the-smart-device-industry/)
+[^texas-suit]: [テキサス州司法長官：Paxton長官、大手テレビメーカー5社を提訴](https://www.texasattorneygeneral.gov/news/releases/attorney-general-paxton-sues-five-major-tv-companies-including-some-ties-ccp-spying-texans)
+[^texas-samsung]: [テキサス州司法長官：Samsungとの合意](https://www.texasattorneygeneral.gov/news/releases/attorney-general-paxton-secures-major-agreement-samsung-ensure-texans-are-protected-smart-tvs)
+[^texas-lg]: [テキサス州司法長官：LGとの合意](https://www.texasattorneygeneral.gov/news/releases/attorney-general-ken-paxton-secures-major-agreement-lg-protect-texans-privacy-and-stop-data-being)
+[^blocklist]: [Northeastern University：ACRのブロックリスト](https://github.com/IlgarNEU/Watching-the-Watchers/blob/main/Blocklist/Blocklist.txt)
+[^sony-jp]: [Sony：テレビ視聴データソリューション「TV Viewing Data」](https://info.vdata.sonymarketing.jp/)
+[^regza-jp]: [REGZA：利用履歴について（全般）](https://www.regza.com/support/timeon-faq/log-a)
