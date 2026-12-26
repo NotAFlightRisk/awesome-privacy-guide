@@ -191,7 +191,7 @@ Pick one from the list, move your browser's saved passwords in without leaving a
 <td valign="top">
 <a href="https://awesomeprivacy.peng.ly/guides/smart-tv/"><b>How to stop your smart TV tracking what you watch</b></a><br>
 Turning off tracking fully worked on only four of the seven smart TV systems in a 2026 test. Find the setting on yours, and what to do if it isn't enough.<br>
-<sub>8 min read · 5 tips · devices · checked 26 Dec 2026</sub><br>
+<sub>9 min read · 5 tips · devices · checked 26 Dec 2026</sub><br>
 </td>
 </tr>
 <tr>
