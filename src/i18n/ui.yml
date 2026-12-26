@@ -177,6 +177,13 @@ platform.copilot: Copilot
 platform.alexa: Alexa
 platform.google-home: Google Home
 platform.homepod: HomePod
+platform.samsung: Samsung
+platform.lg: LG
+platform.sony: Sony
+platform.fire-tv: Fire TV
+platform.roku: Roku
+platform.vizio: Vizio
+platform.hisense: Hisense
 
 compare.title: "{a} vs {b}: privacy compared"
 compare.description: "{a} or {b}? Both are {section} picks on the Awesome Privacy list. Here's how they compare on source code, audits, terms and platforms."
