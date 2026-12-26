@@ -192,6 +192,13 @@ Pick one from the list, move your browser's saved passwords in without leaving a
 <a href="https://awesomeprivacy.peng.ly/guides/smart-tv/"><b>How to stop your smart TV tracking what you watch</b></a><br>
 Turning off tracking fully worked on only four of the seven smart TV systems that do it. Find the setting on yours, and what to do if it isn't enough.<br>
 <sub>9 min read · 5 tips · devices · checked 26 Dec 2026</sub><br>
+<a href="https://awesomeprivacy.peng.ly/de/ratgeber/smart-tv/" title="Deutsch: So schaltest du das Tracking am Smart-TV aus"><img src="https://flagcdn.com/40x30/de.png" width="20" alt="Deutsch"></a>
+<a href="https://awesomeprivacy.peng.ly/es/guias/smart-tv/" title="Español: Cómo evitar que tu Smart TV espíe lo que ves"><img src="https://flagcdn.com/40x30/es.png" width="20" alt="Español"></a>
+<a href="https://awesomeprivacy.peng.ly/fr/guides/smart-tv/" title="Français: Empêcher votre TV connectée de suivre ce que vous regardez"><img src="https://flagcdn.com/40x30/fr.png" width="20" alt="Français"></a>
+<a href="https://awesomeprivacy.peng.ly/pt/guias/smart-tv/" title="Português: Como impedir que a sua smart TV rastreie o que você assiste"><img src="https://flagcdn.com/40x30/br.png" width="20" alt="Português"></a>
+<a href="https://awesomeprivacy.peng.ly/it/guide/smart-tv/" title="Italiano: Come impedire alla smart TV di tracciare quello che guardi"><img src="https://flagcdn.com/40x30/it.png" width="20" alt="Italiano"></a>
+<a href="https://awesomeprivacy.peng.ly/ru/guides/smart-tv/" title="Русский: Как отключить слежку на Smart TV: Samsung, LG и другие"><img src="https://flagcdn.com/40x30/ru.png" width="20" alt="Русский"></a>
+<a href="https://awesomeprivacy.peng.ly/ja/guides/smart-tv/" title="日本語: スマートテレビの追跡機能を止める"><img src="https://flagcdn.com/40x30/jp.png" width="20" alt="日本語"></a>
 </td>
 </tr>
 <tr>
