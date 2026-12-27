@@ -191,7 +191,7 @@ Pick one from the list, move your browser's saved passwords in without leaving a
 <td valign="top">
 <a href="https://awesomeprivacy.peng.ly/guides/share-a-password/"><b>How to send someone a password safely</b></a><br>
 Use a shared vault with the people you live with, and a link that only opens once for everyone else. Then find out when to change the password.<br>
-<sub>7 min read · 12 tips · accounts · checked 27 Dec 2026</sub><br>
+<sub>8 min read · 12 tips · accounts · checked 27 Dec 2026</sub><br>
 </td>
 </tr>
 <tr>
