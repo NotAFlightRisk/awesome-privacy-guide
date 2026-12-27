@@ -1,8 +1,8 @@
 ---
 title: Passwort-Manager einrichten und Passwörter übertragen
 description: Such dir einen Passwort-Manager aus, hol die Passwörter aus deinem Browser rüber, ohne dass eine Kopie herumliegt, und ändere zuerst dein E-Mail-Passwort.
-source: "516ef0870a9ccf70"
-sha: "e18ceac1d77545664aeb78d9d62f36e00f7d1525"
+source: "a1f1ac41fa3a5419"
+sha: "746275f59d7c428054697c5b384d6c292bd5e7f3"
 ---
 
 <Short>
@@ -13,7 +13,7 @@ Such dir einen Passwort-Manager aus der Liste aus und sichere ihn mit einer [lan
 
 Die wichtigste Frage ist, wer sich um deinen Tresor kümmert. <App name="Bitwarden" /> und <App name="ProtonPass" /> synchronisieren ihn über ihre eigenen Server, verschlüsseln ihn aber schon auf deinem Gerät, bevor er übertragen wird, sodass die Firma ihn nicht lesen kann.[^bw-safari][^pp-import] Genau das ist mit <Term slug="zero-knowledge">Zero-Knowledge-Verschlüsselung</Term> gemeint. <App name="KeePass" /> legt deinen Tresor als verschlüsselte Datei auf deinen eigenen Geräten ab, und Synchronisierung und Backup dieser Datei sind deine Sache.[^keepass] Wenn du unsicher bist, fang mit einem an, der synchronisiert, denn damit hast du weniger Arbeit.
 
-Falls dein Browser deine Passwörter schon speichert: Du machst nichts falsch. Laut dem britischen NCSC ist das auf deinen eigenen Geräten sicher. Der Hauptgrund für einen Wechsel ist, dass ein eigenständiger Passwort-Manager über verschiedene Browser und Geräte hinweg synchronisiert, sodass dieselben Passwörter in Chrome auf deinem Laptop und in Safari auf deinem Handy funktionieren.[^ncsc-pm]
+Falls dein Browser deine Passwörter schon speichert: Du machst nichts falsch. Laut dem britischen NCSC ist so ein eingebauter Passwortspeicher die richtige Wahl, wenn dir Bequemlichkeit am wichtigsten ist. Der Hauptgrund für einen Wechsel ist, dass ein eigenständiger Passwort-Manager über verschiedene Browser und Geräte hinweg synchronisiert, sodass dieselben Passwörter in Chrome auf deinem Laptop und in Safari auf deinem Handy funktionieren.[^ncsc-pm]
 
 {/* LessPass works passwords out rather than storing them, so it can't import anything. Pass is command line only, and PaperVault and 2of3 split one secret onto paper rather than managing logins. */}
 
@@ -28,7 +28,7 @@ Dieses eine Passwort schützt alle anderen. Als 2022 die verschlüsselten Tresor
 
 Verlass dich nicht auf Großbuchstaben, Zahlen und Sonderzeichen. Solche Regeln führen meist nur zu Passwörtern wie `Password1!`, und Angreifer wissen, dass sie so etwas früh ausprobieren sollten.[^nist] Setz lieber auf Länge. Die EFF empfiehlt sechs Wörter, zufällig ausgewählt aus ihrer Liste mit 7.776 Wörtern, und solange sie zufällig sind, macht jedes zusätzliche Wort das Erraten 7.776-mal schwerer.[^eff] Wörter, die du dir selbst aussuchst, sind nicht zufällig, deshalb erklärt die EFF auf ihrer Seite, wie du sie auswürfelst.
 
-Benutz es für nichts anderes. Es auf Papier aufzuschreiben ist in Ordnung, denn dafür müsste jemand an den Zettel selbst herankommen, und laut NCSC geht das auch sicher, solange du dir überlegst, wer sonst noch an den Ort herankommt, an dem du ihn aufbewahrst.[^ncsc-pm]
+Benutz es für nichts anderes. Es auf Papier aufzuschreiben ist in Ordnung, denn um es zu stehlen, müsste jemand an den Zettel selbst herankommen, und das NCSC zählt Papier zu den Möglichkeiten, ein Passwort sicher aufzubewahren.[^ncsc-paper] Überleg dir nur, wer sonst noch an den Ort herankommt, an dem du den Zettel aufbewahrst.
 </Tip>
 
 <Tip id="lock-the-manager" priority="essential" effort={5} title="Schalte für den Passwort-Manager die Zwei-Faktor-Authentifizierung ein und druck den Wiederherstellungscode aus">
@@ -121,7 +121,7 @@ Wenn du ein Passwort auf mehreren Websites benutzt hast, kann ein Krimineller, d
 ## Nutz das automatische Ausfüllen als Warnsignal
 
 <Tip id="autofill-alarm" priority="essential" effort={1} title="Wenn er nichts ausfüllen will, prüf die Adresse">
-Ein Passwort-Manager füllt dein Passwort nur auf der Website aus, für die es gespeichert wurde. Ein Nachbau der Anmeldeseite deiner Bank unter einer ähnlich aussehenden Adresse bekommt also nichts.[^ncsc-pm] Wenn er das Ausfüllen nicht anbietet, halt kurz inne und lies die Adresse, bevor du das Passwort selbst hineinkopierst oder eintippst. Eine <Term slug="phishing">Phishing</Term>-Seite kann genauso aussehen wie die echte, aber ihre Adresse verrät sie.
+Ein Passwort-Manager füllt dein Passwort nur auf der Website aus, für die es gespeichert wurde. Ein Nachbau der Anmeldeseite deiner Bank unter einer ähnlich aussehenden Adresse bekommt also nichts.[^ncsc-email] Wenn er das Ausfüllen nicht anbietet, halt kurz inne und lies die Adresse, bevor du das Passwort selbst hineinkopierst oder eintippst. Eine <Term slug="phishing">Phishing</Term>-Seite kann genauso aussehen wie die echte, aber ihre Adresse verrät sie.
 
 Manchmal ist es eine echte Website unter einer Adresse, die der Passwort-Manager noch nicht kennt, etwa ein Shop mit einer eigenen Domain für jedes Land. Bei Bitwarden kannst du die zusätzliche Adresse zu den Zugangsdaten hinzufügen, dann füllt er dort beim nächsten Mal aus.[^bw-uri]
 </Tip>
@@ -129,7 +129,7 @@ Manchmal ist es eine echte Website unter einer Adresse, die der Passwort-Manager
 ## Sorg dafür, dass du wieder reinkommst
 
 <Tip id="plan-for-lockout" priority="optional" effort={10} title="Sorg vor, falls du das Master-Passwort vergisst">
-Das NCSC nennt einen Notfallzugriff über eine Vertrauensperson als eine Möglichkeit, wieder reinzukommen.[^ncsc-pm] Bei Bitwarden kann die Person, die du auswählst, Zugriff anfordern und bekommt ihn, sobald du zustimmst oder eine Wartezeit abgelaufen ist. Um jemanden hinzuzufügen, brauchst du allerdings den kostenpflichtigen Tarif.[^bw-ea] Bei KeePass ist dein Tresor eine Datei, also bewahr eine Kopie davon woanders auf als auf dem Gerät, auf dem du ihn benutzt.
+Bei manchen Passwort-Managern kann dir eine Vertrauensperson helfen, wieder reinzukommen. Bei Bitwarden kann die Person, die du auswählst, Zugriff anfordern und bekommt ihn, sobald du zustimmst oder eine Wartezeit abgelaufen ist. Um jemanden hinzuzufügen, brauchst du allerdings den kostenpflichtigen Tarif.[^bw-ea] Bei KeePass ist dein Tresor eine Datei, also bewahr eine Kopie davon woanders auf als auf dem Gerät, auf dem du ihn benutzt.
 
 Wenn du das Master-Passwort lieber nicht auf einem einzigen Zettel aufbewahren willst, macht <App name="2of3 by Ente" /> daraus drei Karten, und mit zwei beliebigen davon bekommst du es zurück. Eine einzelne Karte nützt niemandem, der sie findet, und das Passwort verlässt nie deinen Browser, während die Karten entstehen.[^2of3] Probier aus, es aus zwei der Karten wiederherzustellen, bevor du dich darauf verlässt.
 </Tip>
@@ -147,7 +147,8 @@ LastPass riet dazu, über eine Änderung der gespeicherten Passwörter nachzuden
 [^bw-safari]: [Bitwarden: Import from macOS & Safari](https://bitwarden.com/help/import-from-safari/)
 [^pp-import]: [Proton: Passwörter in Proton Pass importieren](https://proton.me/de/support/pass-import)
 [^keepass]: [KeePass Help: First steps](https://keepass.info/help/base/firststeps.html)
-[^ncsc-pm]: [NCSC: Managing your passwords](https://www.ncsc.gov.uk/collection/top-tips-for-staying-secure-online/password-managers)
+[^ncsc-pm]: [NCSC: Trusting the tech, using password managers and passkeys to help you stay secure online](https://www.ncsc.gov.uk/blog-post/trust-the-tech-using-password-managers-passkeys-to-help-you-stay-secure-online)
+[^ncsc-paper]: [NCSC: The logic behind three random words](https://www.ncsc.gov.uk/blog-post/the-logic-behind-three-random-words)
 [^krebs]: [Krebs on Security: Feds link $150M cyberheist to 2022 LastPass hacks](https://krebsonsecurity.com/2025/03/feds-link-150m-cyberheist-to-2022-lastpass-hacks/)
 [^nist]: [NIST SP 800-63B-4: Strength of passwords](https://pages.nist.gov/800-63-4/sp800-63b/passwords/)
 [^eff]: [EFF: New wordlists for random passphrases](https://www.eff.org/deeplinks/2016/07/new-wordlists-random-passphrases)
@@ -160,7 +161,7 @@ LastPass riet dazu, über eine Änderung der gespeicherten Passwörter nachzuden
 [^bw-disable]: [Bitwarden: Deactivate your browser's built-in password manager](https://bitwarden.com/help/disable-browser-autofill/)
 [^bw-ios]: [Bitwarden: Autofill from the iOS app](https://bitwarden.com/help/auto-fill-ios/)
 [^bw-android]: [Bitwarden: Autofill from the Android app](https://bitwarden.com/help/auto-fill-android/)
-[^ncsc-email]: [NCSC: Use a strong and separate password for your email](https://www.ncsc.gov.uk/collection/top-tips-for-staying-secure-online/use-a-strong-and-separate-password-for-email)
+[^ncsc-email]: [NCSC: Protect your accounts](https://www.ncsc.gov.uk/collection/top-tips-for-staying-secure-online/protect-your-accounts)
 [^bw-reports]: [Bitwarden: Vault health reports](https://bitwarden.com/help/reports/)
 [^bw-uri]: [Bitwarden: Forming URIs for autofill](https://bitwarden.com/help/uri-match-detection/)
 [^bw-ea]: [Bitwarden: About emergency access](https://bitwarden.com/help/emergency-access/)

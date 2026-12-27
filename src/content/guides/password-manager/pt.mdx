@@ -1,8 +1,8 @@
 ---
 title: "Gerenciador de senhas: como configurar e migrar suas senhas"
 description: "Escolha um gerenciador de senhas da lista, importe as senhas do navegador sem deixar nenhuma cópia por aí e troque a senha do seu e-mail antes de tudo."
-source: "516ef0870a9ccf70"
-sha: "e18ceac1d77545664aeb78d9d62f36e00f7d1525"
+source: "a1f1ac41fa3a5419"
+sha: "746275f59d7c428054697c5b384d6c292bd5e7f3"
 ---
 
 <Short>
@@ -13,7 +13,7 @@ Escolha um gerenciador de senhas da lista e proteja-o com uma [frase-senha longa
 
 A principal decisão é quem cuida do seu cofre. O <App name="Bitwarden" /> e o <App name="ProtonPass" /> sincronizam o cofre pelos próprios servidores, mas criptografam tudo no seu aparelho antes do envio, então a empresa não consegue ler nada.[^bw-safari][^pp-import] É isso que se chama de <Term slug="zero-knowledge">criptografia de conhecimento zero</Term>. Já o <App name="KeePass" /> guarda o cofre num arquivo criptografado nos seus próprios aparelhos, e sincronizar esse arquivo e fazer backup dele fica por sua conta.[^keepass] Na dúvida, comece por um que sincronize, porque dá menos trabalho.
 
-Se o seu navegador já salva suas senhas, você não está fazendo nada de errado. O NCSC britânico diz que isso é seguro nos seus próprios aparelhos. O principal motivo para mudar é que um gerenciador à parte sincroniza entre navegadores e aparelhos diferentes, então as mesmas senhas funcionam no Chrome do notebook e no Safari do celular.[^ncsc-pm]
+Se o seu navegador já salva suas senhas, você não está fazendo nada de errado. O NCSC britânico diz que salvar no navegador ou no aparelho é a opção certa para quem coloca a praticidade em primeiro lugar. O principal motivo para mudar é que um gerenciador à parte sincroniza entre navegadores e aparelhos diferentes, então as mesmas senhas funcionam no Chrome do notebook e no Safari do celular.[^ncsc-pm]
 
 {/* LessPass works passwords out rather than storing them, so it can't import anything. Pass is command line only, and PaperVault and 2of3 split one secret onto paper rather than managing logins. */}
 
@@ -28,7 +28,7 @@ Essa senha protege todas as outras. Quando os cofres criptografados do LastPass 
 
 Não aposte em maiúsculas, números e símbolos. Regras assim geralmente levam as pessoas a escolher `Password1!`, e os atacantes sabem que devem testar isso logo de cara.[^nist] Em vez disso, aposte no tamanho. A EFF recomenda seis palavras sorteadas da lista dela, que tem 7.776 palavras, e, desde que sejam aleatórias, cada palavra a mais deixa a senha 7.776 vezes mais difícil de adivinhar.[^eff] Palavras que você mesmo escolhe não são aleatórias, por isso a página da EFF explica como sorteá-las com dados.
 
-Não use essa senha para mais nada. Anotar no papel não tem problema, porque alguém precisaria pôr as mãos no próprio papel, e o NCSC diz que dá para fazer isso com segurança, desde que você pense em quem mais tem acesso ao lugar onde ele fica guardado.[^ncsc-pm]
+Não use essa senha para mais nada. Anotar no papel não tem problema, porque alguém precisaria pôr as mãos no próprio papel, e o NCSC inclui o papel entre as formas seguras de guardar uma senha.[^ncsc-paper] Só pense em quem mais tem acesso ao lugar onde ele fica guardado.
 </Tip>
 
 <Tip id="lock-the-manager" priority="essential" effort={5} title="Ative a autenticação de dois fatores no gerenciador e imprima o código de recuperação">
@@ -121,7 +121,7 @@ Se você usou a mesma senha em vários sites, um criminoso que conseguir essa se
 ## Use o preenchimento automático como sinal de alerta
 
 <Tip id="autofill-alarm" priority="essential" effort={1} title="Se o gerenciador não oferecer o preenchimento, confira o endereço">
-O gerenciador só preenche sua senha no site para o qual ela foi salva, então uma cópia da página de login do seu banco num endereço parecido não recebe nada.[^ncsc-pm] Quando ele não oferecer, pare e leia o endereço antes de copiar ou digitar a senha você mesmo. Uma página de <Term slug="phishing">phishing</Term> pode ser idêntica à verdadeira, mas o endereço a entrega.
+O gerenciador só preenche sua senha no site para o qual ela foi salva, então uma cópia da página de login do seu banco num endereço parecido não recebe nada.[^ncsc-email] Quando ele não oferecer, pare e leia o endereço antes de copiar ou digitar a senha você mesmo. Uma página de <Term slug="phishing">phishing</Term> pode ser idêntica à verdadeira, mas o endereço a entrega.
 
 Às vezes é um site de verdade num endereço que o gerenciador ainda não conhece, como uma loja que tem um domínio diferente para cada país. O Bitwarden deixa você adicionar o endereço extra ao login, e aí ele preenche ali da próxima vez.[^bw-uri]
 </Tip>
@@ -129,7 +129,7 @@ O gerenciador só preenche sua senha no site para o qual ela foi salva, então u
 ## Garanta que você consiga entrar de novo
 
 <Tip id="plan-for-lockout" priority="optional" effort={10} title="Prepare um jeito de recuperar o acesso se esquecer a senha mestra">
-O NCSC cita o acesso de emergência por meio de alguém de confiança como uma forma de voltar a entrar.[^ncsc-pm] No Bitwarden, a pessoa que você escolher pode pedir acesso e o recebe quando você aprovar ou quando terminar um prazo de espera, mas adicionar essa pessoa exige o plano pago.[^bw-ea] No KeePass, o cofre é um arquivo: guarde uma cópia dele em outro lugar que não seja o aparelho onde você o usa.
+Alguns gerenciadores de senhas permitem que alguém da sua confiança ajude você a recuperar o acesso. No Bitwarden, a pessoa que você escolher pode pedir acesso e o recebe quando você aprovar ou quando terminar um prazo de espera, mas adicionar essa pessoa exige o plano pago.[^bw-ea] No KeePass, o cofre é um arquivo: guarde uma cópia dele em outro lugar que não seja o aparelho onde você o usa.
 
 Se você prefere não deixar a senha mestra numa única folha de papel, o <App name="2of3 by Ente" /> a transforma em três cartões, e quaisquer dois deles recuperam a senha. Um cartão sozinho não serve de nada para quem o encontrar, e a senha não sai do seu navegador enquanto ele gera os cartões.[^2of3] Teste a recuperação com dois dos cartões antes de confiar neles.
 </Tip>
@@ -147,7 +147,8 @@ O LastPass sugeriu pensar em trocar as senhas salvas se a sua senha mestra não 
 [^bw-safari]: [Bitwarden: importar do macOS e do Safari](https://bitwarden.com/help/import-from-safari/)
 [^pp-import]: [Proton: Importar senhas para o Proton Pass](https://proton.me/pt-br/support/pass-import)
 [^keepass]: [Ajuda do KeePass: primeiros passos](https://keepass.info/help/base/firststeps.html)
-[^ncsc-pm]: [NCSC: como gerenciar suas senhas](https://www.ncsc.gov.uk/collection/top-tips-for-staying-secure-online/password-managers)
+[^ncsc-pm]: [NCSC: como confiar na tecnologia, usando gerenciadores de senhas e chaves de acesso para se proteger na internet](https://www.ncsc.gov.uk/blog-post/trust-the-tech-using-password-managers-passkeys-to-help-you-stay-secure-online)
+[^ncsc-paper]: [NCSC: a lógica por trás das três palavras aleatórias](https://www.ncsc.gov.uk/blog-post/the-logic-behind-three-random-words)
 [^krebs]: [Krebs on Security: autoridades federais ligam roubo cibernético de US$ 150 milhões às invasões do LastPass em 2022](https://krebsonsecurity.com/2025/03/feds-link-150m-cyberheist-to-2022-lastpass-hacks/)
 [^nist]: [NIST SP 800-63B-4: força das senhas](https://pages.nist.gov/800-63-4/sp800-63b/passwords/)
 [^eff]: [EFF: novas listas de palavras para frases-senha aleatórias](https://www.eff.org/deeplinks/2016/07/new-wordlists-random-passphrases)
@@ -160,7 +161,7 @@ O LastPass sugeriu pensar em trocar as senhas salvas se a sua senha mestra não 
 [^bw-disable]: [Bitwarden: desativar o gerenciador de senhas embutido no navegador](https://bitwarden.com/help/disable-browser-autofill/)
 [^bw-ios]: [Bitwarden: preenchimento automático no app para iOS](https://bitwarden.com/help/auto-fill-ios/)
 [^bw-android]: [Bitwarden: preenchimento automático no app para Android](https://bitwarden.com/help/auto-fill-android/)
-[^ncsc-email]: [NCSC: use uma senha forte e exclusiva no seu e-mail](https://www.ncsc.gov.uk/collection/top-tips-for-staying-secure-online/use-a-strong-and-separate-password-for-email)
+[^ncsc-email]: [NCSC: proteja as suas contas](https://www.ncsc.gov.uk/collection/top-tips-for-staying-secure-online/protect-your-accounts)
 [^bw-reports]: [Bitwarden: relatórios de saúde do cofre](https://bitwarden.com/help/reports/)
 [^bw-uri]: [Bitwarden: como montar URIs para o preenchimento automático](https://bitwarden.com/help/uri-match-detection/)
 [^bw-ea]: [Bitwarden: sobre o acesso de emergência](https://bitwarden.com/help/emergency-access/)

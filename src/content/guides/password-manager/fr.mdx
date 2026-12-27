@@ -1,8 +1,8 @@
 ---
 title: "Comment passer à un gestionnaire de mots de passe"
 description: "Choisissez un gestionnaire, importez les mots de passe de votre navigateur sans laisser traîner de copie, et changez d’abord celui de votre messagerie."
-source: "516ef0870a9ccf70"
-sha: "e18ceac1d77545664aeb78d9d62f36e00f7d1525"
+source: "a1f1ac41fa3a5419"
+sha: "746275f59d7c428054697c5b384d6c292bd5e7f3"
 ---
 
 <Short>
@@ -13,7 +13,7 @@ Choisissez un gestionnaire de mots de passe dans la liste et protégez-le avec u
 
 La grande question, c’est de savoir qui s’occupe de votre coffre. <App name="Bitwarden" /> et <App name="ProtonPass" /> le synchronisent via leurs propres serveurs, mais le chiffrent sur votre appareil avant de l’envoyer, si bien que l’entreprise ne peut pas le lire.[^bw-safari][^pp-import] C’est ce qu’on appelle le <Term slug="zero-knowledge">chiffrement à connaissance zéro</Term>. <App name="KeePass" /> garde votre coffre dans un fichier chiffré sur vos propres appareils, et c’est à vous de synchroniser et de sauvegarder ce fichier.[^keepass] Dans le doute, commencez par un gestionnaire synchronisé : vous aurez moins de choses à gérer.
 
-Si votre navigateur enregistre déjà vos mots de passe, vous ne faites rien de mal. Le NCSC britannique estime que c’est sans danger sur vos propres appareils. La principale raison de changer, c’est qu’un gestionnaire dédié se synchronise entre des navigateurs et des appareils différents, pour que les mêmes mots de passe fonctionnent dans Chrome sur votre ordinateur portable et dans Safari sur votre téléphone.[^ncsc-pm]
+Si votre navigateur enregistre déjà vos mots de passe, vous ne faites rien de mal. Le NCSC britannique conseille justement le gestionnaire intégré à votre navigateur ou à votre appareil si c’est le côté pratique qui compte le plus pour vous. La principale raison de changer, c’est qu’un gestionnaire dédié se synchronise entre des navigateurs et des appareils différents, pour que les mêmes mots de passe fonctionnent dans Chrome sur votre ordinateur portable et dans Safari sur votre téléphone.[^ncsc-pm]
 
 {/* LessPass works passwords out rather than storing them, so it can't import anything. Pass is command line only, and PaperVault and 2of3 split one secret onto paper rather than managing logins. */}
 
@@ -28,7 +28,7 @@ Ce mot de passe protège tous les autres. Quand les coffres chiffrés de LastPas
 
 Ne comptez pas sur les majuscules, les chiffres et les symboles. Ce genre de règle pousse surtout les gens vers `Password1!`, que les attaquants essaient en priorité.[^nist] Misez plutôt sur la longueur. L’EFF recommande six mots tirés au hasard dans sa liste de 7 776 mots, et tant qu’ils sont aléatoires, chaque mot ajouté rend la phrase 7 776 fois plus difficile à deviner.[^eff] Les mots que vous choisissez vous-même ne sont pas aléatoires, c’est pourquoi la page de l’EFF explique comment les tirer avec des dés.
 
-Ne l’utilisez pour rien d’autre. L’écrire sur papier ne pose pas de problème, car il faudrait mettre la main sur le papier lui-même, et le NCSC estime que c’est possible sans risque, à condition de réfléchir à qui d’autre a accès à l’endroit où vous le rangez.[^ncsc-pm]
+Ne l’utilisez pour rien d’autre. L’écrire sur papier ne pose pas de problème, car il faudrait mettre la main sur le papier lui-même, et le NCSC cite le papier parmi les façons de conserver un mot de passe en toute sécurité.[^ncsc-paper] Pensez simplement à qui d’autre a accès à l’endroit où vous le rangez.
 </Tip>
 
 <Tip id="lock-the-manager" priority="essential" effort={5} title="Activez l’authentification à deux facteurs sur le gestionnaire et imprimez le code de récupération">
@@ -121,7 +121,7 @@ Si vous avez utilisé le même mot de passe sur plusieurs sites, un pirate qui l
 ## Faites du remplissage automatique un signal d’alerte
 
 <Tip id="autofill-alarm" priority="essential" effort={1} title="S’il ne propose pas de remplir le mot de passe, vérifiez l’adresse">
-Un gestionnaire ne remplit votre mot de passe que sur le site pour lequel il a été enregistré, donc sur une copie de la page de connexion de votre banque, hébergée à une adresse qui imite la vraie, il ne remplit rien.[^ncsc-pm] Quand il ne propose rien, arrêtez-vous et lisez l’adresse avant de copier ou de taper vous-même le mot de passe. Une page d’<Term slug="phishing">hameçonnage</Term> peut ressembler trait pour trait à la vraie, mais son adresse la trahit.
+Un gestionnaire ne remplit votre mot de passe que sur le site pour lequel il a été enregistré, donc sur une copie de la page de connexion de votre banque, hébergée à une adresse qui imite la vraie, il ne remplit rien.[^ncsc-email] Quand il ne propose rien, arrêtez-vous et lisez l’adresse avant de copier ou de taper vous-même le mot de passe. Une page d’<Term slug="phishing">hameçonnage</Term> peut ressembler trait pour trait à la vraie, mais son adresse la trahit.
 
 Parfois, c’est un vrai site, mais à une adresse que le gestionnaire ne connaît pas, comme une boutique qui a un domaine différent pour chaque pays. Bitwarden vous permet d’ajouter cette adresse à l’identifiant, pour qu’il y remplisse le mot de passe la prochaine fois.[^bw-uri]
 </Tip>
@@ -129,7 +129,7 @@ Parfois, c’est un vrai site, mais à une adresse que le gestionnaire ne conna�
 ## Assurez-vous de pouvoir récupérer l’accès
 
 <Tip id="plan-for-lockout" priority="optional" effort={10} title="Prévoyez un moyen de récupérer votre coffre si vous oubliez le mot de passe principal">
-Le NCSC cite l’accès d’urgence par une personne de confiance comme l’un des moyens de récupérer votre coffre.[^ncsc-pm] Sur Bitwarden, la personne que vous choisissez peut demander l’accès, et l’obtient dès que vous acceptez sa demande ou qu’une période d’attente s’est écoulée, mais il faut l’offre payante pour désigner cette personne.[^bw-ea] Avec KeePass, votre coffre est un fichier : gardez-en une copie ailleurs que sur l’appareil où vous l’utilisez.
+Certains gestionnaires de mots de passe permettent à une personne de confiance de vous rendre l’accès à votre coffre. Sur Bitwarden, la personne que vous choisissez peut demander l’accès, et l’obtient dès que vous acceptez sa demande ou qu’une période d’attente s’est écoulée, mais il faut l’offre payante pour désigner cette personne.[^bw-ea] Avec KeePass, votre coffre est un fichier : gardez-en une copie ailleurs que sur l’appareil où vous l’utilisez.
 
 Si vous préférez ne pas garder le mot de passe principal sur une seule feuille de papier, <App name="2of3 by Ente" /> le transforme en trois cartes, et deux d’entre elles, quelles qu’elles soient, suffisent à le retrouver. Une carte seule ne sert à rien à la personne qui la trouve, et le mot de passe ne quitte jamais votre navigateur pendant la création des cartes.[^2of3] Essayez de le retrouver avec deux des cartes avant de compter sur elles.
 </Tip>
@@ -147,7 +147,8 @@ LastPass a recommandé d’envisager de changer vos mots de passe enregistrés s
 [^bw-safari]: [Bitwarden : Importer depuis macOS et Safari](https://bitwarden.com/help/import-from-safari/) (en anglais)
 [^pp-import]: [Proton : Importer des mots de passe dans Proton Pass](https://proton.me/fr/support/pass-import)
 [^keepass]: [Aide de KeePass : Premiers pas](https://keepass.info/help/base/firststeps.html) (en anglais)
-[^ncsc-pm]: [NCSC : Gérer vos mots de passe](https://www.ncsc.gov.uk/collection/top-tips-for-staying-secure-online/password-managers) (en anglais)
+[^ncsc-pm]: [NCSC : Faire confiance à la technologie, ou comment les gestionnaires de mots de passe et les clés d’accès vous aident à rester en sécurité en ligne](https://www.ncsc.gov.uk/blog-post/trust-the-tech-using-password-managers-passkeys-to-help-you-stay-secure-online) (en anglais)
+[^ncsc-paper]: [NCSC : La logique des trois mots choisis au hasard](https://www.ncsc.gov.uk/blog-post/the-logic-behind-three-random-words) (en anglais)
 [^krebs]: [Krebs on Security : Les autorités fédérales américaines relient un cybercasse de 150 millions de dollars aux piratages de LastPass de 2022](https://krebsonsecurity.com/2025/03/feds-link-150m-cyberheist-to-2022-lastpass-hacks/) (en anglais)
 [^nist]: [NIST SP 800-63B-4 : Robustesse des mots de passe](https://pages.nist.gov/800-63-4/sp800-63b/passwords/) (en anglais)
 [^eff]: [EFF : De nouvelles listes de mots pour des phrases de passe aléatoires](https://www.eff.org/deeplinks/2016/07/new-wordlists-random-passphrases) (en anglais)
@@ -160,7 +161,7 @@ LastPass a recommandé d’envisager de changer vos mots de passe enregistrés s
 [^bw-disable]: [Bitwarden : Désactiver le gestionnaire de mots de passe intégré à votre navigateur](https://bitwarden.com/help/disable-browser-autofill/) (en anglais)
 [^bw-ios]: [Bitwarden : Remplissage automatique depuis l’application iOS](https://bitwarden.com/help/auto-fill-ios/) (en anglais)
 [^bw-android]: [Bitwarden : Remplissage automatique depuis l’application Android](https://bitwarden.com/help/auto-fill-android/) (en anglais)
-[^ncsc-email]: [NCSC : Utilisez un mot de passe solide et distinct pour votre messagerie](https://www.ncsc.gov.uk/collection/top-tips-for-staying-secure-online/use-a-strong-and-separate-password-for-email) (en anglais)
+[^ncsc-email]: [NCSC : Protégez vos comptes](https://www.ncsc.gov.uk/collection/top-tips-for-staying-secure-online/protect-your-accounts) (en anglais)
 [^bw-reports]: [Bitwarden : Rapports sur la santé du coffre](https://bitwarden.com/help/reports/) (en anglais)
 [^bw-uri]: [Bitwarden : Créer des URI pour le remplissage automatique](https://bitwarden.com/help/uri-match-detection/) (en anglais)
 [^bw-ea]: [Bitwarden : À propos de l’accès d’urgence](https://bitwarden.com/help/emergency-access/) (en anglais)
