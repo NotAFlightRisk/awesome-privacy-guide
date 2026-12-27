@@ -186,6 +186,16 @@ Pick one from the list, move your browser's saved passwords in without leaving a
 <table>
 <tr>
 <td width="260" valign="top">
+<a href="https://awesomeprivacy.peng.ly/guides/share-a-password/"><img src="https://awesomeprivacy.peng.ly/og/d/share-a-password.jpg" width="260" alt="How to send someone a password safely"></a>
+</td>
+<td valign="top">
+<a href="https://awesomeprivacy.peng.ly/guides/share-a-password/"><b>How to send someone a password safely</b></a><br>
+Use a shared vault with the people you live with, and a link that only opens once for everyone else. Then find out when to change the password.<br>
+<sub>7 min read · 12 tips · accounts · checked 27 Dec 2026</sub><br>
+</td>
+</tr>
+<tr>
+<td width="260" valign="top">
 <a href="https://awesomeprivacy.peng.ly/guides/smart-tv/"><img src="https://awesomeprivacy.peng.ly/og/d/smart-tv.jpg" width="260" alt="How to stop your smart TV tracking what you watch"></a>
 </td>
 <td valign="top">
