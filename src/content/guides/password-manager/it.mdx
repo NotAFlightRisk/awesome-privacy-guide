@@ -1,8 +1,8 @@
 ---
 title: "Password manager: come configurarlo e importare le password"
 description: Scegli un password manager dalla lista, importa le password salvate nel browser senza lasciarne copie in giro e cambia subito la password dell'email.
-source: "516ef0870a9ccf70"
-sha: "e18ceac1d77545664aeb78d9d62f36e00f7d1525"
+source: "a1f1ac41fa3a5419"
+sha: "746275f59d7c428054697c5b384d6c292bd5e7f3"
 ---
 
 <Short>
@@ -13,7 +13,7 @@ Scegli un password manager (o gestore di password) dalla lista e proteggilo con 
 
 La scelta principale riguarda chi custodisce la tua cassaforte. <App name="Bitwarden" /> e <App name="ProtonPass" /> la sincronizzano attraverso i propri server, ma la cifrano sul tuo dispositivo prima di inviarla, quindi l'azienda non può leggerla.[^bw-safari][^pp-import] È questo che si intende per <Term slug="zero-knowledge">crittografia a conoscenza zero</Term>. <App name="KeePass" /> tiene la cassaforte in un file cifrato sui tuoi dispositivi, e sincronizzare quel file e farne il backup tocca a te.[^keepass] Se non sai quale scegliere, parti da uno sincronizzato, perché ti lascia meno cose da gestire.
 
-Se oggi le password te le salva il browser, non stai sbagliando niente. Secondo l'NCSC britannico, sui tuoi dispositivi è una soluzione sicura. Il motivo principale per cambiare è che un password manager separato si sincronizza tra browser e dispositivi diversi, così le stesse password funzionano in Chrome sul portatile e in Safari sul telefono.[^ncsc-pm]
+Se oggi le password te le salva il browser, non stai sbagliando niente. Secondo l'NCSC britannico, è la soluzione da usare se per te la comodità conta più di tutto. Il motivo principale per cambiare è che un password manager separato si sincronizza tra browser e dispositivi diversi, così le stesse password funzionano in Chrome sul portatile e in Safari sul telefono.[^ncsc-pm]
 
 {/* LessPass works passwords out rather than storing them, so it can't import anything. Pass is command line only, and PaperVault and 2of3 split one secret onto paper rather than managing logins. */}
 
@@ -28,7 +28,7 @@ Questa password protegge tutte le altre. Quando nel 2022 sono state rubate le ca
 
 Non affidarti a maiuscole, numeri e simboli. Regole del genere il più delle volte portano la gente a `Password1!`, e chi attacca lo sa e la prova tra le prime.[^nist] Punta piuttosto sulla lunghezza. L'EFF consiglia sei parole estratte a caso dal suo elenco di 7.776, e purché siano davvero casuali, ogni parola in più rende la passphrase 7.776 volte più difficile da indovinare.[^eff] Le parole che scegli tu non sono casuali, per questo la pagina dell'EFF spiega come estrarle con i dadi.
 
-Non usarla per nient'altro. Scriverla su carta va bene, perché qualcuno dovrebbe mettere le mani proprio su quel foglio, e secondo l'NCSC si può fare in sicurezza, a patto di pensare a chi altro può arrivare dove lo tieni.[^ncsc-pm]
+Non usarla per nient'altro. Scriverla su carta va bene, perché qualcuno dovrebbe mettere le mani proprio su quel foglio, e l'NCSC considera la carta uno dei modi per conservare una password in sicurezza.[^ncsc-paper] Pensa però a chi altro può arrivare dove tieni quel foglio.
 </Tip>
 
 <Tip id="lock-the-manager" priority="essential" effort={5} title="Attiva l'autenticazione a due fattori sul password manager e stampa il codice di recupero">
@@ -121,7 +121,7 @@ Se hai usato la stessa password su più siti, un criminale che la ottiene da uno
 ## Usa la compilazione automatica come campanello d'allarme
 
 <Tip id="autofill-alarm" priority="essential" effort={1} title="Se non ti propone la password, controlla l'indirizzo">
-Un password manager compila la password solo sul sito per cui l'hai salvata, quindi una copia della pagina di accesso della tua banca su un indirizzo che imita quello vero non ottiene niente.[^ncsc-pm] Quando non te la propone, fermati e leggi l'indirizzo prima di copiare o digitare la password a mano. Una pagina di <Term slug="phishing">phishing</Term> può essere identica a quella vera, ma l'indirizzo la tradisce.
+Un password manager compila la password solo sul sito per cui l'hai salvata, quindi una copia della pagina di accesso della tua banca su un indirizzo che imita quello vero non ottiene niente.[^ncsc-email] Quando non te la propone, fermati e leggi l'indirizzo prima di copiare o digitare la password a mano. Una pagina di <Term slug="phishing">phishing</Term> può essere identica a quella vera, ma l'indirizzo la tradisce.
 
 A volte è un sito vero su un indirizzo che il password manager non ha mai visto, come un negozio con un dominio diverso per ogni paese. Bitwarden ti permette di aggiungere l'indirizzo in più a quel login, così la volta dopo compila anche lì.[^bw-uri]
 </Tip>
@@ -129,7 +129,7 @@ A volte è un sito vero su un indirizzo che il password manager non ha mai visto
 ## Assicurati di poter rientrare
 
 <Tip id="plan-for-lockout" priority="optional" effort={10} title="Prepara un modo per rientrare se dimentichi la password principale">
-L'NCSC cita l'accesso di emergenza tramite una persona di fiducia come uno dei modi per rientrare.[^ncsc-pm] Su Bitwarden, la persona che scegli può chiedere l'accesso e lo ottiene quando lo approvi o quando scade un periodo di attesa, ma per aggiungerla serve il piano a pagamento.[^bw-ea] Con KeePass la cassaforte è un file, quindi tienine una copia da qualche parte che non sia il dispositivo su cui la usi.
+Alcuni password manager permettono a una persona di fiducia di farti rientrare. Su Bitwarden, la persona che scegli può chiedere l'accesso e lo ottiene quando lo approvi o quando scade un periodo di attesa, ma per aggiungerla serve il piano a pagamento.[^bw-ea] Con KeePass la cassaforte è un file, quindi tienine una copia da qualche parte che non sia il dispositivo su cui la usi.
 
 Se preferisci non affidare la password principale a un solo foglio di carta, <App name="2of3 by Ente" /> la trasforma in tre schede, e due qualsiasi bastano a recuperarla. Una scheda da sola non serve a niente a chi la trova, e mentre le crea la password non esce mai dal tuo browser.[^2of3] Prima di contarci, prova a recuperarla da due delle schede.
 </Tip>
@@ -147,7 +147,8 @@ LastPass ha suggerito di valutare di cambiare le password salvate se la tua pass
 [^bw-safari]: [Bitwarden: importare da macOS e Safari](https://bitwarden.com/help/import-from-safari/)
 [^pp-import]: [Proton: Importa le password in Proton Pass](https://proton.me/it/support/pass-import)
 [^keepass]: [Guida di KeePass: primi passi](https://keepass.info/help/base/firststeps.html)
-[^ncsc-pm]: [NCSC: gestire le password](https://www.ncsc.gov.uk/collection/top-tips-for-staying-secure-online/password-managers)
+[^ncsc-pm]: [NCSC: fidarsi della tecnologia, usare password manager e passkey per stare al sicuro online](https://www.ncsc.gov.uk/blog-post/trust-the-tech-using-password-managers-passkeys-to-help-you-stay-secure-online)
+[^ncsc-paper]: [NCSC: la logica delle tre parole a caso](https://www.ncsc.gov.uk/blog-post/the-logic-behind-three-random-words)
 [^krebs]: [Krebs on Security: i federali collegano un furto informatico da 150 milioni di dollari agli attacchi a LastPass del 2022](https://krebsonsecurity.com/2025/03/feds-link-150m-cyberheist-to-2022-lastpass-hacks/)
 [^nist]: [NIST SP 800-63B-4: la robustezza delle password](https://pages.nist.gov/800-63-4/sp800-63b/passwords/)
 [^eff]: [EFF: nuovi elenchi di parole per passphrase casuali](https://www.eff.org/deeplinks/2016/07/new-wordlists-random-passphrases)
@@ -160,7 +161,7 @@ LastPass ha suggerito di valutare di cambiare le password salvate se la tua pass
 [^bw-disable]: [Bitwarden: disattivare il password manager integrato nel browser](https://bitwarden.com/help/disable-browser-autofill/)
 [^bw-ios]: [Bitwarden: riempimento automatico dall'app per iOS](https://bitwarden.com/help/auto-fill-ios/)
 [^bw-android]: [Bitwarden: riempimento automatico dall'app per Android](https://bitwarden.com/help/auto-fill-android/)
-[^ncsc-email]: [NCSC: usa per l'email una password forte e diversa dalle altre](https://www.ncsc.gov.uk/collection/top-tips-for-staying-secure-online/use-a-strong-and-separate-password-for-email)
+[^ncsc-email]: [NCSC: proteggi i tuoi account](https://www.ncsc.gov.uk/collection/top-tips-for-staying-secure-online/protect-your-accounts)
 [^bw-reports]: [Bitwarden: i rapporti sullo stato della cassaforte](https://bitwarden.com/help/reports/)
 [^bw-uri]: [Bitwarden: come scrivere gli URI per il riempimento automatico](https://bitwarden.com/help/uri-match-detection/)
 [^bw-ea]: [Bitwarden: l'accesso di emergenza](https://bitwarden.com/help/emergency-access/)

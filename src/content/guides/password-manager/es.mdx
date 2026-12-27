@@ -1,8 +1,8 @@
 ---
 title: Cómo configurar un gestor de contraseñas e importar las tuyas
 description: Elige un gestor de contraseñas, importa en él las que guarda tu navegador sin dejar copias por ahí y cambia antes que nada la de tu correo.
-source: "516ef0870a9ccf70"
-sha: "e18ceac1d77545664aeb78d9d62f36e00f7d1525"
+source: "a1f1ac41fa3a5419"
+sha: "746275f59d7c428054697c5b384d6c292bd5e7f3"
 ---
 
 <Short>
@@ -13,7 +13,7 @@ Elige un gestor de contraseñas de la lista y ponle una [frase de contraseña la
 
 Lo principal que tienes que decidir es quién se encarga de tu bóveda. <App name="Bitwarden" /> y <App name="ProtonPass" /> la sincronizan a través de sus propios servidores, pero la cifran en tu dispositivo antes de enviarla, así que la empresa no puede leerla[^bw-safari][^pp-import]. A eso se le llama <Term slug="zero-knowledge">conocimiento cero</Term>. <App name="KeePass" /> guarda tu bóveda en un archivo cifrado en tus propios dispositivos, y sincronizar ese archivo y hacerle copias de seguridad te toca a ti[^keepass]. Si no lo tienes claro, empieza por uno que se sincronice, porque tendrás menos cosas de las que ocuparte.
 
-Si tu navegador ya guarda tus contraseñas, no estás haciendo nada mal. El NCSC británico dice que es seguro en tus propios dispositivos. El motivo principal para cambiarte es que un gestor aparte se sincroniza entre navegadores y dispositivos distintos, así que las mismas contraseñas te sirven en el Chrome de tu equipo y en el Safari de tu teléfono[^ncsc-pm].
+Si tu navegador ya guarda tus contraseñas, no estás haciendo nada mal. El NCSC británico dice que el gestor integrado en el navegador es el que te conviene si lo que más te importa es la comodidad. El motivo principal para cambiarte es que un gestor aparte se sincroniza entre navegadores y dispositivos distintos, así que las mismas contraseñas te sirven en el Chrome de tu equipo y en el Safari de tu teléfono[^ncsc-pm].
 
 {/* LessPass works passwords out rather than storing them, so it can't import anything. Pass is command line only, and PaperVault and 2of3 split one secret onto paper rather than managing logins. */}
 
@@ -28,7 +28,7 @@ Esta contraseña protege todas las demás. Cuando robaron las bóvedas cifradas 
 
 No te fíes de las mayúsculas, los números y los símbolos. Lo que suelen conseguir esas reglas es que la gente ponga `Password1!`, y los atacantes ya saben que es de lo primero que tienen que probar[^nist]. Mejor apuesta por la longitud. La EFF recomienda seis palabras elegidas al azar de su lista de 7776 palabras, y siempre que sean al azar, cada palabra de más hace que la frase sea 7776 veces más difícil de adivinar[^eff]. Las palabras que eliges tú no son aleatorias, así que la página de la EFF explica cómo elegirlas con dados.
 
-No la uses para nada más. Apuntarla en un papel está bien, porque alguien tendría que llegar hasta el papel en sí, y el NCSC dice que puede hacerse con seguridad siempre que pienses en quién más tiene acceso al sitio donde lo guardas[^ncsc-pm].
+No la uses para nada más. Apuntarla en un papel está bien, porque alguien tendría que llegar hasta el papel en sí, y el NCSC lo incluye entre las opciones para guardar una contraseña de forma segura[^ncsc-paper]. Eso sí, piensa en quién más tiene acceso al sitio donde lo guardas.
 </Tip>
 
 <Tip id="lock-the-manager" priority="essential" effort={5} title="Activa la autenticación en dos pasos en el gestor e imprime el código de recuperación">
@@ -121,7 +121,7 @@ Si usas la misma contraseña en varios sitios, un delincuente que la consiga en 
 ## Usa el autocompletado como señal de alarma
 
 <Tip id="autofill-alarm" priority="essential" effort={1} title="Si no te ofrece rellenar la contraseña, mira la dirección">
-Un gestor solo rellena tu contraseña en el sitio para el que se guardó, así que una copia de la página de acceso de tu banco en una dirección parecida se queda sin nada[^ncsc-pm]. Si no te la ofrece, para y lee la dirección antes de copiar o escribir la contraseña a mano. Una página de <Term slug="phishing">phishing</Term> puede ser idéntica a la de verdad, pero su dirección la delata.
+Un gestor solo rellena tu contraseña en el sitio para el que se guardó, así que una copia de la página de acceso de tu banco en una dirección parecida se queda sin nada[^ncsc-email]. Si no te la ofrece, para y lee la dirección antes de copiar o escribir la contraseña a mano. Una página de <Term slug="phishing">phishing</Term> puede ser idéntica a la de verdad, pero su dirección la delata.
 
 A veces es un sitio legítimo en una dirección que el gestor no conoce, como una tienda con un dominio distinto para cada país. Bitwarden te deja añadir esa otra dirección a la cuenta guardada, para que la próxima vez también la rellene ahí[^bw-uri].
 </Tip>
@@ -129,7 +129,7 @@ A veces es un sitio legítimo en una dirección que el gestor no conoce, como un
 ## Asegúrate de poder volver a entrar
 
 <Tip id="plan-for-lockout" priority="optional" effort={10} title="Prepara una forma de volver a entrar si olvidas la contraseña maestra">
-El NCSC menciona el acceso de emergencia a través de alguien de confianza como una de las formas de volver a entrar[^ncsc-pm]. En Bitwarden, la persona que elijas puede pedir acceso, y lo obtiene cuando tú lo apruebas o cuando termina un periodo de espera, pero para añadirla necesitas el plan de pago[^bw-ea]. Con KeePass, tu bóveda es un archivo, así que guarda una copia en algún sitio que no sea el dispositivo en el que la usas.
+Algunos gestores de contraseñas permiten que alguien de confianza te ayude a volver a entrar. En Bitwarden, la persona que elijas puede pedir acceso, y lo obtiene cuando tú lo apruebas o cuando termina un periodo de espera, pero para añadirla necesitas el plan de pago[^bw-ea]. Con KeePass, tu bóveda es un archivo, así que guarda una copia en algún sitio que no sea el dispositivo en el que la usas.
 
 Si prefieres no tener la contraseña maestra en una sola hoja de papel, <App name="2of3 by Ente" /> la convierte en tres tarjetas, y con dos cualesquiera de ellas la recuperas. Una tarjeta sola no le sirve de nada a quien la encuentre, y la contraseña no sale de tu navegador mientras se crean[^2of3]. Haz la prueba de recuperarla con dos de las tarjetas antes de confiar en ellas.
 </Tip>
@@ -147,7 +147,8 @@ LastPass recomendó que te plantearas cambiar las contraseñas guardadas si tu c
 [^bw-safari]: [Bitwarden: Importar desde macOS y Safari](https://bitwarden.com/help/import-from-safari/)
 [^pp-import]: [Proton: Importar contraseñas a Proton Pass](https://proton.me/es-419/support/pass-import)
 [^keepass]: [Ayuda de KeePass: Primeros pasos](https://keepass.info/help/base/firststeps.html)
-[^ncsc-pm]: [NCSC: Cómo gestionar tus contraseñas](https://www.ncsc.gov.uk/collection/top-tips-for-staying-secure-online/password-managers)
+[^ncsc-pm]: [NCSC: Confiar en la tecnología, cómo los gestores de contraseñas y las llaves de acceso te ayudan a protegerte en internet](https://www.ncsc.gov.uk/blog-post/trust-the-tech-using-password-managers-passkeys-to-help-you-stay-secure-online)
+[^ncsc-paper]: [NCSC: La lógica de las tres palabras al azar](https://www.ncsc.gov.uk/blog-post/the-logic-behind-three-random-words)
 [^krebs]: [Krebs on Security: Los federales vinculan un ciberrobo de 150 millones de dólares con los hackeos de LastPass de 2022](https://krebsonsecurity.com/2025/03/feds-link-150m-cyberheist-to-2022-lastpass-hacks/)
 [^nist]: [NIST SP 800-63B-4: Solidez de las contraseñas](https://pages.nist.gov/800-63-4/sp800-63b/passwords/)
 [^eff]: [EFF: Nuevas listas de palabras para frases de contraseña aleatorias](https://www.eff.org/deeplinks/2016/07/new-wordlists-random-passphrases)
@@ -160,7 +161,7 @@ LastPass recomendó que te plantearas cambiar las contraseñas guardadas si tu c
 [^bw-disable]: [Bitwarden: Desactivar el gestor de contraseñas integrado del navegador](https://bitwarden.com/help/disable-browser-autofill/)
 [^bw-ios]: [Bitwarden: Autocompletar desde la app de iOS](https://bitwarden.com/help/auto-fill-ios/)
 [^bw-android]: [Bitwarden: Autocompletar desde la app de Android](https://bitwarden.com/help/auto-fill-android/)
-[^ncsc-email]: [NCSC: Usa una contraseña segura y distinta para tu correo](https://www.ncsc.gov.uk/collection/top-tips-for-staying-secure-online/use-a-strong-and-separate-password-for-email)
+[^ncsc-email]: [NCSC: Protege tus cuentas](https://www.ncsc.gov.uk/collection/top-tips-for-staying-secure-online/protect-your-accounts)
 [^bw-reports]: [Bitwarden: Informes sobre el estado de la bóveda](https://bitwarden.com/help/reports/)
 [^bw-uri]: [Bitwarden: Cómo formar URI para el autocompletado](https://bitwarden.com/help/uri-match-detection/)
 [^bw-ea]: [Bitwarden: Acerca del acceso de emergencia](https://bitwarden.com/help/emergency-access/)

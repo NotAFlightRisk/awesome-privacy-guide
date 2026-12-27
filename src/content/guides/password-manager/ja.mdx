@@ -1,8 +1,8 @@
 ---
 title: パスワード管理アプリの始め方と安全な移行
 description: パスワードマネージャーの選び方と設定、ChromeやSafariのパスワードをファイルも古いデータも残さずに移す手順。最初に変えるべきはメールのパスワードです。
-source: "516ef0870a9ccf70"
-sha: "e18ceac1d77545664aeb78d9d62f36e00f7d1525"
+source: "a1f1ac41fa3a5419"
+sha: "746275f59d7c428054697c5b384d6c292bd5e7f3"
 ---
 
 <Short>
@@ -13,7 +13,7 @@ sha: "e18ceac1d77545664aeb78d9d62f36e00f7d1525"
 
 いちばん大きな分かれ目は、保管庫を誰が管理するかです。<App name="Bitwarden" />と<App name="ProtonPass" />は自社のサーバーを通じて同期しますが、送信する前にデバイス上で暗号化するので、運営会社は中身を読めません[^bw-safari][^pp-import]。これが<Term slug="zero-knowledge">ゼロ知識暗号化</Term>です。<App name="KeePass" />は保管庫を暗号化したファイルとして自分のデバイスに置くので、そのファイルの同期やバックアップは自分で行います[^keepass]。迷ったら、自分で面倒を見る部分が少ない同期型から始めるのがおすすめです。
 
-今ブラウザにパスワードを保存しているとしても、それが間違っているわけではありません。英国のNCSCも、自分のデバイスで使うなら安全だとしています。乗り換える主な理由は、専用のマネージャーなら複数のブラウザやデバイスをまたいで同期できることです。ノートパソコンのChromeでも、スマホのSafariでも、同じパスワードが使えます[^ncsc-pm]。
+今ブラウザにパスワードを保存しているとしても、それが間違っているわけではありません。英国のNCSCも、手軽さを何より重視するなら、ブラウザやデバイスに組み込まれた保存機能を使うのがよいとしています。乗り換える主な理由は、専用のマネージャーなら複数のブラウザやデバイスをまたいで同期できることです。ノートパソコンのChromeでも、スマホのSafariでも、同じパスワードが使えます[^ncsc-pm]。
 
 {/* LessPass works passwords out rather than storing them, so it can't import anything. Pass is command line only, and PaperVault and 2of3 split one secret onto paper rather than managing logins. */}
 
@@ -28,7 +28,7 @@ sha: "e18ceac1d77545664aeb78d9d62f36e00f7d1525"
 
 大文字や数字、記号に頼るのはやめましょう。そういうルールがあると、たいていの人は`Password1!`のようなパスワードに落ち着きますし、攻撃者もそれを早いうちに試してきます[^nist]。代わりに、長さで勝負しましょう。EFFは7,776語のリストからランダムに6語を選ぶことを勧めていて、ランダムでさえあれば、1語増やすごとに推測の難しさは7,776倍になります[^eff]。自分で選んだ単語はランダムとは言えないので、EFFのページではサイコロを使った選び方を説明しています。
 
-ほかのことには使わないでください。紙に書いておくのはかまいません。盗み見るには、その紙そのものを手に入れなければならないからです。NCSCも、保管場所に誰が近づけるかを考えておけば、紙に書いても安全に管理できるとしています[^ncsc-pm]。
+ほかのことには使わないでください。紙に書いておくのはかまいません。盗み見るには、その紙そのものを手に入れなければならないからです。NCSCも、パスワードを安全に保管する方法の1つに紙を挙げています[^ncsc-paper]。ただし、保管場所に誰が近づけるかは考えておきましょう。
 </Tip>
 
 <Tip id="lock-the-manager" priority="essential" effort={5} title="マネージャーにも2段階認証、コードは印刷">
@@ -121,7 +121,7 @@ Bitwardenで<Path>設定 --> 自動入力 --> 自動入力サービス</Path>を
 ## 自動入力を警告サインにする
 
 <Tip id="autofill-alarm" priority="essential" effort={1} title="自動入力されないときはアドレスを確認する">
-マネージャーはパスワードを保存したサイトでしか入力しないので、銀行のログインページをそっくり真似た偽物が似たアドレスにあっても、何も入力されません[^ncsc-pm]。入力を勧めてこないときは、パスワードを自分でコピーしたり打ち込んだりする前に、手を止めてアドレスをよく確かめてください。<Term slug="phishing">フィッシング</Term>のページは見た目こそ本物そっくりにできても、アドレスで正体がばれます。
+マネージャーはパスワードを保存したサイトでしか入力しないので、銀行のログインページをそっくり真似た偽物が似たアドレスにあっても、何も入力されません[^ncsc-email]。入力を勧めてこないときは、パスワードを自分でコピーしたり打ち込んだりする前に、手を止めてアドレスをよく確かめてください。<Term slug="phishing">フィッシング</Term>のページは見た目こそ本物そっくりにできても、アドレスで正体がばれます。
 
 本物のサイトなのに、マネージャーが知らないアドレスということもあります。国ごとに別のドメインを使っているショップなどです。Bitwardenでは、そのアドレスをログイン情報に追加しておけば、次からはそこでも自動入力されます[^bw-uri]。
 </Tip>
@@ -129,7 +129,7 @@ Bitwardenで<Path>設定 --> 自動入力 --> 自動入力サービス</Path>を
 ## 締め出されないように備える
 
 <Tip id="plan-for-lockout" priority="optional" effort={10} title="マスターパスワードを忘れたときに備える">
-NCSCは、締め出されたときの手段の1つとして、信頼できる人を通じた緊急アクセスを挙げています[^ncsc-pm]。Bitwardenでは、指定した相手が申請し、自分が承認するか待機期間が過ぎると、その人がアクセスできるようになります。ただし、相手を追加するには有料プランが必要です[^bw-ea]。KeePassの場合、保管庫はファイルなので、ふだん使うデバイスとは別の場所にコピーを置いておきましょう。
+パスワードマネージャーのなかには、締め出されたときに、信頼できる人の助けを借りて入り直せるものがあります。Bitwardenでは、指定した相手が申請し、自分が承認するか待機期間が過ぎると、その人がアクセスできるようになります。ただし、相手を追加するには有料プランが必要です[^bw-ea]。KeePassの場合、保管庫はファイルなので、ふだん使うデバイスとは別の場所にコピーを置いておきましょう。
 
 マスターパスワードを1枚の紙だけに残しておくのが不安なら、<App name="2of3 by Ente" />でパスワードを3枚のカードに分けられます。そのうち2枚あれば元に戻せます。カード1枚だけでは拾った人には何の役にも立ちませんし、カードを作るあいだもパスワードがブラウザの外に出ることはありません[^2of3]。実際に頼る前に、2枚のカードから元に戻せるか試しておきましょう。
 </Tip>
@@ -147,7 +147,8 @@ LastPassは、マスターパスワードが同社の既定の要件（2018年�
 [^bw-safari]: [Bitwarden：macOSとSafariからインポートする](https://bitwarden.com/help/import-from-safari/)
 [^pp-import]: [Proton：Proton Passにパスワードをインポートする](https://proton.me/ja/support/pass-import)
 [^keepass]: [KeePassヘルプ：最初のステップ](https://keepass.info/help/base/firststeps.html)
-[^ncsc-pm]: [NCSC：パスワードの管理](https://www.ncsc.gov.uk/collection/top-tips-for-staying-secure-online/password-managers)
+[^ncsc-pm]: [NCSC：テクノロジーを信頼する、パスワードマネージャーとパスキーでネットを安全に使う](https://www.ncsc.gov.uk/blog-post/trust-the-tech-using-password-managers-passkeys-to-help-you-stay-secure-online)
+[^ncsc-paper]: [NCSC：「ランダムな3つの単語」の考え方](https://www.ncsc.gov.uk/blog-post/the-logic-behind-three-random-words)
 [^krebs]: [Krebs on Security：米当局、1億5000万ドルのサイバー窃盗を2022年のLastPass侵害と関連付け](https://krebsonsecurity.com/2025/03/feds-link-150m-cyberheist-to-2022-lastpass-hacks/)
 [^nist]: [NIST SP 800-63B-4：パスワードの強度](https://pages.nist.gov/800-63-4/sp800-63b/passwords/)
 [^eff]: [EFF：ランダムなパスフレーズ用の新しい単語リスト](https://www.eff.org/deeplinks/2016/07/new-wordlists-random-passphrases)
@@ -160,7 +161,7 @@ LastPassは、マスターパスワードが同社の既定の要件（2018年�
 [^bw-disable]: [Bitwarden：ブラウザ内蔵のパスワードマネージャーを無効にする](https://bitwarden.com/help/disable-browser-autofill/)
 [^bw-ios]: [Bitwarden：iOSアプリで自動入力する](https://bitwarden.com/help/auto-fill-ios/)
 [^bw-android]: [Bitwarden：Androidアプリで自動入力する](https://bitwarden.com/help/auto-fill-android/)
-[^ncsc-email]: [NCSC：メールには強力で専用のパスワードを使う](https://www.ncsc.gov.uk/collection/top-tips-for-staying-secure-online/use-a-strong-and-separate-password-for-email)
+[^ncsc-email]: [NCSC：アカウントを守る](https://www.ncsc.gov.uk/collection/top-tips-for-staying-secure-online/protect-your-accounts)
 [^bw-reports]: [Bitwarden：保管庫の健全性レポート](https://bitwarden.com/help/reports/)
 [^bw-uri]: [Bitwarden：自動入力用のURIの指定方法](https://bitwarden.com/help/uri-match-detection/)
 [^bw-ea]: [Bitwarden：緊急アクセスについて](https://bitwarden.com/help/emergency-access/)

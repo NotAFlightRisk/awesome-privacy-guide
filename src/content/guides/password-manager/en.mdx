@@ -10,7 +10,7 @@ related: [two-factor, after-a-data-breach]
 further:
   - url: https://digital-defense.io/checklist/authentication
     label: The full authentication checklist
-  - url: https://www.ncsc.gov.uk/collection/top-tips-for-staying-secure-online/password-managers
+  - url: https://www.ncsc.gov.uk/blog-post/trust-the-tech-using-password-managers-passkeys-to-help-you-stay-secure-online
     label: The NCSC's advice on password managers
 published: 2026-11-19
 checked: 2026-11-19
@@ -24,7 +24,7 @@ Pick a password manager from the list and give it a [long passphrase](#master-pa
 
 The main choice is who looks after your vault. <App name="Bitwarden" /> and <App name="ProtonPass" /> sync it through their own servers, but encrypt it on your device before it's sent, so the company can't read it.[^bw-safari][^pp-import] That's what <Term slug="zero-knowledge">zero-knowledge</Term> means. <App name="KeePass" /> keeps your vault in an encrypted file on your own devices, and syncing and backing up that file is your job.[^keepass] If you're not sure, start with a synced one, since it's less for you to look after.
 
-If your browser already saves your passwords, you're not doing anything wrong. The NCSC says that's safe on your own devices. The main reason to move is that a separate manager syncs across a mix of browsers and devices, so the same passwords work in Chrome on your laptop and Safari on your phone.[^ncsc-pm]
+If your browser already saves your passwords, you're not doing anything wrong. The NCSC says that's the kind to use if convenience matters most to you. The main reason to move is that a separate manager syncs across a mix of browsers and devices, so the same passwords work in Chrome on your laptop and Safari on your phone.[^ncsc-pm]
 
 {/* LessPass works passwords out rather than storing them, so it can't import anything. Pass is command line only, and PaperVault and 2of3 split one secret onto paper rather than managing logins. */}
 
@@ -39,7 +39,7 @@ This one password protects all the others. When LastPass's encrypted vaults were
 
 Don't rely on capitals, numbers and symbols. Rules like that mostly get people to `Password1!`, and attackers know to try that early.[^nist] Go for length instead. EFF recommends six words picked at random from its list of 7,776 words, and as long as they're random, every word you add makes it 7,776 times harder to guess.[^eff] Words you choose yourself aren't random, so EFF's page explains how to pick them with dice.
 
-Don't use it for anything else. Writing it on paper is fine, because someone would need to get to the paper itself, and the NCSC says that can be done safely as long as you think about who else can get to where you keep it.[^ncsc-pm]
+Don't use it for anything else. Writing it on paper is fine, because someone would need to get to the paper itself, and the NCSC counts paper as one of the ways to store a password securely.[^ncsc-paper] Just think about who else can get to where you keep it.
 </Tip>
 
 <Tip id="lock-the-manager" priority="essential" effort={5} title="Turn on two-step login for the manager, and print the recovery code">
@@ -132,7 +132,7 @@ If you've used one password on several sites, a criminal who gets it from one of
 ## Use autofill as a warning sign
 
 <Tip id="autofill-alarm" priority="essential" effort={1} title="If it doesn't offer to fill in, check the address">
-A manager only fills your password in on the site it was saved for, so a copy of your bank's login page at a lookalike address gets nothing.[^ncsc-pm] When it doesn't offer, stop and read the address before you copy or type the password in yourself. A <Term slug="phishing">phishing</Term> page can look exactly like the real one, but its address gives it away.
+A manager only fills your password in on the site it was saved for, so a copy of your bank's login page at a lookalike address gets nothing.[^ncsc-email] When it doesn't offer, stop and read the address before you copy or type the password in yourself. A <Term slug="phishing">phishing</Term> page can look exactly like the real one, but its address gives it away.
 
 Sometimes it's a real site on an address the manager hasn't seen, like a shop with a different domain for each country. Bitwarden lets you add the extra address to the login, so it fills there next time.[^bw-uri]
 </Tip>
@@ -140,7 +140,7 @@ Sometimes it's a real site on an address the manager hasn't seen, like a shop wi
 ## Make sure you can get back in
 
 <Tip id="plan-for-lockout" priority="optional" effort={10} title="Set up a way back in if you forget the master password">
-The NCSC mentions emergency access through someone you trust as one way back in.[^ncsc-pm] On Bitwarden, the person you pick can ask for access, and gets it once you approve or a waiting period runs out, but adding them needs the paid plan.[^bw-ea] With KeePass, your vault is a file, so keep a copy of it somewhere other than the device you use it on.
+Some managers let someone you trust get you back in. On Bitwarden, the person you pick can ask for access, and gets it once you approve or a waiting period runs out, but adding them needs the paid plan.[^bw-ea] With KeePass, your vault is a file, so keep a copy of it somewhere other than the device you use it on.
 
 If you'd rather not keep the master password on a single sheet of paper, <App name="2of3 by Ente" /> turns it into three cards, and any two of them get it back. One card on its own is no use to anyone who finds it, and the password never leaves your browser while it makes them.[^2of3] Try getting it back from two of the cards before you rely on them.
 </Tip>
@@ -158,7 +158,8 @@ LastPass said to consider changing your saved passwords if your master password 
 [^bw-safari]: [Bitwarden: Import from macOS & Safari](https://bitwarden.com/help/import-from-safari/)
 [^pp-import]: [Proton: Import passwords to Proton Pass](https://proton.me/support/pass-import)
 [^keepass]: [KeePass Help: First steps](https://keepass.info/help/base/firststeps.html)
-[^ncsc-pm]: [NCSC: Managing your passwords](https://www.ncsc.gov.uk/collection/top-tips-for-staying-secure-online/password-managers)
+[^ncsc-pm]: [NCSC: Trusting the tech, using password managers and passkeys to help you stay secure online](https://www.ncsc.gov.uk/blog-post/trust-the-tech-using-password-managers-passkeys-to-help-you-stay-secure-online)
+[^ncsc-paper]: [NCSC: The logic behind three random words](https://www.ncsc.gov.uk/blog-post/the-logic-behind-three-random-words)
 [^krebs]: [Krebs on Security: Feds link $150M cyberheist to 2022 LastPass hacks](https://krebsonsecurity.com/2025/03/feds-link-150m-cyberheist-to-2022-lastpass-hacks/)
 [^nist]: [NIST SP 800-63B-4: Strength of passwords](https://pages.nist.gov/800-63-4/sp800-63b/passwords/)
 [^eff]: [EFF: New wordlists for random passphrases](https://www.eff.org/deeplinks/2016/07/new-wordlists-random-passphrases)
@@ -171,7 +172,7 @@ LastPass said to consider changing your saved passwords if your master password 
 [^bw-disable]: [Bitwarden: Deactivate your browser's built-in password manager](https://bitwarden.com/help/disable-browser-autofill/)
 [^bw-ios]: [Bitwarden: Autofill from the iOS app](https://bitwarden.com/help/auto-fill-ios/)
 [^bw-android]: [Bitwarden: Autofill from the Android app](https://bitwarden.com/help/auto-fill-android/)
-[^ncsc-email]: [NCSC: Use a strong and separate password for your email](https://www.ncsc.gov.uk/collection/top-tips-for-staying-secure-online/use-a-strong-and-separate-password-for-email)
+[^ncsc-email]: [NCSC: Protect your accounts](https://www.ncsc.gov.uk/collection/top-tips-for-staying-secure-online/protect-your-accounts)
 [^bw-reports]: [Bitwarden: Vault health reports](https://bitwarden.com/help/reports/)
 [^bw-uri]: [Bitwarden: Forming URIs for autofill](https://bitwarden.com/help/uri-match-detection/)
 [^bw-ea]: [Bitwarden: About emergency access](https://bitwarden.com/help/emergency-access/)
