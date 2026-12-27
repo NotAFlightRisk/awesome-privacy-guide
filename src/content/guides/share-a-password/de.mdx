@@ -1,0 +1,138 @@
+---
+title: "Passwort sicher versenden oder teilen"
+description: "In der Familie oder WG teilst du Passwörter am besten über einen gemeinsamen Tresor, sonst per Einmal-Link. Hier steht auch, wann du sie ändern solltest."
+source: "4a4e67c97784c07c"
+sha: "a261c15bb2b92fcf6eabaa40453ed3d7ea635f67"
+---
+
+<Short>
+Für alle, mit denen du ständig Passwörter teilst, etwa in der Familie oder in der WG, [nimmst du am besten eine geteilte Gruppe oder einen geteilten Tresor](#shared-vault) in einem Passwort-Manager, den ihr alle habt. Wenn sich ein Passwort ändert, haben dann alle gleich das neue. Wenn du nur einmal eins weitergibst, [schick einen Link, der sich nur einmal öffnen lässt](#one-time-link), und [teil darüber nichts außer dem Passwort](#only-the-password). Sobald die andere Person es nicht mehr braucht, [ändere es](#change-it), denn sie könnte ohne Weiteres eine Kopie behalten haben.
+</Short>
+
+## Warum nicht einfach per Nachricht schicken?
+
+Ein Passwort, das du per E-Mail oder im Chat verschickt hast, steht dort meist noch Jahre später, bei dir und bei der anderen Person. Wird eins der beiden Konten geknackt, muss man nur noch danach suchen. Google hat untersucht, wie Kriminelle in gekaperten Gmail-Konten vorgehen, und festgestellt, dass sie meist über die Suchfunktion herausfinden, ob bei einem Konto etwas zu holen ist. Am häufigsten suchten sie nach Bankdaten, aber auch nach Benutzernamen und Passwörtern.[^google-hijack]
+
+Bei normalen SMS kommt dazu, dass sie nicht verschlüsselt sind. Wer Zugriff auf die Technik im Mobilfunknetz hat, kann sie also mitlesen.[^cisa] Bei einer App mit <Term slug="e2ee">Ende-zu-Ende-Verschlüsselung</Term> kann unterwegs niemand mitlesen, aber das Passwort steht danach trotzdem bei euch beiden im Chat.
+
+## Bevor du es weitergibst
+
+<Tip id="own-login" priority="essential" effort={5} title="Schau, ob die andere Person einen eigenen Zugang bekommen kann">
+Einen eigenen Zugang kannst du der Person später wieder entziehen, ohne dass du dein Passwort ändern musst. Bei Netflix kannst du in vielen Ländern Plätze für Zusatzmitglieder dazukaufen, die nicht bei dir wohnen, wenn du das Abo Standard oder Premium hast.[^netflix-extra] Bei einem privaten Gmail-Konto kannst du bis zu 10 Personen Zugriff geben. Sie können dann deine E-Mails lesen und löschen und in deinem Namen welche verschicken, aber dein Passwort können sie nicht ändern.[^gmail] Landen in deinem Postfach Links zum Zurücksetzen von Passwörtern, sehen sie die auch. Gib den Zugriff also nur jemandem, dem du auch deine anderen Konten anvertrauen würdest. Fürs WLAN gibst du deinem Besuch das Passwort für [ein Gastnetzwerk](/de/ratgeber/router-security/#guest-network), damit fremde Geräte nicht im selben Netzwerk sind wie deine eigenen.
+
+Die Zugangsdaten für dein Onlinebanking solltest du niemandem geben, auch nicht in der Familie. Damit hat die andere Person Zugriff auf alles, und deine Bank kann nicht erkennen, wer von euch eine Überweisung gemacht hat. Frag stattdessen bei der Bank, welche Möglichkeiten es gibt, wenn dir jemand mit deinem Konto helfen soll.
+
+<Region place="uk">
+Frag nach einem „Third-party mandate“. Damit bekommt eine Person, die du auswählst, eingeschränkten Zugriff auf dein Konto.[^lloyds] Laut der britischen Hilfsorganisation Scope, deren Infos für England und Wales gelten, sollten alle Banken so etwas anbieten. Entscheidungen über dein Geld darf die Person damit nicht für dich treffen. Dafür bräuchtest du eine weiter gehende Vollmacht, die „Power of attorney“.[^scope]
+</Region>
+
+<Local>
+In Deutschland fragst du nach einer Kontovollmacht. Damit darf eine andere Person auf den Konten, die du dafür aussuchst, Bankgeschäfte für dich erledigen. Die Vollmacht kannst du jederzeit ändern oder widerrufen. Laut der Finanzaufsicht BaFin haftest du bei Missbrauch aber weiterhin selbst, also erteil sie nur jemandem, dem du wirklich vertraust.[^bafin]
+</Local>
+</Tip>
+
+<Tip id="check-who-is-asking" priority="essential" effort={2} title="Wenn dich jemand per Nachricht nach dem Passwort fragt, ruf erst an">
+Wer in ein E-Mail-Konto einbricht, schreibt danach oft die Kontakte an, die darin gespeichert sind.[^google-hijack] Wenn dich jemand aus deinem Freundeskreis nach einem Passwort fragt, kann die Nachricht also auch von jemand ganz anderem kommen. Ruf unter der Nummer an, die du schon hast, bevor du irgendetwas schickst. Wenn sich jemand als deine Bank oder als Support ausgibt, gib das Passwort gar nicht heraus. Das gilt auch für Anmeldecodes: Wer sich bei dir meldet und nach einem fragt, will dich laut der US-Verbraucherschutzbehörde FTC betrügen.[^ftc-code]
+</Tip>
+
+<Tip id="not-reused" priority="essential" effort={5} title="Achte darauf, dass du das Passwort nirgendwo sonst benutzt">
+Sonst gibst du die anderen Konten gleich mit aus der Hand.[^google-share] Ändere es also, bevor du es teilst, und lass dir das neue von deinem [Passwort-Manager](/de/ratgeber/password-manager/) erzeugen.
+</Tip>
+
+## Für alle, mit denen du ständig Passwörter teilst
+
+<Tip id="shared-vault" priority="essential" effort={15} title="Nutz eine geteilte Gruppe oder einen geteilten Tresor">
+Damit tragen die Apps bei euch allen dieselben Zugangsdaten ein, und wenn jemand von euch ein neues Passwort speichert, bekommen es die anderen auch.[^apple-iphone][^proton-sharing] Was für euch passt, hängt davon ab, was ihr schon habt:
+
+- Wenn ihr alle Apple-Geräte habt, nehmt die App „Passwörter“. Dort gibt es geteilte Gruppen, die auch mit Passkeys funktionieren. Alle müssen in deinen Kontakten stehen und mindestens iOS 17, iPadOS 17 oder macOS 14 haben.[^apple-iphone] Auf dem Mac erstellst du so eine Gruppe über <Path>Ablage --> Neue geteilte Gruppe</Path>.[^apple-mac]
+- Wenn ihr verschiedene Geräte habt, bekommt ihr bei <App name="Bitwarden" /> kostenlos einen geteilten Tresor für zwei Personen, und der Families-Tarif reicht für sechs.[^bw-plans] Wenn jemand deine Einladung angenommen hat, musst du die Person noch bestätigen, und bis dahin sieht sie nichts.[^bw-start] Bei <App name="ProtonPass" /> kannst du einen Tresor auch im kostenlosen Tarif teilen, solange die anderen ebenfalls ein Konto bei Proton Pass haben.[^proton-links]
+- Wenn ihr bei Google in derselben Familiengruppe seid (möglich sind bis zu sechs Personen), könnt ihr Passwörter über den Google Passwortmanager teilen.[^google-share][^google-family] Im Unterschied zu den übrigen Lösungen hier bekommen die anderen dabei aber nur eine Kopie. Verlass dich also nicht darauf, dass sie sich mitändert, wenn du dein Passwort änderst.
+- Wenn eure Passwörter lieber nicht auf fremden Servern liegen sollen, könnt ihr mit <App name="KeePass" /> zu zweit einen Tresor benutzen, der als Datei auf einem gemeinsamen Netzlaufwerk liegt. KeePass 2 kann zusammenführen, was ihr beide geändert habt.[^keepass] Ihr öffnet die Datei beide mit demselben Master-Passwort. Leg dafür also eine neue mit einem eigenen Passwort an, statt die zu teilen, in der alle deine Passwörter stecken.
+
+Egal, wofür ihr euch entscheidet: Überleg dir gut, ob du dort etwas ablegst, das nur du benutzt. In einer Apple-Gruppe kann jedes Mitglied die Passwörter ändern und löschen, nicht nur die Person, die die Gruppe erstellt hat.[^apple-safety]
+</Tip>
+
+## Wenn du nur einmal etwas weitergibst
+
+<Tip id="one-time-link" priority="essential" effort={3} title="Schick einen Link, der sich nur einmal öffnen lässt">
+Diese Websites verschlüsseln das Passwort in deinem Browser, geben dir einen Link zum Verschicken und können das Passwort löschen, sobald es jemand geöffnet hat. Das sind die Empfehlungen aus der Liste:
+
+<Picks section="Secret Sharing" level={4} />
+
+1time.io und crypt.fyi kannst du direkt auf ihren eigenen Websites benutzen. SkySend läuft auf mehreren Servern, also such dir einen aus der Liste des Projekts aus.[^skysend] Stell den Link so ein, dass er sich nur einmal öffnen lässt und nicht länger gültig ist als nötig. Wenn die andere Person ihn heute noch öffnet, muss er keine Woche lang funktionieren.
+
+Chat-Apps öffnen einen Link oft selbst, um eine Vorschau anzuzeigen. Bei allen drei genannten Websites ist er damit nicht verbraucht, denn das Passwort erscheint erst, wenn jemand auf der Seite einen Button anklickt.[^1time][^cryptfyi][^skysend-note]
+
+Wenn du Bitwarden hast, geht das im kostenlosen Tarif auch mit einem Text-Send.[^bw-plans] Ändere aber die Einstellungen, bevor du es speicherst, denn normalerweise bleibt ein Send sieben Tage lang bestehen, lässt sich beliebig oft öffnen und zeigt deine E-Mail-Adresse an.[^bw-lifespan][^bw-privacy] Setz die „Maximale Zugriffsanzahl“ auf 1, wähl ein früheres „Löschdatum“ und hak die Option an, die deine E-Mail-Adresse ausblendet. Proton Pass hat solche Links auch, aber nur in den kostenpflichtigen Tarifen.[^proton-links]
+</Tip>
+
+<Tip id="only-the-password" priority="essential" effort={1} title="Gib über den Link nur das Passwort weiter">
+Im Link steckt auch der Schlüssel, also kommt jeder an das Passwort, der den Link in die Finger bekommt.[^1time] Lass deshalb den Benutzernamen weg und auch, wofür das Passwort ist, und gib beides auf einem anderen Weg weiter, zum Beispiel am Telefon. Wer den Link findet, hat dann zwar ein Passwort, weiß aber nicht, wo es passt.
+
+Auf allen drei Websites kannst du den Link zusätzlich mit einem Passwort schützen.[^1time][^cryptfyi][^skysend-readme] Wenn es um etwas Wichtigeres geht als um einen Streamingdienst, mach das und gib auch dieses zweite Passwort am Telefon durch.
+</Tip>
+
+<Tip id="already-opened" priority="essential" effort={5} title="Wenn der Link schon benutzt wurde, ändere das Passwort">
+Wenn dir die andere Person sagt, dass der Link nicht funktioniert, hat ihn vielleicht vorher schon jemand geöffnet. Vielleicht hat sie auch nur zweimal darauf getippt, aber das lässt sich von deiner Seite aus nicht erkennen. Ändere das Passwort und schick dann einen neuen Link, wenn möglich auf einem anderen Weg als den ersten.
+</Tip>
+
+<Tip id="trusting-the-site" priority="optional" effort={1} title="Nimm für deine wichtigsten Passwörter keine Website">
+Dein Browser verschlüsselt das Passwort, bevor er es abschickt, also kann die Website es nicht lesen. Aber auch der Code, der es verschlüsselt, kommt von der Website, und zwar jedes Mal, wenn du die Seite öffnest. Wenn die Betreiber unehrlich wären oder jemand die Website hacken würde, könnte dieser Code geändert werden. SkySend warnt selbst davor und rät dir, einen Server zu nehmen, dem du vertraust.[^skysend] Außerdem schreibt das Projekt, dass noch keine externe Firma den Code geprüft hat.[^skysend-readme]
+
+Für einen Streamingdienst ist das Risiko klein genug. Bei allem, was du auf keinen Fall verlieren willst, teil das Passwort lieber über einen Passwort-Manager oder sag es der anderen Person persönlich.
+</Tip>
+
+<Tip id="on-the-phone" priority="optional" effort={5} title="Wenn jemand keine Links anklicken will, lies das Passwort vor">
+Ändere es vorher in ein paar zufällige Wörter, denn die lassen sich viel leichter vorlesen als ein Durcheinander aus Sonderzeichen. Oder schick es über <App name="Signal" />, aber schalte dort vorher „Verschwindende Nachrichten“ ein. Bei dir läuft die Zeit ab dem Senden, bei der anderen Person ab dem Lesen. Ist sie abgelaufen, verschwindet die Nachricht.[^signal]
+</Tip>
+
+## Denk an die Anmeldecodes
+
+<Tip id="login-codes" priority="essential" effort={10} title="Klär, wie die andere Person an die Anmeldecodes kommt">
+Wenn das Konto <Term slug="2fa">Zwei-Faktor-Authentifizierung</Term> hat, kommt man mit dem Passwort allein nicht rein, sondern braucht auch einen Code. Schalte sie bitte nicht aus, nur weil es bequemer wäre. <App name="Ente Auth" /> kann einen Link erstellen, über den jemand 2, 5 oder 10 Minuten lang die Codes für dieses Konto sieht, ohne das Geheimnis zu erfahren, aus dem sie erzeugt werden. Wenn die Person dauerhaft Codes braucht, kann die App das Konto als QR-Code anzeigen, den sie mit ihrer eigenen Authenticator-App scannt.[^ente] Danach kann sie jederzeit selbst Codes erzeugen, also mach das nur bei jemandem, dem du auch das Konto selbst anvertrauen würdest.
+
+Wenn es dein Konto ist, prüf, ob die E-Mail-Adresse und die Telefonnummer darin noch deine sind. Dorthin geht meistens der Link oder Code zum Zurücksetzen des Passworts, also kann jeder, der auf eins von beiden Zugriff hat, das Konto übernehmen.
+</Tip>
+
+## Wenn die andere Person es nicht mehr braucht
+
+<Tip id="change-it" priority="essential" effort={5} title="Ändere das Passwort, auch wenn du die Person schon entfernt hast">
+Wenn die Person in einer geteilten Gruppe oder einem geteilten Tresor ist, entfern sie zuerst daraus und ändere das Passwort erst danach, sonst bekommt sie auch das neue. Was sie schon gesehen hat, kannst du damit aber nicht zurückholen. Apple rät dir, die Passwörter danach zu ändern, und laut Bitwarden kann ein Gerät, das offline ist, seine Kopie noch kurze Zeit behalten.[^apple-safety][^bw-remove] Wenn die Person den QR-Code für deine Anmeldecodes gescannt hat, richte auch die Zwei-Faktor-Authentifizierung neu ein, sonst funktionieren ihre Codes weiter.
+
+Wenn dir die Website beim Ändern des Passworts anbietet, alle Geräte abzumelden, sag Ja. Netflix empfiehlt das,[^netflix-password] und sonst bleibt ein Fernseher oder Handy, das schon angemeldet ist, vielleicht einfach angemeldet. Auf deinen eigenen Geräten musst du dich danach neu anmelden.
+</Tip>
+
+<Tip id="already-sent" priority="essential" effort={5} title="Wenn du schon eins per Nachricht geschickt hast, ändere das auch">
+Wenn du die Nachricht löschst, verschwinden damit wahrscheinlich nicht alle Kopien. Auf dem iPhone kannst du eine iMessage nur in den ersten zwei Minuten nach dem Senden zurückziehen und eine normale SMS gar nicht.[^apple-unsend] Ändere also das Passwort und teil das neue auf einem sicheren Weg. Durchsuch bei der Gelegenheit deine E-Mails und Chats nach „Passwort“, denn genau das würde jemand anderes dort auch tun, und ändere alle anderen Passwörter, die dabei auftauchen.
+</Tip>
+
+[^google-hijack]: [Google: Wie Kriminelle Konten von Hand kapern (2014)](https://research.google.com/pubs/archive/43469.pdf)
+[^cisa]: [CISA: Empfehlungen für sichere mobile Kommunikation](https://www.cisa.gov/sites/default/files/2025-12/guidance-mobile-communications-best-practices_508c.pdf)
+[^netflix-extra]: [Netflix Hilfe-Center: Netflix-Konto gemeinsam mit anderen Personen nutzen](https://help.netflix.com/de/node/123277)
+[^gmail]: [Gmail-Hilfe: Zugriff auf E-Mails delegieren und E-Mails gemeinsam bearbeiten](https://support.google.com/mail/answer/138350?hl=de)
+[^lloyds]: [Lloyds Bank: Wenn sich jemand um deine Angelegenheiten kümmern soll](https://www.lloydsbank.com/help-guidance/support-and-wellbeing/someone-to-manage-your-affairs.html)
+[^scope]: [Scope: Das Geld einer anderen Person verwalten](https://www.scope.org.uk/advice-and-support/managing-money-for-someone-else)
+[^bafin]: [BaFin: Mit Vollmachten für die eigenen Finanzen vorsorgen](https://www.bafin.de/SharedDocs/Downloads/DE/Anlage/Praesentation_DigStammtisch_Vollmachten_4_3_25.pdf?__blob=publicationFile&v=2)
+[^ftc-code]: [FTC: Was ist ein Bestätigungscode, und warum sollte mich jemand danach fragen?](https://consumer.ftc.gov/consumer-alerts/2024/03/whats-verification-code-why-would-someone-ask-me-it)
+[^google-share]: [Chrome-Hilfe: Passwörter in Chrome verwalten](https://support.google.com/chrome/answer/95606?hl=de)
+[^apple-iphone]: [Apple Support: Passwörter und Passkeys mit vertrauenswürdigen Personen auf dem iPhone teilen](https://support.apple.com/de-de/guide/iphone/iphe6b2b7043/ios)
+[^apple-mac]: [Apple Support: Teilen von Passwörtern oder Passkeys mit vertrauenswürdigen Personen auf dem Mac](https://support.apple.com/de-de/guide/passwords/mchlc00a3602/mac)
+[^google-family]: [Google für Familien-Hilfe: Einer Familiengruppe bei Google beitreten oder sie verlassen](https://support.google.com/families/answer/6317858?hl=de)
+[^bw-plans]: [Bitwarden-Hilfe: Tarife des Passwort-Managers](https://bitwarden.com/help/password-manager-plans/)
+[^bw-start]: [Bitwarden-Hilfe: Schnellstart für geteilte Tresore](https://bitwarden.com/help/getting-started-organizations/)
+[^proton-links]: [Proton Support: So verwendest du das Teilen über sichere Links unter Android](https://proton.me/de/support/secure-link-sharing-android)
+[^proton-sharing]: [Proton Pass: Passwort teilen, aber sicher](https://proton.me/de/pass/password-sharing)
+[^keepass]: [KeePass-Hilfe: Mehrere Benutzer](https://keepass.info/help/base/multiuser.html)
+[^apple-safety]: [Apple-Benutzerhandbuch „Persönliche Sicherheit“: Geteilte Passwörter und Passkeys verwalten](https://support.apple.com/de-de/guide/personal-safety/ips3ce9f6e15/web)
+[^skysend]: [SkySend-Doku: Öffentliche Instanzen](https://docs.skysend.app/instances)
+[^1time]: [1time.io: Häufige Fragen](https://1time.io/de/)
+[^cryptfyi]: [crypt.fyi auf GitHub](https://github.com/osbytes/crypt.fyi)
+[^bw-lifespan]: [Bitwarden-Hilfe: Wie lange ein Send bestehen bleibt](https://bitwarden.com/help/send-lifespan/)
+[^bw-privacy]: [Bitwarden-Hilfe: Datenschutz bei Sends](https://bitwarden.com/help/send-privacy/)
+[^skysend-readme]: [SkySend auf GitHub](https://github.com/Skyfay/SkySend)
+[^skysend-note]: [SkySend auf GitHub: der Code, der eine Notiz anzeigt](https://github.com/Skyfay/SkySend/blob/main/apps/web/src/pages/NoteView.tsx)
+[^signal]: [Signal-Support: Verschwindende Nachrichten festlegen und verwalten](https://support.signal.org/hc/de/articles/360007320771)
+[^ente]: [Ente-Hilfe: Funktionen von Ente Auth](https://ente.com/help/auth/features/)
+[^bw-remove]: [Bitwarden-Hilfe: Zugriff dauerhaft entziehen](https://bitwarden.com/help/remove-users/)
+[^netflix-password]: [Netflix Hilfe-Center: Ändern oder Zurücksetzen Ihres Passworts](https://help.netflix.com/de/node/365)
+[^apple-unsend]: [Apple Support: Senden von Nachrichten widerrufen oder Nachrichten auf dem iPhone bearbeiten](https://support.apple.com/de-de/guide/iphone/iphe67195653/ios)

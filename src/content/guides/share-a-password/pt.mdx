@@ -1,0 +1,138 @@
+---
+title: "Como compartilhar uma senha com segurança"
+description: "Com quem mora com você, use um cofre compartilhado. Para as outras pessoas, mande um link que só abre uma vez. Veja também quando trocar a senha."
+source: "4a4e67c97784c07c"
+sha: "a261c15bb2b92fcf6eabaa40453ed3d7ea635f67"
+---
+
+<Short>
+Se você vive compartilhando senhas com alguém, como quem mora com você, [use um grupo ou cofre compartilhado](#shared-vault) num gerenciador de senhas que todos vocês usem. Assim, quando uma senha muda, a nova chega para todo mundo. Se for uma vez só, [mande um link que só abre uma vez](#one-time-link) e [não coloque nele nada além da senha](#only-the-password). Quando a pessoa não precisar mais do acesso, [troque a senha](#change-it), porque é bem possível que ela tenha guardado uma cópia.
+</Short>
+
+## Qual é o problema de mandar por mensagem?
+
+Uma senha enviada por e-mail ou num chat geralmente continua lá anos depois, na sua conta e na da outra pessoa. Se alguém invadir uma das duas, a senha vai estar lá para quem quiser procurar. O Google estudou o que faziam as pessoas que invadiam contas do Gmail e viu que, na maioria das vezes, elas usavam a busca para descobrir quanto a conta valia. O que mais procuravam eram dados bancários, mas também iam atrás de nomes de usuário e senhas.[^google-hijack]
+
+O SMS comum tem mais um problema: ele não é criptografado, então quem tem acesso à rede da operadora consegue ler.[^cisa] Um app com <Term slug="e2ee">criptografia de ponta a ponta</Term> impede que a rede leia a mensagem, mas a senha continua guardada nas duas pontas da conversa.
+
+## Antes de compartilhar
+
+<Tip id="own-login" priority="essential" effort={5} title="Veja se a pessoa pode ter um acesso só dela">
+Assim, dá para tirar esse acesso depois sem precisar trocar a sua senha. A Netflix vende vagas de assinante extra para quem não mora com você, nos planos Padrão e Premium, em vários países.[^netflix-extra] O Gmail deixa você adicionar até 10 pessoas a uma conta pessoal. Elas podem ler, enviar e excluir os seus e-mails, mas não podem mudar a sua senha.[^gmail] Elas também veem os e-mails de redefinição de senha que chegam ali, então só adicione alguém a quem você confiaria as suas outras contas. No Wi-Fi, dê às visitas a senha de [uma rede de convidados](/pt/guias/router-security/#guest-network), para que elas não fiquem na mesma rede que os seus aparelhos.
+
+Não compartilhe o seu login do banco, nem com a família. Ele dá acesso a tudo, e o banco não tem como saber qual de vocês movimentou o dinheiro. Em vez disso, pergunte ao banco o que ele oferece para quem precisa da ajuda de outra pessoa com a conta.
+
+<Region place="uk">
+Peça um third-party mandate, uma autorização que dá a alguém da sua escolha um acesso limitado à sua conta.[^lloyds] A Scope, uma organização britânica de apoio a pessoas com deficiência, cujas orientações valem para a Inglaterra e o País de Gales, diz que todos os bancos deveriam oferecer isso. Com essa autorização, a pessoa não pode tomar decisões sobre o seu dinheiro por você. Para isso, seria preciso uma procuração (power of attorney).[^scope]
+</Region>
+
+<Local>
+No Brasil, dá para autorizar outra pessoa a movimentar a sua conta com uma procuração. No Bradesco, por exemplo, você vai ao cartório de notas com a pessoa que escolheu e pede uma procuração que valha para a sua conta no banco. Depois, essa pessoa vai à agência com a procuração, o documento de identidade e o CPF dela e cadastra a própria biometria e uma senha exclusiva, então você não precisa passar a sua.[^bradesco]
+</Local>
+</Tip>
+
+<Tip id="check-who-is-asking" priority="essential" effort={2} title="Se pediram a senha por mensagem, ligue antes de mandar">
+Quem invade uma conta de e-mail muitas vezes aproveita para escrever para os contatos dela,[^google-hijack] então talvez não seja um amigo seu que está pedindo a senha. Antes de mandar qualquer coisa, ligue para a pessoa no número que você já tinha. Se for alguém dizendo que é do banco ou do suporte de alguma empresa, não passe a senha de jeito nenhum. O mesmo vale para os códigos de verificação: a FTC, a agência americana de defesa do consumidor, diz que quem entra em contato com você para pedir um código desses é golpista.[^ftc-code]
+</Tip>
+
+<Tip id="not-reused" priority="essential" effort={5} title="Confira se você não usa essa senha em outro lugar">
+Se usa, você está entregando essas outras contas também.[^google-share] Então, antes de compartilhar, troque a senha por uma nova, criada pelo seu [gerenciador de senhas](/pt/guias/password-manager/).
+</Tip>
+
+## Se vocês compartilham senhas o tempo todo
+
+<Tip id="shared-vault" priority="essential" effort={15} title="Use um grupo ou cofre compartilhado">
+Com um grupo ou cofre compartilhado, o app de cada pessoa preenche o mesmo login e, quando alguém salva uma senha nova, ela chega para os outros também.[^apple-iphone][^proton-sharing] Qual deles usar depende do que vocês já têm:
+
+- Se todo mundo usa aparelhos da Apple, o app Senhas tem grupos compartilhados, que também servem para chaves de acesso (a Apple as chama de chaves-senha). Todos precisam estar nos seus contatos e usar o iOS 17, o iPadOS 17, o macOS 14 ou versões mais recentes.[^apple-iphone] No Mac, o caminho é <Path>Arquivo --> Novo Grupo Compartilhado</Path>.[^apple-mac]
+- Se cada um usa aparelhos de uma marca diferente, o <App name="Bitwarden" /> tem um cofre compartilhado gratuito para duas pessoas, e o plano Famílias dele atende seis.[^bw-plans] Depois que a pessoa aceita o convite, você precisa voltar ao Bitwarden e confirmar a entrada dela, e ela não vê nada até você fazer isso.[^bw-start] O <App name="ProtonPass" /> deixa compartilhar um cofre no plano gratuito, desde que a outra pessoa também tenha uma conta no Proton Pass.[^proton-links]
+- Se vocês estão no mesmo grupo familiar do Google, que pode ter até seis pessoas, dá para compartilhar pelo Gerenciador de Senhas do Google.[^google-share][^google-family] Ao contrário das outras opções, aqui a pessoa só recebe uma cópia, então, quando você trocar a sua, não espere que a dela mude junto.
+- Se você não quer deixar as senhas nos servidores de nenhuma empresa, duas pessoas podem usar o mesmo arquivo do <App name="KeePass" /> numa pasta de rede compartilhada, e o KeePass 2 consegue juntar as mudanças que cada uma fez.[^keepass] As duas abrem o arquivo com a mesma senha mestra, então crie um arquivo novo só para isso, com uma senha mestra diferente da sua, em vez de compartilhar o que tem todas as suas senhas.
+
+Seja qual for a sua escolha, pense duas vezes antes de colocar no grupo ou cofre algo que só você usa. Num grupo da Apple, qualquer participante pode mudar e apagar as senhas, não só quem criou o grupo.[^apple-safety]
+</Tip>
+
+## Se for uma vez só
+
+<Tip id="one-time-link" priority="essential" effort={3} title="Mande um link que só abre uma vez">
+Estes sites criptografam a senha no seu navegador, geram um link para você mandar e podem apagar a senha assim que ele for aberto. Estas são as indicações da lista:
+
+<Picks section="Secret Sharing" level={4} />
+
+Dá para usar o 1time.io e o crypt.fyi direto nos sites deles. O SkySend roda em vários servidores, então escolha um na lista do próprio projeto.[^skysend] Configure o link para abrir uma vez só e para expirar no menor prazo que der. Se a pessoa vai abrir hoje, ele não precisa durar uma semana.
+
+Os apps de mensagem costumam abrir os links por conta própria para montar uma prévia. Nos três sites acima, isso não gasta o link, porque a senha só aparece quando alguém clica num botão da página.[^1time][^cryptfyi][^skysend-note]
+
+Se você usa o Bitwarden, dá para fazer a mesma coisa com um Send de texto no plano gratuito.[^bw-plans] Mude as configurações antes de salvar, porque, por padrão, um Send dura sete dias, pode ser aberto quantas vezes quiserem e mostra o seu endereço de e-mail.[^bw-lifespan][^bw-privacy] Coloque 1 em “Número máximo de acessos”, escolha uma data mais próxima em “Data de exclusão” e marque a caixa que oculta o seu endereço de e-mail. O Proton Pass também tem links assim, mas só nos planos pagos.[^proton-links]
+</Tip>
+
+<Tip id="only-the-password" priority="essential" effort={1} title="Coloque só a senha no link">
+A chave que descriptografa a senha vai dentro do próprio link, então qualquer pessoa que tenha o link consegue abrir.[^1time] Por isso, não inclua o nome de usuário nem diga de onde é a senha, e passe essa parte de outro jeito, como por telefone. Aí, quem encontrar o link fica com uma senha na mão, mas sem saber onde usar.
+
+Os três sites também deixam você proteger o link com uma senha.[^1time][^cryptfyi][^skysend-readme] Se a conta for mais importante do que um serviço de streaming, use essa opção e passe essa outra senha por telefone também.
+</Tip>
+
+<Tip id="already-opened" priority="essential" effort={5} title="Se o link já tiver sido usado, troque a senha">
+Se a pessoa disser que o link não funciona, alguém pode ter aberto antes dela. Talvez ela só tenha tocado nele duas vezes, mas não há como você saber. Troque a senha e depois mande um link novo, por outro meio, se der.
+</Tip>
+
+<Tip id="trusting-the-site" priority="optional" effort={1} title="Não mande as suas senhas mais importantes por um site">
+O seu navegador criptografa a senha antes do envio, então o site não consegue ler. Só que o código que faz essa criptografia também vem do site, toda vez que você abre a página. Se quem cuida do site agisse de má-fé, ou se alguém invadisse o site, esse código poderia ser alterado. O próprio SkySend avisa disso e diz para usar um servidor em que você confie.[^skysend] Ele também informa que nenhuma empresa independente auditou o projeto até agora.[^skysend-readme]
+
+Para um serviço de streaming, é um risco pequeno. Já a senha de uma conta que faria muita falta, compartilhe por um gerenciador de senhas ou passe pessoalmente.
+</Tip>
+
+<Tip id="on-the-phone" priority="optional" effort={5} title="Se a pessoa não clica em links, dite a senha">
+Antes, crie uma senha nova para a conta, feita de algumas palavras aleatórias, que são muito mais fáceis de ditar do que um monte de símbolos. Outra saída é mandar pelo <App name="Signal" /> com as mensagens efêmeras ativadas. No seu celular, o tempo começa a contar quando você envia a mensagem e, no da outra pessoa, quando ela lê. Quando o tempo acaba, aquela cópia some.[^signal]
+</Tip>
+
+## Não se esqueça dos códigos de verificação
+
+<Tip id="login-codes" priority="essential" effort={10} title="Combine como a pessoa vai receber os códigos de verificação">
+Se a conta tem <Term slug="2fa">verificação em duas etapas</Term>, a senha sozinha não basta para entrar, porque falta o código. Por favor, não desative a verificação para facilitar a vida. O <App name="Ente Auth" /> consegue criar um link que mostra a alguém os códigos daquela conta por 2, 5 ou 10 minutos, sem entregar o segredo que gera esses códigos. Se a pessoa for precisar deles sempre, o app pode mostrar a conta como um QR code, que ela escaneia com o próprio app autenticador.[^ente] Daí em diante, ela gera códigos quando quiser, então só faça isso com alguém a quem você confiaria a conta inteira.
+
+Se a conta é sua, confira se o e-mail e o número de celular cadastrados nela ainda são seus. Geralmente é para lá que vai a redefinição de senha, então quem controla o e-mail ou o número consegue roubar a conta.
+</Tip>
+
+## Quando a pessoa não precisar mais da senha
+
+<Tip id="change-it" priority="essential" effort={5} title="Troque a senha, mesmo que você já tenha removido a pessoa">
+Se a pessoa está num grupo ou cofre compartilhado, tire-a de lá primeiro e só depois troque a senha, senão ela recebe a nova também. Só que essa remoção não apaga o que ela já viu. A Apple diz para trocar as senhas depois disso, e o Bitwarden avisa que um aparelho sem internet pode continuar com a cópia dele por um curto período.[^apple-safety][^bw-remove] Se a pessoa escaneou o QR code dos seus códigos de verificação, configure a verificação em duas etapas de novo também, senão os códigos dela vão continuar funcionando.
+
+Se, ao trocar a senha, o site oferecer a opção de sair da conta em todos os aparelhos, aceite. A Netflix recomenda isso,[^netflix-password] e, se você não fizer, uma TV ou um celular que já esteja conectado pode continuar assim. Depois, você vai precisar entrar de novo nos seus próprios aparelhos.
+</Tip>
+
+<Tip id="already-sent" priority="essential" effort={5} title="Se você já mandou alguma senha por mensagem, troque essa também">
+Apagar a mensagem provavelmente não elimina todas as cópias. No iPhone, só dá para cancelar o envio de um iMessage nos dois primeiros minutos. Já o de um SMS comum não pode ser cancelado.[^apple-unsend] Então troque a senha e compartilhe a nova do jeito certo. Aproveite para pesquisar “senha” no seu e-mail e nas suas conversas, já que é isso que um invasor faria, e troque as outras que aparecerem.
+</Tip>
+
+[^google-hijack]: [Google: Invasão manual de contas na prática (2014)](https://research.google.com/pubs/archive/43469.pdf)
+[^cisa]: [CISA: Guia de boas práticas para comunicações móveis](https://www.cisa.gov/sites/default/files/2025-12/guidance-mobile-communications-best-practices_508c.pdf)
+[^netflix-extra]: [Central de Ajuda da Netflix: Como compartilhar sua conta Netflix](https://help.netflix.com/pt/node/123277)
+[^gmail]: [Ajuda do Gmail: Delegar e colaborar no e-mail](https://support.google.com/mail/answer/138350?hl=pt-BR)
+[^lloyds]: [Lloyds Bank: Alguém para cuidar dos seus assuntos](https://www.lloydsbank.com/help-guidance/support-and-wellbeing/someone-to-manage-your-affairs.html)
+[^scope]: [Scope: Como administrar o dinheiro de outra pessoa](https://www.scope.org.uk/advice-and-support/managing-money-for-someone-else)
+[^bradesco]: [Bradesco: Caixa eletrônico, com biometria e senha para quem tem procuração](https://banco.bradesco/html/classic/canais-digitais/caixa-eletronico/)
+[^ftc-code]: [FTC: O que é um código de verificação e por que alguém pediria o meu?](https://consumer.ftc.gov/consumer-alerts/2024/03/whats-verification-code-why-would-someone-ask-me-it)
+[^google-share]: [Ajuda do Google Chrome: Gerenciar senhas no Chrome](https://support.google.com/chrome/answer/95606?hl=pt-BR)
+[^apple-iphone]: [Suporte da Apple: Compartilhe senhas ou chaves-senha com pessoas de sua confiança no iPhone](https://support.apple.com/pt-br/guide/iphone/iphe6b2b7043/ios)
+[^apple-mac]: [Suporte da Apple: Compartilhe senhas ou chaves-senha com pessoas em quem confia no Mac](https://support.apple.com/pt-br/guide/passwords/mchlc00a3602/mac)
+[^google-family]: [Ajuda do Google For Families: Entrar ou sair de uma família no Google](https://support.google.com/families/answer/6317858?hl=pt-BR)
+[^bw-plans]: [Bitwarden: planos do gerenciador de senhas](https://bitwarden.com/help/password-manager-plans/)
+[^bw-start]: [Bitwarden: primeiros passos com um cofre compartilhado](https://bitwarden.com/help/getting-started-organizations/)
+[^proton-links]: [Suporte da Proton: Como usar o compartilhamento de links seguros no Android](https://proton.me/pt-br/support/secure-link-sharing-android)
+[^proton-sharing]: [Proton Pass: Compartilhamento seguro de senhas](https://proton.me/pt-br/pass/password-sharing)
+[^keepass]: [Ajuda do KeePass: vários usuários](https://keepass.info/help/base/multiuser.html)
+[^apple-safety]: [Manual de Segurança Pessoal da Apple: Gerencie senhas e chaves-senha compartilhadas](https://support.apple.com/pt-br/guide/personal-safety/ips3ce9f6e15/web)
+[^skysend]: [Documentação do SkySend: servidores públicos](https://docs.skysend.app/instances)
+[^1time]: [1time.io: perguntas frequentes](https://1time.io/)
+[^cryptfyi]: [crypt.fyi no GitHub](https://github.com/osbytes/crypt.fyi)
+[^bw-lifespan]: [Bitwarden: quanto tempo dura um Send](https://bitwarden.com/help/send-lifespan/)
+[^bw-privacy]: [Bitwarden: privacidade do Send](https://bitwarden.com/help/send-privacy/)
+[^skysend-readme]: [SkySend no GitHub](https://github.com/Skyfay/SkySend)
+[^skysend-note]: [SkySend no GitHub: o código que mostra uma nota](https://github.com/Skyfay/SkySend/blob/main/apps/web/src/pages/NoteView.tsx)
+[^signal]: [Suporte do Signal: Definir e gerenciar as mensagens efêmeras](https://support.signal.org/hc/pt-br/articles/360007320771)
+[^ente]: [Ajuda do Ente: recursos do Ente Auth](https://ente.com/help/auth/features/)
+[^bw-remove]: [Bitwarden: remover o acesso de forma permanente](https://bitwarden.com/help/remove-users/)
+[^netflix-password]: [Central de Ajuda da Netflix: Como alterar ou redefinir a senha](https://help.netflix.com/pt/node/365)
+[^apple-unsend]: [Suporte da Apple: Cancele o envio ou edite mensagens no iPhone](https://support.apple.com/pt-br/guide/iphone/iphe67195653/ios)
