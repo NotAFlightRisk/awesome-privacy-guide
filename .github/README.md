@@ -192,6 +192,13 @@ Pick one from the list, move your browser's saved passwords in without leaving a
 <a href="https://awesomeprivacy.peng.ly/guides/share-a-password/"><b>How to send someone a password safely</b></a><br>
 Use a shared vault with the people you live with, and a link that only opens once for everyone else. Then find out when to change the password.<br>
 <sub>8 min read · 12 tips · accounts · checked 27 Dec 2026</sub><br>
+<a href="https://awesomeprivacy.peng.ly/de/ratgeber/share-a-password/" title="Deutsch: Passwort sicher versenden oder teilen"><img src="https://flagcdn.com/40x30/de.png" width="20" alt="Deutsch"></a>
+<a href="https://awesomeprivacy.peng.ly/es/guias/share-a-password/" title="Español: Cómo compartir contraseñas de forma segura"><img src="https://flagcdn.com/40x30/es.png" width="20" alt="Español"></a>
+<a href="https://awesomeprivacy.peng.ly/fr/guides/share-a-password/" title="Français: Comment partager un mot de passe en toute sécurité"><img src="https://flagcdn.com/40x30/fr.png" width="20" alt="Français"></a>
+<a href="https://awesomeprivacy.peng.ly/pt/guias/share-a-password/" title="Português: Como compartilhar uma senha com segurança"><img src="https://flagcdn.com/40x30/br.png" width="20" alt="Português"></a>
+<a href="https://awesomeprivacy.peng.ly/it/guide/share-a-password/" title="Italiano: Come condividere una password in modo sicuro"><img src="https://flagcdn.com/40x30/it.png" width="20" alt="Italiano"></a>
+<a href="https://awesomeprivacy.peng.ly/ru/guides/share-a-password/" title="Русский: Как безопасно передать пароль другому человеку"><img src="https://flagcdn.com/40x30/ru.png" width="20" alt="Русский"></a>
+<a href="https://awesomeprivacy.peng.ly/ja/guides/share-a-password/" title="日本語: パスワードを安全に共有する方法"><img src="https://flagcdn.com/40x30/jp.png" width="20" alt="日本語"></a>
 </td>
 </tr>
 <tr>
