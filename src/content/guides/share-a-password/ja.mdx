@@ -1,0 +1,139 @@
+---
+title: "パスワードを安全に共有する方法"
+description: "パスワードを安全に渡すには、家族など一緒に暮らす人とは共有の保管庫を、それ以外の人には1回しか開けないリンクを使います。渡したあと、いつ変えればいいかも説明します。"
+source: "4a4e67c97784c07c"
+sha: "a261c15bb2b92fcf6eabaa40453ed3d7ea635f67"
+---
+
+<Short>
+家族や同居人など、いつも共有する相手とは、お互いが使っているパスワードマネージャーの[共有グループか共有の保管庫](#shared-vault)を使いましょう。パスワードを変えても、相手に新しいものが届きます。1回教えるだけなら、[1回しか開けないリンクを送り](#one-time-link)、[そこにはパスワードだけを入れます](#only-the-password)。相手が使わなくなったら、[パスワードを変えてください](#change-it)。相手の手元に、まだ控えが残っているかもしれないからです。
+</Short>
+
+## メッセージで送ると何が問題？
+
+メールやチャットで送ったパスワードは、たいてい何年たっても、あなたと相手、両方のアカウントに残っています。どちらかに侵入されれば、見つけられてしまいます。GoogleがGmailアカウントを乗っ取った犯人の行動を調べたところ、アカウントに価値があるかどうかを見定めるのに、いちばんよく使われていたのは検索機能でした。検索されていたのは主に銀行に関する情報でしたが、ユーザー名やパスワードも探されていました[^google-hijack]。
+
+普通のSMSには、もう1つ問題があります。暗号化されていないので、携帯電話会社のネットワークに入り込める人なら読めてしまうのです[^cisa]。<Term slug="e2ee">エンドツーエンド暗号化</Term>を使うアプリなら、途中のネットワークで読まれることはありませんが、パスワードがお互いのチャットに残ることに変わりはありません。
+
+## 共有する前に
+
+<Tip id="own-login" priority="essential" effort={5} title="相手用のログインを用意できないか調べる">
+相手用のログインがあれば、あとからその人だけをアカウントから外せますし、自分のパスワードを変える必要もありません。Netflixは多くの国で、スタンダードプランとプレミアムプランに、同居していない人のための「ゲストメンバー」を有料で追加できるようにしています[^netflix-extra]。個人用のGmailでは、最大10人にアカウントへのアクセスを許可できます。その人たちはメールを読んだり、送ったり、削除したりできますが、パスワードは変えられません[^gmail]。ただ、そこに届くパスワード再設定のメールも見られてしまうので、ほかのアカウントまで任せられる相手だけにしてください。Wi-Fiなら、来客には[ゲストネットワーク](/ja/guides/router-security/#guest-network)のパスワードを教えましょう。そうすれば、自分のデバイスと同じネットワークにはつながりません。
+
+銀行のログイン情報は、家族にも教えないでください。口座のすべてを渡すことになりますし、お金を動かしたのがあなたなのか相手なのか、銀行には区別がつきません。口座の管理を手伝ってもらいたいなら、どんな方法があるかを銀行に聞いてみましょう。
+
+<Region place="uk">
+銀行で「third-party mandate」を申し込みましょう。自分で選んだ人が、限られた範囲で口座を使えるようにする手続きです[^lloyds]。障害のある人を支援する慈善団体のScopeは、イングランドとウェールズ向けの案内で、どの銀行でも利用できるはずだとしています。ただし、お金についての判断をその人に任せられるわけではありません。それには「power of attorney」という、法的な代理権を与える手続きが必要です[^scope]。
+</Region>
+
+<Local>
+日本には、口座の持ち主に代わって家族が入出金などをするための、「代理人カード」というキャッシュカードを発行している銀行があります。持ち主本人が申し込むもので、使える人の範囲は銀行によって違います。たとえば、みずほ銀行では、配偶者、二親等以内の血族、または同居しているそのほかの親族のなかから、成年の人を1人だけ選べます[^mizuho-jp]。三菱UFJ銀行では、生計をともにする親族1人に限られます[^mufg-jp]。
+</Local>
+</Tip>
+
+<Tip id="check-who-is-asking" priority="essential" effort={2} title="メッセージで聞かれたら、まず電話する">
+メールのアカウントに侵入した犯人は、続けて連絡先の人たちにメッセージを送ることがよくあります[^google-hijack]。パスワードを教えてほしいと言ってきた友達も、本人ではないかもしれません。何か送る前に、もともと知っている番号に電話してください。銀行やサポート窓口を名乗る相手には、絶対に教えてはいけません。ログイン用のコードも同じです。消費者保護を担う米連邦取引委員会（FTC）は、向こうから連絡してきてコードを聞き出そうとする人は、誰であっても詐欺師だとしています[^ftc-code]。
+</Tip>
+
+<Tip id="not-reused" priority="essential" effort={5} title="使い回していないパスワードか確かめる">
+ほかのサイトでも使っているパスワードなら、そちらのアカウントまで一緒に渡すことになります[^google-share]。その場合は、[パスワードマネージャー](/ja/guides/password-manager/)で作った新しいパスワードに変えてから共有してください。
+</Tip>
+
+## いつも共有する相手には
+
+<Tip id="shared-vault" priority="essential" effort={15} title="共有グループか共有の保管庫を使う">
+共有グループや共有の保管庫を使えば、全員のアプリで同じログイン情報が自動入力されます。誰かが新しいパスワードを保存すると、ほかの人のアプリにも反映されます[^apple-iphone][^proton-sharing]。どれを使うかは、お互いが何を使っているかで決まります。
+
+- 全員がAppleのデバイスを使っているなら、Apple純正のパスワードアプリで共有グループを使えます。パスキーも共有できます。メンバーは全員、あなたの連絡先に登録されていて、iOS 17、iPadOS 17、macOS 14以降を使っている必要があります[^apple-iphone]。Macでは<Path>ファイル --> 新規共有グループ</Path>から作れます[^apple-mac]。
+- 使っているデバイスがばらばらなら、<App name="Bitwarden" />には2人まで無料で使える共有の保管庫があり、ファミリープランなら6人まで使えます[^bw-plans]。相手が招待を承諾したあと、あなたがもう一度Bitwardenを開いて承認するまで、相手には何も見えません[^bw-start]。<App name="ProtonPass" />は、相手もProton Passのアカウントを持っていれば、無料プランでも保管庫を共有できます[^proton-links]。
+- Googleの同じファミリー グループ（最大6人）に入っているなら、Google パスワード マネージャーから共有できます[^google-share][^google-family]。ただし、ほかの方法と違って、相手に渡るのはコピーだけです。自分のパスワードを変えたときに、相手のほうも変わるとは思わないでください。
+- 他人のサーバーに置きたくないなら、ネットワークドライブに置いた1つの<App name="KeePass" />のファイルを、2人で使うこともできます。KeePass 2なら、2人がそれぞれ加えた変更を1つにまとめられます[^keepass]。どちらも同じマスターパスワードで開くことになるので、自分のパスワードを全部入れているファイルは共有せず、専用のパスワードをつけた共有用のファイルを新しく作ってください。
+
+どの方法を選んでも、自分しか使わないものまで入れる必要があるかは、よく考えてください。Appleの共有グループでは、作った人だけでなく全員が、中のパスワードを変更したり削除したりできます[^apple-safety]。
+</Tip>
+
+## 1回だけ教えるなら
+
+<Tip id="one-time-link" priority="essential" effort={3} title="1回しか開けないリンクを送る">
+パスワードをブラウザの中で暗号化して、相手に送るリンクを作ってくれるサイトがあります。リンクが開かれたらすぐに、パスワードを削除させることもできます。リストのおすすめは次のとおりです。
+
+<Picks section="Secret Sharing" level={4} />
+
+1time.ioとcrypt.fyiは、それぞれのサイトを開けばそのまま使えます。SkySendはいくつものサーバーで動いているので、SkySendの一覧から1つ選んでください[^skysend]。リンクは1回しか開けないように設定し、有効期限は困らない範囲でなるべく短くします。相手が今日開くなら、1週間も有効にしておく必要はありません。
+
+チャットアプリは、プレビューを表示するために、自動でリンクを開くことがよくあります。この3つのサイトなら、それで1回分を使い切ってしまうことはありません。開いたページのボタンを誰かが押して初めて、パスワードが表示されるからです[^1time][^cryptfyi][^skysend-note]。
+
+Bitwardenを使っているなら、「Send」という機能でテキストを送れば、無料プランでも同じことができます[^bw-plans]。ただ、初期設定のままだと、Sendは7日間有効で、何回でも開けて、あなたのメールアドレスも表示されるので[^bw-lifespan][^bw-privacy]、保存する前に設定を変えてください。「最大アクセス数」を1に、「削除日時」をもっと早い日時にして、メールアドレスを隠すチェックボックスにもチェックを入れます。Proton Passにも同じようなリンクがありますが、使えるのは有料プランだけです[^proton-links]。
+</Tip>
+
+<Tip id="only-the-password" priority="essential" effort={1} title="リンクに入れるのはパスワードだけ">
+リンクには復号するための鍵も含まれているので、リンクを手に入れた人は誰でも中身を見られます[^1time]。ユーザー名や、何のパスワードなのかは書かずに、電話など別の方法で相手に伝えてください。それなら、誰かがリンクを見つけてパスワードを手に入れても、どこで使えるのかはわかりません。
+
+3つのサイトはどれも、リンクにパスワードをかけられます（1time.ioの日本語版では「合言葉」）[^1time][^cryptfyi][^skysend-readme]。動画配信サービスより大事なもののパスワードなら、これも使い、かけたパスワードも電話で伝えましょう。
+</Tip>
+
+<Tip id="already-opened" priority="essential" effort={5} title="リンクが使用済みならパスワードを変える">
+相手に「リンクが開けない」と言われたら、先に誰かが開いてしまったのかもしれません。相手が2回タップしただけということもありますが、あなたのほうからは見分けがつきません。パスワードを変えてから、新しいリンクを、できれば最初とは別の方法で送ってください。
+</Tip>
+
+<Tip id="trusting-the-site" priority="optional" effort={1} title="特に大事なパスワードはサイトで送らない">
+パスワードは送信される前にブラウザで暗号化されるので、サイト側は中身を読めません。ただ、暗号化を行うプログラムも、ページを開くたびにそのサイトから送られてきます。運営者に悪意があったり、サイトがハッキングされたりすれば、プログラムを書き換えられてしまうかもしれません。SkySendも自らこの点に注意を促していて、信頼できるサーバーを使うよう呼びかけています[^skysend]。外部の会社による監査はまだ受けていないとも書いています[^skysend-readme]。
+
+動画配信サービスのパスワードくらいなら、気にするほどのリスクではありません。奪われたら本当に困るものは、パスワードマネージャーで共有するか、直接会って伝えてください。
+</Tip>
+
+<Tip id="on-the-phone" priority="optional" effort={5} title="リンクを嫌がる相手には読み上げる">
+電話で読み上げる前に、ランダムな単語をいくつか並べたパスワードに変えておきましょう。記号だらけのパスワードより、ずっと伝えやすくなります。<App name="Signal" />で「消えるメッセージ」をオンにして送る方法もあります。設定した時間がたつと、メッセージは消えます。時間を数え始めるのは、あなたの側では送ったとき、相手の側では読んだときです[^signal]。
+</Tip>
+
+## ログイン用のコードをどう渡すか
+
+<Tip id="login-codes" priority="essential" effort={10} title="相手がコードを受け取る方法を決める">
+アカウントに<Term slug="2fa">2段階認証</Term>を設定しているなら、パスワードを教えても、コードがなければ相手はログインできません。楽だからといって、2段階認証をオフにするのはやめてください。<App name="Ente Auth" />では、2分、5分、10分のどれかを選んで、その間だけ、そのアカウントのコードを相手に見せるリンクを作れます。コードの元になる秘密の情報は、相手に渡りません。相手がこれからもずっとコードを必要とするなら、Ente Authの画面にそのアカウントのQRコードを表示して、相手の認証アプリで読み取ってもらうこともできます[^ente]。そのあとは相手がいつでもコードを出せるようになるので、アカウントそのものを任せられる相手だけにしてください。
+
+共有するアカウントの持ち主があなたなら、登録されているメールアドレスと電話番号が今も自分のものか、確かめてください。パスワードを再設定するときの連絡はたいていそこに届くので、どちらか片方でも握っている人は、アカウントを乗っ取れてしまいます。
+</Tip>
+
+## 相手が使わなくなったら
+
+<Tip id="change-it" priority="essential" effort={5} title="相手を外しても、パスワードは変える">
+相手が共有グループや共有の保管庫に入っているなら、パスワードを変える前に外してください。入ったままだと、新しいパスワードも相手に届いてしまいます。ただ、外しても、もう見られたものは取り戻せません。Appleも、外したあとでパスワードを変えるよう案内しています。Bitwardenによると、オフラインのデバイスには短いあいだコピーが残ることがあります[^apple-safety][^bw-remove]。ログイン用のコードを出すためのQRコードを相手に読み取ってもらったことがあるなら、2段階認証も設定し直してください。そうしないと、相手のアプリに出るコードがそのまま使えてしまいます。
+
+パスワードを変えるときに、すべてのデバイスからログアウトするかどうかを選べるなら、ログアウトしてください。Netflixもそう勧めています[^netflix-password]。そうしないと、ログイン済みのテレビやスマホでは、そのまま使い続けられるかもしれません。そのあと、自分のデバイスではログインし直す必要があります。
+</Tip>
+
+<Tip id="already-sent" priority="essential" effort={5} title="前にメッセージで送ったものも変える">
+メッセージを削除しても、すべてのコピーが消えるとは限りません。iPhoneの場合、iMessageなら送ってから2分以内に限って送信を取り消せますが、普通のSMSは取り消せません[^apple-unsend]。パスワードを変えて、新しいほうは安全な方法で共有し直しましょう。ついでに、自分のメールとチャットを「パスワード」「password」「PW」などで検索してみてください。もし誰かに侵入されたら、その人も同じことをするはずだからです。ほかにも見つかったら、それも変えておきましょう。
+</Tip>
+
+[^google-hijack]: [Google：手作業によるアカウント乗っ取りの実態（2014年）](https://research.google.com/pubs/archive/43469.pdf)
+[^cisa]: [CISA：モバイル通信のベストプラクティスに関するガイダンス](https://www.cisa.gov/sites/default/files/2025-12/guidance-mobile-communications-best-practices_508c.pdf)
+[^netflix-extra]: [Netflixヘルプセンター：Netflixアカウントの共有](https://help.netflix.com/ja/node/123277)
+[^gmail]: [Gmail ヘルプ：メールを委任する、メールで共同作業する](https://support.google.com/mail/answer/138350?hl=ja)
+[^lloyds]: [Lloyds Bank：自分の代わりに手続きをする人を決める](https://www.lloydsbank.com/help-guidance/support-and-wellbeing/someone-to-manage-your-affairs.html)
+[^scope]: [Scope：ほかの人のお金を管理する](https://www.scope.org.uk/advice-and-support/managing-money-for-someone-else)
+[^ftc-code]: [FTC：確認コードとは？どうして教えてほしいと言われるの？](https://consumer.ftc.gov/consumer-alerts/2024/03/whats-verification-code-why-would-someone-ask-me-it)
+[^google-share]: [Google Chrome ヘルプ：Chrome でパスワードを管理する](https://support.google.com/chrome/answer/95606?hl=ja)
+[^apple-iphone]: [Apple サポート：iPhoneで信頼できる人たちにパスワードやパスキーを共有する](https://support.apple.com/ja-jp/guide/iphone/iphe6b2b7043/ios)
+[^apple-mac]: [Apple サポート：Macで信頼できる人とパスワードまたはパスキーを共有する](https://support.apple.com/ja-jp/guide/passwords/mchlc00a3602/mac)
+[^google-family]: [Google For Families ヘルプ：Google のファミリー グループに参加する、ファミリー グループを退会する](https://support.google.com/families/answer/6317858?hl=ja)
+[^bw-plans]: [Bitwarden：パスワードマネージャーのプラン](https://bitwarden.com/help/password-manager-plans/)
+[^bw-start]: [Bitwarden：共有の保管庫のクイックスタート](https://bitwarden.com/help/getting-started-organizations/)
+[^proton-links]: [Proton サポート：Androidでセキュアリンク共有を使用する方法](https://proton.me/ja/support/secure-link-sharing-android)
+[^proton-sharing]: [Proton Pass：安全なパスワード共有](https://proton.me/ja/pass/password-sharing)
+[^keepass]: [KeePassヘルプ：複数のユーザー](https://keepass.info/help/base/multiuser.html)
+[^apple-safety]: [Apple個人の安全ユーザガイド：共有パスワードとパスキーを管理する](https://support.apple.com/ja-jp/guide/personal-safety/ips3ce9f6e15/web)
+[^skysend]: [SkySendドキュメント：公開インスタンス](https://docs.skysend.app/instances)
+[^1time]: [1time.io：よくある質問](https://1time.io/ja/)
+[^cryptfyi]: [GitHubのcrypt.fyi](https://github.com/osbytes/crypt.fyi)
+[^bw-lifespan]: [Bitwarden：Sendの有効期間](https://bitwarden.com/help/send-lifespan/)
+[^bw-privacy]: [Bitwarden：Sendのプライバシー](https://bitwarden.com/help/send-privacy/)
+[^skysend-readme]: [GitHubのSkySend](https://github.com/Skyfay/SkySend)
+[^skysend-note]: [GitHubのSkySend：メモを表示する部分のコード](https://github.com/Skyfay/SkySend/blob/main/apps/web/src/pages/NoteView.tsx)
+[^signal]: [Signalサポート：消えるメッセージの設定と管理](https://support.signal.org/hc/ja/articles/360007320771)
+[^ente]: [Ente ヘルプ：Ente Authの機能](https://ente.com/help/auth/features/)
+[^bw-remove]: [Bitwarden：アクセス権を完全に削除する](https://bitwarden.com/help/remove-users/)
+[^netflix-password]: [Netflixヘルプセンター：Netflixパスワードを変更またはリセットする方法](https://help.netflix.com/ja/node/365)
+[^apple-unsend]: [Apple サポート：iPhoneでメッセージの送信を取り消す/メッセージを編集する](https://support.apple.com/ja-jp/guide/iphone/iphe67195653/ios)
+[^mizuho-jp]: [みずほ銀行：代理人カードを作成したい。](https://www.faq.mizuhobank.co.jp/faq/show/106?site_domain=default)
+[^mufg-jp]: [三菱UFJ銀行：キャッシュカード規定](https://www.bk.mufg.jp/regulation/cashcard_ms.html)

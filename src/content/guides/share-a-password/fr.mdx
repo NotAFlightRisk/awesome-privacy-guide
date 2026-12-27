@@ -1,0 +1,137 @@
+---
+title: "Comment partager un mot de passe en toute sécurité"
+description: "Un coffre partagé avec les personnes qui vivent chez vous, un lien à usage unique pour toutes les autres, et le bon moment pour changer le mot de passe."
+source: "4a4e67c97784c07c"
+sha: "a261c15bb2b92fcf6eabaa40453ed3d7ea635f67"
+---
+
+<Short>
+Pour ce que vous partagez en permanence, par exemple avec les personnes qui vivent chez vous, [utilisez un groupe ou un coffre partagé](#shared-vault) dans un gestionnaire de mots de passe que vous avez en commun : quand un mot de passe change, tout le monde reçoit le nouveau. Pour un envoi ponctuel, [envoyez un lien qui ne s’ouvre qu’une fois](#one-time-link) et [n’y mettez que le mot de passe](#only-the-password). Quand la personne n’en a plus besoin, [changez-le](#change-it), car elle a très bien pu en garder une copie.
+</Short>
+
+## Pourquoi éviter de l’envoyer par simple message ?
+
+Un mot de passe envoyé par e-mail ou dans une conversation s’y trouve généralement encore des années plus tard, dans votre compte comme dans celui de l’autre personne. Si l’un des deux se fait pirater, il suffit de chercher pour tomber dessus. Quand Google a étudié des pirates qui s’étaient emparés de comptes Gmail, l’entreprise a constaté qu’ils se servaient surtout du champ de recherche pour évaluer l’intérêt d’un compte. Ils y tapaient avant tout des termes bancaires, mais ils cherchaient aussi des noms d’utilisateur et des mots de passe.[^google-hijack]
+
+Les SMS classiques posent un autre problème : ils ne sont pas chiffrés, donc quelqu’un qui a accès au réseau téléphonique peut les lire.[^cisa] Avec une application qui utilise le <Term slug="e2ee">chiffrement de bout en bout</Term>, le réseau ne peut plus rien lire, mais le mot de passe reste dans la conversation, chez vous comme chez l’autre personne.
+
+## Avant de le partager
+
+<Tip id="own-login" priority="essential" effort={5} title="Voyez si l’autre personne peut avoir son propre accès">
+Vous pourrez ainsi lui retirer cet accès plus tard, sans jamais avoir à changer votre propre mot de passe. Dans de nombreux pays, les offres Standard et Premium de Netflix permettent de payer pour ajouter un abonné supplémentaire qui ne vit pas avec vous.[^netflix-extra] Gmail permet d’ajouter à un compte personnel jusqu’à 10 personnes, qui peuvent lire et supprimer vos e-mails et en envoyer à votre place, mais pas changer votre mot de passe.[^gmail] Ces personnes verraient aussi passer les e-mails de réinitialisation de vos mots de passe, alors n’ajoutez que des personnes à qui vous confieriez vos autres comptes. Pour le Wi-Fi, donnez aux personnes de passage le mot de passe d’[un réseau invité](/fr/guides/router-security/#guest-network), pour que leurs appareils ne soient pas sur le même réseau que les vôtres.
+
+Ne partagez pas les identifiants de votre banque, même en famille. Ils donnent accès à tout, et la banque ne peut pas savoir qui de vous deux a fait un virement. Demandez-lui plutôt ce qu’elle propose pour que quelqu’un puisse vous aider à gérer votre compte.
+
+<Region place="uk">
+Demandez un « third-party mandate », un mandat qui donne à la personne de votre choix un accès limité à votre compte.[^lloyds] L’association caritative Scope, dont les conseils portent sur l’Angleterre et le pays de Galles, indique que toutes les banques devraient en proposer un. Il ne permet pas à cette personne de prendre à votre place des décisions sur votre argent : pour cela, il vous faudrait un « power of attorney », un acte juridique à part, qui donne des pouvoirs bien plus larges.[^scope]
+</Region>
+<Local>
+En France, contactez votre banque pour faire une procuration bancaire. Elle permet à la personne de votre choix d’agir sur votre compte en votre nom, et vous pouvez la limiter à certaines opérations ou à certains montants. Vous restez en revanche responsable de ce que cette personne fait sur le compte.[^procuration]
+</Local>
+</Tip>
+
+<Tip id="check-who-is-asking" priority="essential" effort={2} title="Si on vous l’a demandé par message, appelez d’abord la personne">
+Les pirates qui s’introduisent dans une boîte mail écrivent souvent ensuite aux contacts de leur victime,[^google-hijack] donc le message d’un proche qui vous demande un mot de passe ne vient peut-être pas de la personne que vous croyez. Appelez votre proche au numéro que vous avez déjà avant d’envoyer quoi que ce soit. Si quelqu’un dit travailler pour votre banque ou un service d’assistance, ne lui donnez en aucun cas le mot de passe. C’est pareil pour les codes de connexion : la FTC, l’autorité américaine de protection des consommateurs, affirme que toute personne qui vous contacte pour vous en demander un est un escroc.[^ftc-code]
+</Tip>
+
+<Tip id="not-reused" priority="essential" effort={5} title="Vérifiez que ce mot de passe ne vous sert nulle part ailleurs">
+S’il vous sert aussi pour d’autres comptes, vous donnez accès à ceux-là en même temps.[^google-share] Dans ce cas, avant de le partager, remplacez-le par un nouveau mot de passe créé par votre [gestionnaire de mots de passe](/fr/guides/password-manager/).
+</Tip>
+
+## Si vous partagez souvent des mots de passe avec les mêmes personnes
+
+<Tip id="shared-vault" priority="essential" effort={15} title="Utilisez un groupe ou un coffre partagé">
+Avec un groupe ou un coffre partagé, l’application de chaque personne saisit automatiquement les mêmes identifiants, et quand quelqu’un enregistre un nouveau mot de passe, les autres le reçoivent aussi.[^apple-iphone][^proton-sharing] Le choix dépend de ce que vous utilisez les uns et les autres :
+
+- Si vous avez tous des appareils Apple, l’app Mots de passe propose des groupes partagés, qui marchent aussi avec les clés d’accès. Chaque personne doit figurer dans vos contacts et avoir au moins iOS 17, iPadOS 17 ou macOS 14.[^apple-iphone] Sur un Mac, choisissez <Path>Fichier --> Nouveau groupe partagé</Path>.[^apple-mac]
+- Si vos appareils ne sont pas tous de la même marque, <App name="Bitwarden" /> propose un coffre partagé gratuit pour deux personnes, et son offre Familles en couvre six.[^bw-plans] Une fois l’invitation acceptée, vous devez encore retourner dans Bitwarden pour confirmer la personne, qui ne voit rien tant que vous ne l’avez pas fait.[^bw-start] Avec l’offre gratuite de <App name="ProtonPass" />, vous pouvez partager un coffre, à condition que l’autre personne ait elle aussi un compte Proton Pass.[^proton-links]
+- Si vous faites partie du même groupe familial Google, qui peut compter jusqu’à six personnes, vous pouvez partager un mot de passe depuis le Gestionnaire de mots de passe de Google.[^google-share][^google-family] Contrairement aux autres options, celle-ci ne donne qu’une copie à l’autre personne, et rien ne garantit que cette copie changera quand vous modifierez votre mot de passe.
+- Si vous préférez ne rien laisser sur les serveurs de quelqu’un d’autre, vous pouvez travailler à deux sur un même fichier <App name="KeePass" /> placé sur un disque réseau, et KeePass 2 sait fusionner les modifications faites de part et d’autre.[^keepass] Le fichier s’ouvre avec le même mot de passe principal pour vous deux, alors créez un nouveau fichier exprès, avec son propre mot de passe, plutôt que de partager celui qui contient tous vos mots de passe.
+
+Quelle que soit l’option choisie, réfléchissez bien avant d’y mettre quelque chose qui ne sert qu’à vous. Dans un groupe Apple, tout le monde peut modifier et supprimer les mots de passe, et pas seulement la personne qui a créé le groupe.[^apple-safety]
+</Tip>
+
+## Pour un envoi ponctuel
+
+<Tip id="one-time-link" priority="essential" effort={3} title="Envoyez un lien qui ne s’ouvre qu’une fois">
+Ces sites chiffrent le mot de passe dans votre navigateur, vous donnent un lien à envoyer et peuvent supprimer le mot de passe dès que le lien a été ouvert. Voici les choix de la liste :
+
+<Picks section="Secret Sharing" level={4} />
+
+Vous pouvez utiliser 1time.io et crypt.fyi directement sur leur propre site. SkySend tourne sur plusieurs serveurs, alors choisissez-en un dans la liste que tient le projet.[^skysend] Réglez le lien pour qu’il ne s’ouvre qu’une fois et qu’il expire le plus tôt possible. Si la personne compte l’ouvrir aujourd’hui, il n’a pas besoin de rester valable une semaine.
+
+Les applications de messagerie ouvrent souvent elles-mêmes les liens pour en afficher un aperçu. Avec ces trois sites, le lien reste utilisable malgré cela, car le mot de passe ne s’affiche que lorsque quelqu’un clique sur un bouton de la page.[^1time][^cryptfyi][^skysend-note]
+
+Si vous avez Bitwarden, vous pouvez faire la même chose avec un Send de type texte, compris dans l’offre gratuite.[^bw-plans] Changez ses réglages avant de l’enregistrer, car par défaut, un Send reste en ligne sept jours, peut être ouvert un nombre illimité de fois et affiche votre adresse e-mail.[^bw-lifespan][^bw-privacy] Réglez « Nombre maximum d’accès » sur 1, choisissez une « Date de suppression » plus proche et cochez la case qui masque votre adresse e-mail. Proton Pass a aussi des liens de ce genre, mais seulement dans ses offres payantes.[^proton-links]
+</Tip>
+
+<Tip id="only-the-password" priority="essential" effort={1} title="N’y mettez que le mot de passe">
+Le lien contient la clé, donc quiconque met la main dessus peut l’ouvrir.[^1time] N’indiquez ni le nom d’utilisateur ni à quoi sert le mot de passe, et donnez ces informations à l’autre personne par un autre moyen, par exemple au téléphone. Si quelqu’un tombe sur le lien, il aura un mot de passe, mais aucune idée de l’endroit où l’essayer.
+
+Les trois sites permettent aussi de protéger le lien lui-même par un mot de passe.[^1time][^cryptfyi][^skysend-readme] Si vous partagez l’accès à quelque chose de plus important qu’un service de streaming, utilisez cette option, et donnez ce second mot de passe par téléphone.
+</Tip>
+
+<Tip id="already-opened" priority="essential" effort={5} title="Si le lien a déjà servi, changez le mot de passe">
+Si la personne vous dit que le lien ne marche pas, quelqu’un l’a peut-être ouvert avant elle. Elle a peut-être simplement appuyé deux fois dessus, mais de votre côté, vous ne pouvez pas le savoir. Changez le mot de passe, puis envoyez un nouveau lien, si possible par un autre moyen que le premier.
+</Tip>
+
+<Tip id="trusting-the-site" priority="optional" effort={1} title="Ne passez pas par un site web pour vos mots de passe les plus importants">
+Votre navigateur chiffre le mot de passe avant de l’envoyer, donc le site ne peut pas le lire. Mais le code qui fait ce chiffrement vient lui aussi du site, chaque fois que vous ouvrez la page. Si les personnes qui gèrent le site étaient malhonnêtes, ou si quelqu’un le piratait, ce code pourrait être modifié. SkySend le signale d’ailleurs et vous dit de choisir un serveur auquel vous faites confiance.[^skysend] Le projet indique aussi qu’aucune entreprise extérieure ne l’a encore audité.[^skysend-readme]
+
+Pour un service de streaming, le risque est assez faible. Pour un compte que vous ne voudriez surtout pas perdre, partagez le mot de passe dans un gestionnaire ou donnez-le en personne.
+</Tip>
+
+<Tip id="on-the-phone" priority="optional" effort={5} title="Si la personne ne veut pas cliquer sur un lien, dictez-lui le mot de passe">
+Commencez par remplacer le mot de passe du compte par quelques mots pris au hasard, bien plus faciles à dicter qu’un fouillis de symboles. Autre solution : envoyez-le sur <App name="Signal" /> après avoir activé les messages éphémères. Sur votre téléphone, le compte à rebours démarre dès l’envoi, et sur celui de l’autre personne, dès qu’elle a lu le message. À la fin du délai, chaque copie disparaît.[^signal]
+</Tip>
+
+## Réglez la question des codes de connexion
+
+<Tip id="login-codes" priority="essential" effort={10} title="Choisissez comment transmettre les codes de connexion">
+Si le compte est protégé par l’<Term slug="2fa">authentification à deux facteurs</Term>, le mot de passe ne suffira pas sans un code. Ne la désactivez surtout pas pour vous simplifier la vie. <App name="Ente Auth" /> peut créer un lien qui montre à quelqu’un les codes de ce compte pendant 2, 5 ou 10 minutes, sans lui donner le secret qui sert à les générer. Si la personne a besoin des codes durablement, vous pouvez aussi y afficher le compte sous forme de QR code et le lui faire scanner avec sa propre application d’authentification.[^ente] Cette personne pourra ensuite générer des codes quand elle voudra, donc ne le faites qu’avec quelqu’un à qui vous confieriez le compte lui-même.
+
+Si le compte est à vous, vérifiez que l’adresse e-mail et le numéro de téléphone qui y sont associés sont toujours les vôtres. C’est généralement par là que passe la réinitialisation du mot de passe, donc quiconque a accès à l’un des deux peut s’emparer du compte.
+</Tip>
+
+## Quand la personne n’en a plus besoin
+
+<Tip id="change-it" priority="essential" effort={5} title="Changez le mot de passe, même si vous avez retiré la personne du groupe">
+Si la personne a accès à un groupe ou à un coffre partagé, commencez par l’en retirer, sinon elle recevra aussi le nouveau mot de passe. Vous ne pourrez pas pour autant lui reprendre ce qu’elle a déjà vu. Apple vous dit de changer les mots de passe ensuite, et Bitwarden précise qu’un appareil hors ligne peut garder sa copie pendant un court moment.[^apple-safety][^bw-remove] Et si cette personne a scanné le QR code qui donne vos codes de connexion, reconfigurez aussi l’authentification à deux facteurs sur le compte, sinon ses codes continueront de fonctionner.
+
+Si le site propose de déconnecter tous vos appareils quand vous changez le mot de passe, acceptez. Netflix le recommande,[^netflix-password] et sans cela, une télé ou un téléphone déjà connecté risque de le rester. Vous devrez ensuite vous reconnecter sur vos propres appareils.
+</Tip>
+
+<Tip id="already-sent" priority="essential" effort={5} title="Si vous avez déjà envoyé un mot de passe par message, changez-le aussi">
+Supprimer le message n’effacera sans doute pas toutes les copies. Sur un iPhone, vous n’avez que deux minutes après l’envoi d’un iMessage pour l’annuler, et pour un SMS classique, c’est impossible.[^apple-unsend] Changez donc le mot de passe, et partagez le nouveau comme il faut. Tant que vous y êtes, cherchez « mot de passe » et « mdp » dans vos e-mails et vos conversations, puisque c’est ce que ferait quelqu’un d’autre, et changez tous ceux que vous retrouvez.
+</Tip>
+
+[^google-hijack]: [Google : Le piratage manuel de comptes en conditions réelles (2014)](https://research.google.com/pubs/archive/43469.pdf) (en anglais)
+[^cisa]: [CISA : Bonnes pratiques pour les communications mobiles](https://www.cisa.gov/sites/default/files/2025-12/guidance-mobile-communications-best-practices_508c.pdf) (en anglais)
+[^netflix-extra]: [Centre d’aide de Netflix : Partager votre compte Netflix](https://help.netflix.com/fr/node/123277)
+[^gmail]: [Aide Gmail : Déléguer votre messagerie et collaborer](https://support.google.com/mail/answer/138350?hl=fr)
+[^lloyds]: [Lloyds Bank : Confier la gestion de vos affaires à quelqu’un](https://www.lloydsbank.com/help-guidance/support-and-wellbeing/someone-to-manage-your-affairs.html) (en anglais)
+[^scope]: [Scope : Gérer l’argent de quelqu’un d’autre](https://www.scope.org.uk/advice-and-support/managing-money-for-someone-else) (en anglais)
+[^ftc-code]: [FTC : Qu’est-ce qu’un code de vérification, et pourquoi quelqu’un me le demanderait-il ?](https://consumer.ftc.gov/consumer-alerts/2024/03/whats-verification-code-why-would-someone-ask-me-it) (en anglais)
+[^google-share]: [Aide Google Chrome : Gérer les mots de passe dans Chrome](https://support.google.com/chrome/answer/95606?hl=fr)
+[^apple-iphone]: [Assistance Apple : Partager des mots de passe et des clés d’accès avec des personnes de confiance sur l’iPhone](https://support.apple.com/fr-fr/guide/iphone/iphe6b2b7043/ios)
+[^apple-mac]: [Assistance Apple : Partager des mots de passe ou des clés d’identification avec des personnes de confiance sur Mac](https://support.apple.com/fr-fr/guide/passwords/mchlc00a3602/mac)
+[^google-family]: [Aide Google For Families : Rejoindre ou quitter un groupe familial sur Google](https://support.google.com/families/answer/6317858?hl=fr)
+[^bw-plans]: [Bitwarden : Les offres du gestionnaire de mots de passe](https://bitwarden.com/help/password-manager-plans/) (en anglais)
+[^bw-start]: [Bitwarden : Premiers pas avec un coffre partagé](https://bitwarden.com/help/getting-started-organizations/) (en anglais)
+[^proton-links]: [Proton : Comment utiliser le partage par lien sécurisé sur Android](https://proton.me/fr/support/secure-link-sharing-android)
+[^proton-sharing]: [Proton Pass : Partage sécurisé des mots de passe](https://proton.me/fr/pass/password-sharing)
+[^keepass]: [Aide de KeePass : Utilisation à plusieurs](https://keepass.info/help/base/multiuser.html) (en anglais)
+[^apple-safety]: [Guide de sécurité personnelle d’Apple : Gérer les mots de passe et clés d’identification partagés](https://support.apple.com/fr-fr/guide/personal-safety/ips3ce9f6e15/web)
+[^skysend]: [Documentation de SkySend : Les instances publiques](https://docs.skysend.app/instances) (en anglais)
+[^1time]: [1time.io : Questions fréquentes](https://1time.io/) (en anglais)
+[^cryptfyi]: [crypt.fyi sur GitHub](https://github.com/osbytes/crypt.fyi) (en anglais)
+[^bw-lifespan]: [Bitwarden : La durée de vie d’un Send](https://bitwarden.com/help/send-lifespan/) (en anglais)
+[^bw-privacy]: [Bitwarden : La confidentialité d’un Send](https://bitwarden.com/help/send-privacy/) (en anglais)
+[^skysend-readme]: [SkySend sur GitHub](https://github.com/Skyfay/SkySend) (en anglais)
+[^skysend-note]: [SkySend sur GitHub : le code qui affiche une note](https://github.com/Skyfay/SkySend/blob/main/apps/web/src/pages/NoteView.tsx) (en anglais)
+[^signal]: [Assistance Signal : Configurer et gérer les messages éphémères](https://support.signal.org/hc/fr/articles/360007320771)
+[^ente]: [Aide Ente : Les fonctionnalités d’Ente Auth](https://ente.com/help/auth/features/) (en anglais)
+[^bw-remove]: [Bitwarden : Retirer définitivement l’accès à quelqu’un](https://bitwarden.com/help/remove-users/) (en anglais)
+[^netflix-password]: [Centre d’aide de Netflix : Comment modifier ou mettre à jour votre mot de passe](https://help.netflix.com/fr/node/365)
+[^apple-unsend]: [Assistance Apple : Annuler l’envoi de messages ou les modifier sur l’iPhone](https://support.apple.com/fr-fr/guide/iphone/iphe67195653/ios)
+[^procuration]: [Service Public : Comment faire une procuration bancaire ?](https://www.service-public.gouv.fr/particuliers/vosdroits/F1474)
