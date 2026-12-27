@@ -20,24 +20,24 @@
     "test": "node --test \"tests/**/*.test.js\""
   },
   "dependencies": {
-    "@astrojs/markdown-satteri": "^0.5.0",
-    "@astrojs/mdx": "^8.2.0",
+    "@astrojs/markdown-satteri": "^0.5.1",
+    "@astrojs/mdx": "^8.2.1",
     "@astrojs/svelte": "^9.1.7",
     "@fontsource-variable/martian-mono": "^5.3.1",
     "@fontsource-variable/onest": "^5.3.2",
-    "@lucide/astro": "^1.94.0",
-    "@lucide/svelte": "^1.94.0",
-    "@sentry/browser": "^11.27.0",
-    "astro": "^7.4.14",
-    "marked": "^18.4.2",
-    "svelte": "^5.61.1",
+    "@lucide/astro": "^1.96.0",
+    "@lucide/svelte": "^1.96.0",
+    "@sentry/browser": "^11.29.0",
+    "astro": "^7.5.3",
+    "marked": "^18.4.4",
+    "svelte": "^5.63.0",
     "yaml": "^2.9.1"
   },
   "devDependencies": {
     "@fontsource/jetbrains-mono": "^5.3.1",
     "@fontsource/martian-mono": "^5.3.1",
-    "@sentry/vite-plugin": "^11.27.0",
-    "satori": "^0.66.1",
+    "@sentry/vite-plugin": "^11.29.0",
+    "satori": "^0.67.1",
     "sharp": "^0.35.6"
   }
 }
