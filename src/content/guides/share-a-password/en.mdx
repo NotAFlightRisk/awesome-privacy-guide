@@ -1,0 +1,140 @@
+---
+title: How to send someone a password safely
+description: Use a shared vault with the people you live with, and a link that only opens once for everyone else. Then find out when to change the password.
+type: tips
+topic: accounts
+sections: [Secret Sharing]
+terms: [2fa, e2ee]
+related: [password-manager, two-factor, phishing]
+further:
+  - url: https://digital-defense.io/checklist/authentication
+    label: The full authentication checklist
+published: 2026-12-27
+checked: 2026-12-27
+---
+
+<Short>
+For someone you share with all the time, like the people you live with, [use a shared group or vault](#shared-vault) in a password manager you've both got, so they get the new password whenever it changes. For a one-off, [send a link that only opens once](#one-time-link), and [put nothing but the password in it](#only-the-password). When they don't need it any more, [change it](#change-it), because they could easily have kept a copy.
+</Short>
+
+## What's wrong with just texting it?
+
+A password you've sent in an email or a chat is usually still there years later, in your account and in theirs. If either one gets broken into, it's there to be found. When Google studied people who'd hijacked Gmail accounts, it found that they mostly sized up an account by using the search box. They searched for bank details more than anything else, but they looked for usernames and passwords too.[^google-hijack]
+
+Ordinary texts have another problem, which is that they aren't encrypted, so someone with access to the phone network can read them.[^cisa] An app with <Term slug="e2ee">end-to-end encryption</Term> stops the network reading it, but the password's still in both of your chats.
+
+## Before you share it
+
+<Tip id="own-login" priority="essential" effort={5} title="See if they can have their own way in">
+That way you can take them off it later, and your own password never has to change. Netflix sells extra member slots for people who don't live with you, on its Standard and Premium plans in many countries.[^netflix-extra] Gmail lets you add up to 10 people to a personal account, who can read, send and delete your email but can't change your password.[^gmail] For Wi-Fi, give visitors the password to [a guest network](/guides/router-security/#guest-network), so they're not on the same one as your own devices.
+
+Don't share the login for your bank, even with family. It gives them everything, and your bank can't tell which of you moved the money. Ask the bank how it lets someone help with an account instead.
+
+<Region place="uk">
+Ask for a third-party mandate, which gives someone you choose limited access to your account.[^lloyds] The charity Scope says all banks should offer one. It doesn't let them make decisions about your money for you, so for that you'd need a power of attorney.[^scope]
+</Region>
+</Tip>
+
+<Tip id="check-who-is-asking" priority="essential" effort={2} title="If they messaged you to ask for it, ring them first">
+People who break into an email account often go on to message everyone in its contacts,[^google-hijack] so a friend asking for a password might not be your friend. Ring them on the number you've already got before you send anything. If it's somebody saying they're from your bank or a support line, don't give it to them at all. The same goes for login codes: the FTC, the US consumer regulator, says that anyone who asks you for one is a scammer.[^ftc-code]
+</Tip>
+
+<Tip id="not-reused" priority="essential" effort={5} title="Make sure you don't use that password anywhere else">
+If you do, you're handing over those accounts as well.[^google-share] So before you share it, change it to a new one that your [password manager](/guides/password-manager/) makes up.
+</Tip>
+
+## For people you share with all the time
+
+<Tip id="shared-vault" priority="essential" effort={15} title="Use a shared group or vault">
+With a shared group or vault, everyone's app fills in the same login, and when one of you saves a new password, the others get it too.[^apple-iphone][^proton-sharing] Which one to use depends on what you've both got:
+
+- If you've all got Apple devices, the Passwords app has shared groups, which work for passkeys too. Everyone needs to be in your contacts, and on iOS 17, iPadOS 17 or macOS 14 or later.[^apple-iphone] On a Mac, it's <Path>File --> New Shared Group</Path>.[^apple-mac]
+- If you've got a mix, <App name="Bitwarden" /> has a free shared vault for two people, and its Families plan covers six.[^bw-plans] Once they've accepted your invitation you have to go back and confirm them, and they can't see anything until you do.[^bw-start] <App name="ProtonPass" /> lets you share a vault on its free plan, as long as they've got a Proton Pass account as well.[^proton-links]
+- If you're in the same Google family group, which can be up to six people, you can share from Google Password Manager.[^google-share][^google-family] It gives them a copy, so don't count on theirs changing when yours does.
+- If you'd rather keep it off other people's servers, two of you can work from one <App name="KeePass" /> file on a shared drive, and KeePass 2 can merge the changes you've both made.[^keepass]
+
+Think twice before you put anything in there that only you use. In an Apple group, everyone can change and delete the passwords in it, not just the person who set it up.[^apple-safety]
+</Tip>
+
+## For a one-off
+
+<Tip id="one-time-link" priority="essential" effort={3} title="Send a link that only opens once">
+These sites encrypt the password in your browser, give you a link to send, and can delete it as soon as it's been opened. They're the list's picks:
+
+<Picks section="Secret Sharing" level={4} />
+
+You can use 1time.io and crypt.fyi straight from their own sites. SkySend runs on several servers, so pick one from its own list.[^skysend] Set it to open once, and to run out as soon as you can get away with. If they're going to open it today, it doesn't need to last a week.
+
+Chat apps often open a link themselves to make a preview. On 1time.io and crypt.fyi that doesn't use it up, because the password only shows once somebody clicks.[^1time][^cryptfyi]
+
+If you've got Bitwarden, you can do the same with a text Send on the free plan.[^bw-plans] Change the settings before you save it, because a Send normally lasts seven days, can be opened as many times as anyone likes, and shows your email address.[^bw-lifespan][^bw-privacy] Set the maximum access count to 1. Proton Pass has links like this too, but only on its paid plans.[^proton-links]
+</Tip>
+
+<Tip id="only-the-password" priority="essential" effort={1} title="Put only the password in it">
+The link includes the key, so anyone who gets hold of it can open it.[^1time] So leave out the username and what it's for, and tell your friend that part some other way, like on the phone. Somebody who finds the link then has a password, but no idea where to try it.
+
+All three sites let you put a password on the link as well.[^1time][^cryptfyi][^skysend-readme] If you're sharing something that matters more, use that, and give it to them on the phone too.
+</Tip>
+
+<Tip id="already-opened" priority="essential" effort={5} title="If the link's already been used, change the password">
+If your friend says that the link doesn't work, somebody may have opened it before they did. It might only have been them tapping it twice, but you can't tell from your end. Change the password, then send a new link.
+</Tip>
+
+<Tip id="trusting-the-site" priority="optional" effort={1} title="Don't use a website for your most important passwords">
+Your browser encrypts the password before it's sent, so the site can't read it. But the code that does the encrypting comes from the site too, every time you open the page. If the people running it were dishonest, or got hacked, they could change that code. SkySend warns about this itself, and tells you to use a server you trust.[^skysend] It also says that no outside firm has audited it yet.[^skysend-readme]
+
+That's a small enough risk for a streaming service. For anything you'd really hate to lose, share it through a password manager or tell them in person.
+</Tip>
+
+<Tip id="on-the-phone" priority="optional" effort={5} title="If they won't click a link, read it out to them">
+Change it to a few random words first, since they're much easier to read out than a jumble of symbols. Or send it in <App name="Signal" /> with disappearing messages turned on. Your copy goes once the timer runs out after you've sent it, and theirs once it runs out after they've read it.[^signal]
+</Tip>
+
+## Sort out the login codes
+
+<Tip id="login-codes" priority="essential" effort={10} title="Work out how they'll get the login codes">
+If the account has <Term slug="2fa">two-factor authentication</Term>, the password won't get them in without a code. Please don't turn it off to make life easier. <App name="Ente Auth" /> can make a link that shows someone your codes for 2, 5 or 10 minutes, without giving them the secret the codes are made from. If they'll need codes for good, it can show the account as a QR code for them to scan into their own authenticator app.[^ente] After that they can make codes whenever they like, so only do it with someone you'd trust with the account itself.
+
+If it's your account, check that the email address and phone number on it are still yours. That's usually where a password reset goes, so anyone who controls those can take the account over.
+</Tip>
+
+## When they don't need it any more
+
+<Tip id="change-it" priority="essential" effort={5} title="Change the password, even if you've removed them">
+Taking someone out of a shared group stops them getting anything new, but it can't take back what they've already seen. Apple tells you to change the passwords afterwards, and Bitwarden says that a device that's offline can hold on to its copy for a while.[^apple-safety][^bw-remove]
+
+If the site offers to sign out all your devices when you change the password, say yes. Netflix recommends it,[^netflix-password] and otherwise a TV or phone that's already signed in might stay that way. You'll have to sign in again on your own devices afterwards.
+</Tip>
+
+<Tip id="already-sent" priority="essential" effort={5} title="If you've already sent one in a message, change that too">
+Deleting the message probably won't get rid of every copy. On an iPhone, you can only take a message back within two minutes of sending it.[^apple-unsend] So change the password, and share the new one properly. While you're there, search your email and chats for "password", since that's what somebody else would do, and change any others that turn up.
+</Tip>
+
+[^google-hijack]: [Google: Manual account hijacking in the wild (2014)](https://research.google.com/pubs/archive/43469.pdf)
+[^cisa]: [CISA: Mobile communications best practice guidance](https://www.cisa.gov/sites/default/files/2025-12/guidance-mobile-communications-best-practices_508c.pdf)
+[^netflix-extra]: [Netflix Help Center: Sharing your Netflix account](https://help.netflix.com/en/node/123277)
+[^gmail]: [Gmail Help: Delegate and collaborate on email](https://support.google.com/mail/answer/138350)
+[^lloyds]: [Lloyds Bank: Someone to manage your affairs](https://www.lloydsbank.com/help-guidance/support-and-wellbeing/someone-to-manage-your-affairs.html)
+[^scope]: [Scope: Managing money for someone else](https://www.scope.org.uk/advice-and-support/managing-money-for-someone-else)
+[^ftc-code]: [FTC: What's a verification code and why would someone ask me for it?](https://consumer.ftc.gov/consumer-alerts/2024/03/whats-verification-code-why-would-someone-ask-me-it)
+[^google-share]: [Chrome Help: Manage passwords in Chrome](https://support.google.com/chrome/answer/95606)
+[^apple-iphone]: [Apple Support: Share passwords and passkeys with people you trust on iPhone](https://support.apple.com/en-gb/guide/iphone/iphe6b2b7043/ios)
+[^apple-mac]: [Apple Support: Share passwords or passkeys with people you trust on Mac](https://support.apple.com/en-gb/guide/passwords/mchlc00a3602/mac)
+[^google-family]: [Google For Families Help: Join or leave a family on Google](https://support.google.com/families/answer/6317858)
+[^bw-plans]: [Bitwarden: Password Manager plans](https://bitwarden.com/help/password-manager-plans/)
+[^bw-start]: [Bitwarden: Shared vault quick start](https://bitwarden.com/help/getting-started-organizations/)
+[^proton-links]: [Proton Support: Secure link sharing on Android](https://proton.me/support/secure-link-sharing-android)
+[^proton-sharing]: [Proton Pass: Secure password sharing](https://proton.me/pass/password-sharing)
+[^keepass]: [KeePass Help: Multiple users](https://keepass.info/help/base/multiuser.html)
+[^apple-safety]: [Apple Personal Safety User Guide: Manage shared passwords and passkeys](https://support.apple.com/en-gb/guide/personal-safety/ips3ce9f6e15/web)
+[^skysend]: [SkySend Docs: Public instances](https://docs.skysend.app/instances)
+[^1time]: [1time.io: Frequently asked questions](https://1time.io/)
+[^cryptfyi]: [crypt.fyi on GitHub](https://github.com/osbytes/crypt.fyi)
+[^bw-lifespan]: [Bitwarden: Send lifespan](https://bitwarden.com/help/send-lifespan/)
+[^bw-privacy]: [Bitwarden: Send privacy](https://bitwarden.com/help/send-privacy/)
+[^skysend-readme]: [SkySend on GitHub](https://github.com/Skyfay/SkySend)
+[^signal]: [Signal Support: Set and manage disappearing messages](https://support.signal.org/hc/en-us/articles/360007320771)
+[^ente]: [Ente Help: Ente Auth features](https://ente.com/help/auth/features/)
+[^bw-remove]: [Bitwarden: Permanently remove access](https://bitwarden.com/help/remove-users/)
+[^netflix-password]: [Netflix Help Center: How to change or reset your password](https://help.netflix.com/en/node/365)
+[^apple-unsend]: [Apple Support: Unsend or edit messages on iPhone](https://support.apple.com/en-gb/guide/iphone/iphe67195653/ios)
