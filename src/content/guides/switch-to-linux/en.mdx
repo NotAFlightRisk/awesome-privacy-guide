@@ -17,7 +17,7 @@ checked: 2026-12-29
 ---
 
 <Short>
-Do the Windows jobs first, because some of them can't be done afterwards. [Check that your programs and games have a Linux version](#programs), [replace any passkeys that only live on this PC](#passkeys), [copy your files to a drive you can unplug](#files), and [make a Windows USB stick](#way-back) in case you want to come back. Then [run Linux from a USB stick](#try-it), which doesn't change anything on the PC, and see whether the Wi-Fi, the sound and your printer work. If they do, you can [replace Windows with it](#install), which deletes everything on the disk, or [keep both](#side-by-side).
+Do the Windows jobs first, because some of them can't be done afterwards. [Check that your programs and games work on Linux](#programs), [replace any passkeys that only live on this PC](#passkeys), [copy your files to a drive you can unplug](#files), and [make a Windows USB stick](#way-back) in case you want to come back. Then [run Linux from a second USB stick](#try-it), which doesn't change anything on the PC, and see whether the Wi-Fi, the sound and your printer work. If they do, you can [replace Windows with it](#install), which deletes everything on the disk, or [keep both](#side-by-side).
 </Short>
 
 ## What you gain, and what won't come with you
@@ -27,12 +27,12 @@ The <Swap product="windows">Windows alternatives page</Swap> covers what Windows
 It won't do much about the tracking that happens inside your browser, though, so the [browser guide](/guides/browser-privacy/) is still worth doing.
 
 <Tip id="programs" priority="essential" effort={20} title="List the programs you can't do without, and look each one up">
-Go through your Start menu and write down everything you've used this year. Firefox and Chrome are the same on Linux, and so is anything you use in a browser. These are the ones that tend to stop people:
+Go through your Start menu and write down everything you've used in the last year. Firefox and Chrome are the same on Linux, and so is anything you use in a browser. These are the ones that tend to stop people:
 
-- Microsoft Office has no Linux version.[^slashgear] Word, Excel and PowerPoint are free in a browser if you've got a Microsoft account,[^office-web] or <App name="LibreOffice" /> opens and saves the same kinds of files. If a spreadsheet has macros in it, they mostly won't work there without being edited.[^libreoffice]
-- Adobe's apps, like Photoshop and Lightroom, don't run on Linux at all.[^slashgear] The list has [other image editors](/creativity/image-editors/), but if you're paid to use Photoshop, keep a computer that runs it.
+- Microsoft Office has no Linux version.[^slashgear] Word, Excel and PowerPoint are free in a browser if you've got a Microsoft account,[^office-web] or <App name="LibreOffice" /> opens and saves the same kinds of files. If a spreadsheet has macros in it, they mostly won't work in LibreOffice without being edited.[^libreoffice]
+- Adobe's apps, like Photoshop and Lightroom, don't run on Linux at all.[^slashgear] The Awesome Privacy list has [other image editors](/creativity/image-editors/), but if you're paid to use Photoshop, keep a computer that runs it.
 - OneDrive only has apps for Windows, Mac and phones. You can still get to your files on its website.[^onedrive-apps]
-- Apple's app for backing up an iPhone to a PC is only for Windows,[^apple-devices] so if that's how you back yours up, sort out [another way](/guides/backups/#iphone) first.
+- Apple's app for backing up an iPhone to a PC is only for Windows,[^apple-devices] so if that's how you back yours up, you'll need to move to iCloud Backup first, ideally with [Advanced Data Protection](/guides/iphone-privacy/#advanced-data-protection) turned on.
 - Software that came with a gadget, like a satnav, a label printer or an embroidery machine, often has no Linux version. Check the maker's site.
 
 If there's just one Windows program you can't replace, you can run Windows in a window on your Linux desktop, using <App name="VirtualBox" />. That's fine for an accounts package, but it's usually too slow for games.
@@ -45,7 +45,7 @@ Steam on Linux comes with Proton, which runs Windows games, and Valve says that 
 ## Before you leave Windows
 
 <Tip id="passkeys" priority="essential" effort={20} title="Replace any passkeys that only live on this PC">
-A <Term slug="passkeys">passkey</Term> saved with Windows Hello is only on that one PC. Google warns that you can't get it back once the operating system's been reinstalled,[^hello] and putting Linux on counts as that. To see which ones you've got, go to <Path>Settings --> Accounts --> Passkeys</Path> in Windows 11.[^ms-passkeys] For each one, sign in to that site and add a second passkey from your phone or your [password manager](/guides/password-manager/). Then sign out and check that the new one gets you back in.
+A <Term slug="passkeys">passkey</Term> saved with Windows Hello is only on that one PC. Google warns that you can't get it back once the operating system's been reinstalled,[^hello] and putting Linux on counts as that. To see which ones you've got, go to <Path>Settings --> Accounts --> Passkeys</Path> in Windows 11.[^ms-passkeys] Windows 10 can't show you a list,[^hello] so look in the security settings of the accounts you care about most. For each passkey, sign in to that site and add a second passkey from your phone or your [password manager](/guides/password-manager/). Then sign out and check that the new one gets you back in.
 
 Passwords and bookmarks that are only saved in a browser on this PC will go as well. Import the passwords into a password manager, and either export the bookmarks or turn on your browser's sync.
 </Tip>
@@ -65,15 +65,15 @@ Then look at <Path>Settings --> System --> Activation</Path>, or <Path>Settings 
 </Tip>
 
 <Tip id="secure-boot" priority="optional" effort={20} title="Install every Windows update one last time">
-Secure Boot is the check your PC does before it starts anything, and Linux has to pass it as well. The certificate that Linux relied on ran out in June 2026, and Windows Update is how most PCs get the new one.[^ms-secure-boot] Fedora, the version of Linux we use below, is signed for both, so it starts on a PC that only has the old one. But a later update can only be signed with the new certificate,[^fedora-secure-boot] and a PC that never got it might not start afterwards.[^lwn]
+Secure Boot is the check your PC does before it starts anything, and Linux has to pass it as well. The certificate that Linux relied on ran out in June 2026, and Windows Update is how most PCs get the new one.[^ms-secure-boot] Fedora, the version of Linux we use below, is signed for both, so it starts on a PC that only has the old one. But later Fedora updates will only be signed with the new certificate,[^fedora-secure-boot] and a PC that never got it might not start after one of those.[^lwn]
 
-Go to <Path>Settings --> Windows Update</Path>, or <Path>Settings --> Update & Security --> Windows Update</Path> on Windows 10, and keep checking for updates and restarting until there aren't any left.[^ms-updates] Then open the Windows Security app and go to <Path>Device security --> Secure Boot</Path>. It should say that all required certificate updates have been applied, because a green tick doesn't prove it by itself.[^ms-secure-boot-status] If your PC can't get the new one, Linux will still work for now. If it ever refuses to start after an update, you'd have to turn Secure Boot off in the PC's settings to get back in.[^redhat]
+Go to <Path>Settings --> Windows Update</Path>, or <Path>Settings --> Update & Security --> Windows Update</Path> on Windows 10, and keep checking for updates and restarting until there aren't any left.[^ms-updates] Then open the Windows Security app and go to <Path>Device security --> Secure Boot</Path>. It should say that all required certificate updates have been applied, because a green tick doesn't prove it by itself.[^ms-secure-boot-status] If your PC can't get the new one, Linux will still work for now. If it ever refuses to start after an update, you'd have to turn Secure Boot off in the PC's startup settings, often called the BIOS, to get back in.[^redhat]
 </Tip>
 
 ## Try it without installing it
 
 <Tip id="pick" priority="essential" effort={10} title="Pick a version, and don't spend a week on it">
-Linux comes in lots of versions, which are called distributions or distros. The main ones on the Awesome Privacy list, like Tails and Qubes OS, are made for staying anonymous or for keeping risky programs apart, and they'd be hard going as your first Linux. But [the same page](/operating-systems/desktop-operating-systems/) says that any well-maintained distro is a big improvement, and names Fedora, Debian, Arch, Manjaro, Pop!_OS and PureOS.
+Linux comes in lots of versions, which are called distributions or distros. The main ones on the Awesome Privacy list, like Tails and Qubes OS, are made for staying anonymous or for keeping risky programs apart, and they'd be hard going as your first Linux. But the list's [page on operating systems](/operating-systems/desktop-operating-systems/) says that any well-maintained distro is a big improvement, and names Fedora, Debian, Arch, Manjaro, Pop!_OS and PureOS.
 
 We've used Fedora Workstation for the steps here. It has a tool that makes the USB stick for you from Windows,[^fedora-download] and it works with Secure Boot turned on.[^fedora-secure-boot] The catch is that each version only gets updates for about 13 months,[^fedora-about] so you'll have to upgrade it about once a year. Debian gets five years of updates per version,[^debian] though Which? says it can confuse people coming from Windows,[^which] and you have to turn Secure Boot off to install Pop!_OS.[^pop]
 
@@ -100,26 +100,25 @@ Then plug in the drive with your files on it. Check that every folder you care a
 
 ## Install it
 
-<Tip id="side-by-side" priority="optional" effort={60} title="Keeping both? Know what BitLocker does to it">
+<Tip id="side-by-side" priority="optional" effort={60} title="Keep Windows as well, if the extra work is worth it">
 You can have Windows and Linux on the same PC and choose between them when it starts. That's more work than replacing Windows, though, and more can go wrong. In August 2024, a Windows update stopped Linux from starting on some PCs that had both, and it was nine months before Microsoft had fixed it for everyone.[^dual-boot]
 
-If your Windows disk is encrypted, and [on newer PCs it often is](/guides/encrypt-your-devices/#turn-it-on), there are two more things to know:
+Make room for Linux before you start its installer. In Windows, right-click the Start button and open Disk Management, then right-click the C: drive and choose Shrink Volume.[^ms-shrink] Shrink it by at least 40 GB, which is the space that Fedora recommends for itself.[^fedora-download] The box wants the number in MB, so that's 40960. Fedora's installer can make room as well, but not if Windows is encrypted, and its button for deleting Windows is right next to the one for shrinking it.[^anaconda]
 
-- Fedora's installer can't shrink an encrypted Windows to make room for itself.[^anaconda] You have to do that in Windows, before you start the installer. Right-click the Start button and open Disk Management, then right-click the C: drive and choose Shrink Volume.[^ms-shrink] Shrink it by at least 40 GB, which is the space that Fedora recommends for itself.[^fedora-download]
-- If you start Windows from Fedora's menu, Windows thinks that someone's tampered with the PC and asks for the 48-digit recovery key, every time. To get round that, choose Windows from the PC's own boot menu instead, which is the same one you used for the USB stick.[^fedora-bitlocker]
+If your Windows disk is encrypted, and [on newer PCs it often is](/guides/encrypt-your-devices/#turn-it-on), don't start Windows from Fedora's menu. Windows will think that someone's tampered with the PC, and ask for the 48-digit recovery key every time. Choose it from the PC's own boot menu instead, which is the same one you used to start from the Fedora stick.[^fedora-bitlocker]
 
-When you're going from Windows to Linux, choose Restart and not Shut down. Shutting down normally leaves Windows half asleep so that it starts faster,[^ms-fast-startup] and if Linux changes a file on the Windows drive while it's like that, the file can end up damaged.[^archwiki]
+When you're in Windows and want to start Linux, choose Restart and not Shut down. Unless you've changed a setting, shutting down leaves Windows half asleep so that it starts faster,[^ms-fast-startup] and if Linux changes a file on the Windows drive while it's like that, the file can end up damaged.[^archwiki]
 
 If you've got an old PC, putting Linux on that is easier than any of this.
 </Tip>
 
 <Tip id="install" priority="essential" effort={40} title="Unplug your backup drive, then install Linux">
-Unplug the drive with your files on it before you start the installer, so that you can't wipe it by mistake. Start the PC from the Fedora stick again, but this time choose Install when it asks.[^fedora-welcome] You'll get a choice like this:
+Unplug the external drive with your files on it before you start the installer, so that you can't wipe it by mistake. Start the PC from the Fedora stick again, but this time choose Install when it asks.[^fedora-welcome] You'll get a choice like this:
 
 - Use entire disk, which deletes Windows and everything else on it.
 - Share disk with other operating systems, which keeps Windows and uses the space you made for it.[^anaconda]
 
-Most laptops only have one disk in them. If your PC has two, check the name and size of the one it's chosen. If you aren't sure that it's the right one, stop and look in Disk Management in Windows, which shows which disk has C: on it.[^ms-disks] There's no undo after you press Erase data and install.
+Most laptops only have one disk in them. If your PC has two, check the name and size of the one it's chosen. If you aren't sure that it's the right one, stop, start Windows again and look in Disk Management, which shows which disk has C: on it.[^ms-disks] There's no undo once you press the last button and it starts installing.
 
 Tick Encrypt my data on the way through.[^anaconda] Without it, anyone who takes the laptop can read what's on it. It asks you to make up a passphrase, which is a new password that you'll type each time the PC starts. If you forget it, nobody can get your files back, so write it down and keep it away from the PC. The [encryption guide](/guides/encrypt-your-devices/) has more on that.
 </Tip>
@@ -133,7 +132,7 @@ Then put that drive and the Windows stick in a drawer for a few months. It can t
 </Tip>
 
 <Tip id="software" priority="essential" effort={10} title="Get your apps from the Software app, not from a website">
-On Linux, you hardly ever need to download a program from its website. Open Fedora's Software app and search for what you want, and it'll keep the app up to date for you as well. When Fedora first starts, it asks about Third-Party Repositories.[^gnome-setup] Turn them on if you need Steam, Chrome or the NVIDIA driver, because those aren't in Fedora itself.[^third-party]
+On Linux, you hardly ever need to download a program from its website. Open Fedora's Software app and search for what you want, and it'll keep the app up to date for you as well. The first time you start Fedora after installing it, it asks about Third-Party Repositories.[^gnome-setup] Turn them on if you need Steam, Chrome or the NVIDIA driver, because those aren't in Fedora itself.[^third-party]
 
 A lot of the apps come from a store called Flathub, and some of those are put there by volunteers rather than by the people who make the app. A blue tick means that the real developer has confirmed it's theirs.[^flathub] Look for it on anything that'll see your passwords or your money.
 
@@ -141,7 +140,7 @@ You'll also find plenty of advice online that says to paste a command into the t
 </Tip>
 
 <Tip id="nvidia" priority="optional" effort={15} title="Add the driver if you've got an NVIDIA graphics card">
-Search for nvidia in the Software app and install the driver. If Secure Boot's on, you'll be asked to make up a password. The next time the PC starts, a plain blue screen asks you to enrol a key, and that's where the password goes.[^nvidia] It looks like something's gone wrong, but it's meant to be there, and Secure Boot blocks the driver if you skip it.
+Search for nvidia in the Software app and install the driver. If Secure Boot's on, the app shows you a short password to write down. When the PC restarts, a plain blue screen comes up, and you've got 10 seconds to press a key before it goes away.[^mokmanager] Then choose Enroll MOK, follow it through, and type that password in when it asks.[^gnome-software] It looks like something's gone wrong, but it's meant to be there, and Secure Boot blocks the driver if you skip it.[^nvidia]
 </Tip>
 
 Checked in December 2026 against Fedora Workstation 45, Pop!_OS 24.04 and Debian 13, and Microsoft's help for Windows 10 and 11.
@@ -192,4 +191,6 @@ Checked in December 2026 against Fedora Workstation 45, Pop!_OS 24.04 and Debian
 [^third-party]: [Fedora Magazine: Third-party repositories](https://fedoramagazine.org/third-party-repositories-fedora/)
 [^flathub]: [Flathub Documentation: Verified apps](https://docs.flathub.org/docs/for-users/verification)
 [^clickfix]: [BleepingComputer: Hackers now testing ClickFix attacks against Linux targets](https://www.bleepingcomputer.com/news/security/hackers-now-testing-clickfix-attacks-against-linux-targets/)
+[^mokmanager]: [shim: source code for the key enrolment screen](https://github.com/rhboot/shim/blob/main/MokManager.c)
+[^gnome-software]: [GNOME Software: source code for the driver key screen](https://gitlab.gnome.org/GNOME/gnome-software/-/blob/51.1/src/gs-dkms-dialog.ui)
 [^nvidia]: [Fedora Project Wiki: NVIDIA driver installation with Secure Boot support](https://fedoraproject.org/wiki/Changes/NvidiaInstallationWithSecureboot)
