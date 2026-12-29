@@ -1,0 +1,185 @@
+---
+title: "Passer de Windows à Linux sans perdre ses fichiers"
+description: "Que vérifier et copier tant que vous avez encore Windows, comment essayer Linux depuis une clé USB, et comment garder un moyen de revenir en arrière."
+source: "09ec4572c4544217"
+sha: "831e5db45962549f2fe19ce25a87b0df15fc917e"
+---
+
+<Short>
+Commencez par tout ce que vous devez faire sous Windows, car une partie ne sera plus possible après. [Vérifiez que vos logiciels et vos jeux fonctionnent sous Linux](#programs), [recréez ailleurs les clés d’accès qui ne se trouvent que sur ce PC](#passkeys), [copiez vos fichiers sur un disque externe](#files) et [créez une clé USB Windows](#way-back) au cas où vous voudriez revenir en arrière. Ensuite, [lancez Linux depuis une deuxième clé USB](#try-it), ce qui ne change rien sur le PC, et voyez si le Wi-Fi, le son et votre imprimante marchent. Si c’est le cas, vous pouvez [mettre Linux à la place de Windows](#install), ce qui efface tout ce qui se trouve sur le disque du PC, ou [garder les deux](#side-by-side).
+</Short>
+
+## Ce que vous y gagnez, et ce qui ne suivra pas
+
+La <Swap product="windows">page des alternatives à Windows</Swap> explique ce que Windows envoie à Microsoft et pourquoi vous ne pouvez pas tout désactiver. Linux est gratuit, vous n’avez pas besoin d’un compte en ligne pour le configurer,[^which] et il fonctionne sur beaucoup de PC que Windows 11 refuse, à condition qu’ils aient un processeur Intel ou AMD.[^which] Si vous changez de système uniquement parce que Windows 10 n’est plus pris en charge, rien ne presse, puisque vous pouvez [vous inscrire pour recevoir d’autres mises à jour](/fr/guides/windows-10-updates/) jusqu’en octobre 2027.
+
+En revanche, Linux ne changera pas grand-chose au pistage qui a lieu dans votre navigateur, donc le [guide sur la confidentialité du navigateur](/fr/guides/browser-privacy/) reste utile.
+
+<Tip id="programs" priority="essential" effort={20} title="Listez les logiciels dont vous ne pouvez pas vous passer, et vérifiez-les un par un">
+Parcourez votre menu Démarrer et notez tout ce que vous avez utilisé depuis un an. Firefox et Chrome sont les mêmes sous Linux, et tout ce que vous utilisez dans un navigateur aussi. Voici ce qui bloque le plus souvent :
+
+- Microsoft Office n’existe pas pour Linux.[^slashgear] Word, Excel et PowerPoint sont gratuits dans un navigateur si vous avez un compte Microsoft,[^office-web] et sinon, <App name="LibreOffice" /> ouvre et enregistre les mêmes types de fichiers. Si une feuille de calcul contient des macros, la plupart ne fonctionneront pas dans LibreOffice sans être modifiées.[^libreoffice]
+- Les logiciels d’Adobe, comme Photoshop et Lightroom, ne fonctionnent pas du tout sous Linux.[^slashgear] La liste Awesome Privacy propose [d’autres éditeurs d’images](/fr/creativite/editeurs-d-images/), mais si Photoshop est votre outil de travail, gardez un ordinateur capable de le faire tourner.
+- OneDrive n’a d’applications que pour Windows, Mac et les téléphones. Vous pourrez toujours accéder à vos fichiers sur son site web.[^onedrive-apps]
+- L’app d’Apple qui sauvegarde un iPhone sur un PC n’existe que pour Windows,[^apple-devices] donc si c’est comme cela que vous sauvegardez le vôtre, vous devrez d’abord passer à la sauvegarde iCloud, de préférence avec la [protection avancée des données](/fr/guides/iphone-privacy/#advanced-data-protection) activée.
+- Les logiciels fournis avec un appareil, comme un GPS, une imprimante d’étiquettes ou une machine à broder, n’ont souvent pas de version Linux. Vérifiez sur le site du fabricant.
+
+S’il n’y a qu’un seul logiciel Windows que vous ne pouvez pas remplacer, vous pouvez faire tourner Windows dans une fenêtre sur votre bureau Linux, avec <App name="VirtualBox" />. Cela convient à un logiciel de comptabilité, mais c’est en général trop lent pour les jeux.
+</Tip>
+
+<Tip id="games" priority="optional" effort={10} title="Vérifiez vos jeux en ligne un par un">
+Steam pour Linux intègre Proton, qui fait tourner les jeux Windows, et selon Valve, la plupart fonctionnent sans aucune modification.[^proton] La grande exception, ce sont les jeux en ligne dotés d’un logiciel anti-triche. Valorant, Apex Legends, Battlefield 2042 et Rainbow Six Siege refusent tous qu’on y joue sous Linux, et [Are We Anti-Cheat Yet?](https://areweanticheatyet.com/) indique où en sont plus de 1 100 jeux.[^anticheat] Un jeu qui fonctionne aujourd’hui peut aussi cesser de fonctionner, comme Apex Legends en octobre 2024, quand EA l’a bloqué sous Linux à cause de la triche.[^apex]
+</Tip>
+
+## Avant de quitter Windows
+
+<Tip id="passkeys" priority="essential" effort={20} title="Recréez ailleurs les clés d’accès qui ne se trouvent que sur ce PC">
+Une <Term slug="passkeys">clé d’accès</Term> enregistrée avec Windows Hello n’existe que sur ce PC-là. Google prévient que vous ne pourrez pas la récupérer une fois le système d’exploitation réinstallé,[^hello] et installer Linux revient au même. Pour voir celles que vous avez, allez dans <Path>Paramètres --> Comptes --> Clés d’accès</Path> sous Windows 11.[^ms-passkeys] Windows 10 ne peut pas vous en montrer la liste,[^hello] alors regardez dans les paramètres de sécurité des comptes les plus importants pour vous. Pour chaque clé d’accès, connectez-vous au site concerné et ajoutez une deuxième clé d’accès, enregistrée sur votre téléphone ou dans votre [gestionnaire de mots de passe](/fr/guides/password-manager/). Déconnectez-vous ensuite, et vérifiez que la nouvelle vous permet bien de vous reconnecter.
+
+Les mots de passe et les favoris qui ne sont enregistrés que dans un navigateur de ce PC disparaîtront aussi. Importez les mots de passe dans un gestionnaire de mots de passe, puis exportez les favoris ou activez la synchronisation de votre navigateur.
+</Tip>
+
+<Tip id="files" priority="essential" effort={60} title="Copiez vos fichiers sur un disque externe">
+Mettre Linux à la place de Windows efface tout ce qui se trouve sur le disque du PC, donc commencez par copier vos fichiers ailleurs. Branchez un disque externe et copiez-y les dossiers vous-même : Bureau, Documents, Téléchargements, Images, Musique et Vidéos.[^ms-move] N’utilisez pas l’Historique des fichiers pour cela, même si c’est ce que nous conseillons pour les [sauvegardes de tous les jours](/fr/guides/backups/#computer), car il ajoute la date et l’heure au nom des fichiers qu’il copie.[^file-history]
+
+Si vous utilisez OneDrive, certains des fichiers que vous voyez ne sont peut-être pas sur votre PC. Ceux qui sont marqués d’un nuage bleu n’existent qu’en ligne, et il faut d’abord les télécharger.[^onedrive-online] Faites un clic droit sur le dossier OneDrive, choisissez « Toujours conserver sur cet appareil »,[^onedrive-online] et attendez qu’il n’y ait plus un seul nuage bleu avant de le copier. S’il n’y a pas assez de place sur le PC pour tout, laissez ces fichiers dans OneDrive, car vous pourrez toujours y accéder sur le site web.
+
+Reprenez ensuite votre liste de logiciels et cherchez où chacun range vos données, car ce n’est pas toujours dans ces dossiers. Souvent, vos parties enregistrées dans les jeux n’y sont pas, et les sauvegardes d’un iPhone non plus. Si vous lisez vos e-mails dans un logiciel comme Outlook, connectez-vous au même compte dans un navigateur et vérifiez que les anciens messages y sont aussi. S’ils n’y sont pas, c’est qu’ils n’existent que sur ce PC, et vous devrez les exporter.
+</Tip>
+
+<Tip id="way-back" priority="essential" effort={40} title="Créez une clé USB Windows tant que vous avez encore Windows">
+Il se peut que vous vouliez retrouver Windows un jour, ou que vous en ayez besoin pour vendre le PC. L’outil de Microsoft qui prépare la clé USB est un logiciel Windows, alors créez-la dès maintenant. Il vous faut une clé USB vide d’au moins 8 Go. Allez sur la page de téléchargement de Microsoft qui correspond à la version que vous avez en ce moment, [Windows 11](https://www.microsoft.com/software-download/windows11) ou [Windows 10](https://www.microsoft.com/software-download/windows10), puis téléchargez et lancez l’outil de création de support (Media Creation Tool).[^ms-media] Collez une étiquette sur la clé quand elle est prête. Si un jour vous en avez besoin, vous démarrerez le PC à partir de cette clé et vous choisirez d’installer Windows, ce qui effacera Linux et tout le reste du disque.[^ms-reinstall]
+
+Regardez ensuite dans <Path>Paramètres --> Système --> Activation</Path>, ou dans <Path>Paramètres --> Mise à jour et sécurité --> Activation</Path> sous Windows 10. S’il est écrit que Windows est activé à l’aide d’une licence numérique, vous pourrez réinstaller plus tard la même édition sur ce PC sans clé de produit.[^ms-activate] Sinon, [trouvez votre clé de produit](https://support.microsoft.com/fr-fr/windows/activation/find-your-windows-product-key) et notez-la. Elle figure souvent sur une étiquette collée sur le PC, ou dans l’e-mail que vous avez reçu en achetant Windows.[^ms-key]
+</Tip>
+
+<Tip id="secure-boot" priority="optional" effort={20} title="Installez une dernière fois toutes les mises à jour de Windows">
+Secure Boot (« Démarrage sécurisé » dans Windows) est la vérification que fait votre PC avant de démarrer quoi que ce soit, et Linux doit la passer lui aussi. Le certificat dont dépendait Linux a expiré en juin 2026, et c’est par Windows Update que la plupart des PC reçoivent le nouveau.[^ms-secure-boot] Fedora, la version de Linux que nous utilisons plus bas, est signée avec les deux, donc elle démarre même sur un PC qui n’a que l’ancien. Mais les prochaines mises à jour de Fedora ne seront signées qu’avec le nouveau certificat,[^fedora-secure-boot] et un PC qui ne l’a jamais reçu risque de ne plus démarrer après l’une d’elles.[^lwn]
+
+Allez dans <Path>Paramètres --> Windows Update</Path>, ou dans <Path>Paramètres --> Mise à jour et sécurité --> Windows Update</Path> sous Windows 10, puis recherchez des mises à jour, redémarrez et recommencez jusqu’à ce qu’il n’y en ait plus.[^ms-updates] Ouvrez ensuite l’application Sécurité Windows et allez dans <Path>Sécurité de l’appareil --> Démarrage sécurisé</Path>. Il doit y être écrit que toutes les mises à jour de certificat requises ont été appliquées, car une coche verte ne suffit pas à le prouver.[^ms-secure-boot-status] Si votre PC ne peut pas recevoir le nouveau certificat, Linux fonctionnera quand même pour l’instant. Si un jour il refuse de démarrer après une mise à jour, il faudra désactiver Secure Boot dans les réglages de démarrage du PC, souvent appelés BIOS, pour pouvoir l’utiliser de nouveau.[^redhat]
+</Tip>
+
+## Essayez Linux sans l’installer
+
+<Tip id="pick" priority="essential" effort={10} title="Choisissez une version, sans y passer une semaine">
+Linux existe en de nombreuses versions, qu’on appelle des distributions, ou distros. Les principales de la liste Awesome Privacy, comme Tails et Qubes OS, sont faites pour rester anonyme ou pour isoler les logiciels à risque, et ce serait difficile de commencer par là. Mais la [page de la liste sur les systèmes d’exploitation](/fr/systemes-d-exploitation/systemes-d-exploitation-de-bureau/) indique que n’importe quelle distribution bien entretenue est déjà un grand progrès, et cite Fedora, Debian, Arch, Manjaro, Pop!_OS et PureOS.
+
+Pour les étapes de ce guide, nous avons utilisé Fedora Workstation. Elle propose un outil qui prépare la clé USB pour vous depuis Windows,[^fedora-download] et elle fonctionne avec Secure Boot activé.[^fedora-secure-boot] L’inconvénient, c’est que chaque version ne reçoit des mises à jour que pendant 13 mois environ,[^fedora-about] donc il faudra passer à la suivante à peu près une fois par an. Debian offre cinq ans de mises à jour par version,[^debian] mais selon Which?, un magazine britannique de défense des consommateurs, elle peut dérouter quand on vient de Windows,[^which] et pour installer Pop!_OS, il faut désactiver Secure Boot.[^pop]
+
+Pour débuter, Which? recommande Ubuntu ou Mint.[^which] Elles ne figurent pas dans la liste Awesome Privacy, donc nous n’en parlons pas ici, mais ce qu’il y a à faire sous Windows reste pareil, quelle que soit celle que vous choisissez. Si vous préférez ne pas vous lancer sans aide, [End of 10](https://endof10.org/fr/) peut vous aider à trouver, près de chez vous, un repair café ou une boutique qui installe Linux pour vous.[^endof10]
+</Tip>
+
+<Tip id="try-it" priority="essential" effort={60} title="Lancez Linux depuis une clé USB et testez tout votre matériel">
+Il y a deux choses à noter d’abord, car vous ne pourrez plus les chercher sur ce PC. La première est votre mot de passe Wi-Fi, souvent indiqué sur l’étiquette de la box. La seconde est votre clé de récupération BitLocker, si [votre PC est chiffré](/fr/guides/encrypt-your-devices/#turn-it-on), car Windows peut vous la demander quand quelque chose a changé dans la façon dont le PC démarre.[^ms-recovery] Elle se trouve sur [aka.ms/myrecoverykey](https://aka.ms/myrecoverykey) si vous utilisez un compte Microsoft,[^ms-find-key] et sinon, vous pouvez [l’enregistrer depuis Windows](/fr/guides/windows-privacy/#recovery-key).
+
+Il vous faut une autre clé USB, d’au moins 4 Go. Débranchez la clé USB Windows et votre disque de sauvegarde, pour ne pas risquer de vous tromper, car tout ce qui se trouve sur la clé que vous choisirez sera effacé.
+
+<Steps>
+1. Téléchargez Fedora Media Writer pour Windows sur la [page de téléchargement de Fedora](https://fedoraproject.org/fr/workstation/download/), et servez-vous-en pour mettre Fedora Workstation sur la clé USB.[^fedora-download]
+2. Laissez la clé branchée et redémarrez le PC. Dès que l’écran devient noir, appuyez plusieurs fois de suite sur la touche qui ouvre le menu de démarrage du PC (boot menu), c’est-à-dire la liste de ce à partir de quoi il peut démarrer. C’est souvent F12 ou Échap, et l’écran l’indique parfois pendant une seconde. Si Windows démarre quand même, cherchez quelle touche utiliser pour la marque de votre PC et recommencez.[^ms-boot]
+3. Choisissez la clé USB. Quand Fedora vous demande si vous voulez l’installer, choisissez « Pas maintenant » (« Not Now » si l’écran est en anglais).[^fedora-welcome]
+</Steps>
+
+Si vous obtenez plutôt une erreur à propos de Secure Boot, c’est sans doute parce que certains PC récents ne démarrent que Windows tant que vous n’avez pas changé un réglage. Cherchez dans les réglages de démarrage du PC, souvent appelés BIOS, celui qui mentionne « 3rd party CA », et activez-le.[^ms-secured-core]
+
+Utiliser Fedora de cette façon ne change rien sur votre PC, tant que vous ne lancez pas l’installation.[^fedora-download] Ce sera plus lent qu’un Linux installé pour de bon, et tout est oublié quand vous éteignez, alors inutile de passer du temps à le personnaliser. Connectez-vous au Wi-Fi, lancez une vidéo avec le son, essayez la webcam, fermez le capot et rouvrez-le, branchez votre deuxième écran et imprimez quelque chose. La plupart des imprimantes récentes fonctionnent sans pilote, et si ce n’est pas le cas de la vôtre, vous pouvez [la chercher sur OpenPrinting](https://www.openprinting.org/printers).[^openprinting]
+
+Branchez ensuite le disque qui contient vos fichiers. Vérifiez que tous les dossiers auxquels vous tenez y sont, et ouvrez quelque chose dans chacun d’eux. Si Linux n’arrive pas à lire ce disque, mieux vaut le découvrir tant que vous avez encore Windows.
+</Tip>
+
+## Installez Linux
+
+<Tip id="side-by-side" priority="optional" effort={60} title="Gardez aussi Windows, si le travail en plus ne vous fait pas peur">
+Vous pouvez avoir Windows et Linux sur le même PC et choisir l’un ou l’autre au démarrage. Mais c’est plus de travail que de remplacer Windows, et il y a plus de choses qui peuvent mal tourner. En août 2024, une mise à jour de Windows a empêché Linux de démarrer sur certains PC qui avaient les deux, et il a fallu neuf mois à Microsoft pour corriger le problème partout.[^dual-boot]
+
+Faites de la place pour Linux avant de lancer son programme d’installation. Dans Windows, faites un clic droit sur le bouton Démarrer et ouvrez « Gestion des disques », puis faites un clic droit sur le lecteur C: et choisissez « Réduire le volume ».[^ms-shrink] Réduisez-le d’au moins 40 Go, l’espace que Fedora recommande de lui réserver.[^fedora-download] La case attend un nombre en Mo, donc saisissez 40960. Le programme d’installation de Fedora peut aussi faire de la place, mais pas si Windows est chiffré, et son bouton pour supprimer Windows est juste à côté de celui pour le réduire.[^anaconda]
+
+Si votre disque Windows est chiffré, et [il l’est souvent sur les PC récents](/fr/guides/encrypt-your-devices/#turn-it-on), ne démarrez pas Windows depuis le menu de Fedora. Windows croirait que quelqu’un a trafiqué le PC, et demanderait la clé de récupération à 48 chiffres à chaque fois. Choisissez-le plutôt dans le menu de démarrage du PC lui-même, celui que vous avez utilisé pour démarrer sur la clé USB Fedora.[^fedora-bitlocker]
+
+Quand vous êtes sous Windows et que vous voulez démarrer Linux, choisissez « Redémarrer » et non « Arrêter ». Sauf si vous avez changé un réglage, un arrêt laisse Windows à moitié endormi pour qu’il démarre plus vite,[^ms-fast-startup] et si Linux modifie un fichier sur le lecteur Windows pendant ce temps, ce fichier peut se retrouver endommagé.[^archwiki]
+
+S’il vous reste un vieux PC, installer Linux dessus est plus simple que tout cela.
+</Tip>
+
+<Tip id="install" priority="essential" effort={40} title="Débranchez votre disque de sauvegarde, puis installez Linux">
+Débranchez le disque externe qui contient vos fichiers avant de lancer l’installation, pour ne pas risquer de l’effacer par erreur. Redémarrez le PC à partir de la clé USB Fedora, mais cette fois, choisissez « Installer Fedora Linux… » quand la question s’affiche.[^fedora-welcome] Vous aurez un choix de ce genre :
+
+- « Utiliser le disque tout entier », qui efface Windows et tout ce qu’il y a d’autre sur ce disque.
+- « Partager le disque avec d’autres systèmes d’exploitation », qui garde Windows et utilise [la place que vous avez libérée pour Linux](#side-by-side).[^anaconda]
+
+La plupart des ordinateurs portables n’ont qu’un seul disque. Si votre PC en a deux, vérifiez le nom et la taille de celui qui est sélectionné. Au moindre doute, arrêtez-vous, retournez dans Windows et regardez dans « Gestion des disques », qui montre sur quel disque se trouve le lecteur C:.[^ms-disks] Une fois que vous avez cliqué sur le dernier bouton et que l’installation commence, il n’y a pas de retour en arrière possible.
+
+Avant d’en arriver là, cochez « Chiffrer mes données ».[^anaconda] Sans cela, quiconque emporte l’ordinateur peut lire ce qu’il contient. Vous devrez inventer une phrase secrète, c’est-à-dire un nouveau mot de passe que vous taperez à chaque démarrage du PC. Si vous l’oubliez, personne ne pourra récupérer vos fichiers, alors notez-la et gardez-la loin du PC. Le [guide sur le chiffrement](/fr/guides/encrypt-your-devices/) en dit plus à ce sujet.
+</Tip>
+
+## La première semaine
+
+<Tip id="copy-back" priority="essential" effort={30} title="Recopiez vos fichiers sur le PC, mais gardez le disque tel quel">
+Branchez votre disque de sauvegarde, ouvrez l’application Fichiers et recopiez vos dossiers sur le PC. Copiez-les au lieu de les déplacer, pour que tout soit encore sur le disque si quelque chose se passe mal.
+
+Rangez ensuite ce disque et la clé USB Windows dans un tiroir pendant quelques mois. On met parfois du temps à remarquer qu’il manque quelque chose, surtout des documents dont on ne se sert qu’une fois par an, comme ceux des impôts. Les fichiers que vous modifiez entre-temps ont quand même besoin d’[une sauvegarde](/fr/guides/backups/), alors utilisez un autre disque pour cela.
+</Tip>
+
+<Tip id="software" priority="essential" effort={10} title="Installez vos applications depuis « Logiciels », pas depuis un site web">
+Sous Linux, vous n’avez presque jamais besoin de télécharger un logiciel sur son site web. Ouvrez l’application Logiciels de Fedora et cherchez ce que vous voulez. Elle se chargera aussi des mises à jour. La première fois que vous démarrez Fedora après l’avoir installée, un écran vous pose une question sur les « Dépôts de logiciels tiers ».[^gnome-setup] Activez-les si vous avez besoin de Steam, de Chrome ou du pilote NVIDIA, car Fedora ne les fournit pas elle-même.[^third-party]
+
+Beaucoup d’applications viennent d’une boutique appelée Flathub, et certaines y sont ajoutées par des bénévoles plutôt que par les personnes qui les développent. Une coche bleue signifie que l’équipe qui développe vraiment l’application a confirmé que c’est bien la sienne.[^flathub] Vérifiez qu’elle est là pour tout ce qui verra passer vos mots de passe ou votre argent.
+
+Vous trouverez aussi en ligne beaucoup de conseils qui vous disent de coller une commande dans le terminal. Une commande peut faire tout ce que vous pouvez faire vous-même, alors ne collez jamais une commande que vous ne comprenez pas, ni une commande qui vient d’une page censée vérifier que vous êtes un être humain. Des escrocs utilisent de fausses vérifications de ce genre sous Windows depuis un moment, et ils ont commencé à les essayer sous Linux.[^clickfix]
+</Tip>
+
+<Tip id="nvidia" priority="optional" effort={15} title="Ajoutez le pilote si vous avez une carte graphique NVIDIA">
+Cherchez nvidia dans l’application Logiciels et installez le pilote. Si Secure Boot est activé, l’application vous affiche un mot de passe court, que vous devez noter. Au redémarrage du PC, un écran bleu tout simple s’affiche, en anglais, et vous avez 10 secondes pour appuyer sur une touche avant qu’il disparaisse.[^mokmanager] Choisissez ensuite « Enroll MOK », suivez les étapes et tapez ce mot de passe quand on vous le demande.[^gnome-software] On dirait que quelque chose s’est mal passé, mais cet écran est normal, et si vous sautez cette étape, Secure Boot bloque le pilote.[^nvidia]
+</Tip>
+
+Informations vérifiées en décembre 2026 avec Fedora Workstation 45, Pop!_OS 24.04 et Debian 13, et d’après l’aide de Microsoft pour Windows 10 et 11.
+
+[^which]: [Which? : Faut-il passer son PC Windows 10 à Linux ?](https://www.which.co.uk/news/article/should-you-switch-your-windows-10-pc-to-linux-aLUJQ1c4MKpy) (en anglais)
+[^slashgear]: [SlashGear : Les 5 plus gros inconvénients d’un PC sous Linux](https://www.slashgear.com/2301151/biggest-drawbacks-of-linux-computers/) (en anglais)
+[^apple-devices]: [Assistance Apple : Télécharger Apple Music, Apple TV, Appareils Apple et iTunes pour Windows](https://support.apple.com/fr-fr/118290)
+[^office-web]: [Microsoft : Microsoft 365 gratuit sur le web](https://www.microsoft.com/fr-fr/microsoft-365/free-office-online-for-the-web)
+[^libreoffice]: [Aide LibreOffice : Utilisation de Microsoft Office et de LibreOffice](https://help.libreoffice.org/latest/fr/text/shared/guide/ms_user.html)
+[^onedrive-apps]: [Support Microsoft : Configuration requise pour OneDrive](https://support.microsoft.com/en-us/onedrive/onedrive-system-requirements) (en anglais)
+[^proton]: [Steamworks : Le matériel Steam et Proton](https://partner.steamgames.com/doc/steamhardware/proton) (en anglais)
+[^anticheat]: [Are We Anti-Cheat Yet?](https://areweanticheatyet.com/) (en anglais)
+[^apex]: [PC Gamer : Apex Legends abandonne le Steam Deck](https://www.pcgamer.com/games/battle-royale/apex-legends-ditches-steam-deck-support-ea-says-linux-is-a-path-for-a-variety-of-impactful-exploits-and-cheats) (en anglais)
+[^hello]: [Aide Google Chrome : Gérer des clés d’accès dans Chrome](https://support.google.com/chrome/answer/13168025?hl=fr)
+[^ms-passkeys]: [Microsoft Learn : Clés d’accès](https://learn.microsoft.com/fr-fr/windows/security/identity-protection/passkeys/)
+[^ms-move]: [Support Microsoft : Déplacer vos fichiers vers un nouveau PC Windows avec un périphérique de stockage externe](https://support.microsoft.com/en-us/windows/experience/backup-recovery/move-your-files-to-a-new-windows-pc-using-an-external-storage-device) (en anglais)
+[^file-history]: [Questions et réponses Microsoft : L’Historique des fichiers et le dossier $OF](https://learn.microsoft.com/en-us/answers/questions/2619642/file-history-and-the-of-folder-on-my-external-driv) (en anglais)
+[^onedrive-online]: [Support Microsoft : Économisez de l’espace disque avec les fichiers à la demande OneDrive pour Windows](https://support.microsoft.com/fr-fr/onedrive/save-disk-space-with-onedrive-files-on-demand-for-windows)
+[^ms-media]: [Support Microsoft : Créer un support d’installation pour Windows](https://support.microsoft.com/en-us/windows/deployment/install-upgrade/create-installation-media-for-windows) (en anglais)
+[^ms-reinstall]: [Support Microsoft : Réinstaller Windows avec le support d’installation](https://support.microsoft.com/en-us/windows/deployment/install-upgrade/reinstall-windows-with-the-installation-media) (en anglais)
+[^ms-activate]: [Support Microsoft : Activer Windows](https://support.microsoft.com/fr-fr/windows/activation/activate-windows)
+[^ms-key]: [Support Microsoft : Trouvez votre clé de produit Windows](https://support.microsoft.com/fr-fr/windows/activation/find-your-windows-product-key)
+[^ms-secure-boot]: [Support Microsoft : Les certificats Secure Boot sur les appareils des particuliers](https://support.microsoft.com/en-us/servicing/os/secure-boot/2025/06/windows-devices-for-home-users-businesses-and-schools-with-microsoft-managed-updates) (en anglais)
+[^ms-updates]: [Support Microsoft : Installation des mises à jour de Windows](https://support.microsoft.com/fr-fr/windows/deployment/updates-lifecycle/install-windows-updates)
+[^ms-secure-boot-status]: [Support Microsoft : État de la mise à jour des certificats du démarrage sécurisé dans l’application Sécurité Windows](https://support.microsoft.com/fr-fr/servicing/os/secure-boot/2026/03/secure-boot-certificate-update-status-in-the-windows-security-app)
+[^fedora-secure-boot]: [Fedora Magazine : Ce qu’il faut savoir sur l’expiration du certificat Secure Boot de Microsoft](https://fedoramagazine.org/expiration-of-microsoft-secure-boot-keys/) (en anglais)
+[^redhat]: [Red Hat : L’expiration des certificats de signature Secure Boot en 2026](https://www.redhat.com/en/blog/expiration-secure-boot-signing-certificates-2026) (en anglais)
+[^lwn]: [LWN : Les certificats Secure Boot arrivent à expiration](https://lwn.net/Articles/1079808/) (en anglais)
+[^fedora-download]: [Fedora : Télécharger Fedora Workstation](https://fedoraproject.org/fr/workstation/download/)
+[^fedora-about]: [Fedora : Fedora Workstation](https://fedoraproject.org/fr/workstation/)
+[^pop]: [Assistance System76 : Installer Pop!_OS](https://system76.com/support/install-pop/) (en anglais)
+[^debian]: [Debian : Les versions de Debian](https://www.debian.org/releases/index.fr.html)
+[^endof10]: [End of 10 : Fin de Windows 10](https://endof10.org/fr/)
+[^ms-boot]: [Microsoft Learn : Démarrer en mode UEFI ou en mode BIOS hérité](https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/boot-to-uefi-mode-or-legacy-bios-mode) (en anglais)
+[^ms-secured-core]: [Microsoft Learn : Les PC à cœur sécurisé sous Windows 11](https://learn.microsoft.com/en-us/windows-hardware/design/device-experiences/oem-highly-secure-11) (en anglais)
+[^fedora-welcome]: [Programme d’installation de Fedora : code source de l’écran d’accueil](https://github.com/rhinstaller/anaconda/blob/anaconda-45.1/data/liveinst/gnome/fedora-welcome.js) (en anglais)
+[^ms-recovery]: [Microsoft Learn : Présentation de la récupération BitLocker](https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/recovery-overview) (en anglais)
+[^ms-find-key]: [Support Microsoft : Rechercher votre clé de récupération BitLocker](https://support.microsoft.com/en-us/windows/security/encryption/find-your-bitlocker-recovery-key) (en anglais)
+[^openprinting]: [OpenPrinting : Trouver votre imprimante](https://www.openprinting.org/) (en anglais)
+[^dual-boot]: [BleepingComputer : Microsoft corrige les problèmes de démarrage de Linux sur les PC en double démarrage avec Windows](https://www.bleepingcomputer.com/news/microsoft/microsoft-fixes-linux-boot-issues-on-dual-boot-windows-systems/) (en anglais)
+[^anaconda]: [Programme d’installation de Fedora : code source de la version 90](https://github.com/rhinstaller/anaconda-webui/tree/90/src/components/storage) (en anglais)
+[^ms-disks]: [Microsoft Learn : Vue d’ensemble de Gestion des disques](https://learn.microsoft.com/en-us/windows-server/storage/disk-management/overview-of-disk-management) (en anglais)
+[^ms-shrink]: [Microsoft Learn : Réduire un volume de base](https://learn.microsoft.com/fr-fr/windows-server/storage/disk-management/shrink-a-basic-volume)
+[^fedora-bitlocker]: [Fedora Discussion : Impossible de démarrer un Windows chiffré par BitLocker depuis le menu GRUB](https://discussion.fedoraproject.org/t/windows-with-encrypted-disks-bitlocker-cant-be-booted-from-the-grub-boot-menu/72635) (en anglais)
+[^ms-fast-startup]: [Microsoft Learn : Les mises à jour peuvent ne pas s’installer avec le démarrage rapide](https://learn.microsoft.com/en-us/troubleshoot/windows-client/setup-upgrade-and-drivers/updates-not-install-with-fast-startup) (en anglais)
+[^archwiki]: [ArchWiki : Double démarrage avec Windows](https://wiki.archlinux.org/title/Dual_boot_with_Windows) (en anglais)
+[^gnome-setup]: [GNOME Initial Setup : code source de la page sur les logiciels](https://gitlab.gnome.org/GNOME/gnome-initial-setup/-/blob/main/gnome-initial-setup/pages/software/gis-software-page.c) (en anglais)
+[^third-party]: [Fedora Magazine : Les dépôts tiers](https://fedoramagazine.org/third-party-repositories-fedora/) (en anglais)
+[^flathub]: [Documentation Flathub : Les applications vérifiées](https://docs.flathub.org/docs/for-users/verification) (en anglais)
+[^clickfix]: [BleepingComputer : Des pirates testent désormais les attaques ClickFix sous Linux](https://www.bleepingcomputer.com/news/security/hackers-now-testing-clickfix-attacks-against-linux-targets/) (en anglais)
+[^mokmanager]: [shim : code source de l’écran d’inscription des clés](https://github.com/rhboot/shim/blob/main/MokManager.c) (en anglais)
+[^gnome-software]: [GNOME Software : code source de l’écran sur la clé du pilote](https://gitlab.gnome.org/GNOME/gnome-software/-/blob/51.1/src/gs-dkms-dialog.ui) (en anglais)
+[^nvidia]: [Wiki du projet Fedora : Installation du pilote NVIDIA avec Secure Boot](https://fedoraproject.org/wiki/Changes/NvidiaInstallationWithSecureboot) (en anglais)
