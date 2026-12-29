@@ -62,6 +62,16 @@ Find out what leaked, change any password you reused, and watch for the scam tha
 <table>
 <tr>
 <td width="260" valign="top">
+<a href="https://awesomeprivacy.peng.ly/guides/switch-to-linux/"><img src="https://awesomeprivacy.peng.ly/og/d/switch-to-linux.jpg" width="260" alt="Switch from Windows to Linux without losing your files"></a>
+</td>
+<td valign="top">
+<a href="https://awesomeprivacy.peng.ly/guides/switch-to-linux/"><b>Switch from Windows to Linux without losing your files</b></a><br>
+Some jobs only work while you've still got Windows. What to check and save first, how to try Linux from a USB stick, and how to keep a way back.<br>
+<sub>12 min read · 13 tips · devices · checked 29 Dec 2026</sub><br>
+</td>
+</tr>
+<tr>
+<td width="260" valign="top">
 <a href="https://awesomeprivacy.peng.ly/guides/leave-discord/"><img src="https://awesomeprivacy.peng.ly/og/d/leave-discord.jpg" width="260" alt="How to leave Discord and bring your community with you"></a>
 </td>
 <td valign="top">
