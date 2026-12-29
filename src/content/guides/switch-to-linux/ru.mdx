@@ -1,0 +1,191 @@
+---
+title: "Как перейти с Windows на Linux и не потерять файлы"
+description: "Что проверить и сохранить, пока на компьютере ещё стоит Windows, как попробовать Linux с флешки, ничего не устанавливая, и как оставить путь назад."
+source: "09ec4572c4544217"
+sha: "831e5db45962549f2fe19ce25a87b0df15fc917e"
+---
+
+<Short>
+Сначала сделайте всё, для чего нужна Windows, потому что потом кое-что сделать уже не получится. [Проверьте, работают ли ваши программы и игры в Linux](#programs), [подготовьте замену ключам доступа, которые хранятся только на этом компьютере](#passkeys), [скопируйте файлы на внешний диск](#files) и [сделайте флешку с Windows](#way-back) на случай, если захотите вернуться. Затем [запустите Linux с другой флешки](#try-it): на компьютере это ничего не изменит, зато вы увидите, работают ли Wi-Fi, звук и принтер. Если всё в порядке, можно [поставить Linux вместо Windows](#install), и тогда с диска компьютера удалится всё, или [оставить обе системы](#side-by-side).
+</Short>
+
+## Что вы получите, а что не удастся взять с собой
+
+Что Windows отправляет в Microsoft и почему отключить это полностью нельзя, рассказано на <Swap product="windows">странице с альтернативами Windows</Swap>. Linux бесплатен, для его настройки не нужна учётная запись в интернете,[^which] и он работает на многих компьютерах, которые не подходят для Windows 11, если в них стоит процессор Intel или AMD.[^which] Если вы уходите только потому, что закончилась поддержка Windows 10, спешить некуда: можно [подключить дополнительные обновления](/ru/guides/windows-10-updates/) до октября 2027 года, если в вашей стране это доступно.
+
+Правда, от слежки внутри браузера Linux почти не защитит, так что [руководство по приватности браузера](/ru/guides/browser-privacy/) всё равно пригодится.
+
+<Tip id="programs" priority="essential" effort={20} title="Запишите программы, без которых вам не обойтись, и проверьте каждую">
+Просмотрите меню «Пуск» и запишите всё, чем вы пользовались за последний год. Firefox и Chrome в Linux точно такие же, и всё, чем вы пользуетесь в браузере, тоже не изменится. А вот из-за чего люди обычно передумывают переходить:
+
+- У Microsoft Office нет версии для Linux.[^slashgear] Word, Excel и PowerPoint бесплатно работают в браузере, если у вас есть учётная запись Microsoft,[^office-web] а <App name="LibreOffice" /> открывает и сохраняет файлы тех же форматов. Если в таблице есть макросы, без правки они в LibreOffice по большей части не заработают.[^libreoffice]
+- Программы Adobe, например Photoshop и Lightroom, в Linux не работают вообще.[^slashgear] В списке Awesome Privacy есть [другие графические редакторы](/ru/creativity/image-editors/), но, если Photoshop нужен вам для работы, оставьте себе компьютер, на котором он запускается.
+- Приложения OneDrive есть только для Windows, Mac и телефонов. Но добраться до своих файлов можно и через его сайт.[^onedrive-apps]
+- Приложение Apple, которое сохраняет резервную копию iPhone на ПК, есть только для Windows,[^apple-devices] так что, если вы делаете копии именно так, сначала придётся перейти на резервное копирование в iCloud, и лучше с включённой [«Расширенной защитой данных»](/ru/guides/iphone-privacy/#advanced-data-protection), если вы не в Великобритании.
+- У программ, которые идут в комплекте с техникой вроде навигатора, принтера этикеток или вышивальной машины, часто нет версии для Linux. Проверьте это на сайте производителя.
+
+Если нечем заменить всего одну программу для Windows, можно запускать Windows в окне на рабочем столе Linux с помощью <App name="VirtualBox" />. Для бухгалтерской программы этого хватит, а для игр такой способ обычно слишком медленный.
+</Tip>
+
+<Tip id="games" priority="optional" effort={10} title="Проверьте свои сетевые игры по одной">
+В Steam для Linux встроен Proton, который запускает игры для Windows, и, по словам Valve, большинство из них работает без всяких изменений.[^proton] Главное исключение — сетевые игры с античитом, то есть с защитой от читеров. Valorant, Apex Legends, Battlefield 2042 и Rainbow Six Siege не пускают игроков с Linux, а сайт [Are We Anti-Cheat Yet?](https://areweanticheatyet.com/) показывает, как обстоят дела с более чем 1100 играми.[^anticheat] Игра, которая работает сегодня, может и перестать. Так случилось с Apex Legends в октябре 2024 года, когда EA закрыла к ней доступ с Linux из-за читеров.[^apex]
+</Tip>
+
+## Пока вы не ушли с Windows
+
+<Tip id="passkeys" priority="essential" effort={20} title="Подготовьте замену ключам доступа, которые есть только на этом компьютере">
+<Term slug="passkeys">Ключ доступа</Term>, сохранённый через Windows Hello, есть только на этом компьютере. Google предупреждает, что после переустановки операционной системы вернуть его нельзя,[^hello] а установка Linux — как раз такой случай. Какие ключи у вас есть, в Windows 11 видно в разделе <Path>Параметры --> Учётные записи --> Ключи доступа</Path>.[^ms-passkeys] В Windows 10 такого списка нет,[^hello] поэтому загляните в настройки безопасности тех аккаунтов, которые вам важнее всего. Для каждого ключа войдите на соответствующий сайт и добавьте там второй ключ доступа, который будет храниться на телефоне или в [менеджере паролей](/ru/guides/password-manager/). Затем выйдите из аккаунта и проверьте, что с новым ключом вы можете войти снова.
+
+Пароли и закладки, которые сохранены только в браузере на этом компьютере, тоже пропадут. Пароли импортируйте в менеджер паролей, а закладки экспортируйте или включите в браузере синхронизацию.
+</Tip>
+
+<Tip id="files" priority="essential" effort={60} title="Скопируйте файлы на внешний диск">
+Когда вы будете ставить Linux вместо Windows, с диска компьютера удалится всё, поэтому к тому времени файлы уже должны лежать где-то ещё. Подключите внешний диск и сами скопируйте на него папки «Рабочий стол», «Документы», «Загрузки», «Изображения», «Музыка» и «Видео».[^ms-move] Не пользуйтесь для этого «Историей файлов», хотя для [обычных резервных копий](/ru/guides/backups/#computer) мы советуем именно её: к именам скопированных файлов она добавляет дату и время.[^file-history]
+
+Если вы пользуетесь OneDrive, некоторых файлов, которые вы видите, на компьютере может и не быть. Те, рядом с которыми стоит синее облачко, есть только в интернете, и сначала их нужно скачать.[^onedrive-online] Щёлкните правой кнопкой мыши по папке OneDrive, выберите «Всегда хранить на этом устройстве»[^onedrive-online] и, прежде чем копировать папку, дождитесь, пока не останется ни одного синего облачка. Если всё это на компьютер не помещается, оставьте файлы там, где они есть: до них по-прежнему можно будет добраться через сайт OneDrive.
+
+Потом вернитесь к списку программ и разберитесь, где каждая из них хранит ваши данные, потому что это не всегда перечисленные выше папки. Сохранения игр часто лежат в другом месте, как и резервные копии iPhone. Если вы читаете почту в программе вроде Outlook, войдите в тот же ящик через браузер и проверьте, что старые письма есть и там. Если их там нет, значит, они хранятся только на этом компьютере и их придётся экспортировать.
+</Tip>
+
+<Tip id="way-back" priority="essential" effort={40} title="Сделайте флешку с Windows, пока эта система ещё стоит на компьютере">
+Возможно, вы захотите вернуться к Windows или она понадобится, чтобы продать компьютер. Флешку для установки Windows делает программа Microsoft, которая работает только в Windows, так что займитесь этим сейчас. Вам нужна пустая флешка объёмом не меньше 8 ГБ. Откройте страницу загрузки Microsoft для той версии, которая стоит у вас сейчас ([Windows 11](https://www.microsoft.com/software-download/windows11) или [Windows 10](https://www.microsoft.com/software-download/windows10)), скачайте там средство создания носителя (Media Creation Tool) и запустите его.[^ms-media] Когда флешка будет готова, подпишите её. Если она когда-нибудь понадобится, запустите с неё компьютер и выберите установку Windows: при этом с диска удалятся и Linux, и всё остальное.[^ms-reinstall]
+
+<Local>
+В России средство создания носителя может не запуститься. Сайт Comss.ru пишет, что оно выдаёт ошибку 0xC1900500, если в системе указана эта страна.[^comss] Тогда сделайте вместо флешки с Windows диск восстановления: с него тоже можно переустановить Windows на этом же компьютере, даже если с жёсткого диска всё удалено. Найдите в меню «Пуск» программу «Диск восстановления», проверьте, что в ней включено резервное копирование системных файлов, и выберите флешку, на которой нет ничего нужного: с неё всё сотрётся. Какой нужен объём, на странице Microsoft не сказано, так что флешку лучше взять побольше.[^ms-recovery-drive]
+</Local>
+
+Затем откройте <Path>Параметры --> Система --> Активация</Path>, а в Windows 10 — <Path>Параметры --> Обновление и безопасность --> Активация</Path>. Если там написано, что Windows активирована с помощью цифровой лицензии, потом на этот же компьютер можно будет снова поставить тот же выпуск Windows без ключа продукта.[^ms-activate] Если нет, [найдите ключ продукта](https://support.microsoft.com/en-us/windows/activation/find-your-windows-product-key) и запишите его. Часто он указан на наклейке на компьютере или в электронном письме, которое пришло вам при покупке Windows.[^ms-key]
+</Tip>
+
+<Tip id="secure-boot" priority="optional" effort={20} title="Напоследок установите все обновления Windows">
+Secure Boot (в Windows это называется «Безопасная загрузка») — это проверка, которую компьютер выполняет, прежде чем что-либо запустить, и Linux тоже должен её пройти. Срок действия сертификата, на который полагался Linux, истёк в июне 2026 года, а новый большинство компьютеров получает через Центр обновления Windows.[^ms-secure-boot] Fedora, та версия Linux, о которой мы рассказываем ниже, подписана обоими сертификатами, поэтому запускается и на компьютере, где есть только старый. Но более поздние обновления Fedora будут подписаны уже только новым сертификатом,[^fedora-secure-boot] и компьютер, который его так и не получил, после одного из них может не запуститься.[^lwn]
+
+Откройте <Path>Параметры --> Центр обновления Windows</Path>, а в Windows 10 — <Path>Параметры --> Обновление и безопасность --> Центр обновления Windows</Path>, и продолжайте проверять наличие обновлений и перезагружать компьютер, пока обновлений не останется.[^ms-updates] Затем откройте приложение «Безопасность Windows» и перейдите в раздел <Path>Безопасность устройства --> Безопасная загрузка</Path>. Там должно быть написано, что применены все необходимые обновления сертификатов: одна зелёная галочка этого ещё не доказывает.[^ms-secure-boot-status] Если ваш компьютер не может получить новый сертификат, Linux пока всё равно будет работать. Но если когда-нибудь после обновления он откажется запускаться, то, чтобы снова в него попасть, придётся отключить Secure Boot в настройках запуска компьютера, которые часто называют BIOS.[^redhat]
+</Tip>
+
+## Попробуйте без установки
+
+<Tip id="pick" priority="essential" effort={10} title="Выберите версию и не тратьте на это неделю">
+Версий Linux много, и называются они дистрибутивами. Основные дистрибутивы из списка Awesome Privacy, такие как Tails и Qubes OS, сделаны для анонимности или для того, чтобы держать рискованные программы отдельно друг от друга, и для первого знакомства с Linux они сложноваты. Но на [странице об операционных системах](/ru/operating-systems/desktop-operating-systems/) в этом же списке сказано, что любой дистрибутив, который хорошо поддерживают, — это уже большой шаг вперёд, и названы Fedora, Debian, Arch, Manjaro, Pop!_OS и PureOS.
+
+Инструкции здесь написаны для Fedora Workstation. Для неё есть программа, которая сделает флешку прямо в Windows,[^fedora-download] а сама Fedora работает с включённым Secure Boot.[^fedora-secure-boot] Минус в том, что каждая версия получает обновления всего около 13 месяцев,[^fedora-about] поэтому примерно раз в год придётся переходить на новую. У Debian каждая версия получает обновления пять лет,[^debian] хотя британский потребительский журнал Which? пишет, что тех, кто приходит с Windows, он может сбить с толку,[^which] а чтобы установить Pop!_OS, нужно отключить Secure Boot.[^pop]
+
+Новичкам Which? рекомендует Ubuntu или Mint.[^which] В списке Awesome Privacy их нет, поэтому о них мы не рассказываем, но всё, что нужно сделать в Windows, одинаково для любого дистрибутива. Если не хочется заниматься этим в одиночку, [End of 10](https://endof10.org/) поможет найти поблизости мастерскую с волонтёрами (repair café) или сервис, где людям помогают установить Linux.[^endof10]
+</Tip>
+
+<Tip id="try-it" priority="essential" effort={60} title="Запустите Linux с флешки и проверьте всё оборудование">
+Сначала запишите две вещи, потому что посмотреть их на этом же компьютере вы не сможете. Первая — пароль от Wi-Fi, который часто указан на наклейке на роутере. Вторая — ключ восстановления BitLocker, если [ваш компьютер зашифрован](/ru/guides/encrypt-your-devices/#turn-it-on): Windows может запросить этот ключ, когда в запуске компьютера что-то меняется.[^ms-recovery] Если вы пользуетесь учётной записью Microsoft, он лежит на странице [aka.ms/myrecoverykey](https://aka.ms/myrecoverykey),[^ms-find-key] а если нет, его можно [сохранить из Windows](/ru/guides/windows-privacy/#recovery-key).
+
+Вам понадобится ещё одна флешка, объёмом не меньше 4 ГБ. Флешку с Windows и внешний диск с копиями отсоедините от компьютера, чтобы не выбрать их по ошибке: с той флешки, которую вы выберете, сотрётся всё.
+
+<Steps>
+1. Скачайте Fedora Media Writer для Windows со [страницы загрузки Fedora](https://fedoraproject.org/workstation/download/) и запишите с его помощью Fedora Workstation на флешку.[^fedora-download]
+2. Не вынимая флешку с Fedora, перезагрузите компьютер. Как только экран погаснет, несколько раз подряд нажимайте клавишу, которая открывает меню загрузки, то есть список того, с чего компьютер может запуститься. Часто это F12 или Esc, а иногда нужная клавиша на секунду появляется на экране. Если Windows всё равно запустится, узнайте, какая клавиша у компьютеров вашей марки, и попробуйте ещё раз.[^ms-boot]
+3. Выберите флешку. Когда Fedora спросит, хотите ли вы её установить, выберите «Не сейчас» (Not Now).[^fedora-welcome]
+</Steps>
+
+Если вместо этого появится ошибка, связанная с Secure Boot, дело, скорее всего, в том, что некоторые новые компьютеры запускают только Windows, пока вы не измените одну настройку. Поищите в настройках запуска компьютера, которые часто называют BIOS, пункт, в названии которого есть «3rd party CA», и включите его.[^ms-secured-core]
+
+Fedora, запущенная с флешки, ничего не меняет на компьютере, если не запускать установщик.[^fedora-download] Работать она будет медленнее, чем установленная, и забудет всё, как только вы её выключите, поэтому настраивать её под себя не стоит. Подключитесь к Wi-Fi, включите видео со звуком, проверьте веб-камеру, закройте и снова откройте крышку ноутбука, подключите второй монитор и что-нибудь распечатайте. Большинство современных принтеров работает без драйвера, а если ваш не заработает, [найдите его в базе OpenPrinting](https://www.openprinting.org/printers).[^openprinting]
+
+Затем подключите диск со своими файлами. Проверьте, что на нём есть все папки, которые вам важны, и откройте что-нибудь из каждой. Если Linux не сможет прочитать этот диск, лучше узнать об этом, пока у вас ещё есть Windows.
+</Tip>
+
+## Установка
+
+<Tip id="side-by-side" priority="optional" effort={60} title="Оставьте и Windows, если готовы к лишним хлопотам">
+Windows и Linux могут стоять на одном компьютере, а при запуске вы будете выбирать между ними. Но это сложнее, чем заменить Windows, и проблем может быть больше. В августе 2024 года из-за обновления Windows на некоторых компьютерах с обеими системами перестал запускаться Linux, и только через девять месяцев Microsoft исправила это для всех.[^dual-boot]
+
+Место для Linux освободите ещё до запуска установщика. В Windows щёлкните правой кнопкой мыши кнопку «Пуск» и откройте «Управление дисками», а там щёлкните правой кнопкой диск C: и выберите «Сжать том».[^ms-shrink] Сожмите его не меньше чем на 40 ГБ: столько места Fedora рекомендует для себя.[^fedora-download] Размер там указывают в мегабайтах, так что для 40 ГБ введите 40960. Установщик Fedora тоже умеет освобождать место, но не тогда, когда Windows зашифрована. К тому же кнопка, которая удаляет Windows, находится в нём прямо рядом с той, что её сжимает.[^anaconda]
+
+Если диск с Windows зашифрован, а [на новых компьютерах так бывает часто](/ru/guides/encrypt-your-devices/#turn-it-on), не запускайте Windows из меню, которое Fedora показывает при включении. Windows решит, что в работу компьютера кто-то вмешался, и каждый раз будет запрашивать ключ восстановления из 48 цифр. Выбирайте её в меню загрузки самого компьютера — в том же, через которое вы запускали Fedora с флешки.[^fedora-bitlocker]
+
+Когда вы в Windows и хотите запустить Linux, выбирайте «Перезагрузка», а не «Завершение работы». Если вы не отключали в настройках быстрый запуск, при завершении работы Windows как бы засыпает наполовину, чтобы потом быстрее запуститься,[^ms-fast-startup] и, если в это время Linux изменит файл на диске Windows, этот файл может повредиться.[^archwiki]
+
+Если у вас есть старый компьютер, поставить Linux на него проще, чем делать всё это.
+</Tip>
+
+<Tip id="install" priority="essential" effort={40} title="Отсоедините внешний диск с копиями, а потом ставьте Linux">
+Прежде чем запускать установщик, отсоедините от компьютера внешний диск со своими файлами, чтобы случайно его не стереть. Снова запустите компьютер с флешки Fedora, но на этот раз, когда Fedora спросит, хотите ли вы её установить, выберите «Установить» (Install).[^fedora-welcome] Вам предложат примерно такой выбор:
+
+- «Использовать весь диск» — с диска удалятся Windows и всё остальное, что на нём есть.
+- «Исп. диск совместно с другими операционными системами» — Windows останется, а Linux займёт [место, которое вы для него освободили](#side-by-side).[^anaconda]
+
+В большинстве ноутбуков диск только один. Если в вашем компьютере их два, проверьте название и размер того, который выбран. Если вы не уверены, что это тот диск, остановитесь, снова запустите Windows и откройте «Управление дисками»: там видно, на каком диске находится раздел C:.[^ms-disks] Когда вы нажмёте последнюю кнопку и начнётся установка, вернуть всё как было уже не получится.
+
+До этого отметьте пункт «Зашифровать данные».[^anaconda] Без этого любой, кто заберёт ноутбук, сможет прочитать всё, что на нём есть. Вас попросят придумать парольную фразу, то есть новый пароль, который нужно будет вводить при каждом запуске компьютера. Если вы её забудете, вернуть ваши файлы не сможет никто, поэтому запишите её и храните отдельно от компьютера. Подробнее об этом — в [руководстве по шифрованию](/ru/guides/encrypt-your-devices/).
+</Tip>
+
+## Первая неделя
+
+<Tip id="copy-back" priority="essential" effort={30} title="Скопируйте файлы обратно, но на внешнем диске оставьте всё как есть">
+Подключите внешний диск с копиями, откройте приложение «Файлы» и скопируйте свои папки на компьютер. Именно скопируйте, а не переместите: тогда, если что-то пойдёт не так, на внешнем диске по-прежнему всё останется.
+
+Затем уберите этот диск и флешку с Windows в ящик стола на несколько месяцев. Пропажу иногда замечают далеко не сразу, особенно если речь о том, что нужно раз в год, например о документах для налоговой. Файлам, которые вы с тех пор изменили, по-прежнему нужна [резервная копия](/ru/guides/backups/), так что для неё возьмите другой диск.
+</Tip>
+
+<Tip id="software" priority="essential" effort={10} title="Ставьте программы из «Центра приложений», а не с сайтов">
+В Linux почти никогда не нужно скачивать программу с её сайта. Откройте в Fedora «Центр приложений» и найдите там то, что вам нужно. Обновлять это приложение он потом тоже будет сам. Когда вы впервые запустите Fedora после установки, она спросит, включить ли «Сторонние репозитории».[^gnome-setup] Включите их, если вам нужны Steam, Chrome или драйвер NVIDIA, потому что в самой Fedora их нет.[^third-party]
+
+Многие приложения берутся из магазина Flathub, и некоторые из них выкладывают туда добровольцы, а не те, кто делает само приложение. Синяя галочка означает, что настоящий разработчик подтвердил, что приложение принадлежит ему.[^flathub] Ищите её у всего, что будет иметь дело с вашими паролями или деньгами.
+
+Ещё в интернете вам встретится множество советов вставить в терминал какую-нибудь команду. Команда может сделать всё то же, что и вы, поэтому не вставляйте ту, которую не понимаете, и ни в коем случае не вставляйте команду со страницы, которая якобы проверяет, что вы человек. Такими поддельными проверками преступники уже давно обманывают пользователей Windows, а теперь начали пробовать их и на Linux.[^clickfix]
+</Tip>
+
+<Tip id="nvidia" priority="optional" effort={15} title="Добавьте драйвер, если у вас видеокарта NVIDIA">
+Введите nvidia в поиске «Центра приложений» и установите драйвер. Если Secure Boot включён, приложение покажет короткий пароль, который нужно записать. Когда компьютер перезагрузится, появится простой синий экран на английском, и у вас будет 10 секунд, чтобы нажать любую клавишу, пока он не исчез.[^mokmanager] Затем выберите «Enroll MOK» (зарегистрировать ключ), пройдите все шаги и, когда попросят, введите записанный пароль.[^gnome-software] Выглядит это так, будто что-то сломалось, но так и должно быть, а если пропустить этот шаг, Secure Boot заблокирует драйвер.[^nvidia]
+</Tip>
+
+Сверено в декабре 2026 года с Fedora Workstation 45, Pop!_OS 24.04 и Debian 13, а также со справкой Microsoft по Windows 10 и 11.
+
+[^which]: [Which?: Стоит ли переводить компьютер с Windows 10 на Linux?](https://www.which.co.uk/news/article/should-you-switch-your-windows-10-pc-to-linux-aLUJQ1c4MKpy)
+[^slashgear]: [SlashGear: 5 главных недостатков компьютера с Linux](https://www.slashgear.com/2301151/biggest-drawbacks-of-linux-computers/)
+[^apple-devices]: [Служба поддержки Apple: Загрузка Apple Music, Apple TV, «Устройства Apple» и iTunes для Windows](https://support.apple.com/ru-ru/118290)
+[^office-web]: [Microsoft: Бесплатный Microsoft 365 в интернете](https://www.microsoft.com/en-us/microsoft-365/free-office-online-for-the-web)
+[^libreoffice]: [Справка LibreOffice: Работа в Microsoft Office и LibreOffice](https://help.libreoffice.org/latest/ru/text/shared/guide/ms_user.html)
+[^onedrive-apps]: [Служба поддержки Microsoft: Системные требования OneDrive](https://support.microsoft.com/en-us/onedrive/onedrive-system-requirements)
+[^proton]: [Steamworks: Устройства Steam и Proton](https://partner.steamgames.com/doc/steamhardware/proton)
+[^anticheat]: [Are We Anti-Cheat Yet?](https://areweanticheatyet.com/)
+[^apex]: [PC Gamer: Apex Legends прекращает поддержку Steam Deck](https://www.pcgamer.com/games/battle-royale/apex-legends-ditches-steam-deck-support-ea-says-linux-is-a-path-for-a-variety-of-impactful-exploits-and-cheats)
+[^hello]: [Справка Google Chrome: Как настроить ключи доступа в Chrome](https://support.google.com/chrome/answer/13168025?hl=ru)
+[^ms-passkeys]: [Microsoft Learn: Ключи доступа в Windows](https://learn.microsoft.com/ru-ru/windows/security/identity-protection/passkeys/)
+[^ms-move]: [Служба поддержки Microsoft: Как перенести файлы на новый компьютер с Windows с помощью внешнего накопителя](https://support.microsoft.com/en-us/windows/experience/backup-recovery/move-your-files-to-a-new-windows-pc-using-an-external-storage-device)
+[^file-history]: [Microsoft Q&A: «История файлов» и папка $OF](https://learn.microsoft.com/en-us/answers/questions/2619642/file-history-and-the-of-folder-on-my-external-driv)
+[^onedrive-online]: [Служба поддержки Microsoft: Экономия места на диске с помощью функции «Файлы по запросу» в OneDrive](https://support.microsoft.com/ru-ru/onedrive/save-disk-space-with-onedrive-files-on-demand-for-windows)
+[^ms-media]: [Служба поддержки Microsoft: Создание установочного носителя для Windows](https://support.microsoft.com/en-us/windows/deployment/install-upgrade/create-installation-media-for-windows)
+[^ms-reinstall]: [Служба поддержки Microsoft: Переустановка Windows с помощью установочного носителя](https://support.microsoft.com/en-us/windows/deployment/install-upgrade/reinstall-windows-with-the-installation-media)
+[^ms-activate]: [Служба поддержки Microsoft: Активация Windows](https://support.microsoft.com/ru-ru/windows/activation/activate-windows)
+[^ms-key]: [Служба поддержки Microsoft: Поиск ключа продукта Windows](https://support.microsoft.com/en-us/windows/activation/find-your-windows-product-key)
+[^ms-secure-boot]: [Служба поддержки Microsoft: Сертификаты безопасной загрузки на устройствах домашних пользователей](https://support.microsoft.com/en-us/servicing/os/secure-boot/2025/06/windows-devices-for-home-users-businesses-and-schools-with-microsoft-managed-updates)
+[^ms-updates]: [Служба поддержки Microsoft: Установка обновлений Windows](https://support.microsoft.com/ru-ru/windows/deployment/updates-lifecycle/install-windows-updates)
+[^ms-secure-boot-status]: [Служба поддержки Microsoft: Состояние обновления сертификата безопасной загрузки в приложении «Безопасность Windows»](https://support.microsoft.com/ru-ru/servicing/os/secure-boot/2026/03/secure-boot-certificate-update-status-in-the-windows-security-app)
+[^fedora-secure-boot]: [Fedora Magazine: Что нужно знать об окончании срока действия сертификата Microsoft для Secure Boot](https://fedoramagazine.org/expiration-of-microsoft-secure-boot-keys/)
+[^redhat]: [Red Hat: Окончание срока действия сертификатов подписи Secure Boot в 2026 году](https://www.redhat.com/en/blog/expiration-secure-boot-signing-certificates-2026)
+[^lwn]: [LWN: Срок действия сертификатов Secure Boot истекает](https://lwn.net/Articles/1079808/)
+[^fedora-download]: [Fedora: Загрузка Fedora Workstation](https://fedoraproject.org/workstation/download/)
+[^fedora-about]: [Fedora: Fedora Workstation](https://fedoraproject.org/workstation/)
+[^pop]: [Поддержка System76: Установка Pop!_OS](https://system76.com/support/install-pop/)
+[^debian]: [Debian: Выпуски Debian](https://www.debian.org/releases/index.ru.html)
+[^endof10]: [End of 10](https://endof10.org/)
+[^ms-boot]: [Microsoft Learn: Загрузка в режиме UEFI или в режиме традиционной BIOS](https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/boot-to-uefi-mode-or-legacy-bios-mode)
+[^ms-secured-core]: [Microsoft Learn: Компьютеры Secured-core с Windows 11](https://learn.microsoft.com/en-us/windows-hardware/design/device-experiences/oem-highly-secure-11)
+[^fedora-welcome]: [Установщик Fedora: исходный код экрана приветствия](https://github.com/rhinstaller/anaconda/blob/anaconda-45.1/data/liveinst/gnome/fedora-welcome.js)
+[^ms-recovery]: [Microsoft Learn: Обзор восстановления BitLocker](https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/recovery-overview)
+[^ms-find-key]: [Служба поддержки Microsoft: Поиск ключа восстановления BitLocker](https://support.microsoft.com/en-us/windows/security/encryption/find-your-bitlocker-recovery-key)
+[^openprinting]: [OpenPrinting: Поиск принтера](https://www.openprinting.org/)
+[^dual-boot]: [BleepingComputer: Microsoft исправила проблемы с загрузкой Linux на компьютерах с двумя системами](https://www.bleepingcomputer.com/news/microsoft/microsoft-fixes-linux-boot-issues-on-dual-boot-windows-systems/)
+[^anaconda]: [Установщик Fedora: исходный код версии 90](https://github.com/rhinstaller/anaconda-webui/tree/90/src/components/storage)
+[^ms-disks]: [Microsoft Learn: Обзор управления дисками](https://learn.microsoft.com/en-us/windows-server/storage/disk-management/overview-of-disk-management)
+[^ms-shrink]: [Microsoft Learn: Сжатие базового тома](https://learn.microsoft.com/ru-ru/windows-server/storage/disk-management/shrink-a-basic-volume)
+[^fedora-bitlocker]: [Fedora Discussion: Windows с BitLocker не загружается из меню GRUB](https://discussion.fedoraproject.org/t/windows-with-encrypted-disks-bitlocker-cant-be-booted-from-the-grub-boot-menu/72635)
+[^ms-fast-startup]: [Microsoft Learn: При быстром запуске обновления могут не устанавливаться](https://learn.microsoft.com/en-us/troubleshoot/windows-client/setup-upgrade-and-drivers/updates-not-install-with-fast-startup)
+[^archwiki]: [ArchWiki: Двойная загрузка с Windows](https://wiki.archlinux.org/title/Dual_boot_with_Windows)
+[^gnome-setup]: [GNOME Initial Setup: исходный код страницы о программах](https://gitlab.gnome.org/GNOME/gnome-initial-setup/-/blob/main/gnome-initial-setup/pages/software/gis-software-page.c)
+[^third-party]: [Fedora Magazine: Сторонние репозитории](https://fedoramagazine.org/third-party-repositories-fedora/)
+[^flathub]: [Документация Flathub: Проверенные приложения](https://docs.flathub.org/docs/for-users/verification)
+[^clickfix]: [BleepingComputer: Хакеры начали испытывать атаки ClickFix на Linux](https://www.bleepingcomputer.com/news/security/hackers-now-testing-clickfix-attacks-against-linux-targets/)
+[^mokmanager]: [shim: исходный код экрана регистрации ключа](https://github.com/rhboot/shim/blob/main/MokManager.c)
+[^gnome-software]: [GNOME Software: исходный код экрана с ключом драйвера](https://gitlab.gnome.org/GNOME/gnome-software/-/blob/51.1/src/gs-dkms-dialog.ui)
+[^nvidia]: [Вики проекта Fedora: Установка драйвера NVIDIA с поддержкой Secure Boot](https://fedoraproject.org/wiki/Changes/NvidiaInstallationWithSecureboot)
+[^comss]: [Comss.ru: Как исправить ошибку запуска Media Creation Tool (код 0xC1900500) в Windows 11](https://www.comss.ru/page.php?id=18153)
+[^ms-recovery-drive]: [Служба поддержки Microsoft: Диск восстановления](https://support.microsoft.com/ru-ru/windows/experience/backup-recovery/recovery-drive)

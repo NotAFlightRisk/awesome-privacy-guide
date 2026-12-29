@@ -1,0 +1,185 @@
+---
+title: "WindowsからLinuxへ、ファイルを失わずに乗り換える方法"
+description: "WindowsからLinuxへの乗り換えには、Windowsがあるうちにしかできない準備があります。先に確認して保存しておくもの、USBメモリでLinuxを試す手順、Windowsに戻れるようにしておく方法を説明します。"
+source: "09ec4572c4544217"
+sha: "831e5db45962549f2fe19ce25a87b0df15fc917e"
+---
+
+<Short>
+あとからではできない作業もあるので、まずWindowsでの準備を済ませましょう。[使っているソフトやゲームがLinuxでも使えるか調べ](#programs)、[このPCにしかないパスキーは予備を作り](#passkeys)、[外付けドライブにファイルをコピーし](#files)、戻りたくなったときのために[Windowsのインストール用USBメモリを作っておきます](#way-back)。次に[もう1本のUSBメモリからLinuxを起動して](#try-it)、Wi-Fiと音、プリンターが使えるか試します。この使い方なら、PCの中身は何も変わりません。問題がなければ、[Windowsを消してLinuxに入れ替える](#install)か、[Windowsも残して両方使う](#side-by-side)かを選びます。入れ替えると、ディスクの中身はすべて消えます。
+</Short>
+
+## 良くなる点と使えなくなるもの
+
+WindowsがMicrosoftに何を送っているのか、なぜ完全にはオフにできないのかは、<Swap product="windows">Windowsの代わりになるOSのページ</Swap>で説明しています。Linuxは無料で、セットアップにオンラインのアカウントは要りません[^which]。Windows 11の対象外になったPCでも、IntelかAMDのプロセッサを積んでいれば、多くの場合は動きます[^which]。乗り換える理由がWindows 10のサポート終了だけなら、急ぐ必要はありません。[追加の更新に登録すれば](/ja/guides/windows-10-updates/)、2027年10月まで更新を受け取れます。
+
+ただし、ブラウザの中で行われる追跡は、Linuxに替えてもあまり減りません。[ブラウザのガイド](/ja/guides/browser-privacy/)の対策は、乗り換えたあとも役に立ちます。
+
+<Tip id="programs" priority="essential" effort={20} title="手放せないソフトを一覧にして調べる">
+スタートメニューを見て、この1年で使ったものをすべてメモします。FirefoxとChromeはLinuxでも同じように使えますし、ブラウザの中で使っているものも変わりません。乗り換えの壁になりやすいのは、次のようなものです。
+
+- Microsoft OfficeにはLinux版がありません[^slashgear]。Word、Excel、PowerPointは、Microsoftアカウントがあれば、ブラウザ版を無料で使えます[^office-web]。<App name="LibreOffice" />でも、同じ種類のファイルを開いて保存できます。ただし、スプレッドシートに入っているマクロは、ほとんどの場合、手直ししないとLibreOfficeでは動きません[^libreoffice]。
+- PhotoshopやLightroomなど、AdobeのアプリはLinuxではまったく動きません[^slashgear]。Awesome Privacyのリストには[ほかの画像編集ソフト](/ja/creativity/image-editors/)が載っていますが、仕事でPhotoshopを使っているなら、Photoshopが動くパソコンを残しておいてください。
+- OneDriveのアプリがあるのは、Windows、Mac、スマホだけです。ファイルは、これからもOneDriveのサイトで開けます[^onedrive-apps]。
+- iPhoneをPCにバックアップするためのAppleのアプリは、Windows専用です[^apple-devices]。この方法でバックアップしているなら、先にiCloudバックアップに切り替える必要があります。イギリス以外なら、できれば[「高度なデータ保護」](/ja/guides/iphone-privacy/#advanced-data-protection)もオンにしておきましょう。
+- カーナビやラベルプリンター、刺しゅうミシンなどの機器に付いてきたソフトには、Linux版がないことがよくあります。メーカーのサイトで確認してください。
+
+どうしても代わりのないWindows用ソフトが1つだけなら、<App name="VirtualBox" />を使って、Linuxのデスクトップに開いたウィンドウの中でWindowsを動かせます。会計ソフトならこれで十分ですが、ゲームをするにはたいてい遅すぎます。
+</Tip>
+
+<Tip id="games" priority="optional" effort={10} title="オンラインゲームは1つずつ確認">
+Linux版のSteamには、Windows用のゲームを動かすProtonが付いています。Valveによると、ほとんどのゲームは手を加えなくてもそのまま動きます[^proton]。大きな例外は、チート対策（アンチチート）ソフトを使うオンラインゲームです。Valorant、Apex Legends、Battlefield 2042、Rainbow Six Siegeは、どれもLinuxからはプレイできません。1,100本以上のゲームの対応状況は、[Are We Anti-Cheat Yet?](https://areweanticheatyet.com/)（英語）で調べられます[^anticheat]。今は動いているゲームが、あとで動かなくなることもあります。Apex Legendsでは2024年10月に、EAがチートを理由にLinuxからのプレイを遮断しました[^apex]。
+</Tip>
+
+## Windowsを離れる前に
+
+<Tip id="passkeys" priority="essential" effort={20} title="このPCにしかないパスキーの予備を作る">
+Windows Helloで保存した<Term slug="passkeys">パスキー</Term>は、そのPCの中にしかありません。Googleは、OSを再インストールするとこのパスキーは復元できなくなると警告しています[^hello]。Linuxを入れる場合も同じです。どのパスキーがあるかは、Windows 11の<Path>設定 --> アカウント --> パスキー</Path>で確認できます[^ms-passkeys]。Windows 10では一覧を表示できないので[^hello]、特に大事なアカウントのセキュリティ設定を、それぞれのサイトで見てください。見つかったパスキーごとに、そのサイトにサインインし、2つ目のパスキーを追加して、スマホか[パスワードマネージャー](/ja/guides/password-manager/)に保存します。そのあと一度サインアウトし、新しいパスキーでサインインできることを確かめます。
+
+このPCのブラウザにしか保存していないパスワードやブックマークも、なくなってしまいます。パスワードはパスワードマネージャーにインポートし、ブックマークはエクスポートするか、ブラウザの同期をオンにしておきましょう。
+</Tip>
+
+<Tip id="files" priority="essential" effort={60} title="外付けドライブにファイルをコピー">
+Windowsを消してLinuxに入れ替えると、ディスクの中身はすべて消えます。その前に、ファイルを別の場所にコピーしておかなければなりません。外付けドライブをつないで、「デスクトップ」「ドキュメント」「ダウンロード」「ピクチャ」「ミュージック」「ビデオ」の各フォルダを、自分でコピーします[^ms-move]。[ふだんのバックアップ](/ja/guides/backups/#computer)にはファイル履歴を勧めていますが、今回は使わないでください。コピーしたファイルの名前に、日付と時刻が付いてしまうからです[^file-history]。
+
+OneDriveを使っているなら、表示されているファイルの一部は、PCの中にないかもしれません。青い雲のアイコンが付いているファイルはオンラインにしかないので、先にダウンロードする必要があります[^onedrive-online]。OneDriveのフォルダを右クリックして「このデバイス上で常に保持する」を選び[^onedrive-online]、青い雲がすべて消えるまで待ってからコピーしてください。PCの空き容量が足りなければ、OneDriveに置いたままでかまいません。乗り換えたあともサイトから開けます。
+
+次に、さっき作ったソフトの一覧に戻り、それぞれがデータをどこに保存しているか調べます。ここまでに挙げたフォルダに入っているとは限らないからです。ゲームのセーブデータは別の場所にあることが多く、iPhoneのバックアップもそうです。Outlookのようなソフトでメールを読んでいるなら、同じアカウントにブラウザでサインインして、古いメールもそこにあるか確かめましょう。見当たらなければ、そのメールはこのPCにしかないので、エクスポートする必要があります。
+</Tip>
+
+<Tip id="way-back" priority="essential" effort={40} title="Windowsのインストール用USBを作る">
+Windowsに戻りたくなったり、PCを売るときにWindowsが必要になったりするかもしれません。インストール用のUSBメモリは、Windowsでしか動かないMicrosoftのツールで作るので、今のうちに用意しておきましょう。8GB以上の空のUSBメモリを用意します。Microsoftのダウンロードページのうち、今使っているバージョンのほう（[Windows 11](https://www.microsoft.com/software-download/windows11)か[Windows 10](https://www.microsoft.com/software-download/windows10)）を開き、メディア作成ツールをダウンロードして実行してください[^ms-media]。できあがったら、あとで見分けられるように、USBメモリにラベルを貼っておきます。必要になったときは、このUSBメモリからPCを起動して、Windowsのインストールを選びます。このとき、Linuxも含めてディスクの中身はすべて消えます[^ms-reinstall]。
+
+次に<Path>設定 --> システム --> ライセンス認証</Path>を開きます。Windows 10では<Path>設定 --> 更新とセキュリティ --> ライセンス認証</Path>です。「デジタル ライセンスによってライセンス認証されています」と表示されていれば、あとで同じエディションのWindowsをこのPCに入れ直すときに、プロダクトキーは要りません[^ms-activate]。そう表示されていなければ、[プロダクトキーを探して](https://support.microsoft.com/ja-jp/windows/activation/find-your-windows-product-key)書き留めておいてください。PCに貼られたシールか、Windowsを買ったときのメールに書かれていることがよくあります[^ms-key]。
+</Tip>
+
+<Tip id="secure-boot" priority="optional" effort={20} title="最後にもう一度Windowsを更新">
+Secure Boot（セキュア ブート）は、PCがOSなどを起動する前に行うチェックで、Linuxもこれに合格しないと起動できません。Linuxが使ってきた証明書は2026年6月に期限が切れました。ほとんどのPCは、新しい証明書をWindows Updateで受け取ります[^ms-secure-boot]。このガイドで使うFedoraというLinuxは、新旧両方の証明書で署名されているので、古い証明書しかないPCでも起動します。ただ、これからのFedoraの更新は、新しい証明書だけで署名されるようになります[^fedora-secure-boot]。新しい証明書を受け取っていないPCは、そうした更新のあとに起動しなくなるおそれがあります[^lwn]。
+
+<Path>設定 --> Windows Update</Path>（Windows 10では<Path>設定 --> 更新とセキュリティ --> Windows Update</Path>）を開いて、新しい更新プログラムが出てこなくなるまで、更新プログラムのチェックと再起動を繰り返します[^ms-updates]。次に「Windows セキュリティ」アプリを開き、<Path>デバイス セキュリティ --> セキュア ブート</Path>に進みます。必要な証明書の更新がすべて適用されている、と書かれているか確かめてください。緑色のチェックマークが付いているだけでは、更新が済んだ証拠にはなりません[^ms-secure-boot-status]。新しい証明書を受け取れないPCでも、Linuxは今のところ動きます。もしFedoraの更新のあとに起動しなくなったら、また使えるようにするには、PC本体の起動設定（よくBIOSと呼ばれます）でSecure Bootをオフにする必要があります[^redhat]。
+</Tip>
+
+## インストールせずに試す
+
+<Tip id="pick" priority="essential" effort={10} title="どのLinuxにするか悩みすぎない">
+Linuxにはたくさんの種類があり、「ディストリビューション」や「ディストロ」と呼ばれています。Awesome Privacyのリストで主に紹介しているのは、匿名性を保つためのTailsや、危険かもしれないソフトをほかから切り離すためのQubes OSなどで、初めてのLinuxには難しいでしょう。ただ、リストの[OSのページ](/ja/operating-systems/desktop-operating-systems/)には、きちんとメンテナンスされているディストリビューションなら、どれに替えても今よりずっと良くなると書かれています。そこで名前が挙がっているのは、Fedora、Debian、Arch、Manjaro、Pop!_OS、PureOSです。
+
+このガイドの手順では、Fedora Workstationを使います。Fedoraを起動するためのUSBメモリをWindowsで作れる、専用のツールがあり[^fedora-download]、Secure Bootをオンにしたままでも動きます[^fedora-secure-boot]。難点は、1つのバージョンに更新が届くのが約13か月だけで[^fedora-about]、年に1回くらいは新しいバージョンに上げる必要があることです。Debianなら1つのバージョンに5年間更新が届きますが[^debian]、英国の消費者団体Which?は、Windowsから来た人は戸惑うかもしれないとしています[^which]。Pop!_OSは、インストールするのにSecure Bootをオフにしなければなりません[^pop]。
+
+Which?が初心者に勧めているのは、UbuntuかMintです[^which]。どちらもリストに載っていないので、このガイドでは扱っていませんが、Windowsで済ませておく作業はどれを選んでも同じです。1人でやるのが不安なら、Linuxをインストールしてくれる修理カフェやお店が近くにないか、[End of 10](https://endof10.org/ja/)で探してみてください[^endof10]。
+</Tip>
+
+<Tip id="try-it" priority="essential" effort={60} title="USBから起動して機器を全部試す">
+まず、次の2つを紙に書き留めておきます。始めてしまうと、このPCでは調べられないからです。1つはWi-Fiのパスワードで、ルーターのシールに書かれていることがよくあります。もう1つは、[PCが暗号化されている場合](/ja/guides/encrypt-your-devices/#turn-it-on)のBitLocker回復キーです。PCの起動のしかたが変わると、Windowsに入力を求められることがあります[^ms-recovery]。回復キーは、Microsoftアカウントを使っていれば[aka.ms/myrecoverykey](https://aka.ms/myrecoverykey)で確認でき[^ms-find-key]、使っていなければ[Windowsから保存できます](/ja/guides/windows-privacy/#recovery-key)。
+
+次に、Fedora用のUSBメモリを用意します。Windowsのインストール用とは別に、4GB以上のものがもう1本必要です。書き込み先に選んだUSBメモリの中身は、すべて消えます。間違えて選ばないように、Windowsのインストール用USBメモリと、ファイルをコピーした外付けドライブは抜いておいてください。
+
+<Steps>
+1. [Fedoraのダウンロードページ](https://fedoraproject.org/workstation/download/)からWindows用のFedora Media Writerをダウンロードし、それを使ってFedora用のUSBメモリにFedora Workstationを書き込みます[^fedora-download]。
+2. そのUSBメモリを挿したまま、PCを再起動します。画面が暗くなったらすぐに、ブートメニューを開くキーを何度も続けて押してください。ブートメニューは、PCを何から起動するかを選ぶ一覧です。キーはF12かEscのことが多く、画面に一瞬表示されることもあります。それでもWindowsが起動したら、自分のPCのメーカーではどのキーなのかを調べて、もう一度試します[^ms-boot]。
+3. 一覧からそのUSBメモリを選びます。Fedoraをインストールするか聞かれたら、「Not Now」（今はしない）を選んでください[^fedora-welcome]。
+</Steps>
+
+Secure Bootに関するエラーが出て先に進めないときは、おそらく、設定を変えないとWindowsしか起動しないPCです。新しめのPCの一部がそうなっています。PC本体の起動設定（よくBIOSと呼ばれます）で、「3rd party CA」という言葉が入った項目を探して、オンにしてください[^ms-secured-core]。
+
+こうしてUSBメモリからFedoraを動かしているあいだは、インストーラーを起動しない限り、PCの中身は何も変わりません[^fedora-download]。動きはインストールして使うときより遅く、Fedoraで変えた設定も保存したファイルも電源を切るとすべて消えるので、使いやすく整えても無駄になります。Wi-Fiにつなぐ、音を出して動画を再生する、ウェブカメラを使う、ノートPCのふたを閉じてまた開く、2台目の画面をつなぐ、何か印刷する、といったことをひととおり試してください。最近のプリンターのほとんどは、ドライバーがなくても動きます。動かなければ、[機種名で調べられます](https://www.openprinting.org/printers)（英語）[^openprinting]。
+
+次に、ファイルをコピーした外付けドライブをつなぎます。大事なフォルダが全部そろっているか確かめ、それぞれのフォルダから何か1つ開いてみてください。Linuxでこのドライブが読めないなら、Windowsがまだあるうちに気づいておきたいからです。
+</Tip>
+
+## インストールする
+
+<Tip id="side-by-side" priority="optional" effort={60} title="手間がかかってもよければWindowsも残す">
+WindowsとLinuxを同じPCに入れて、起動するときにどちらかを選ぶこともできます。ただ、Windowsを消して入れ替えるより手間がかかり、うまくいかないことも増えます。2024年8月には、両方を入れたPCの一部で、Windowsの更新が原因でLinuxが起動しなくなりました。Microsoftがすべての人のPCで直し終えるまでには、9か月かかりました[^dual-boot]。
+
+インストーラーを起動する前に、Linux用の空き領域を作っておきます。Windowsで「スタート」ボタンを右クリックして「ディスクの管理」を開き、C:ドライブを右クリックして「ボリュームの縮小」を選びます[^ms-shrink]。縮小する分は40GB以上にしてください。Fedoraが推奨している容量です[^fedora-download]。入力欄の単位はMBなので、40GBなら40960と入力します。Fedoraのインストーラーでも空き領域を作れますが、Windowsが暗号化されているとできません。それに、インストーラーではWindowsを削除するボタンが、縮小するボタンのすぐ隣にあります[^anaconda]。
+
+Windowsのディスクが暗号化されているなら（[新しめのPCではよくあることです](/ja/guides/encrypt-your-devices/#turn-it-on)）、PCの起動時にFedoraが出すメニューからは、Windowsを起動しないでください。そこから起動すると、Windowsは誰かがPCに細工をしたと判断し、48桁の回復キーを毎回求めてきます。代わりに、PC本体のブートメニューからWindowsを選びます。Fedora用のUSBメモリから起動したときに使ったのと同じメニューです[^fedora-bitlocker]。
+
+Windowsを使っていて、Linuxを起動したくなったときは、「シャットダウン」ではなく「再起動」を選びます。設定を変えていなければ、シャットダウンしたWindowsは、次に速く起動できるように、半分眠ったような状態になります[^ms-fast-startup]。その状態のときに、Linux側でWindowsのドライブにあるファイルを変更すると、そのファイルが壊れることがあります[^archwiki]。
+
+古いPCがあるなら、そちらにLinuxを入れるほうが、こうした作業よりずっと簡単です。
+</Tip>
+
+<Tip id="install" priority="essential" effort={40} title="外付けドライブを抜いてインストール">
+間違って消してしまわないように、ファイルをコピーした外付けドライブは、インストーラーを起動する前に抜いてください。もう一度Fedora用のUSBメモリからPCを起動し、今度は「Install」で始まるボタン（インストールするほう）を選びます[^fedora-welcome]。すると、次のような選択肢が出ます。
+
+- 「ディスク全体を使用」を選ぶと、Windowsも、そのディスクにあるほかのものも、すべて消えます。
+- 「他のオペレーティングシステムとディスクを共有」を選ぶと、Windowsは残り、[Linux用に空けておいた領域](#side-by-side)が使われます[^anaconda]。
+
+ほとんどのノートPCには、ディスクが1つしか入っていません。2つ入っているPCなら、選ばれているディスクの名前とサイズを確かめてください。そのディスクで合っている自信がなければ、いったん中止し、もう一度Windowsを起動して「ディスクの管理」を見ましょう。C:がどのディスクにあるかわかります[^ms-disks]。最後のボタンを押してインストールが始まったら、もう元には戻せません。
+
+その前に、「データを暗号化する」にチェックを入れます[^anaconda]。チェックを入れないと、ノートPCを持ち去った人は誰でも中身を読めてしまいます。チェックを入れると、パスフレーズを決めるように求められます。PCを起動するたびに入力する、新しいパスワードのことです。忘れると、誰もファイルを取り戻せません。書き留めて、PCとは別の場所に保管してください。詳しくは[暗号化のガイド](/ja/guides/encrypt-your-devices/)で説明しています。
+</Tip>
+
+## 最初の1週間
+
+<Tip id="copy-back" priority="essential" effort={30} title="ファイルをPCに戻し、外付けドライブはそのまま残す">
+ファイルをコピーした外付けドライブをつなぎ、「ファイル」アプリを開いて、フォルダをPCにコピーします。移動ではなくコピーにしてください。そうすれば、何か問題が起きても、外付けドライブには全部残っています。
+
+終わったら、その外付けドライブとWindowsのインストール用USBメモリは、数か月のあいだ引き出しにしまっておきます。何かが足りないと気づくまでに、しばらくかかることもあるからです。確定申告の書類のように、年に1回しか使わないものは特にそうです。乗り換えたあとに変更したファイルには、これまでどおり[バックアップ](/ja/guides/backups/)が必要です。そちらには別のドライブを使ってください。
+</Tip>
+
+<Tip id="software" priority="essential" effort={10} title="アプリは「ソフトウェア」から入れる">
+Linuxでは、ソフトを公式サイトからダウンロードする必要はほとんどありません。Fedoraの「ソフトウェア」アプリを開いて、欲しいものを検索してください。入れたアプリの更新も、このアプリに任せられます。インストールしたFedoraを初めて起動すると、「サードパーティのリポジトリ」について聞かれます[^gnome-setup]。Steam、Chrome、NVIDIAのドライバーのどれかが必要なら、有効にしてください。どれも、Fedora自体には入っていないからです[^third-party]。
+
+アプリの多くは、Flathubというストアのものです。なかには、アプリの作者ではなくボランティアが公開しているものもあります。青いチェックマークは、本物の開発者が自分のアプリだと認めているしるしです[^flathub]。パスワードやお金に関わるアプリなら、このマークがあるか必ず見てください。
+
+ネットで調べると、コマンドをターミナルに貼り付けるように書かれた説明もたくさん見つかります。コマンドを使うと、自分がPCでできることは何でもできてしまうので、意味のわからないものは貼り付けないでください。「人間かどうかを確認しています」と言ってくるページのコマンドは、絶対に貼り付けてはいけません。犯罪者は以前からWindowsの利用者をこうした偽の確認画面でだましていて、Linuxでも試し始めています[^clickfix]。
+</Tip>
+
+<Tip id="nvidia" priority="optional" effort={15} title="NVIDIAならドライバーを追加">
+NVIDIAのグラフィックカードを使っているなら、「ソフトウェア」アプリで「nvidia」と検索して、ドライバーをインストールします。Secure Bootがオンの場合は、アプリに短いパスワードが表示されるので、書き留めておきます。PCが再起動すると、英語のシンプルな青い画面が表示されます。10秒以内に何かキーを押さないと、この画面は消えてしまいます[^mokmanager]。キーを押したら「Enroll MOK」を選んで先に進み、パスワードを聞かれたら、書き留めたものを入力してください[^gnome-software]。何か壊れたように見えますが、この画面が出るのは正常です。ここを飛ばすと、ドライバーはSecure Bootにブロックされます[^nvidia]。
+</Tip>
+
+2026年12月に、Fedora Workstation 45、Pop!_OS 24.04、Debian 13と、Windows 10とWindows 11向けのMicrosoftのヘルプで確認しました。
+
+[^which]: [Which?：Windows 10のPCをLinuxに乗り換えるべき？](https://www.which.co.uk/news/article/should-you-switch-your-windows-10-pc-to-linux-aLUJQ1c4MKpy)
+[^slashgear]: [SlashGear：Linuxパソコンの5つの大きな欠点](https://www.slashgear.com/2301151/biggest-drawbacks-of-linux-computers/)
+[^apple-devices]: [Apple サポート：Apple Music、Apple TV、Appleデバイス、iTunes for Windowsをダウンロードする](https://support.apple.com/ja-jp/118290)
+[^office-web]: [Microsoft：ウェブ版の無料のMicrosoft 365](https://www.microsoft.com/en-us/microsoft-365/free-office-online-for-the-web)
+[^libreoffice]: [LibreOffice ヘルプ：Microsoft Office と LibreOffice の併用](https://help.libreoffice.org/latest/ja/text/shared/guide/ms_user.html)
+[^onedrive-apps]: [Microsoft サポート：OneDriveのシステム要件](https://support.microsoft.com/en-us/onedrive/onedrive-system-requirements)
+[^proton]: [Steamworks：SteamハードウェアとProton](https://partner.steamgames.com/doc/steamhardware/proton?l=japanese)
+[^anticheat]: [Are We Anti-Cheat Yet?](https://areweanticheatyet.com/)
+[^apex]: [PC Gamer：Apex LegendsがSteam Deckのサポートを終了](https://www.pcgamer.com/games/battle-royale/apex-legends-ditches-steam-deck-support-ea-says-linux-is-a-path-for-a-variety-of-impactful-exploits-and-cheats)
+[^hello]: [Google Chrome ヘルプ：Chrome でパスキーを管理する](https://support.google.com/chrome/answer/13168025?hl=ja)
+[^ms-passkeys]: [Microsoft Learn：パスキー](https://learn.microsoft.com/ja-jp/windows/security/identity-protection/passkeys/)
+[^ms-move]: [Microsoft サポート：外部ストレージデバイスを使って新しいWindows PCにファイルを移す](https://support.microsoft.com/en-us/windows/experience/backup-recovery/move-your-files-to-a-new-windows-pc-using-an-external-storage-device)
+[^file-history]: [Microsoft Q&A：ファイル履歴と$OFフォルダ](https://learn.microsoft.com/en-us/answers/questions/2619642/file-history-and-the-of-folder-on-my-external-driv)
+[^onedrive-online]: [Microsoft サポート：Windows 用 OneDrive ファイル オンデマンドでディスク領域を節約する](https://support.microsoft.com/ja-jp/onedrive/save-disk-space-with-onedrive-files-on-demand-for-windows)
+[^ms-media]: [Microsoft サポート：Windows用のインストールメディアを作成する](https://support.microsoft.com/en-us/windows/deployment/install-upgrade/create-installation-media-for-windows)
+[^ms-reinstall]: [Microsoft サポート：インストールメディアを使ってWindowsを再インストールする](https://support.microsoft.com/en-us/windows/deployment/install-upgrade/reinstall-windows-with-the-installation-media)
+[^ms-activate]: [Microsoft サポート：Windows のライセンス認証](https://support.microsoft.com/ja-jp/windows/activation/activate-windows)
+[^ms-key]: [Microsoft サポート：Windowsのプロダクトキーを見つける](https://support.microsoft.com/ja-jp/windows/activation/find-your-windows-product-key)
+[^ms-secure-boot]: [Microsoft サポート：家庭で使うデバイスのセキュア ブート証明書](https://support.microsoft.com/en-us/servicing/os/secure-boot/2025/06/windows-devices-for-home-users-businesses-and-schools-with-microsoft-managed-updates)
+[^ms-updates]: [Microsoft サポート：Windows の更新プログラムのインストール](https://support.microsoft.com/ja-jp/windows/deployment/updates-lifecycle/install-windows-updates)
+[^ms-secure-boot-status]: [Microsoft サポート：Windows セキュリティ アプリのセキュア ブート証明書の更新状態](https://support.microsoft.com/ja-jp/servicing/os/secure-boot/2026/03/secure-boot-certificate-update-status-in-the-windows-security-app)
+[^fedora-secure-boot]: [Fedora Magazine：MicrosoftのSecure Boot証明書の期限切れについて知っておくべきこと](https://fedoramagazine.org/expiration-of-microsoft-secure-boot-keys/)
+[^redhat]: [Red Hat：2026年のSecure Boot署名証明書の期限切れ](https://www.redhat.com/en/blog/expiration-secure-boot-signing-certificates-2026)
+[^lwn]: [LWN：Secure Boot証明書の期限切れが到来](https://lwn.net/Articles/1079808/)
+[^fedora-download]: [Fedora：Fedora Workstationをダウンロード](https://fedoraproject.org/workstation/download/)
+[^fedora-about]: [Fedora：Fedora Workstation](https://fedoraproject.org/workstation/)
+[^pop]: [System76 サポート：Pop!_OSのインストール](https://system76.com/support/install-pop/)
+[^debian]: [Debian：Debianのリリース](https://www.debian.org/releases/)
+[^endof10]: [End of 10](https://endof10.org/ja/)
+[^ms-boot]: [Microsoft Learn：UEFIモードまたはレガシBIOSモードで起動する](https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/boot-to-uefi-mode-or-legacy-bios-mode)
+[^ms-secured-core]: [Microsoft Learn：Windows 11のSecured-core PC](https://learn.microsoft.com/en-us/windows-hardware/design/device-experiences/oem-highly-secure-11)
+[^fedora-welcome]: [Fedoraのインストーラー：最初の画面のソースコード](https://github.com/rhinstaller/anaconda/blob/anaconda-45.1/data/liveinst/gnome/fedora-welcome.js)
+[^ms-recovery]: [Microsoft Learn：BitLocker回復の概要](https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/recovery-overview)
+[^ms-find-key]: [Microsoft サポート：BitLocker 回復キーの検索](https://support.microsoft.com/ja-jp/windows/security/encryption/find-your-bitlocker-recovery-key)
+[^openprinting]: [OpenPrinting：プリンターを探す](https://www.openprinting.org/)
+[^dual-boot]: [BleepingComputer：Microsoft、WindowsとのデュアルブートでLinuxが起動しない問題を修正](https://www.bleepingcomputer.com/news/microsoft/microsoft-fixes-linux-boot-issues-on-dual-boot-windows-systems/)
+[^anaconda]: [Fedoraのインストーラー：バージョン90のソースコード](https://github.com/rhinstaller/anaconda-webui/tree/90/src/components/storage)
+[^ms-disks]: [Microsoft Learn：ディスクの管理の概要](https://learn.microsoft.com/en-us/windows-server/storage/disk-management/overview-of-disk-management)
+[^ms-shrink]: [Microsoft Learn：ベーシック ボリュームを圧縮する](https://learn.microsoft.com/ja-jp/windows-server/storage/disk-management/shrink-a-basic-volume)
+[^fedora-bitlocker]: [Fedora Discussion：BitLockerを使ったWindowsがGRUBのブートメニューから起動できない](https://discussion.fedoraproject.org/t/windows-with-encrypted-disks-bitlocker-cant-be-booted-from-the-grub-boot-menu/72635)
+[^ms-fast-startup]: [Microsoft Learn：高速スタートアップでは更新プログラムがインストールされないことがある](https://learn.microsoft.com/en-us/troubleshoot/windows-client/setup-upgrade-and-drivers/updates-not-install-with-fast-startup)
+[^archwiki]: [ArchWiki：Windows とのデュアルブート](https://wiki.archlinux.jp/index.php/Windows_%E3%81%A8%E3%81%AE%E3%83%87%E3%83%A5%E3%82%A2%E3%83%AB%E3%83%96%E3%83%BC%E3%83%88)
+[^gnome-setup]: [GNOME Initial Setup：ソフトウェアのページのソースコード](https://gitlab.gnome.org/GNOME/gnome-initial-setup/-/blob/main/gnome-initial-setup/pages/software/gis-software-page.c)
+[^third-party]: [Fedora Magazine：サードパーティのリポジトリ](https://fedoramagazine.org/third-party-repositories-fedora/)
+[^flathub]: [Flathub ドキュメント：認証済みアプリ](https://docs.flathub.org/docs/for-users/verification)
+[^clickfix]: [BleepingComputer：ハッカーがLinuxを狙ったClickFix攻撃をテスト中](https://www.bleepingcomputer.com/news/security/hackers-now-testing-clickfix-attacks-against-linux-targets/)
+[^mokmanager]: [shim：キーを登録する画面のソースコード](https://github.com/rhboot/shim/blob/main/MokManager.c)
+[^gnome-software]: [GNOME Software：ドライバーのキーを登録する画面のソースコード](https://gitlab.gnome.org/GNOME/gnome-software/-/blob/51.1/src/gs-dkms-dialog.ui)
+[^nvidia]: [Fedora Project Wiki：Secure Bootに対応したNVIDIAドライバーのインストール](https://fedoraproject.org/wiki/Changes/NvidiaInstallationWithSecureboot)
