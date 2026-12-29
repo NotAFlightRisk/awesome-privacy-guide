@@ -68,6 +68,13 @@ Find out what leaked, change any password you reused, and watch for the scam tha
 <a href="https://awesomeprivacy.peng.ly/guides/switch-to-linux/"><b>Switch from Windows to Linux without losing your files</b></a><br>
 Some jobs only work while you've still got Windows. What to check and save first, how to try Linux from a USB stick, and how to keep a way back.<br>
 <sub>13 min read · 13 tips · devices · checked 29 Dec 2026</sub><br>
+<a href="https://awesomeprivacy.peng.ly/de/ratgeber/switch-to-linux/" title="Deutsch: Von Windows auf Linux umsteigen, ohne Daten zu verlieren"><img src="https://flagcdn.com/40x30/de.png" width="20" alt="Deutsch"></a>
+<a href="https://awesomeprivacy.peng.ly/es/guias/switch-to-linux/" title="Español: Cómo pasar de Windows a Linux sin perder tus archivos"><img src="https://flagcdn.com/40x30/es.png" width="20" alt="Español"></a>
+<a href="https://awesomeprivacy.peng.ly/fr/guides/switch-to-linux/" title="Français: Passer de Windows à Linux sans perdre ses fichiers"><img src="https://flagcdn.com/40x30/fr.png" width="20" alt="Français"></a>
+<a href="https://awesomeprivacy.peng.ly/pt/guias/switch-to-linux/" title="Português: Como trocar o Windows pelo Linux sem perder arquivos"><img src="https://flagcdn.com/40x30/br.png" width="20" alt="Português"></a>
+<a href="https://awesomeprivacy.peng.ly/it/guide/switch-to-linux/" title="Italiano: Passare da Windows a Linux senza perdere i tuoi file"><img src="https://flagcdn.com/40x30/it.png" width="20" alt="Italiano"></a>
+<a href="https://awesomeprivacy.peng.ly/ru/guides/switch-to-linux/" title="Русский: Как перейти с Windows на Linux и не потерять файлы"><img src="https://flagcdn.com/40x30/ru.png" width="20" alt="Русский"></a>
+<a href="https://awesomeprivacy.peng.ly/ja/guides/switch-to-linux/" title="日本語: WindowsからLinuxへ、ファイルを失わずに乗り換える方法"><img src="https://flagcdn.com/40x30/jp.png" width="20" alt="日本語"></a>
 </td>
 </tr>
 <tr>
