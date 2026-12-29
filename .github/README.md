@@ -67,7 +67,7 @@ Find out what leaked, change any password you reused, and watch for the scam tha
 <td valign="top">
 <a href="https://awesomeprivacy.peng.ly/guides/switch-to-linux/"><b>Switch from Windows to Linux without losing your files</b></a><br>
 Some jobs only work while you've still got Windows. What to check and save first, how to try Linux from a USB stick, and how to keep a way back.<br>
-<sub>12 min read · 13 tips · devices · checked 29 Dec 2026</sub><br>
+<sub>13 min read · 13 tips · devices · checked 29 Dec 2026</sub><br>
 </td>
 </tr>
 <tr>
