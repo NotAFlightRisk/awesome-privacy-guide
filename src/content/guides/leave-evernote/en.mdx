@@ -37,7 +37,7 @@ To find these notes, type `encryption:` in Evernote's search.[^search] In each o
 </Tip>
 
 <Tip id="due-dates" priority="optional" effort={10} title="Put any dates that matter in your calendar">
-A task with a due date can turn into an ordinary tick box when it's imported. That's what Joplin did with our test file, and it didn't say so. So go through your tasks and reminders before you move, and put anything with a real deadline in your calendar.
+A task with a due date can lose the date and turn into an ordinary tick box when it's imported. That's what Joplin did with our test file, and it didn't say so. So go through your tasks and reminders before you move, and put anything with a real deadline in your calendar.
 </Tip>
 
 ## Export your notes
@@ -46,13 +46,13 @@ A task with a due date can turn into an ordinary tick box when it's imported. Th
 Evernote's own format is called ENEX, and it's the one other apps can read. An ENEX file has each note's text, attachments, tags and dates, but nothing about which notebook it was in.[^enex] Joplin and Cryptee make one notebook or folder for each ENEX file instead,[^joplin-import][^cryptee] so if you export everything as one file, you get one enormous notebook.
 
 <Steps>
-1. Click the three dots next to a notebook and choose Export Notebook.[^obsidian-import]
-2. Pick ENEX as the format, and tick every attribute it offers, like tags and created date.[^export]
+1. Click the three dots next to a notebook and choose Export notebook.[^obsidian-import]
+2. Pick ENEX as the format, tick every attribute it offers, like tags and created date, and choose the biggest file size. A notebook that's bigger than that gets split into several files,[^export] and Joplin would turn each of those into a notebook of its own.[^joplin-import]
 3. Check that the file's named after the notebook, and rename it if it isn't.
 4. Do the same for the rest. Don't select notes by hand, because that stops at 100.[^export]
 </Steps>
 
-If you group your notebooks into stacks, write down which notebooks are in which stack, because stacks can't be exported.[^stacks] Tags inside other tags come out as one flat list too. Obsidian can rebuild a stack if you put its name in the file's name, like `Work@@@Meetings.enex`.[^obsidian-import]
+If you group your notebooks into stacks, write down which notebooks are in which stack, because stacks can't be exported.[^stacks] Tags inside other tags come out as one flat list too.[^obsidian-import] Obsidian can rebuild a stack if you put its name in front of the notebook's in the file name, with `@@@` between them, like `Work@@@Meetings.enex`.[^obsidian-import]
 </Tip>
 
 <Tip id="readable-copy" priority="optional" effort={15} title="Save a second copy that opens in a browser">
@@ -73,7 +73,7 @@ These are the apps on the Awesome Privacy list that explain how to bring notes o
 
 <App name="Obsidian" /> saves every note as a plain text file in a folder on your computer, so any text editor can open them. That folder isn't encrypted. Obsidian's paid sync service is, by default,[^obsidian-sync] but if you put the folder in Dropbox instead, [Dropbox can read it](/guides/cloud-storage/). You'll need the official Importer plugin to open an Evernote file.[^obsidian-import]
 
-<App name="Cryptee" /> encrypts your notes in the browser before it uploads them. Each file you import has to be under about 50 MB,[^cryptee] so you may have to select the notes in a big notebook and export them a batch at a time.
+<App name="Cryptee" /> encrypts your notes in the browser before it uploads them. Each file you import has to be under about 50 MB,[^cryptee] so you may have to select the notes in a big notebook and export them up to 100 at a time.
 
 ## Move in and check
 
@@ -99,13 +99,13 @@ Save that password in your [password manager](/guides/password-manager/), becaus
 <Tip id="stop-paying" priority="optional" effort={5} title="Cancel your plan now, not when you've finished">
 You keep everything when a paid plan ends. The account goes back to the free plan at the end of the billing period, and you can still open, edit and export all of your notes. You just can't add new ones if you've got more than 50.[^cancel]
 
-Sign in on the website, open Billing in your account settings, choose Manage and then Cancel plan. If you pay through Apple or Google Play, cancel it there instead.[^cancel]
+Sign in on the website, open Billing in your account settings, choose Manage and then Cancel plan. Near the end there's a button that says "Cancel and lose all benefits", but that means the paid features and not your notes. If you've got more than one device connected, you then have to disconnect all but one of them, so keep the desktop app you're exporting from.[^cancel] If you pay through Apple or Google Play, cancel it there instead.[^cancel]
 </Tip>
 
 <Tip id="close" priority="essential" effort={10} title="Close the account once you've stopped going back to it">
 Give it a month, so there's time to notice if anything's missing. If you haven't had to go back for something by then, and every notebook has the right number of notes in it, sign in to your account settings, choose Account security and then Close account.[^close] It deletes every note, and Evernote's support can't undo it. You have to cancel any paid plan first, even a free trial.[^close] Copies can stay in Evernote's backups for up to 60 days.[^privacy]
 
-Notes you've shared get deleted as well, so warn anyone who still uses them. It's tempting to leave the account open as an archive instead, but Evernote can close accounts that haven't been used for a long time, and it doesn't say how long that is.[^terms] If somebody gets into it before then, they've got years of your notes.
+Notes you've shared get deleted as well, so warn anyone who still uses them. It's tempting to leave the account open as an archive instead, but Evernote can close accounts that haven't been used for a long time, and it doesn't say how long that is. It'll usually email you at least 30 days before,[^terms] but that only helps if you still read that inbox. And if somebody gets into the account before then, they've got years of your notes.
 </Tip>
 
 [^export]: [Evernote Help: Export notes and notebooks as ENEX or HTML](https://help.evernote.com/hc/en-us/articles/209005557-Export-Notes-and-Notebooks-as-ENEX-or-HTML)
