@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { languages } from '../../src/i18n/languages.js';
+import { addresses } from '../../src/lib/i18n.js';
 import { published } from '../../src/lib/published.js';
 import { alternates, pagesFor } from '../../src/lib/routes.js';
 
@@ -24,4 +25,13 @@ test('every page exists in every language, so hreflang never points nowhere', ()
 test('translated pages live under their language and English stays at the root', () => {
   assert.ok(pagesFor('en').every((page) => !/^\/(de|es|fr|pt|it|ru|ja)\//.test(page.path)));
   assert.ok(pagesFor('de').every((page) => page.path.startsWith('/de/')));
+});
+
+test('a topic with a better name stays at the address it had', () => {
+  for (const [lang, kept] of Object.entries(addresses)) {
+    for (const { kind, entity, path } of pagesFor(lang)) {
+      if (!['category', 'section'].includes(kind) || !kept[entity.name]) continue;
+      assert.ok(path.endsWith(`/${kept[entity.name]}/`), `${entity.name} moved to ${path}`);
+    }
+  }
 });
