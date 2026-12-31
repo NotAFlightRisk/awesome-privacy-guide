@@ -1,0 +1,121 @@
+---
+title: "Evernoteからの乗り換え方"
+description: "Evernoteからエクスポートしても、暗号化した部分は読めず、元のノートブックもわかりません。先に済ませること、移行先のアプリ、移したあとの確認と退会の時期を説明します。"
+source: "17a54f5b42a9bdda"
+sha: "18dd2be327dbfe0b5835e4ba5e9a3563b5e749ec"
+---
+
+<Short>
+Evernoteのノートは、無料プランでもすべてエクスポートできます。ただし、エクスポートできるのはMacかWindowsのアプリからだけです。暗号化したテキストはエクスポートしても読めない文字列のままなので、[先に暗号化を解除しておきましょう](#unlock)。元のノートブックがどれだったかもファイルには残らないため、[ノートブックは1つずつエクスポートします](#export)。全部を移す前に、[いちばん雑多なノートブック](#try-one)を新しいアプリで試してください。移行先がJoplinなら、同期する前に[暗号化をオンにします](#joplin-encryption)。有料プランはすぐに解約してかまいませんが、[アカウントの閉鎖](#close)は1か月ほど待ちましょう。閉鎖すると、もう誰にもノートを取り戻せないからです。
+</Short>
+
+## エクスポートの前にすること
+
+Evernoteに置いてあるノートを誰が読めるのかは、<Swap product="evernote">Evernoteの代わりになるアプリのページ</Swap>で説明しています。次の3つはどれもEvernoteがないとできないので、最初に済ませておきましょう。
+
+<Tip id="desktop-app" priority="essential" effort={10} title="MacかWindowsパソコンを用意する">
+スマホのアプリやブラウザ版のEvernoteからは、エクスポートできません[^export]。アプリが動くパソコンを持っていないなら、誰かに半日ほど借りましょう。アプリはすべてのノートをそのパソコンにダウンロードするので[^offline]、終わるのを待ってから始めてください。借りたパソコンなら、最後にEvernoteからログアウトし、エクスポートしたファイルは持ち帰って、そのパソコンには残さないようにします。
+
+無料プランでは、先にスマホの登録を解除するよう、Evernoteから求められるでしょう。一度に使える端末は1台だけで、ウェブ版も1台に数えられるからです[^devices]。ノートはアカウントに残り、スマホはあとでまた登録できるので、そのまま解除してかまいません。
+</Tip>
+
+<Tip id="unlock" priority="essential" effort={10} title="テキストの暗号化を解除しておく">
+Evernoteではノートの一部をパスフレーズで暗号化できますが、その部分はエクスポートしても暗号化されたままです。JoplinでもObsidianでもStandard Notesでも、元の文章には戻せません。私たちがテスト用のファイルをJoplinにインポートしてみると、暗号化した部分は、でたらめな文字が延々と続く1行になりました。Obsidianのインポート機能でも、同じ文字列が「Encrypted content」（暗号化された内容）という枠の中に残ります[^obsidian-crypt]。
+
+該当するノートを探すには、Evernoteの検索に`encryption:`と入力します[^search]。見つかったノートを1つずつ開き、暗号化されたテキストの矢印をクリックして「暗号化を完全に解除する」を選んでください[^encrypt]。パスフレーズを忘れてしまった場合、Evernoteにも控えはありません[^encrypt]。ノートのほかの部分は移せますが、暗号化した部分は誰にも読めないままです。
+</Tip>
+
+<Tip id="due-dates" priority="optional" effort={10} title="大事な期限はカレンダーに入れておく">
+期限を設定したタスクは、インポートすると期限が消えて、ただのチェックボックスになってしまうことがあります。私たちのテスト用ファイルをJoplinにインポートしたときもそうなり、警告は何も出ませんでした。移す前にタスクとリマインダーを見直して、守らないと困る期限はカレンダーに入れておきましょう。
+</Tip>
+
+## ノートをエクスポートする
+
+<Tip id="export" priority="essential" effort={30} title="ノートブックを1つずつエクスポートする">
+Evernote独自の形式はENEXといい、ほかのアプリで読み込めるのはこの形式です。ENEXファイルには、各ノートの本文、添付ファイル、タグ、日付が入りますが、どのノートブックにあったかは記録されません[^enex]。JoplinとCrypteeは、代わりにENEXファイル1つにつきノートブックやフォルダを1つ作ります[^joplin-import][^cryptee]。そのため、全部を1つのファイルにエクスポートすると、巨大なノートブックが1つできるだけです。
+
+<Steps>
+1. ノートブックの横にある3つの点をクリックし、「ノートブックをエクスポート…」を選びます[^obsidian-import]。
+2. 形式はENEXを選び、「タグ」や「作成日」など、表示される属性にはすべてチェックを入れます。ファイルサイズの上限は、いちばん大きいものにしてください。それより大きいノートブックは複数のファイルに分割され[^export]、Joplinにインポートすると、それぞれが別のノートブックになってしまうからです[^joplin-import]。
+3. ファイル名がノートブックの名前になっているか確かめ、違っていたらファイル名を直します。
+4. 残りのノートブックも同じようにエクスポートします。ノートを自分で選択する方法だと一度に100件までしかエクスポートできないので、避けてください[^export]。
+</Steps>
+
+ノートブックをスタックにまとめている場合、スタックはエクスポートできないので、どのスタックにどのノートブックが入っているかを書き留めておきましょう[^stacks]。タグの中に入れたタグも、階層がなくなって横並びになります[^obsidian-import]。Obsidianに移すなら、`仕事@@@会議.enex`のように、スタックの名前、`@@@`、ノートブックの名前の順でファイル名を付けておくと、スタックを再現できます[^obsidian-import]。
+</Tip>
+
+<Tip id="readable-copy" priority="optional" effort={15} title="ブラウザで開けるコピーも保存する">
+ノートブックを、今度は複数ページのHTML形式でもう一度エクスポートします。ノート1件ごとのウェブページに加えて、すべての添付ファイルが入ったフォルダが1つと、全体へのリンクが並んだ目次ができます[^export]。アプリがなくても見られるので、アカウントを閉鎖して何年たっても調べものができますし、インポートで抜け落ちたノートもここで探せます。
+
+ENEXのファイルもHTMLのファイルも暗号化されていないので、先ほど暗号化を解除したテキストも含めて、手に入れた人なら誰でも読めてしまいます。「ダウンロード」フォルダには置いておかず、[暗号化したドライブ](/ja/guides/encrypt-your-devices/)に保管してください。
+</Tip>
+
+## 移行先を選ぶ
+
+Awesome Privacyのリストに載っているアプリのうち、開発元がEvernoteからの移し方を説明していて、スマホでも使えるのは次のとおりです。
+
+<Picks section="Digital Notes" skip={['turtle', 'notable', 'logseq', 'vnote', 'poznote']} />
+
+<App name="Joplin" />は、ノートブックもタグも添付ファイルも使えて、Evernoteの使い勝手にいちばん近いアプリです。無料で、DropboxやOneDrive、Nextcloudなど、すでに使っているかもしれないストレージを通じて同期します[^joplin-sync]。Evernoteではスキャンした書類や写真の中の文字も検索できますが[^ev-search]、読み取った文字までは引き継がれません。Joplinのテキスト認識をオンにすれば、もう一度読み取ってくれます[^joplin-import]。
+
+<App name="Standard Notes" />は最初から<Term slug="e2ee">エンドツーエンドで暗号化</Term>されますが、先にプランを確かめてください。無料プランは文字だけのプレーンテキストにしか対応していないので[^sn-plans]、書式や画像はインポートするときに消えてしまいます[^sn-code]。書式を残すには年額90ドルのプランが、ファイルを保存するには年額120ドルのプランが必要です[^sn-plans]。また、3MBを超えるノートはインポートできません。引っかかるのは、たいていウェブクリップです[^sn-import]。
+
+<App name="Obsidian" />は、すべてのノートを普通のテキストファイルとしてパソコンのフォルダに保存するので、どのテキストエディタでも開けます。ただし、このフォルダは暗号化されません。Obsidianの有料の同期サービスなら初期設定で暗号化されますが[^obsidian-sync]、代わりにフォルダをDropboxに置くと、[Dropboxには中身が読めてしまいます](/ja/guides/cloud-storage/)。Evernoteのファイルを読み込むには、公式プラグインのImporterが必要です[^obsidian-import]。
+
+<App name="Cryptee" />は、ノートをブラウザの中で暗号化してからアップロードします。インポートできるファイルは1つ50MBほどまでなので[^cryptee]、大きなノートブックは、ノートを選択し、最大100件ずつに分けてエクスポートすることになるかもしれません。
+
+## 新しいアプリに移して確かめる
+
+<Tip id="try-one" priority="essential" effort={20} title="いちばん雑多なノートブックから試す">
+ウェブクリップやスキャンしたPDF、表が入っているノートブックを選び、まずそれだけをインポートします。それから、いくつかのノートを両方のアプリで並べて開き、次の点を確かめてください。
+
+- 画像やPDFが開けること。
+- 古いノートの日付が、元のまま残っていること。
+- ノートの数が合っていること。
+- ノートから別のノートへのリンクが、正しいノートにつながること。エクスポートしたファイルには、リンク先がどのノートなのかが書かれていません。Joplinはタイトルから推測するしかなく、わからなければEvernoteの古いリンクをそのまま残します[^joplin-import]。
+
+色やフォントも残したいなら、JoplinではENEXファイルをMarkdownの代わりにHTMLとしてインポートすると、そのまま残ります[^joplin-import]。1つ目のノートブックに問題がなければ残りも移し、そのたびにノートの数を比べましょう。インポートのときにノートがいくつか抜けることは実際にあるので、数件の違いでも、どれが抜けたのか調べておくことをおすすめします。
+</Tip>
+
+<Tip id="joplin-encryption" priority="essential" effort={10} title="Joplinは同期の前に暗号化をオンに">
+Joplinの暗号化は、自分でオンにするまでオフのままです[^joplin-e2ee]。オフのままDropboxにつなぐと、すべてのノートが読める状態でDropboxに渡り、Evernoteのときと同じ問題を抱えることになります。パソコンでJoplinの設定から「暗号化」を開き、「暗号化を有効にする」を選んでから、同期を設定してください。暗号化をオンにする操作は1台だけで行い、ほかの端末では何もせず、同期したときに反映されるのを待ちます[^joplin-e2ee]。
+
+このとき決めた暗号化用のパスワードは、忘れると復元できないので、[パスワードマネージャー](/ja/guides/password-manager/)に保存しておきましょう[^joplin-e2ee]。
+</Tip>
+
+## Evernoteをやめる
+
+<Tip id="stop-paying" priority="optional" effort={5} title="有料プランは移行を待たずに解約する">
+有料プランが終わっても、ノートはなくなりません。請求期間が終わるとアカウントは無料プランに戻りますが、すべてのノートをこれまでどおり開いて、編集もエクスポートもできます。ただ、ノートが50件を超えていると、新しいノートは追加できません[^cancel]。
+
+解約するには、ウェブ版にログインしてアカウント設定の「請求情報」（Billing）を開き、「管理」（Manage）、「登録プランをキャンセル」（Cancel plan）の順に選びます。手続きの終わり近くに「解約してすべての特典を失う」（Cancel and lose all benefits）というボタンが出てきますが、なくなるのは有料プランの機能で、ノートは消えません。複数の端末を登録している場合は、そのあと1台だけを残してほかの登録をすべて解除することになるので、エクスポートに使っているパソコンのアプリを残してください[^cancel]。AppleやGoogle Playを通じて支払っている場合は、そちらで解約してください[^cancel]。
+</Tip>
+
+<Tip id="close" priority="essential" effort={10} title="Evernoteを開かなくなったらアカウントを閉鎖する">
+足りないものがあれば気づけるように、1か月は残しておきましょう。そのあいだに何かを取りに戻ることがなく、どのノートブックもノートの数が合っていたら、ログインしてアカウント設定を開き、「アカウントセキュリティ」（Account security）、「アカウントを閉鎖」（Close account）の順に選びます[^close]。ノートはすべて削除され、Evernoteのサポートに頼んでも元には戻せません。有料プランは、無料トライアル中であっても、先に解約しておく必要があります[^close]。削除したあとも、Evernoteのバックアップには最長60日間コピーが残ることがあります[^privacy]。
+
+ほかの人と共有しているノートも削除されるので、今も使っている人がいるなら、前もって知らせておきましょう。保管用にアカウントを残しておきたくなるかもしれませんが、Evernoteは長いあいだ使われていないアカウントを閉鎖することがあり、それがどのくらいの期間なのかは明らかにしていません。たいていは少なくとも30日前にメールで知らせてくれますが[^terms]、登録したメールアドレスの受信トレイを今も見ていなければ気づけません。それに、閉鎖される前に誰かがアカウントに入り込めば、何年分ものノートがその人の手に渡ってしまいます。
+</Tip>
+
+[^export]: [Evernoteヘルプ：ノートとノートブックをENEXまたはHTMLでエクスポートする](https://help.evernote.com/hc/en-us/articles/209005557-Export-Notes-and-Notebooks-as-ENEX-or-HTML)
+[^offline]: [Evernoteヘルプ：オフラインでノートを見る](https://help.evernote.com/hc/en-us/articles/209005917-Access-notes-offline)
+[^devices]: [Evernoteヘルプ：端末数の上限について](https://help.evernote.com/hc/en-us/articles/32039082181139-Understanding-Evernote-Free-plan-and-Starter-plan-limits-device-limit-explained)
+[^obsidian-crypt]: [Obsidian Importer：Evernoteの暗号化されたテキストの扱い](https://github.com/obsidianmd/obsidian-importer/blob/3.2.0/src/formats/evernote/utils/turndown-rules/encrypted-content-rule.ts)
+[^search]: [Evernoteヘルプ：高度な検索構文を使う](https://help.evernote.com/hc/en-us/articles/208313828-Use-advanced-search-syntax)
+[^encrypt]: [Evernoteヘルプ：ノート内のテキストを暗号化する](https://help.evernote.com/hc/en-us/articles/209005547-Encrypt-text-in-a-note)
+[^enex]: [Evernote：ENEXファイルの中身](https://xml.evernote.com/pub/evernote-export4.dtd)
+[^joplin-import]: [Joplin：ノートのインポートとエクスポート](https://joplinapp.org/help/apps/import_export/)
+[^cryptee]: [Crypteeヘルプ：Evernoteから移行する](https://crypt.ee/help?article=migrate-from-evernote)
+[^stacks]: [Evernoteヘルプ：2つのアカウントの中身をまとめる](https://help.evernote.com/hc/en-us/articles/209004867-How-to-Merge-The-Contents-of-Two-Evernote-Accounts)
+[^obsidian-import]: [Obsidianヘルプ：Evernoteからインポートする](https://obsidian.md/ja/help/import/evernote)
+[^ev-search]: [Evernoteヘルプ：検索の概要](https://help.evernote.com/hc/en-us/articles/360040282613-Search-overview)
+[^joplin-sync]: [Joplin：同期](https://joplinapp.org/help/apps/sync/)
+[^sn-plans]: [Standard Notes：プラン](https://standardnotes.com/plans)
+[^sn-code]: [Standard Notes：Evernote用のインポート機能](https://github.com/standardnotes/app/blob/main/packages/ui-services/src/Import/EvernoteConverter/EvernoteConverter.ts)
+[^sn-import]: [Standard Notesヘルプ：Evernoteからインポートする](https://standardnotes.com/help/10/how-can-i-import-my-notes-from-evernote)
+[^obsidian-sync]: [Obsidianヘルプ：セキュリティとプライバシー](https://obsidian.md/ja/help/sync/security)
+[^joplin-e2ee]: [Joplin：エンドツーエンド暗号化](https://joplinapp.org/help/apps/sync/e2ee/)
+[^cancel]: [Evernoteヘルプ：有料プランを解約する方法](https://help.evernote.com/hc/en-us/articles/115005949208-How-to-cancel-your-Evernote-subscription)
+[^close]: [Evernoteヘルプ：アカウントを完全に閉鎖する](https://help.evernote.com/hc/en-us/articles/360056549574-Permanently-close-your-Evernote-account)
+[^privacy]: [Evernote：プライバシーポリシー](https://evernote.com/ja-jp/privacy/policy)
+[^terms]: [Evernote：サービス利用規約](https://evernote.com/ja-jp/legal/terms-of-service)

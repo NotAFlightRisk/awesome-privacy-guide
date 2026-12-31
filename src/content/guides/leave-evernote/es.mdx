@@ -1,0 +1,121 @@
+---
+title: "Cómo dejar Evernote sin perder ninguna nota"
+description: "Exporta tus notas de Evernote sin sorpresas: qué texto descifrar antes, cómo no mezclar tus libretas, qué apps abren el archivo y qué comprobar después."
+source: "17a54f5b42a9bdda"
+sha: "18dd2be327dbfe0b5835e4ba5e9a3563b5e749ec"
+---
+
+<Short>
+Puedes exportar gratis todo lo que tienes en Evernote, pero solo desde su app para Mac o Windows. Antes, [descifra el texto que hayas cifrado](#unlock), porque, si no, saldrá ilegible en la exportación. Después, [exporta las libretas de una en una](#export), ya que el archivo no dice de qué libreta salió cada nota. [Prueba con tu libreta más caótica](#try-one) en la app nueva antes de pasar las demás y, si esa app es Joplin, [activa su cifrado](#joplin-encryption) antes de sincronizar. Puedes dejar de pagar ya mismo, pero espera más o menos un mes antes de [cerrar la cuenta](#close), porque, una vez cerrada, no habrá forma de recuperar tus notas.
+</Short>
+
+## Antes de exportar
+
+La <Swap product="evernote">página de alternativas a Evernote</Swap> explica quién puede leer tus notas mientras las tienes en Evernote. Empieza por estas tres cosas, porque para todas necesitas Evernote.
+
+<Tip id="desktop-app" priority="essential" effort={10} title="Busca un Mac o un PC con Windows">
+Desde el teléfono o desde Evernote en el navegador no se puede exportar[^export]. Si no tienes un equipo en el que funcione la app, pide uno prestado por una tarde. La app descarga todas tus notas en ese equipo[^offline], así que espera a que termine antes de empezar. Si es prestado, cierra la sesión de Evernote al acabar y no dejes en él los archivos que hayas exportado.
+
+Si tienes el plan gratuito, es probable que Evernote te pida primero que desvincules el teléfono, porque solo te permite un dispositivo a la vez y la web cuenta como uno[^devices]. Puedes aceptar sin miedo, porque tus notas siguen en tu cuenta y más adelante puedes volver a vincular el teléfono.
+</Tip>
+
+<Tip id="unlock" priority="essential" effort={10} title="Descifra el texto que hayas cifrado">
+Evernote te deja cifrar parte de una nota con una frase de contraseña, y esa parte sigue cifrada en la exportación. Ni Joplin ni Obsidian ni Standard Notes pueden descifrarla por ti. Cuando importamos en Joplin un archivo de prueba nuestro, la parte cifrada se convirtió en una sola línea larguísima de letras al azar, y el importador de Obsidian deja lo mismo en un recuadro titulado «Encrypted content» (contenido cifrado)[^obsidian-crypt].
+
+Para encontrar esas notas, escribe `encryption:` en el buscador de Evernote[^search]. En cada una, haz clic en la flecha del texto cifrado y elige «Descifrar de forma permanente»[^encrypt]. Si has olvidado la frase de contraseña, Evernote no tiene ninguna copia[^encrypt]. El resto de la nota sí pasará a la app nueva, pero esa parte no podrá leerla nadie.
+</Tip>
+
+<Tip id="due-dates" priority="optional" effort={10} title="Apunta en tu calendario las fechas que importan">
+Al importarla, una tarea con fecha límite puede quedarse en una simple casilla de verificación. Eso es lo que hizo Joplin con nuestro archivo de prueba, y sin avisar. Por eso, antes de cambiar de app, repasa tus tareas y recordatorios y apunta en tu calendario todo lo que tenga un plazo de verdad.
+</Tip>
+
+## Exporta tus notas
+
+<Tip id="export" priority="essential" effort={30} title="Exporta las libretas de una en una">
+El formato propio de Evernote se llama ENEX, y es el que saben leer otras apps. Un archivo ENEX contiene el texto, los archivos adjuntos, las etiquetas y las fechas de cada nota, pero nada que indique en qué libreta estaba[^enex]. Lo que hacen Joplin y Cryptee es crear una libreta o una carpeta por cada archivo ENEX[^joplin-import][^cryptee], así que, si lo exportas todo en un solo archivo, acabarás con una única libreta enorme.
+
+<Steps>
+1. Haz clic en los tres puntos que hay junto a una libreta y elige «Exportar libreta…»[^obsidian-import].
+2. Elige ENEX como formato, marca todos los atributos que te ofrezca, como «Etiquetas» y «Fecha de creación», y selecciona el tamaño de archivo más grande. Si una libreta supera ese tamaño, se divide en varios archivos[^export], y Joplin convertiría cada uno en una libreta distinta[^joplin-import].
+3. Comprueba que el archivo se llama igual que la libreta y, si no, cámbiale el nombre.
+4. Haz lo mismo con las demás. No selecciones las notas a mano, porque así no puedes exportar más de 100 a la vez[^export].
+</Steps>
+
+Si agrupas tus libretas en pilas, apunta qué libretas hay en cada una, porque las pilas no se pueden exportar[^stacks]. Además, las etiquetas que tengas dentro de otras salen todas al mismo nivel, en una sola lista[^obsidian-import]. Obsidian puede volver a crear una pila si en el nombre del archivo pones primero el de la pila y luego el de la libreta, con `@@@` en medio, como en `Trabajo@@@Reuniones.enex`[^obsidian-import].
+</Tip>
+
+<Tip id="readable-copy" priority="optional" effort={15} title="Guarda otra copia que se abra en el navegador">
+Exporta las libretas otra vez, ahora como HTML de varias páginas. Tendrás una página web por cada nota, una carpeta con todos los archivos adjuntos y un índice con enlaces a todo[^export]. No hace falta ninguna app para abrir esta copia, así que podrás consultar cualquier nota cuando ya haga tiempo que cerraste la cuenta, aunque se haya perdido en la importación.
+
+Ninguna de las dos copias está cifrada, y a estas alturas eso incluye el texto que has descifrado. Guárdalas en un [disco cifrado](/es/guias/encrypt-your-devices/), y no en tu carpeta de descargas.
+</Tip>
+
+## Elige a qué app te cambias
+
+Estas son las apps de la lista de Awesome Privacy que explican cómo traer tus notas desde Evernote y que además puedes usar en el teléfono:
+
+<Picks section="Digital Notes" skip={['turtle', 'notable', 'logseq', 'vnote', 'poznote']} />
+
+<App name="Joplin" /> es la más parecida a lo que ya conoces, con libretas, etiquetas y archivos adjuntos. Es gratis y se sincroniza a través de un servicio de almacenamiento que quizá ya tengas, como Dropbox, OneDrive o Nextcloud[^joplin-sync]. Evernote puede buscar palabras dentro de tus fotos y tus documentos escaneados[^ev-search]. Eso se pierde al cambiar de app, pero Joplin puede volver a leerlos si activas su propio reconocimiento de texto[^joplin-import].
+
+<App name="Standard Notes" /> usa <Term slug="e2ee">cifrado de extremo a extremo</Term> desde el principio, pero mira antes los planes. El gratuito solo admite texto sin formato[^sn-plans], así que con ese plan se pierden el formato y las imágenes al importar tus notas[^sn-code]. Para conservar el formato necesitas el plan de 90 dólares al año, y para guardar archivos, el de 120[^sn-plans]. Además, Standard Notes rechaza las notas de más de 3 MB, que casi siempre son recortes de páginas web[^sn-import].
+
+<App name="Obsidian" /> guarda las notas como archivos de texto normales en una carpeta de tu equipo, así que puedes abrirlas con cualquier editor de texto. Esa carpeta no está cifrada. El servicio de sincronización de Obsidian, que es de pago, sí cifra tus notas de forma predeterminada[^obsidian-sync], pero si en su lugar pones la carpeta en Dropbox, [Dropbox puede leerla](/es/guias/cloud-storage/). Para abrir un archivo de Evernote necesitas Importer, el complemento oficial[^obsidian-import].
+
+<App name="Cryptee" /> cifra tus notas en el navegador antes de subirlas. Cada archivo que importes tiene que ocupar menos de unos 50 MB[^cryptee], así que, si una libreta es grande, puede que tengas que seleccionar sus notas y exportarlas en tandas de 100 como máximo.
+
+## Pasa tus notas y compruébalo todo
+
+<Tip id="try-one" priority="essential" effort={20} title="Prueba primero con tu libreta más caótica">
+Elige la que tenga los recortes de páginas web, los PDF escaneados y las tablas, e importa solo esa. Luego abre unas cuantas notas en las dos apps, una al lado de la otra, y comprueba lo siguiente:
+
+- Las imágenes y los PDF se abren.
+- Una nota antigua conserva su fecha original.
+- El número de notas coincide.
+- Los enlaces entre notas llevan al sitio correcto. La exportación no dice a qué nota apunta cada enlace, así que Joplin tiene que adivinarlo por el título y, cuando no lo consigue, deja el enlace antiguo de Evernote[^joplin-import].
+
+Si te importan los colores y los tipos de letra, Joplin puede importar el archivo ENEX como HTML en lugar de Markdown, y así se conservan[^joplin-import]. Cuando esa libreta haya quedado a tu gusto, pasa las demás y compara el número de notas cada vez. A veces los importadores se saltan alguna, así que, aunque solo falten unas pocas, vale la pena averiguar cuáles.
+</Tip>
+
+<Tip id="joplin-encryption" priority="essential" effort={10} title="En Joplin, activa el cifrado antes de sincronizar">
+El cifrado de Joplin viene desactivado[^joplin-e2ee]. Si conectas Dropbox sin activarlo, Dropbox recibe una copia legible de todas tus notas, que es el mismo problema que tenías con Evernote. Abre la configuración de Joplin en tu equipo, ve a «Cifrado», elige «Activar cifrado» y solo después configura la sincronización. Activa el cifrado en un solo dispositivo y deja que los demás lo reciban al sincronizarse[^joplin-e2ee].
+
+Guarda en tu [gestor de contraseñas](/es/guias/password-manager/) la contraseña que elijas para el cifrado, porque no se puede recuperar[^joplin-e2ee].
+</Tip>
+
+## Deja Evernote
+
+<Tip id="stop-paying" priority="optional" effort={5} title="Cancela el plan ya, no cuando hayas terminado">
+Cuando se acaba un plan de pago, no pierdes nada. La cuenta vuelve al plan gratuito al final del periodo de facturación, y puedes seguir abriendo, editando y exportando todas tus notas. Lo único que no puedes hacer es añadir notas nuevas si tienes más de 50[^cancel].
+
+Inicia sesión en la web, abre «Facturación» (Billing) en la configuración de tu cuenta, elige «Administrar» (Manage) y luego «Cancelar plan» (Cancel plan). Cerca del final hay un botón que dice «Cancelar y perder todas las ventajas» (Cancel and lose all benefits), pero se refiere a las funciones de pago, no a tus notas. Si tienes más de un dispositivo vinculado, a continuación tendrás que desvincularlos todos menos uno, así que deja vinculada la app del equipo desde el que estás exportando[^cancel]. Si pagas a través de Apple o de Google Play, cancela el plan allí[^cancel].
+</Tip>
+
+<Tip id="close" priority="essential" effort={10} title="Cierra la cuenta cuando ya no te haga falta volver a ella">
+Cuando hayas pasado todas tus notas, espera un mes, para que te dé tiempo a notar si falta algo. Si en ese tiempo no has tenido que volver a Evernote a buscar nada y todas las libretas tienen el número correcto de notas, entra en la configuración de tu cuenta, elige «Seguridad de la cuenta» (Account security) y luego «Cerrar cuenta» (Close account)[^close]. Al cerrarla se borran todas las notas, y el servicio de soporte de Evernote no puede deshacerlo. Antes de cerrarla tienes que cancelar cualquier plan de pago, aunque sea una prueba gratuita[^close]. Evernote puede conservar tus notas en sus propias copias de seguridad hasta 60 días[^privacy].
+
+También se borran las notas que hayas compartido, así que avisa a quien todavía las use. Quizá te tiente dejar la cuenta abierta para consultar las notas antiguas, pero Evernote puede cerrar las cuentas que lleven mucho tiempo sin usarse, y no dice cuánto es eso. Normalmente te avisará por correo al menos 30 días antes[^terms], pero eso solo sirve si todavía miras esa bandeja de entrada. Y si alguien consigue entrar en la cuenta antes de que la cierren, tendrá en sus manos años de notas tuyas.
+</Tip>
+
+[^export]: [Ayuda de Evernote: Exportar notas y libretas en formato ENEX o HTML](https://help.evernote.com/hc/en-us/articles/209005557-Export-Notes-and-Notebooks-as-ENEX-or-HTML)
+[^offline]: [Ayuda de Evernote: Acceder a las notas sin conexión](https://help.evernote.com/hc/en-us/articles/209005917-Access-notes-offline)
+[^devices]: [Ayuda de Evernote: Cómo funciona el límite de dispositivos](https://help.evernote.com/hc/en-us/articles/32039082181139-Understanding-Evernote-Free-plan-and-Starter-plan-limits-device-limit-explained)
+[^obsidian-crypt]: [Importer de Obsidian: Qué hace con el texto cifrado de Evernote](https://github.com/obsidianmd/obsidian-importer/blob/3.2.0/src/formats/evernote/utils/turndown-rules/encrypted-content-rule.ts)
+[^search]: [Ayuda de Evernote: Usar la sintaxis de búsqueda avanzada](https://help.evernote.com/hc/en-us/articles/208313828-Use-advanced-search-syntax)
+[^encrypt]: [Ayuda de Evernote: Cifrar texto dentro de una nota](https://help.evernote.com/hc/en-us/articles/209005547-Encrypt-text-in-a-note)
+[^enex]: [Evernote: Qué contiene un archivo ENEX](https://xml.evernote.com/pub/evernote-export4.dtd)
+[^joplin-import]: [Joplin: Importar y exportar notas](https://joplinapp.org/help/apps/import_export/)
+[^cryptee]: [Ayuda de Cryptee: Migrar desde Evernote](https://crypt.ee/help?article=migrate-from-evernote)
+[^stacks]: [Ayuda de Evernote: Combinar el contenido de dos cuentas](https://help.evernote.com/hc/en-us/articles/209004867-How-to-Merge-The-Contents-of-Two-Evernote-Accounts)
+[^obsidian-import]: [Ayuda de Obsidian: Importar desde Evernote](https://obsidian.md/es/help/import/evernote)
+[^ev-search]: [Ayuda de Evernote: Información general sobre la búsqueda](https://help.evernote.com/hc/en-us/articles/360040282613-Search-overview)
+[^joplin-sync]: [Joplin: Sincronización](https://joplinapp.org/help/apps/sync/)
+[^sn-plans]: [Standard Notes: Planes](https://standardnotes.com/plans)
+[^sn-code]: [Standard Notes: Su importador de Evernote](https://github.com/standardnotes/app/blob/main/packages/ui-services/src/Import/EvernoteConverter/EvernoteConverter.ts)
+[^sn-import]: [Ayuda de Standard Notes: Importar desde Evernote](https://standardnotes.com/help/10/how-can-i-import-my-notes-from-evernote)
+[^obsidian-sync]: [Ayuda de Obsidian: Seguridad y privacidad](https://obsidian.md/es/help/sync/security)
+[^joplin-e2ee]: [Joplin: Cifrado de extremo a extremo](https://joplinapp.org/help/apps/sync/e2ee/)
+[^cancel]: [Ayuda de Evernote: Cómo cancelar tu suscripción](https://help.evernote.com/hc/en-us/articles/115005949208-How-to-cancel-your-Evernote-subscription)
+[^close]: [Ayuda de Evernote: Cerrar tu cuenta de forma permanente](https://help.evernote.com/hc/en-us/articles/360056549574-Permanently-close-your-Evernote-account)
+[^privacy]: [Evernote: Política de privacidad](https://evernote.com/es-es/privacy/policy)
+[^terms]: [Evernote: Condiciones del servicio](https://evernote.com/es-es/legal/terms-of-service)
