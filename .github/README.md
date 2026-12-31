@@ -85,6 +85,13 @@ Evernote's export keeps locked text scrambled and forgets which notebook a note 
 <a href="https://awesomeprivacy.peng.ly/guides/leave-google-photos/"><b>How to leave Google Photos and keep your dates and albums</b></a><br>
 Google's export keeps dates in separate files, and deleting from Google Photos can delete from your phone too. What to do first, and in what order.<br>
 <sub>12 min read · 12 tips · basics · checked 31 Dec 2026</sub><br>
+<a href="https://awesomeprivacy.peng.ly/de/ratgeber/leave-google-photos/" title="Deutsch: Google Fotos exportieren und umziehen, samt Datum und Alben"><img src="https://flagcdn.com/40x30/de.png" width="20" alt="Deutsch"></a>
+<a href="https://awesomeprivacy.peng.ly/es/guias/leave-google-photos/" title="Español: Cómo dejar Google Fotos sin perder fechas ni álbumes"><img src="https://flagcdn.com/40x30/es.png" width="20" alt="Español"></a>
+<a href="https://awesomeprivacy.peng.ly/fr/guides/leave-google-photos/" title="Français: Quitter Google Photos sans perdre les dates ni les albums"><img src="https://flagcdn.com/40x30/fr.png" width="20" alt="Français"></a>
+<a href="https://awesomeprivacy.peng.ly/pt/guias/leave-google-photos/" title="Português: Como migrar do Google Fotos sem perder datas nem álbuns"><img src="https://flagcdn.com/40x30/br.png" width="20" alt="Português"></a>
+<a href="https://awesomeprivacy.peng.ly/it/guide/leave-google-photos/" title="Italiano: Come lasciare Google Foto senza perdere date e album"><img src="https://flagcdn.com/40x30/it.png" width="20" alt="Italiano"></a>
+<a href="https://awesomeprivacy.peng.ly/ru/guides/leave-google-photos/" title="Русский: Как перенести фото из Google Фото с датами и альбомами"><img src="https://flagcdn.com/40x30/ru.png" width="20" alt="Русский"></a>
+<a href="https://awesomeprivacy.peng.ly/ja/guides/leave-google-photos/" title="日本語: Google フォトから写真を移行する方法"><img src="https://flagcdn.com/40x30/jp.png" width="20" alt="日本語"></a>
 </td>
 </tr>
 <tr>
