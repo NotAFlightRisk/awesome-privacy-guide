@@ -17,7 +17,7 @@ checked: 2026-12-31
 ---
 
 <Short>
-Use a computer to [export the whole library with Google Takeout](#takeout), and give it a day or so. Google puts each photo's date and place in a separate little file, so [keep those files with the photos](#keep-together) and use the new app's own Takeout import, rather than uploading the pictures by themselves. [Shared albums](#shared-albums) and the [Locked Folder](#locked-folder) need saving separately. Don't delete anything from Google until you've [checked the copy](#check) and [turned off Google's backup on every phone and tablet](#backup-off), because otherwise the photos go from your phone as well.
+Use a computer to [export the whole library with Google Takeout](#takeout), and give it a day or so. Google puts each photo's date and place in a separate little file, so [keep those files with the photos](#keep-together) and use the new app's own Takeout import, rather than uploading the pictures by themselves. [Shared albums](#shared-albums) and the [Locked Folder](#locked-folder) need saving separately. Don't delete anything from Google until you've [checked what reached the new app](#check) and [turned off backup in Google Photos on every phone and tablet](#backup-off), because otherwise the photos go from your phone as well.
 </Short>
 
 ## Before you export
@@ -33,7 +33,7 @@ So open each one you care about on a computer, click the three dots and choose D
 <Tip id="locked-folder" priority="essential" effort={10} title="Move everything out of the Locked Folder">
 The Locked Folder is where Google Photos hides pictures behind your screen lock. If you never turned on backup for it, those pictures only exist on that phone, and uninstalling the app deletes them for good.[^locked]
 
-Google leaves them out when it copies a library to another service,[^transfer] and its instructions for the download don't say whether they're in there. Don't rely on it. Open <Path>Collections --> Locked</Path> on every phone or tablet you've used it on, and move out anything you want to keep. Be careful not to delete anything in there, because it skips the trash and goes for good.[^locked] What you move out will show up in your normal gallery again, so if you'd rather it wasn't there, copy it to a computer, put it somewhere [encrypted](/guides/encrypt-your-devices/), and then delete it from the phone.
+Google leaves them out when it copies a library to another service,[^transfer] and its instructions for the download don't say whether they're in there. Don't rely on it. Open <Path>Collections --> Locked</Path> on every phone or tablet you've used it on, and move out anything you want to keep. Be careful not to delete anything in there, because it skips the trash and goes for good.[^locked] What you move out will show up in your normal gallery again, so if you'd rather it wasn't there, copy it to a computer, put it somewhere [encrypted](/guides/encrypt-your-devices/), and once it's safely there, delete the one in your gallery.
 </Tip>
 
 <Tip id="backup-complete" priority="essential" effort={5} title="Let the backup finish, and look at its quality">
@@ -41,7 +41,7 @@ The export only has what's reached Google. Open the app on each phone and tablet
 
 Then open an old photo at photos.google.com and click the info button, which shows the quality it was saved in.[^quality] If it says Storage saver, Google will have shrunk most photos over 16 megapixels, and videos over 1080p,[^quality] and the export gives you the smaller version. If it says Express, photos have been shrunk to 3 megapixels.[^quality] If the original is still on your phone, that's the copy to keep.
 
-Avoid "Free up space on this device" from now on, because it deletes the phone's copies.[^free-up] Some Android phones also have a setting called Smart Storage, which clears backed-up photos off the phone by itself when it's nearly full.[^smart-storage] If yours does, turn it off in the phone's own settings, under <Path>Storage --> Free up space</Path>, then the menu and Settings.
+Avoid "Free up space on this device" from now on, because it deletes the phone's copies.[^free-up] Some Android phones also have a setting called Smart Storage, which clears backed-up photos off the phone by itself when it's nearly full.[^smart-storage] If yours does, turn it off in the phone's own settings, under <Path>Storage --> Free up space</Path>, then the menu and Settings. That page is for clearing files too, so go straight to its menu and don't press anything else.
 </Tip>
 
 ## Export the library
@@ -86,14 +86,14 @@ If you'd like a practice run, do a second, smaller export of two or three albums
 <Tip id="import" priority="essential" effort={30} title="Use the Takeout import, not the normal upload">
 Don't turn on backup in the new app on your phone until the import has finished, or you can get two copies of everything.[^ente-faq]
 
-In Ente, install the desktop app, because the phone app can't open a Takeout. Click Upload and then Google takeout, and choose the folder that has all the albums in it. When it asks where to put them, go for "Separate albums", because "A single album" tips everything into one. There's also a switch for including photos that your partner shared with you, which is on by default. Turn it off if they're moving their own library to Ente too, or you'll both have a copy.[^ente-import]
+In Ente, install the desktop app, because the phone app can't open a Takeout. Click Upload and then Google takeout, and choose the folder that has all the albums in it. When it asks where to put them, go for "Separate albums", because "A single album" tips everything into one. There's also a switch for including any photos that you saved from your partner's library, which is on by default. Turn it off if they're moving their own library to Ente too, or you'll both have a copy.[^ente-import]
 
 For Immich, its documentation points to a separate tool called immich-go.[^immich-cli] It runs from a command line, and you have to give it all the zips in one go so it can match each photo to its `.json` file.[^immich-go] It leaves out any photo that it can't find a `.json` file for, so add `--include-unmatched` to the command to bring those in as well.[^immich-go-options]
 
 The [shared albums](#shared-albums) that you downloaded one by one aren't part of either import. Unzip each one, and upload the photos in it as an album of their own.
 </Tip>
 
-<Tip id="check" priority="essential" effort={20} title="Check the oldest photos, not the newest">
+<Tip id="check" priority="essential" effort={20} title="Check scans and screenshots, not just camera photos">
 A photo from your phone's camera usually has the date saved inside it as well, so the ones to worry about are the photos that didn't come from a camera.[^ente-dates] Look at some scans, screenshots and pictures from WhatsApp, and compare their dates with the ones in Google Photos. Open one from a holiday to see that it still has its place on the map, and look through the shared albums you added by hand. Play some Live Photos too, because the moving part doesn't always come across,[^ente-import] and if it hasn't, you'll want the original from your phone.
 
 Ente also tells you how many files it skipped and how many failed. Click Review items to see which, and Retry failed uploads to have another go.[^ente-faq] If you're using Immich, read the report that immich-go prints at the end. You want to see 0 next to Errors and Pending.[^immich-go-report] It stops at the first error unless you tell it not to,[^immich-go-options] so if that happens, just run the same command again. It skips the photos that are already there.[^immich-go]
@@ -104,35 +104,35 @@ If the dates are wrong in Ente, importing it all again won't fix them, because i
 </Tip>
 
 <Tip id="phone-backup" priority="essential" effort={10} title="Let the new app back up your phone as well">
-The export won't have any photos you've taken since you asked for it,[^takeout] or anything that Google wasn't backing up. So once you've checked the import, turn on backup in the new app on your phone, and pick every folder (or album, on an iPhone) that you want to keep.
+The export won't have any photos you've taken since you asked for it,[^takeout] or anything that Google wasn't backing up. So once you've checked the import, turn on backup in the new app on every phone and tablet, and pick every folder (or album, on an iPhone) that you want backed up.
 
-In Ente, leave "Backup only new photos" switched off, because it ignores nearly everything that's on the phone already.[^ente-new] You won't get two of everything, since Ente skips a photo when it already has an identical copy with the same name.[^ente-faq]
+In Ente, leave "Backup only new photos" switched off, because it ignores nearly everything that's on the phone already.[^ente-new] With the import already in there, you won't get two of everything, since Ente skips a photo when it already has an identical copy with the same name.[^ente-faq]
 
 It'll take a while if there's a lot on there. <Path>Settings --> Backup --> Backup status</Path> shows what's still waiting, and any errors.[^ente-status] If you've got an iPhone, keep it plugged in with Ente open until it's done.[^ente-status]
 
-You can still end up with two copies of some photos, if Google only had the smaller versions of them. The "Similar images" tool in Ente's phone app finds those, once you've turned on Machine Learning in its settings.[^ente-similar] It also finds photos that only look alike, so go through them before you delete anything. If it really is the same photo twice, keep the one that's the bigger file.
+You can still end up with two copies of some photos, if Google only had the smaller versions of them. The "Similar images" tool in Ente's phone app finds those, once you've turned on Machine Learning in its settings.[^ente-similar] It also finds photos that only look alike, so go through them before you delete anything. If it really is the same photo twice, delete the smaller file from Ente and keep the bigger one.
 </Tip>
 
 ## Leave Google Photos
 
 <Tip id="second-copy" priority="essential" effort={15} title="Put the export on a drive before you delete anything">
-Google has been your backup up to now, whether you thought of it that way or not. Before you give that up, copy the Takeout zips and any shared albums you downloaded to an external drive. If you're going to [encrypt the drive](/guides/encrypt-your-devices/#backups-and-drives), do it before you copy anything, because that can wipe what's on it.[^apple-encrypt] If you ever go off the new app, you can start again from those zips.
+Google has been your backup up to now, whether you thought of it that way or not. Before you give that up, copy the Takeout zips and any shared albums you downloaded to an external drive. If you're going to [encrypt the drive](/guides/encrypt-your-devices/#backups-and-drives), do it while the drive's still empty, because that can wipe what's on it.[^apple-encrypt] If you ever go off the new app, you can start again from those zips.
 </Tip>
 
-<Tip id="backup-off" priority="essential" effort={5} title="Turn off Google's backup on every device first">
+<Tip id="backup-off" priority="essential" effort={5} title="Turn off Google Photos backup before you delete">
 When you delete a photo from Google Photos, it also goes from any phone or tablet where the Google Photos app has backup turned on.[^delete] People find this out by clearing their Google storage and then opening their camera roll. Google says that photos you've downloaded from Google Photos onto an iPhone, an iPad or some Android phones can go too. It doesn't say whether turning backup off stops that, so don't count on those as your only copy.[^delete]
 
-On each one, wait until the new app has [finished its own backup](#phone-backup). Then open Google Photos, tap your profile picture and go to <Path>Photos settings --> Backup</Path> ("Google Photos settings" on an iPhone), and turn it off.[^backup] Don't forget the old tablet in the drawer. Leave Google's backup off for good, because if you turn it back on after deleting, it can upload the photos again or delete the phone's copy to match.[^delete]
+On each phone and tablet, wait until the new app has [finished its own backup](#phone-backup). Then open Google Photos, tap your profile picture and go to <Path>Photos settings --> Backup</Path> ("Google Photos settings" on an iPhone), and turn it off.[^backup] Don't forget the old tablet in the drawer. Leave backup off in Google Photos for good, because if you turn it back on after deleting, it can upload the photos again or delete the phone's copy to match.[^delete]
 </Tip>
 
-<Tip id="delete" priority="optional" effort={60} title="Delete them from a computer, a month later">
-Give it a month, in case something's missing. Before you start, tell anyone you share albums or your whole library with, so they can save the photos they want to keep. Yours disappear from there too.[^delete][^partner]
+<Tip id="delete" priority="optional" effort={60} title="Delete from Google Photos a month after moving">
+Once everything's in the new app, give it a month, in case something's missing. Before you start, tell anyone you share albums or your whole library with, so they can save the photos they want to keep. Yours disappear from there too.[^delete][^partner]
 
-Do it at photos.google.com on a computer, because deleting in the Google Photos app takes the phone's copy too.[^delete] Start by deleting just one photo that's also on your phone. Wait a few minutes with the phone on Wi-Fi, then look for it in the phone's own gallery. If Google Photos is the only gallery on your Android phone, look under <Path>Collections --> On this device</Path>. Only carry on if it's still there.[^delete]
+Delete them at photos.google.com on a computer, because deleting in the Google Photos app takes the phone's copy too.[^delete] Start by deleting just one photo there, and pick one that's on your phone as well. Wait a few minutes with the phone on Wi-Fi, then look for it in the phone's own gallery. If Google Photos is the only gallery on your Android phone, look under <Path>Collections --> On this device</Path>. Only carry on if it's still there. If it isn't, restore it from the trash and check that backup's off in Google Photos on that phone.[^delete]
 
-There's no button for selecting everything. Click the tick on the newest photo, scroll down a good way, then hold Shift and click another one to select everything in between.[^proton] Do it in chunks. They stay in the trash for 30 days (some guides still say 60), and after that, they can't be recovered.[^delete] Watch out for a message that offers to "Delete permanently". It means the trash is full, so anything you delete that way is gone at once, without the 30 days.[^delete]
+There's no button for selecting everything. Click the tick on the newest photo, scroll down a good way, then hold Shift and click another one to select everything in between.[^proton] Click Move to trash, then do the next chunk. They stay in the trash for 30 days (some guides still say 60), and after that, they can't be recovered.[^delete] Watch out for a message that offers to "Delete permanently". It means the trash is full, so anything you delete that way is gone at once, without the 30 days.[^delete]
 
-You can uninstall the app once you've [moved everything out of the Locked Folder](#locked-folder). If you'd rather leave the photos where they are, don't forget about them completely, because Google can delete a library that hasn't been used for two years, unless you pay for Google One.[^inactive]
+You can uninstall the app once you've [moved everything out of the Locked Folder](#locked-folder). If you'd rather leave your library with Google, don't forget about it completely, because Google can delete one that hasn't been used for two years, unless you pay for Google One.[^inactive]
 </Tip>
 
 [^storage]: [Google Drive Help: How your Google storage works](https://support.google.com/drive/answer/9312312?hl=en)
