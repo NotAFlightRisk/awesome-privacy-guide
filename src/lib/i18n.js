@@ -13,6 +13,9 @@ const readYaml = (file) => parse(readFileSync(resolve(process.cwd(), file), 'utf
 export const ui = readYaml('src/i18n/ui.yml');
 const overrides = readYaml('src/i18n/overrides.yml');
 
+/** Topics that got a better name after their page went live, and the address it stays at */
+export const addresses = readYaml('src/i18n/addresses.yml');
+
 const caches = new Map();
 const cacheFor = (lang) => {
   if (!caches.has(lang)) caches.set(lang, readCache(lang));

@@ -56,7 +56,7 @@ O bloqueador só funciona na rede da sua casa. Nos dados móveis ou no Wi-Fi de 
 <Tip id="broken" priority="essential" effort={5} title="Se algo quebrar, libere só o necessário">
 De vez em quando, uma lista de bloqueio pega um domínio de que um site ou app precisa para funcionar. O registro de consultas do bloqueador mostra as consultas que ele recebeu e marca as que bloqueou,[^agh-faq] então encontre o que ele bloqueou no momento em que o problema começou e libere esse domínio, a não ser que ele seja claramente um servidor de anúncios. Às vezes é preciso liberar mais de um, então confira o registro de novo depois. No Pi-hole, `pihole allow` seguido do domínio faz isso pela linha de comando, e `pihole disable 5m` pausa todo o bloqueio por cinco minutos, o que é um jeito rápido de ver se o problema era mesmo o bloqueador.[^ph-cmd]
 
-Se você for usar mais listas de bloqueio da seção Listas de Bloqueio de Host da lista, adicione uma de cada vez, para saber qual delas foi a culpada quando algo parar de funcionar.
+Se você for usar mais listas de bloqueio da seção Listas de bloqueio de domínios da lista, adicione uma de cada vez, para saber qual delas foi a culpada quando algo parar de funcionar.
 
 <Picks section="Host Block Lists" skip={['no-google', 'iblocklist']} level={4} />
 </Tip>

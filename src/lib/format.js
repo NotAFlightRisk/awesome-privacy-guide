@@ -30,6 +30,6 @@ export const list = (items, lang, max = items.length) => {
 /** "Bitwarden, KeePass +3", for tight spots like index rows */
 export const shortList = (items, lang, max = items.length) => {
   const rest = items.length - max;
-  const shown = new Intl.ListFormat(locale(lang), { type: 'unit', style: 'short' }).format(items.slice(0, max));
+  const shown = items.slice(0, max).join(lang === 'ja' ? '、' : ', ');
   return rest > 0 ? `${shown}\u00a0+${rest}` : shown;
 };

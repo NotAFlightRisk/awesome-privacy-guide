@@ -2,7 +2,7 @@ import { getModel } from './data/model.js';
 import { getGuides, inLanguage } from './data/guides.js';
 import { published as languages } from './published.js';
 import { routeWords } from '../i18n/routes.js';
-import { tr } from './i18n.js';
+import { addresses, tr } from './i18n.js';
 import { slugify } from './slug.js';
 
 const LATIN = new Set(['en', 'de', 'es', 'fr', 'pt', 'it']);
@@ -15,7 +15,7 @@ const memo = (fn) => {
 const localSlugs = memo((lang) => {
   const slugs = new Map();
   const pick = (name, english, taken) => {
-    const local = LATIN.has(lang) ? slugify(tr(lang, name)) : '';
+    const local = LATIN.has(lang) ? (addresses[lang]?.[name] ?? slugify(tr(lang, name))) : '';
     const slug = local && !taken.has(local) ? local : english;
     if (taken.has(slug)) throw new Error(`Two pages want /${slug}/ in ${lang}`);
     taken.add(slug);
