@@ -17,7 +17,7 @@ checked: 2026-12-31
 ---
 
 <Short>
-Use a computer to [export the whole library with Google Takeout](#takeout), and give it a day or so. Google puts each photo's date and place in a separate little file, so [keep those files with the photos](#keep-together) and use the new app's own Takeout import, rather than uploading the pictures by themselves. [Shared albums](#shared-albums) and the [Locked Folder](#locked-folder) need saving separately. Don't delete anything from Google until you've [checked the copy](#check) and [turned off backup on every phone](#backup-off), because otherwise the photos go from your phone as well.
+Use a computer to [export the whole library with Google Takeout](#takeout), and give it a day or so. Google puts each photo's date and place in a separate little file, so [keep those files with the photos](#keep-together) and use the new app's own Takeout import, rather than uploading the pictures by themselves. [Shared albums](#shared-albums) and the [Locked Folder](#locked-folder) need saving separately. Don't delete anything from Google until you've [checked the copy](#check) and [turned off Google's backup on every phone and tablet](#backup-off), because otherwise the photos go from your phone as well.
 </Short>
 
 ## Before you export
@@ -27,13 +27,13 @@ The <Swap product="google-photos">Google Photos alternatives page</Swap> covers 
 <Tip id="shared-albums" priority="essential" effort={15} title="Download the shared albums you want to keep">
 An album that somebody else shared with you isn't in your export, unless you've saved its photos to your own library. Albums that you've shared with other people might be, but according to Ente they sometimes come out with photos missing.[^ente-faq]
 
-So open each one you care about on a computer, click the three dots and choose Download all.[^ente-faq] It saves a zip for that album. The same goes for photos you can only see because your partner shares their library with you. Save them to your account first, or have your partner export their own.[^ente-faq]
+So open each one you care about on a computer, click the three dots and choose Download all.[^ente-faq] It saves a zip for that album. Photos that you can only see because your partner shares their library with you aren't in the export either. Save them to your account first, or have your partner export their own.[^ente-faq]
 </Tip>
 
-<Tip id="locked-folder" priority="essential" effort={10} title="Empty the Locked Folder before you uninstall anything">
+<Tip id="locked-folder" priority="essential" effort={10} title="Move everything out of the Locked Folder">
 The Locked Folder is where Google Photos hides pictures behind your screen lock. If you never turned on backup for it, those pictures only exist on that phone, and uninstalling the app deletes them for good.[^locked]
 
-Google leaves them out when it copies a library to another service,[^transfer] and its instructions for the download don't say whether they're in there. Don't rely on it. Open <Path>Collections --> Locked</Path> on every phone or tablet you've used it on, and move out anything you want to keep.[^locked] It'll show up in your normal gallery again, so if you'd rather it didn't stay there, copy it to a computer and put it somewhere [encrypted](/guides/encrypt-your-devices/).
+Google leaves them out when it copies a library to another service,[^transfer] and its instructions for the download don't say whether they're in there. Don't rely on it. Open <Path>Collections --> Locked</Path> on every phone or tablet you've used it on, and move out anything you want to keep. Be careful not to delete anything in there, because it skips the trash and goes for good.[^locked] What you move out will show up in your normal gallery again, so if you'd rather it wasn't there, copy it to a computer and put it somewhere [encrypted](/guides/encrypt-your-devices/).
 </Tip>
 
 <Tip id="backup-complete" priority="essential" effort={5} title="Let the backup finish, and look at its quality">
@@ -47,7 +47,7 @@ Avoid "Free up space on this device" from now on, because it deletes the phone's
 ## Export the library
 
 <Tip id="takeout" priority="essential" effort={20} title="Ask Google Takeout for everything at once">
-You need a computer with plenty of free space, or an external drive. A photo that's in three albums gets copied into all three folders, so the download can be far bigger than the size Google shows you. Ente's example is a 30 GB library that comes out as 100 GB,[^ente-faq] and you'll need room for the unzipped copy too.
+You need a computer with plenty of free space, either on its own disk or on an external drive. A photo that's in three albums gets copied into all three folders, so the download can be far bigger than the size Google shows you. Ente's example is a 30 GB library that comes out as 100 GB,[^ente-faq] and you'll need room for the unzipped copy too.
 
 <Steps>
 1. Go to [takeout.google.com](https://takeout.google.com) and click Deselect all, then tick Google Photos and nothing else. Leave it on "All photo albums included".[^ente-import]
@@ -75,7 +75,7 @@ These are the photo apps on the Awesome Privacy list. Both have phone apps that 
 
 <App name="Ente Photos" /> is the one for most people, because there's nothing to run yourself. Your photos are <Term slug="e2ee">end-to-end encrypted</Term>, so Ente can't look at them.[^ente-arch] The first 10 GB is free,[^ente-faq] and you pay for more than that. Expect to need a bit more space than Google says you're using, since Google doesn't count photos you backed up in the smaller size before June 2021.[^ente-faq][^quality]
 
-<App name="Immich" /> looks and works a lot like Google Photos, but it's <Term slug="self-hosting">self-hosted</Term>. It wants a computer that's always on, with at least 6 GB of memory and preferably Linux.[^immich-req] If that computer's only drive dies, your photos go with it, so Immich tells you to keep [three copies, one of them somewhere else](/guides/backups/).[^immich-backup] Don't pick this one unless you'd enjoy looking after it.
+<App name="Immich" /> looks and works a lot like Google Photos, but it's <Term slug="self-hosting">self-hosted</Term>. It wants a computer that's always on, with at least 6 GB of memory (RAM) and preferably Linux.[^immich-req] If that computer's only drive dies, your photos go with it, so Immich tells you to keep [three copies, one of them somewhere else](/guides/backups/).[^immich-backup] Don't pick this one unless you'd enjoy looking after it.
 
 ## Move in and check
 
@@ -86,11 +86,11 @@ If you'd like a practice run, do a second, smaller export of two or three albums
 <Tip id="import" priority="essential" effort={30} title="Use the Takeout import, not the normal upload">
 Don't turn on backup in the new app on your phone until the import has finished, or you can get two copies of everything.[^ente-faq]
 
-In Ente, install the desktop app, because the phone app can't open a Takeout. Click Upload and then Google takeout, and choose the folder that has all the albums in it. When it asks where to put them, go for "Separate albums", because "Single album" tips everything into one. It also asks whether to include photos your partner shared with you. Say no if they're moving their own library to Ente too, or you'll both have a copy.[^ente-import]
+In Ente, install the desktop app, because the phone app can't open a Takeout. Click Upload and then Google takeout, and choose the folder that has all the albums in it. When it asks where to put them, go for "Separate albums", because "Single album" tips everything into one. There's also a switch for including photos that your partner shared with you, which is on by default. Turn it off if they're moving their own library to Ente too, or you'll both have a copy.[^ente-import]
 
 For Immich, its documentation points to a separate tool called immich-go.[^immich-cli] It runs from a command line, and you have to give it all the zips in one go so it can match each photo to its `.json` file.[^immich-go] It leaves out any photo that it can't find a `.json` file for, so add `--include-unmatched` to the command to bring those in as well.[^immich-go-options]
 
-The [shared albums](#shared-albums) that you downloaded one by one aren't part of either import. Unzip each of them, and upload it as an album of its own.
+The [shared albums](#shared-albums) that you downloaded one by one aren't part of either import. Unzip each one, and upload the photos in it as an album of their own.
 </Tip>
 
 <Tip id="check" priority="essential" effort={20} title="Check the oldest photos, not the newest">
@@ -100,7 +100,7 @@ Ente also tells you how many files it skipped and how many failed. Click Review 
 
 Don't delete anything from Google until you know what happened to every photo that failed or got skipped. Don't expect the totals to match Google's exactly, because a photo you've edited comes through twice, once as the original and once as the edit.[^ente-faq]
 
-If the dates are wrong, importing it all again won't fix them, because Ente skips anything it already has.[^ente-import] Select those photos in the desktop app and use Fix time instead.[^ente-dates]
+If the dates are wrong in Ente, importing it all again won't fix them, because it skips anything it already has.[^ente-import] Select those photos in the desktop app and use Fix time instead.[^ente-dates]
 </Tip>
 
 <Tip id="phone-backup" priority="essential" effort={10} title="Let the new app back up your phone as well">
@@ -116,11 +116,11 @@ You can still end up with two copies of some photos, if Google only had the smal
 ## Leave Google Photos
 
 <Tip id="second-copy" priority="essential" effort={15} title="Put the export on a drive before you delete anything">
-Google has been your backup up to now, whether you thought of it that way or not. Before you give that up, copy the Takeout zips and any shared albums you downloaded to an external drive, and [encrypt it](/guides/encrypt-your-devices/). If you ever go off the new app, you can start again from those zips.
+Google has been your backup up to now, whether you thought of it that way or not. Before you give that up, copy the Takeout zips and any shared albums you downloaded to an external drive. If you're going to [encrypt the drive](/guides/encrypt-your-devices/#backups-and-drives), do it before you copy anything, because that can wipe what's on it.[^apple-encrypt] If you ever go off the new app, you can start again from those zips.
 </Tip>
 
-<Tip id="backup-off" priority="essential" effort={5} title="Turn off backup on every phone and tablet first">
-When you delete a photo from Google Photos, it also goes from any phone or tablet that has backup turned on.[^delete] People find this out by clearing their Google storage and then opening their camera roll.
+<Tip id="backup-off" priority="essential" effort={5} title="Turn off Google's backup on every device first">
+When you delete a photo from Google Photos, it also goes from any phone or tablet where the Google Photos app has backup turned on.[^delete] People find this out by clearing their Google storage and then opening their camera roll.
 
 On each one, wait until the new app has [finished its own backup](#phone-backup). Then open Google Photos, tap your profile picture and go to <Path>Photos settings --> Backup</Path> ("Google Photos settings" on an iPhone), and turn it off.[^backup] Don't forget the old tablet in the drawer. Leave Google's backup off for good, because if you turn it back on after deleting, it can upload the photos again or delete the phone's copy to match.[^delete]
 </Tip>
@@ -128,11 +128,11 @@ On each one, wait until the new app has [finished its own backup](#phone-backup)
 <Tip id="delete" priority="optional" effort={60} title="Delete them from a computer, a month later">
 Give it a month, in case something's missing. Before you start, tell anyone you share albums or your whole library with, so they can save the photos they want to keep. Yours disappear from there too.[^delete][^partner]
 
-Do it at photos.google.com on a computer, because deleting in the app takes the phone's copy too.[^delete] Start with one photo that's also on your phone. Wait a few minutes with the phone on Wi-Fi, then look for it in the phone's own gallery, and only carry on if it's still there.[^delete]
+Do it at photos.google.com on a computer, because deleting in the Google Photos app takes the phone's copy too.[^delete] Start by deleting just one photo that's also on your phone. Wait a few minutes with the phone on Wi-Fi, then look for it in the phone's own gallery. If Google Photos is the only gallery on your Android phone, look under <Path>Collections --> On this device</Path>. Only carry on if it's still there.[^delete]
 
 There's no button for selecting everything. Click the tick on the newest photo, scroll down a good way, then hold Shift and click another one to select everything in between.[^proton] Do it in chunks. They stay in the trash for 30 days (some guides still say 60), and after that, they can't be recovered.[^delete] Watch out for a message that offers to "Delete permanently". It means the trash is full, so anything you delete that way is gone at once, without the 30 days.[^delete]
 
-You can uninstall the app once the [Locked Folder](#locked-folder) is empty. If you'd rather leave the photos where they are, don't forget about them completely, because Google can delete a library that hasn't been used for two years, unless you pay for Google One.[^inactive]
+You can uninstall the app once you've [moved everything out of the Locked Folder](#locked-folder). If you'd rather leave the photos where they are, don't forget about them completely, because Google can delete a library that hasn't been used for two years, unless you pay for Google One.[^inactive]
 </Tip>
 
 [^storage]: [Google Drive Help: How your Google storage works](https://support.google.com/drive/answer/9312312?hl=en)
@@ -157,6 +157,7 @@ You can uninstall the app once the [Locked Folder](#locked-folder) is empty. If 
 [^ente-similar]: [Ente Help: Remove similar images](https://ente.com/help/photos/features/albums-and-organization/storage-optimization#remove-similar-images)
 [^immich-go-report]: [immich-go: The report it prints](https://github.com/simulot/immich-go/blob/v0.32.0/internal/assettracker/tracker.go)
 [^ente-dates]: [Ente Help: Metadata and editing](https://ente.com/help/photos/faq/metadata-and-editing)
+[^apple-encrypt]: [Apple: Encrypt a storage device with a password](https://support.apple.com/guide/disk-utility/dskutl35612/mac)
 [^delete]: [Google Photos Help: Delete photos and videos](https://support.google.com/photos/answer/6128858?hl=en)
 [^partner]: [Google Photos Help: Set up partner sharing](https://support.google.com/photos/answer/7378858?hl=en)
 [^proton]: [Proton: How to delete all photos from Google Photos](https://proton.me/blog/delete-all-photos-from-google-photos)
