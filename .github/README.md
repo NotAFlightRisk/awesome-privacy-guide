@@ -62,6 +62,16 @@ Find out what leaked, change any password you reused, and watch for the scam tha
 <table>
 <tr>
 <td width="260" valign="top">
+<a href="https://awesomeprivacy.peng.ly/guides/leave-evernote/"><img src="https://awesomeprivacy.peng.ly/og/d/leave-evernote.jpg" width="260" alt="How to leave Evernote without losing any notes"></a>
+</td>
+<td valign="top">
+<a href="https://awesomeprivacy.peng.ly/guides/leave-evernote/"><b>How to leave Evernote without losing any notes</b></a><br>
+Evernote's export keeps locked text scrambled and forgets which notebook a note was in. What to fix first, which apps can open the file and what to check.<br>
+<sub>6 min read · 9 tips · basics · checked 31 Dec 2026</sub><br>
+</td>
+</tr>
+<tr>
+<td width="260" valign="top">
 <a href="https://awesomeprivacy.peng.ly/guides/switch-to-linux/"><img src="https://awesomeprivacy.peng.ly/og/d/switch-to-linux.jpg" width="260" alt="Switch from Windows to Linux without losing your files"></a>
 </td>
 <td valign="top">
