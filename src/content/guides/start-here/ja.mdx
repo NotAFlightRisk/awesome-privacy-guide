@@ -1,8 +1,8 @@
 ---
 title: "ネットのプライバシー対策、何から始める？"
 description: "ネットでプライバシーと個人情報を守るために、最初の1時間でやっておきたい4つの対策と、次に何をするかを決める3つの質問、よく勧められるのにやらなくていい対策を紹介します。"
-source: "809c1e23786fe229"
-sha: "aaf1278b4d7d7465eda19e95d5710a525852f2ee"
+source: "669f6b758d876381"
+sha: "db17b26faeb0784eedad0d1ed6f1a21c7e0043ca"
 ---
 
 <Short>
@@ -49,7 +49,7 @@ sha: "aaf1278b4d7d7465eda19e95d5710a525852f2ee"
 </Tip>
 
 <Tip id="content-blocker" priority="essential" effort={5} title="コンテンツブロッカーを1つ入れる">
-多くのウェブサイトは、ほかの会社の<Term slug="tracker">トラッカー</Term>を読み込んでいて、トラッカーはそのサイトでのあなたの行動を記録します。コンテンツブロッカーは、自分のリストに載っているトラッカーを、そもそも読み込ませません。<App name="uBlock Origin" />は広告、トラッカー、マルウェアを配布するサイトをブロックし、パソコンでもAndroidでも、Firefoxで使うのがいちばん効果的です[^ubo]。Chromeではすでに完全版が無効になり、Microsoftも2026年末までにEdgeで同じことを進めているので、どちらでも使えるのは、新しい仕様向けに作られたuBlock Origin Liteになります[^mv2][^ubo]。Safari向けに用意されているのも、このLite版です[^ubol]。Braveは独自の「シールド」でトラッカーと広告をブロックするので、Braveを使っているなら、これはもう済んでいます[^brave]。
+多くのウェブサイトは、ほかの会社の<Term slug="tracker">トラッカー</Term>を読み込んでいて、トラッカーはそのサイトでのあなたの行動を記録します。コンテンツブロッカーは、自分のリストに載っているトラッカーを、そもそも読み込ませません。<App name="uBlock Origin" />は広告、トラッカー、マルウェアを配布するサイトをブロックし、パソコンでもAndroidでも、Firefoxで使うのがいちばん効果的です[^ubo]。ChromeとEdgeではすでに完全版が無効になっているので、どちらでも使えるのは、新しい仕様向けに作られたuBlock Origin Liteだけです[^mv2][^edge-mv2][^ubo]。Safari向けに用意されているのも、このLite版です[^ubol]。Braveは独自の「シールド」でトラッカーと広告をブロックするので、Braveを使っているなら、これはもう済んでいます[^brave]。
 
 入れるのは1つで十分です。閲覧するすべてのウェブサイトにアクセスできる拡張機能は、開いたページをすべて読み取って書き換えられるので[^cws]、1つ増やすたびに、信頼しなければならない相手が1つ増えます。どのブラウザを使えばいいか、このあとどの設定を変えておく価値があるかは、[ブラウザのプライバシーガイド](/ja/guides/browser-privacy/)で説明しています。
 </Tip>
@@ -134,6 +134,7 @@ VPNが必要かどうかは、いくつかの特定の用途があるかどう�
 [^android-lock]: [Android ヘルプ：Android デバイスで画面ロックを設定する](https://support.google.com/android/answer/9079129?hl=ja)
 [^ubo]: [GitHubのuBlock Origin](https://github.com/gorhill/uBlock)
 [^mv2]: [Chrome for Developers：Manifest V2のサポート終了スケジュール](https://developer.chrome.com/docs/extensions/develop/migrate/mv2-deprecation-timeline)
+[^edge-mv2]: [Microsoft：Edgeが古い拡張機能のサポートを終了した時期](https://learn.microsoft.com/en-us/microsoft-edge/extensions/developer-guide/manifest-v3)
 [^ubol]: [GitHubのuBlock Origin Lite](https://github.com/uBlockOrigin/uBOL-home)
 [^brave]: [Brave：Shields](https://brave.com/shields/)
 [^cws]: [Chrome ウェブストア ヘルプ：アプリや拡張機能によりリクエストされる権限](https://support.google.com/chrome_webstore/answer/186213?hl=ja)

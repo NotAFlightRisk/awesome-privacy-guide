@@ -1,8 +1,8 @@
 ---
 title: "Confidentialité du navigateur : quoi changer, quoi ignorer"
 description: "Commencez par trois réglages. Ce que chaque paramètre bloque vraiment, où le trouver dans Chrome, Firefox et Edge, et les conseils répandus à oublier."
-source: "895305ec05bd512a"
-sha: "150538c0c9e7f81e2341dd23f487a0a64d370e15"
+source: "0775a05a741b5a5a"
+sha: "db17b26faeb0784eedad0d1ed6f1a21c7e0043ca"
 ---
 
 <Short>
@@ -18,7 +18,7 @@ Voici les navigateurs retenus par la liste, et chacun bloque les traceurs dès l
 <Picks section="Browsers" skip={['tor-browser']} />
 
 <Tip id="leave-chrome" priority="optional" effort={30} title="Si vous utilisez Chrome, envisagez d’en changer">
-Chrome complique deux des trois étapes de base. Les cookies tiers y restent autorisés jusqu’à ce que vous les bloquiez, car Google a décidé de les conserver (la page <Swap product="chrome">Chrome</Swap> donne les détails). Et depuis juillet 2025, Chrome a désactivé toutes les extensions conçues selon ses anciennes règles, sans possibilité de les réactiver. La version complète du bloqueur uBlock Origin en faisait partie, et sur Chrome, il ne reste plus que uBlock Origin Lite, conçu pour les nouvelles règles.[^mv2][^ubo] Microsoft prévoit de faire de même dans Edge d’ici fin 2026.[^ubo] Mozilla indique que Firefox continuera de prendre en charge les anciennes extensions jusqu’à nouvel ordre.[^moz-mv2]
+Chrome complique deux des trois étapes de base. Les cookies tiers y restent autorisés jusqu’à ce que vous les bloquiez, car Google a décidé de les conserver (la page <Swap product="chrome">Chrome</Swap> donne les détails). Et depuis juillet 2025, Chrome a désactivé toutes les extensions conçues selon ses anciennes règles, sans possibilité de les réactiver. La version complète du bloqueur uBlock Origin en faisait partie, et sur Chrome, il ne reste plus que uBlock Origin Lite, conçu pour les nouvelles règles.[^mv2][^ubo] Microsoft a fait de même dans Edge en novembre 2026.[^edge-mv2] Mozilla indique que Firefox continuera de prendre en charge les anciennes extensions jusqu’à nouvel ordre.[^moz-mv2]
 
 Les pages <Swap product="edge">Edge</Swap> et <Swap product="opera">Opera</Swap> expliquent ce qui pose problème chez ces deux-là. Si vous changez de navigateur, le [guide sur les gestionnaires de mots de passe](/fr/guides/password-manager/) explique comment récupérer vos mots de passe enregistrés sans risque.
 </Tip>
@@ -176,6 +176,7 @@ Paramètres vérifiés sur Firefox 160 et Chrome 159. Ceux de Global Privacy Con
 [^tcp]: [Mozilla : Firefox active par défaut la protection totale contre les cookies pour davantage d’utilisateurs dans le monde](https://blog.mozilla.org/en/products/firefox/firefox-rolls-out-total-cookie-protection-by-default-to-all-users-worldwide/) (en anglais)
 [^chrome-cookies]: [Aide Google Chrome : Supprimer, autoriser et gérer les cookies dans Chrome](https://support.google.com/chrome/answer/95647?hl=fr)
 [^mv2]: [Chrome for Developers : Calendrier de fin de prise en charge de Manifest V2](https://developer.chrome.com/docs/extensions/develop/migrate/mv2-deprecation-timeline) (en anglais)
+[^edge-mv2]: [Microsoft : Quand Edge a cessé de prendre en charge les anciennes extensions](https://learn.microsoft.com/en-us/microsoft-edge/extensions/developer-guide/manifest-v3)
 [^ubo]: [uBlock Origin sur GitHub](https://github.com/gorhill/uBlock) (en anglais)
 [^moz-mv2]: [Mozilla Add-ons Blog : Manifest V3 et Manifest V2, le point en mars 2024](https://blog.mozilla.org/addons/2024/03/13/manifest-v3-manifest-v2-march-2024-update/) (en anglais)
 [^cws]: [Aide Chrome Web Store : Autorisations demandées par les applications et les extensions](https://support.google.com/chrome_webstore/answer/186213?hl=fr)
