@@ -79,6 +79,16 @@ Evernote's export keeps locked text scrambled and forgets which notebook a note 
 </tr>
 <tr>
 <td width="260" valign="top">
+<a href="https://awesomeprivacy.peng.ly/guides/leave-google-photos/"><img src="https://awesomeprivacy.peng.ly/og/d/leave-google-photos.jpg" width="260" alt="How to leave Google Photos and keep your dates and albums"></a>
+</td>
+<td valign="top">
+<a href="https://awesomeprivacy.peng.ly/guides/leave-google-photos/"><b>How to leave Google Photos and keep your dates and albums</b></a><br>
+Google's export keeps dates in separate files, and deleting from Google Photos can delete from your phone too. What to do first, and in what order.<br>
+<sub>9 min read · 11 tips · basics · checked 31 Dec 2026</sub><br>
+</td>
+</tr>
+<tr>
+<td width="260" valign="top">
 <a href="https://awesomeprivacy.peng.ly/guides/switch-to-linux/"><img src="https://awesomeprivacy.peng.ly/og/d/switch-to-linux.jpg" width="260" alt="Switch from Windows to Linux without losing your files"></a>
 </td>
 <td valign="top">
