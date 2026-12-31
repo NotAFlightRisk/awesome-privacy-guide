@@ -1,0 +1,153 @@
+---
+title: "Cómo dejar Google Fotos sin perder fechas ni álbumes"
+description: "Google exporta las fechas en archivos aparte, y lo que borras en Google Fotos puede borrarse también de tu teléfono. Qué hacer y en qué orden."
+source: "2c6e54883d895914"
+sha: "cb2d5ad6643684c3c0ff8b556e2f5c77779a6f7f"
+---
+
+<Short>
+Desde un Mac o un PC, no desde el teléfono, [exporta toda la biblioteca con Google Takeout](#takeout) y ten en cuenta que puede tardar más o menos un día. Google pone la fecha y el lugar de cada foto en un pequeño archivo aparte, así que [no separes esos archivos de las fotos](#keep-together) y, en lugar de subir solo las imágenes, usa la opción de la app nueva para importar desde Takeout. Los [álbumes compartidos](#shared-albums) y la [Carpeta privada](#locked-folder) tienes que guardarlos por separado. No borres nada de Google hasta que hayas [comprobado que todo ha llegado a la app nueva](#check) y [desactivado la copia de seguridad de Google Fotos en todos tus teléfonos y tablets](#backup-off), porque, si no, las fotos se borrarán también del teléfono.
+</Short>
+
+## Antes de exportar
+
+La <Swap product="google-photos">página de alternativas a Google Fotos</Swap> explica qué hace Google con las caras que salen en tus fotos. La otra razón para irse es el espacio, porque tus fotos comparten 15 GB con Gmail y Drive y, si te pasas, tu correo puede dejar de funcionar bien[^storage]. Elijas la app que elijas, no podrá sacar las fotos de Google por ti, porque desde marzo de 2025 Google solo deja que otras apps vean las fotos que ellas mismas subieron o las que tú selecciones a mano[^api]. Así que tienes que exportarlas tú, y antes hay que hacer tres cosas.
+
+<Tip id="shared-albums" priority="essential" effort={15} title="Descarga los álbumes compartidos que quieras conservar">
+Un álbum que otra persona ha compartido contigo no sale en tu exportación, a menos que hayas guardado sus fotos en tu propia biblioteca. Los que has compartido tú puede que sí salgan, pero, según Ente, a veces les faltan fotos[^ente-faq].
+
+Por eso, abre en un equipo cada álbum que quieras conservar, haz clic en los tres puntos y elige «Descargar todo» (Download all)[^ente-faq]. Se descargará un archivo ZIP con ese álbum. Las fotos que solo puedes ver porque tu pareja (Google la llama «colaborador») comparte su biblioteca contigo tampoco salen en la exportación. Guárdalas antes en tu cuenta, o pídele a tu pareja que exporte su propia biblioteca[^ente-faq].
+</Tip>
+
+<Tip id="locked-folder" priority="essential" effort={10} title="Saca todo de la Carpeta privada">
+La Carpeta privada (también aparece como «Carpeta bloqueada») es donde Google Fotos guarda ocultas las fotos que proteges con el bloqueo de pantalla. Si nunca activaste la copia de seguridad de esa carpeta, esas fotos solo existen en el teléfono en el que las guardaste, y al desinstalar la app se borran para siempre[^locked].
+
+Google deja fuera todo lo que hay en esta carpeta cuando copia una biblioteca a otro servicio[^transfer], y sus instrucciones para descargar la biblioteca con Takeout no dicen si está incluido. No des por hecho que lo está. Abre <Path>Colecciones --> Bloqueado</Path> (puede que te salga como «Privada») en todos los teléfonos y tablets en los que hayas usado la Carpeta privada, y saca de ahí todo lo que quieras conservar. Ten cuidado de no borrar nada ahí dentro, porque no pasa por la papelera y se pierde para siempre[^locked]. Las fotos que saques volverán a verse en la galería normal del teléfono. Si prefieres que no se queden ahí, cópialas a un sitio [cifrado](/es/guias/encrypt-your-devices/) en un equipo, pero no las borres de la galería del teléfono ni de Google Fotos hasta que las hayas [copiado también en un disco externo](#second-copy).
+</Tip>
+
+<Tip id="backup-complete" priority="essential" effort={5} title="Deja que Google termine su copia y comprueba la calidad">
+En la exportación solo está lo que ha llegado a Google. Abre Google Fotos en cada teléfono y tablet, toca tu imagen de perfil y espera a que ponga «Copia de seguridad completada»[^backup]. En Android, puede decir eso aunque falten tus capturas de pantalla o tus fotos de WhatsApp, porque solo se copian las carpetas que hayas elegido. La lista está en <Path>Ajustes de Fotos --> Copia de seguridad --> Carpetas del dispositivo con copia de seguridad</Path>[^backup].
+
+Después, abre una foto antigua en photos.google.com y haz clic en «Información» para ver con qué calidad se guardó[^quality]. Si pone «Ahorro de almacenamiento», Google habrá reducido casi todas las fotos de más de 16 megapíxeles y los vídeos de más de 1080p[^quality], y la exportación te da la versión reducida. Si pone «Exprés», las fotos se han reducido a 3 megapíxeles[^quality]. Si el original sigue en tu teléfono, no lo borres.
+
+A partir de ahora, no uses «Liberar espacio en este dispositivo», porque borra del teléfono las fotos que ya tienen copia en Google[^free-up]. Algunos teléfonos Android tienen además un ajuste llamado «Almacenamiento inteligente» que, cuando queda muy poco espacio, borra automáticamente del teléfono las fotos que ya tienen copia de seguridad[^smart-storage]. Si el tuyo lo tiene, desactívalo en los ajustes del propio teléfono. Está dentro de <Path>Almacenamiento --> Liberar espacio</Path>, una pantalla que también sirve para borrar archivos, así que no toques nada en ella salvo el menú. Ábrelo, toca «Ajustes» y desactiva ahí «Almacenamiento inteligente».
+</Tip>
+
+## Exporta la biblioteca
+
+<Tip id="takeout" priority="essential" effort={20} title="Pídele todo de una vez a Google Takeout">
+Necesitas un equipo con mucho espacio libre, ya sea en su propio disco o en uno externo. Una foto que está en tres álbumes se copia en las tres carpetas, y por eso la descarga puede ocupar muchísimo más de lo que te indica Google. Ente pone el ejemplo de una biblioteca de 30 GB que acaba ocupando 100 GB[^ente-faq], y también te hará falta sitio para la copia descomprimida.
+
+<Steps>
+1. Entra en [takeout.google.com](https://takeout.google.com), haz clic en «Desmarcar todo» (Deselect all) y marca Google Fotos y nada más. Deja puesto «Todos los álbumes de fotos incluidos» (All photo albums included)[^ente-import].
+2. Haz clic en «Siguiente paso» y elige «Enviar enlace de descarga por correo electrónico». Si eliges «Añadir a Drive», la exportación ocupará parte de tu espacio de almacenamiento[^takeout].
+3. Elige exportar una sola vez, en archivos .zip y con el tamaño más grande que te ofrezca, que son 50 GB. Cuanto más grandes sean los archivos, menos partes tendrás que controlar[^takeout].
+4. Haz clic en «Crear exportación» y espera el correo. Puede tardar desde unos minutos hasta unos días[^takeout].
+5. Descarga todas las partes. Los enlaces dejan de funcionar al cabo de una semana, más o menos, y cada parte solo se puede descargar cinco veces[^takeout].
+</Steps>
+
+Si tienes activada la Protección Avanzada de Google, la exportación se retrasa dos días[^takeout]. Un archivo que termina en `.crdownload` es una descarga que Chrome no ha completado, así que reanúdala. Cambiarle el nombre para que termine en .zip no lo arregla[^ente-faq].
+</Tip>
+
+<Tip id="keep-together" priority="essential" effort={15} title="No separes las fotos de sus archivos .json">
+Junto a cada foto hay un archivo pequeño, con un nombre parecido, que termina en `.json`. Contiene la fecha, el lugar y la descripción, si escribiste alguna[^ente-import]. Si subes las fotos sin esos archivos, puedes acabar con diez años de fotos que, según la app, se hicieron el martes pasado. Además, Google puede poner una foto en un ZIP y su archivo `.json` en otro[^ente-faq]. Lo que tienes que hacer ahora depende de la app a la que te cambies:
+
+- Para Ente, descomprime todas las partes en una misma carpeta, de modo que las carpetas de los álbumes queden unas al lado de otras. Si te salen carpetas distintas llamadas Takeout, Takeout 2, etc., saca de ellas los álbumes, ponlos todos en un mismo sitio y, si un mismo álbum aparece en más de una, junta sus carpetas en una sola, sin reemplazar ningún archivo ni ninguna carpeta[^ente-faq][^ente-dates]. Después, no borres ni cambies de nombre nada de lo que hay ahí, porque Ente se guía por los nombres y las carpetas para emparejarlo todo. Si tu exportación es un solo ZIP, puedes saltarte todo esto y darle a Ente ese ZIP[^ente-import].
+- Para Immich, no descomprimas nada. Su herramienta de importación lee los ZIP tal como están[^immich-go].
+</Tip>
+
+## Elige adónde van
+
+Estas son las apps de fotos de la lista de Awesome Privacy. Las dos tienen una app para el teléfono que hace copia de seguridad de tus fotos, incluidas las que vayas haciendo, y las dos pueden importar una exportación de Takeout con sus fechas y sus álbumes.
+
+<Picks section="Photo Management" />
+
+<App name="Ente Photos" /> es la más indicada para la mayoría de la gente, porque no tienes que ocuparte de ningún servidor. Tus fotos están <Term slug="e2ee">cifradas de extremo a extremo</Term>, así que Ente no puede verlas[^ente-arch]. Los primeros 10 GB son gratis[^ente-faq] y, a partir de ahí, se paga. Cuenta con que necesitarás algo más de espacio del que Google dice que usas, porque Google no cuenta las fotos que se guardaron con la calidad reducida antes de junio de 2021[^ente-faq][^quality].
+
+<App name="Immich" /> se parece mucho a Google Fotos, tanto por su aspecto como por su funcionamiento, pero es <Term slug="self-hosting">autoalojada</Term>. Necesita un equipo que esté siempre encendido, con al menos 6 GB de memoria RAM y, preferiblemente, con Linux[^immich-req]. Si se estropea el único disco de ese equipo, pierdes también las fotos. Por eso Immich te pide que tengas [tres copias, una de ellas en otro lugar](/es/guias/backups/)[^immich-backup]. No la elijas a menos que te guste la idea de encargarte de ella.
+
+## Pasa tus fotos y compruébalo todo
+
+<Tip id="try-one" priority="optional" effort={30} title="Prueba primero con un par de álbumes">
+Si quieres hacer un ensayo, pide otra exportación más pequeña, de dos o tres álbumes, además de la completa. Para elegirlos, haz clic en «Todos los álbumes de fotos incluidos» (All photo albums included) en Takeout. Escoge álbumes que tengan fotos escaneadas, unos cuantos vídeos y algunas Live Photos, y descarga todas las partes de esa exportación. Si en total ocupa menos de 10 GB, cabe en el plan gratuito de Ente, así que puedes ver qué tal va antes de pagar nada[^ente-faq].
+</Tip>
+
+<Tip id="import" priority="essential" effort={30} title="Usa la importación de Takeout, no la subida normal">
+No actives en el teléfono la copia de seguridad de la app nueva hasta que haya terminado la importación, o puedes acabar con todo por duplicado[^ente-faq].
+
+Si te cambias a Ente, instala la app de escritorio, porque la del teléfono no puede abrir una exportación de Takeout. Haz clic en «Cargar» y luego en «Google takeout», y elige la carpeta en la que están todos los álbumes, o el ZIP si solo tienes uno. Cuando te pregunte dónde poner las fotos, elige «Separar álbumes», porque «Un solo álbum» las mete todas en el mismo. También hay un interruptor, «Partner shared photos» (fotos compartidas por tu pareja), para incluir las fotos que hayas guardado de la biblioteca de tu pareja, y viene activado. Desactívalo si tu pareja también va a pasar su biblioteca a Ente, porque, si no, habrá una copia en cada cuenta[^ente-import].
+
+Si te cambias a Immich, su documentación remite a una herramienta aparte que se llama immich-go[^immich-cli]. Se usa desde la línea de comandos, y tienes que darle todos los ZIP de una vez para que pueda emparejar cada foto con su archivo `.json`[^immich-go]. Si no encuentra el archivo `.json` de una foto, no la importa, así que añade `--include-unmatched` al comando para que importe también esas[^immich-go-options].
+
+Los [álbumes compartidos](#shared-albums) que descargaste uno a uno no entran en ninguna de las dos importaciones. Descomprímelos y, para cada uno, crea un álbum nuevo y sube ahí sus fotos, no el ZIP.
+</Tip>
+
+<Tip id="check" priority="essential" effort={20} title="Comprueba escaneos y capturas, no solo las fotos de la cámara">
+Una foto hecha con la cámara de tu teléfono suele llevar la fecha guardada también en la propia imagen. Las que pueden dar problemas son las que no salieron de una cámara[^ente-dates]. Mira algunas fotos escaneadas, capturas de pantalla y fotos de WhatsApp, y compara sus fechas con las que tienen en Google Fotos. Abre alguna de un viaje para ver si conserva su lugar en el mapa, y repasa los álbumes compartidos que subiste a mano. Reproduce también algunas Live Photos, porque la parte en movimiento no siempre se conserva[^ente-import] y, si se ha perdido, te hará falta el original de tu teléfono.
+
+Ente también te dice cuántos archivos ha omitido y cuántos han fallado. Haz clic en «Review items» (revisar elementos) para ver cuáles son, y en «Reintentar subidas fallidas» para volver a intentarlo[^ente-faq]. Si usas Immich, lee el informe que muestra immich-go al terminar. Tiene que haber un 0 junto a «Errors» (errores) y junto a «Pending» (pendientes)[^immich-go-report]. La herramienta se detiene en el primer error, a menos que le indiques lo contrario[^immich-go-options], así que, si te pasa, vuelve a ejecutar el mismo comando. Las fotos que ya estén en Immich se las salta[^immich-go].
+
+No borres nada de Google hasta que todas las fotos que fallaron o se omitieron estén en la app nueva o guardadas en un sitio que no sea ni Google ni tu teléfono. No esperes que los totales coincidan exactamente con los de Google, porque una foto que hayas editado llega dos veces, una como original y otra con los cambios[^ente-faq].
+
+Si las fechas están mal en Ente, volver a importarlo todo no las corrige, porque Ente se salta lo que ya tiene[^ente-import]. En lugar de eso, selecciona esas fotos en la app de escritorio y usa «Fijar hora»[^ente-dates].
+</Tip>
+
+<Tip id="phone-backup" priority="essential" effort={10} title="Haz copia también de las fotos del teléfono en la app nueva">
+En la exportación no estarán las fotos que hayas hecho después de pedirla[^takeout], ni nada que no estuviera en la copia de seguridad de Google Fotos. Por eso, cuando hayas comprobado la importación, activa la copia de seguridad de la app nueva en todos tus teléfonos y tablets, y elige todas las carpetas (o álbumes, en un iPhone) de las que quieras tener copia.
+
+En Ente, deja desactivada la opción «Copia de seguridad de solo fotos nuevas», porque ignora casi todo lo que ya hay en el teléfono[^ente-new]. Con la importación ya hecha, no acabarás con todo por duplicado, porque Ente se salta una foto cuando ya tiene una copia idéntica con el mismo nombre[^ente-faq].
+
+Si hay muchas fotos, tardará un buen rato. En la app de Ente, <Path>Configuración --> Copia de seguridad --> Estado de la copia de seguridad</Path> muestra lo que falta por subir y los errores que haya[^ente-status]. Si tienes un iPhone, déjalo enchufado y con Ente abierto hasta que termine[^ente-status].
+
+Aun así, algunas fotos pueden quedar por duplicado si Google solo tenía la versión reducida. La herramienta «Imágenes similares» de la app de Ente para el teléfono las encuentra, siempre que antes actives «Aprendizaje automático» en su configuración[^ente-similar]. También encuentra fotos distintas que solo se parecen. Revísalas antes de borrar nada. Si de verdad es la misma foto dos veces, borra de Ente la que ocupe menos MB y quédate con la que ocupe más.
+</Tip>
+
+## Deja Google Fotos
+
+<Tip id="second-copy" priority="essential" effort={15} title="Guarda la exportación en un disco externo antes de borrar nada">
+Hasta ahora, Google ha sido tu copia de seguridad, aunque nunca lo hayas visto así. Antes de renunciar a ella, copia en un disco externo los ZIP de Takeout, los álbumes compartidos que hayas descargado y todo lo que hayas copiado de la Carpeta privada al equipo. Si descargaste los ZIP directamente en un disco externo, eso sigue siendo una sola copia, así que guárdalos también en tu equipo o en un segundo disco. Si vas a [cifrar el disco al que vas a copiarlo todo](/es/guias/encrypt-your-devices/#backups-and-drives), algo muy recomendable si va a contener fotos de la Carpeta privada, hazlo cuando ese disco todavía esté vacío, porque el cifrado puede borrar todo lo que haya dentro[^apple-encrypt]. Si algún día la app nueva deja de convencerte, puedes volver a empezar con esos ZIP.
+</Tip>
+
+<Tip id="backup-off" priority="essential" effort={5} title="Desactiva la copia de seguridad de Google Fotos antes de borrar">
+Cuando borras una foto de Google Fotos, se borra también de todos los teléfonos y tablets que tengan la app de Google Fotos con la copia de seguridad activada[^delete]. Hay quien lo descubre después de vaciar su almacenamiento de Google, al abrir la galería del teléfono. Según Google, en los iPhone, los iPad y algunos teléfonos Android también pueden borrarse las fotos que hayas descargado de Google Fotos al propio dispositivo. No aclara si eso se evita desactivando la copia de seguridad, así que no dejes que esas descargas sean tu única copia[^delete].
+
+En cada teléfono y tablet, espera a que la app nueva haya [terminado su propia copia de seguridad](#phone-backup). Después, abre Google Fotos, toca tu imagen de perfil, ve a <Path>Ajustes de Fotos --> Copia de seguridad</Path> y desactiva ahí la copia de seguridad[^backup]. En un iPhone, en lugar de «Ajustes de Fotos» verás «Ajustes de Google Fotos» (Google Photos settings). No te olvides de la tablet vieja que tienes en un cajón. No vuelvas a activar nunca la copia de seguridad de Google Fotos, porque, si lo haces después de haber borrado las fotos, Google puede volver a subirlas o borrarlas también del teléfono[^delete].
+</Tip>
+
+<Tip id="delete" priority="optional" effort={60} title="Borra tus fotos de Google Fotos un mes después del cambio">
+Cuando ya esté todo en la app nueva, espera un mes, por si falta algo. Antes de empezar a borrar, avisa a todas las personas con las que compartas álbumes o tu biblioteca entera, para que puedan guardar las fotos que quieran conservar. Cuando borres las tuyas, desaparecerán también de esos álbumes y de la biblioteca compartida[^delete][^partner].
+
+Bórralas en photos.google.com desde un Mac o un PC, no desde el teléfono, porque lo que borras en la app de Google Fotos se borra también del teléfono[^delete]. Empieza borrando en la web una sola foto, y elige una que también tengas en el teléfono. Espera unos minutos con el teléfono conectado a una red Wi-Fi y búscala en la galería del propio teléfono. Si Google Fotos es la única galería de tu teléfono Android, mira en <Path>Colecciones --> En este dispositivo</Path>. Sigue adelante solo si la foto todavía está ahí. Si no está, restáurala desde la papelera de Google Fotos, comprueba que ese teléfono tiene desactivada la copia de seguridad de Google Fotos y repite la prueba antes de seguir borrando[^delete].
+
+No hay ningún botón para seleccionarlo todo. Haz clic en la marca de selección de la foto más reciente, baja bastante y, con la tecla Mayús (Shift) pulsada, haz clic en otra para seleccionar todas las que hay en medio[^proton]. Luego haz clic en «Mover a la papelera» y repítelo con la siguiente tanda. Las fotos se quedan 30 días en la papelera (algunas guías todavía dicen 60) y, después, no se pueden recuperar[^delete]. Ten cuidado si aparece un mensaje que te ofrece «Eliminar definitivamente». Significa que la papelera está llena, así que todo lo que borres de esa forma desaparece en el acto, sin los 30 días de margen. Si no lo tienes totalmente claro, cancela[^delete].
+
+Ya puedes desinstalar la app de Google Fotos, siempre que hayas [sacado todo de la Carpeta privada](#locked-folder). Si prefieres dejar tu biblioteca en Google, no te olvides de ella por completo, porque Google puede borrar las bibliotecas que lleven dos años sin usarse, a menos que pagues Google One[^inactive].
+</Tip>
+
+[^storage]: [Ayuda de Google Drive: Cómo funciona tu almacenamiento de Google](https://support.google.com/drive/answer/9312312?hl=es)
+[^api]: [API de Google Fotos: Cambios en las API de Google Fotos](https://developers.google.com/photos/support/updates)
+[^ente-faq]: [Ayuda de Ente: Preguntas sobre la migración](https://ente.com/help/photos/faq/migration)
+[^locked]: [Ayuda de Google Fotos: Ocultar fotos y vídeos sensibles en Carpeta privada](https://support.google.com/photos/answer/10694388?hl=es)
+[^transfer]: [Ayuda de Cuenta de Google: Copiar tus fotos a un servicio ajeno a Google](https://support.google.com/accounts/answer/9666875?hl=es)
+[^backup]: [Ayuda de Google Fotos: Crear una copia de seguridad de fotos y vídeos](https://support.google.com/photos/answer/6193313?hl=es)
+[^quality]: [Ayuda de Google Fotos: Elegir la calidad de copia de seguridad de tus fotos y vídeos](https://support.google.com/photos/answer/6220791?hl=es)
+[^free-up]: [Ayuda de Google Fotos: Liberar espacio en tu dispositivo](https://support.google.com/photos/answer/6128843?hl=es)
+[^smart-storage]: [Ayuda de Android: Liberar espacio en dispositivos Android](https://support.google.com/android/answer/7431795?hl=es)
+[^ente-import]: [Ayuda de Ente: Importar desde Google Fotos](https://ente.com/help/photos/migration/from-google-photos/)
+[^takeout]: [Ayuda de Cuenta de Google: Cómo descargar tus datos de Google](https://support.google.com/accounts/answer/3024190?hl=es)
+[^immich-go]: [immich-go: Migrar desde Google Fotos](https://github.com/simulot/immich-go/blob/main/docs/best-practices.md#google-photos-migration)
+[^ente-arch]: [Ente: Cómo funciona su cifrado](https://ente.com/architecture)
+[^immich-req]: [Immich: Requisitos](https://docs.immich.app/install/requirements/)
+[^immich-backup]: [Immich: Copia de seguridad y restauración](https://docs.immich.app/administration/backup-and-restore/)
+[^immich-cli]: [Immich: Interfaz de línea de comandos](https://docs.immich.app/features/command-line-interface/)
+[^immich-go-options]: [immich-go: Opciones para importar desde Google Fotos](https://github.com/simulot/immich-go/blob/main/docs/commands/upload.md#from-google-photos)
+[^ente-new]: [Ayuda de Ente: Copia de seguridad de solo fotos nuevas](https://ente.com/help/photos/features/backup-and-sync/#backup-only-new-photos)
+[^ente-status]: [Ayuda de Ente: Preguntas sobre la copia de seguridad y la sincronización](https://ente.com/help/photos/faq/backup-and-sync)
+[^ente-similar]: [Ayuda de Ente: Eliminar imágenes similares](https://ente.com/help/photos/features/albums-and-organization/storage-optimization#remove-similar-images)
+[^immich-go-report]: [immich-go: El informe que muestra](https://github.com/simulot/immich-go/blob/v0.32.0/internal/assettracker/tracker.go)
+[^ente-dates]: [Ayuda de Ente: Metadatos y edición](https://ente.com/help/photos/faq/metadata-and-editing)
+[^apple-encrypt]: [Apple: Encriptar y proteger un dispositivo de almacenamiento con una contraseña](https://support.apple.com/es-es/guide/disk-utility/dskutl35612/mac)
+[^delete]: [Ayuda de Google Fotos: Eliminar fotos y vídeos](https://support.google.com/photos/answer/6128858?hl=es)
+[^partner]: [Ayuda de Google Fotos: Configurar la función Compartir con colaborador](https://support.google.com/photos/answer/7378858?hl=es)
+[^proton]: [Proton: Cómo borrar todas las fotos de Google Fotos](https://proton.me/blog/delete-all-photos-from-google-photos)
+[^inactive]: [Ayuda de Google Fotos: Acerca de tu actividad y tu almacenamiento de Google Fotos](https://support.google.com/photos/answer/10100180?hl=es)
