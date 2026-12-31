@@ -33,11 +33,11 @@ So open each one you care about on a computer, click the three dots and choose D
 <Tip id="locked-folder" priority="essential" effort={10} title="Move everything out of the Locked Folder">
 The Locked Folder is where Google Photos hides pictures behind your screen lock. If you never turned on backup for it, those pictures only exist on that phone, and uninstalling the app deletes them for good.[^locked]
 
-Google leaves them out when it copies a library to another service,[^transfer] and its instructions for the download don't say whether they're in there. Don't rely on it. Open <Path>Collections --> Locked</Path> on every phone or tablet you've used it on, and move out anything you want to keep. Be careful not to delete anything in there, because it skips the trash and goes for good.[^locked] What you move out will show up in your normal gallery again, so if you'd rather it wasn't there, copy it to a computer and put it somewhere [encrypted](/guides/encrypt-your-devices/).
+Google leaves them out when it copies a library to another service,[^transfer] and its instructions for the download don't say whether they're in there. Don't rely on it. Open <Path>Collections --> Locked</Path> on every phone or tablet you've used it on, and move out anything you want to keep. Be careful not to delete anything in there, because it skips the trash and goes for good.[^locked] What you move out will show up in your normal gallery again, so if you'd rather it wasn't there, copy it to a computer, put it somewhere [encrypted](/guides/encrypt-your-devices/), and then delete it from the phone.
 </Tip>
 
 <Tip id="backup-complete" priority="essential" effort={5} title="Let the backup finish, and look at its quality">
-The export only has what's reached Google. Open the app on each phone, tap your profile picture and wait until it says "Backup complete".[^backup] On Android, it can say that and still be missing your screenshots or your WhatsApp pictures, because it only backs up the folders you've picked. They're listed in <Path>Photos settings --> Backup --> Back up device folders</Path>.[^backup]
+The export only has what's reached Google. Open the app on each phone and tablet, tap your profile picture and wait until it says "Backup complete".[^backup] On Android, it can say that and still be missing your screenshots or your WhatsApp pictures, because it only backs up the folders you've picked. They're listed in <Path>Photos settings --> Backup --> Back up device folders</Path>.[^backup]
 
 Then open an old photo at photos.google.com and click the info button, which shows the quality it was saved in.[^quality] If it says Storage saver, Google will have shrunk most photos over 16 megapixels, and videos over 1080p,[^quality] and the export gives you the smaller version. If it says Express, photos have been shrunk to 3 megapixels.[^quality] If the original is still on your phone, that's the copy to keep.
 
@@ -86,7 +86,7 @@ If you'd like a practice run, do a second, smaller export of two or three albums
 <Tip id="import" priority="essential" effort={30} title="Use the Takeout import, not the normal upload">
 Don't turn on backup in the new app on your phone until the import has finished, or you can get two copies of everything.[^ente-faq]
 
-In Ente, install the desktop app, because the phone app can't open a Takeout. Click Upload and then Google takeout, and choose the folder that has all the albums in it. When it asks where to put them, go for "Separate albums", because "Single album" tips everything into one. There's also a switch for including photos that your partner shared with you, which is on by default. Turn it off if they're moving their own library to Ente too, or you'll both have a copy.[^ente-import]
+In Ente, install the desktop app, because the phone app can't open a Takeout. Click Upload and then Google takeout, and choose the folder that has all the albums in it. When it asks where to put them, go for "Separate albums", because "A single album" tips everything into one. There's also a switch for including photos that your partner shared with you, which is on by default. Turn it off if they're moving their own library to Ente too, or you'll both have a copy.[^ente-import]
 
 For Immich, its documentation points to a separate tool called immich-go.[^immich-cli] It runs from a command line, and you have to give it all the zips in one go so it can match each photo to its `.json` file.[^immich-go] It leaves out any photo that it can't find a `.json` file for, so add `--include-unmatched` to the command to bring those in as well.[^immich-go-options]
 
@@ -120,7 +120,7 @@ Google has been your backup up to now, whether you thought of it that way or not
 </Tip>
 
 <Tip id="backup-off" priority="essential" effort={5} title="Turn off Google's backup on every device first">
-When you delete a photo from Google Photos, it also goes from any phone or tablet where the Google Photos app has backup turned on.[^delete] People find this out by clearing their Google storage and then opening their camera roll.
+When you delete a photo from Google Photos, it also goes from any phone or tablet where the Google Photos app has backup turned on.[^delete] People find this out by clearing their Google storage and then opening their camera roll. On an iPhone, an iPad and some Android phones, it can also take photos that you've downloaded from Google Photos, so don't count on those as your only copy.[^delete]
 
 On each one, wait until the new app has [finished its own backup](#phone-backup). Then open Google Photos, tap your profile picture and go to <Path>Photos settings --> Backup</Path> ("Google Photos settings" on an iPhone), and turn it off.[^backup] Don't forget the old tablet in the drawer. Leave Google's backup off for good, because if you turn it back on after deleting, it can upload the photos again or delete the phone's copy to match.[^delete]
 </Tip>
