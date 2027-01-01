@@ -237,6 +237,16 @@ Pick one from the list, move your browser's saved passwords in without leaving a
 <table>
 <tr>
 <td width="260" valign="top">
+<a href="https://awesomeprivacy.peng.ly/guides/lock-a-file/"><img src="https://awesomeprivacy.peng.ly/og/d/lock-a-file.jpg" width="260" alt="How to password protect a file or folder"></a>
+</td>
+<td valign="top">
+<a href="https://awesomeprivacy.peng.ly/guides/lock-a-file/"><b>How to password protect a file or folder</b></a><br>
+Windows can't put a password on a folder, even though some guides say it can. What works on Windows, Macs and phones, and how not to lock yourself out.<br>
+<sub>9 min read · 11 tips · devices · checked 1 Jan 2027</sub><br>
+</td>
+</tr>
+<tr>
+<td width="260" valign="top">
 <a href="https://awesomeprivacy.peng.ly/guides/share-a-password/"><img src="https://awesomeprivacy.peng.ly/og/d/share-a-password.jpg" width="260" alt="How to send someone a password safely"></a>
 </td>
 <td valign="top">
