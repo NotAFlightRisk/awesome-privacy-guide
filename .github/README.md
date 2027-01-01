@@ -535,8 +535,8 @@ Start with three changes. What each browser setting actually blocks, where to fi
 </td>
 <td valign="top">
 <a href="https://awesomeprivacy.peng.ly/guides/do-i-need-antivirus/"><b>Do you need antivirus? What your computer already has</b></a><br>
-Windows, Macs and Android already check for viruses. How good the Windows one is, what adding another can cost you, and how to check that yours is on.<br>
-<sub>6 min read · 5 tips · devices · checked 1 Jan 2027</sub><br>
+Windows, Macs and Android already check for viruses. How good the Windows one is, the catch with adding another, and how to check that yours is on.<br>
+<sub>7 min read · 5 tips · devices · checked 1 Jan 2027</sub><br>
 </td>
 </tr>
 <tr>
