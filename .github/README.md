@@ -531,6 +531,16 @@ Start with three changes. What each browser setting actually blocks, where to fi
 <table>
 <tr>
 <td width="260" valign="top">
+<a href="https://awesomeprivacy.peng.ly/guides/do-i-need-antivirus/"><img src="https://awesomeprivacy.peng.ly/og/d/do-i-need-antivirus.jpg" width="260" alt="Do you need antivirus? What your computer already has"></a>
+</td>
+<td valign="top">
+<a href="https://awesomeprivacy.peng.ly/guides/do-i-need-antivirus/"><b>Do you need antivirus? What your computer already has</b></a><br>
+Windows, Macs and Android already check for viruses. How good the Windows one is, what adding another can cost you, and how to check that yours is on.<br>
+<sub>6 min read · 5 tips · devices · checked 1 Jan 2027</sub><br>
+</td>
+</tr>
+<tr>
+<td width="260" valign="top">
 <a href="https://awesomeprivacy.peng.ly/guides/passkeys/"><img src="https://awesomeprivacy.peng.ly/og/d/passkeys.jpg" width="260" alt="What happens to your passkeys if you lose your phone"></a>
 </td>
 <td valign="top">
