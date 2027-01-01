@@ -34,6 +34,12 @@ test('looks past filler words, but not when there is nothing else', () => {
   assert.deepEqual(names('best'), []);
 });
 
+test('looks past plurals when nothing else matches', () => {
+  assert.deepEqual(names('routers'), ['How to secure your Wi-Fi router, and what to skip']);
+  assert.deepEqual(names('browser setups'), []);
+  assert.deepEqual(names('chatter'), []);
+});
+
 test('puts a topic above the apps in it', () => {
   const email = [item('v', 'Mailfence', 'encrypted email'), item('s', 'Encrypted Email')];
   assert.equal(search(email, 'email encrypted')[0].n, 'Encrypted Email');
