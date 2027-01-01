@@ -36,11 +36,26 @@ function wordsOf(q) {
   return useful.length ? useful : [q];
 }
 
-function score(item, q, words) {
+const found = (item, has) => (has(item.s) ? 20 : has(`${item.s} ${item.k ?? ''}`) ? 15 : 0);
+
+function exact(item, q, words) {
   const base = match(item.s, q) || match(item.s, words.join(' ')) || match(squash(item.s), squash(words.join(''))) / 2;
-  const has = (text) => text.includes(q) || words.every((word) => text.includes(word));
-  const rank = base || (has(item.s) ? 20 : has(`${item.s} ${item.k ?? ''}`) ? 15 : 0);
-  return rank && rank + WEIGHT[item.t];
+  return base || found(item, (text) => text.includes(q) || words.every((word) => text.includes(word)));
+}
+
+/** Whether two words only end differently, like phones and phone */
+function related(a, b) {
+  if (a === b || a === `${b}s`) return true;
+  let same = 0;
+  while (same < a.length && a[same] === b[same]) same++;
+  return same > 3 && same > 2 * (Math.max(a.length, b.length) - same);
+}
+
+function loose(item, q, words) {
+  return found(item, (text) => {
+    const parts = text.split(/[^\p{L}\p{N}]+/u);
+    return words.every((word) => parts.some((part) => related(word, part)));
+  });
 }
 
 /** The best few entries in the search index for what someone's typed */
@@ -48,9 +63,11 @@ export function search(items, query, limit = 8) {
   const q = normalise(query);
   if (!q) return [];
   const words = wordsOf(q);
-  return items
-    .map((item) => ({ item, rank: score(item, q, words) }))
-    .filter(({ rank }) => rank)
+  const ranked = (score) =>
+    items.map((item) => ({ item, rank: score(item, q, words) })).filter(({ rank }) => rank);
+  const results = ranked(exact);
+  return (results.length ? results : ranked(loose))
+    .map(({ item, rank }) => ({ item, rank: rank + WEIGHT[item.t] }))
     .sort((a, b) => b.rank - a.rank || a.item.n.localeCompare(b.item.n))
     .slice(0, limit)
     .map(({ item }) => item);
