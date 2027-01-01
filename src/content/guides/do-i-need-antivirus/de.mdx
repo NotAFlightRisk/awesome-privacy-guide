@@ -1,0 +1,111 @@
+---
+title: "Brauchst du einen Virenscanner? Was du schon hast"
+description: "Windows, Mac und Android suchen schon nach Viren. Wie gut der Scanner von Windows ist, welchen Haken andere haben und wie du prüfst, ob deiner an ist."
+source: "c146e4261201dbd5"
+sha: "593db09bfa6e337dacaab81168c2f1f893e6da8b"
+---
+
+<Short>
+Auf dem Computer brauchst du einen Virenscanner, aber wahrscheinlich hast du längst einen. In Windows und macOS ist einer eingebaut, und Android prüft deine Apps für dich. Unter Windows solltest du [nachsehen, ob er eingeschaltet ist](#check-its-on), und [die Testversion eines anderen Virenscanners entfernen, falls eine vorinstalliert war](#remove-the-trial), denn so eine Testversion kann den eingebauten abschalten. Die meisten anderen Virenscanner haben [im neuesten Labortest](#reicht-der-microsoft-defender-aus) ein paar Bedrohungen mehr blockiert als der von Windows. Dafür müsstest du aber [einer weiteren Firma anvertrauen, was du am Computer machst](#der-haken-an-einem-anderen-virenscanner), und Avast musste wegen verkaufter Browserdaten 16,5 Millionen Dollar zahlen. Dass du [dein Passwort auf einer gefälschten Seite eintippst](#wovor-ein-virenscanner-nicht-schützt), kann kein Virenscanner verhindern.
+</Short>
+
+## Was du schon hast
+
+Unter Windows 10 und 11 hast du Microsoft Defender Antivirus. Er ist vom ersten Start des PCs an dabei[^ms-app] und prüft Dateien und Programme, wenn du sie öffnest oder herunterlädst.[^ms-virus]
+
+Macs haben XProtect. Es blockiert Malware, die es erkennt, und kann entfernen, was trotzdem durchkommt. Nach Updates für XProtect sucht dein Mac standardmäßig jeden Tag.[^apple-mac]
+
+Auf Android-Handys mit dem Play Store gibt es Play Protect. Es scannt einmal am Tag alle deine Apps, auch die, die du von woanders hast.[^play]
+
+Beim iPhone läuft das anders. Jede App, die du installierst, steckt in einer <Term slug="sandboxing">Sandbox</Term> und kann deshalb nicht durchsuchen, was deine anderen Apps gespeichert haben.[^apple-ios] Das gilt auch für eine Antiviren-App, sie kann den Rest deines iPhones also gar nicht scannen.
+
+Das britische Cybersicherheitszentrum NCSC rät, am Computer immer einen Virenscanner zu nutzen. Schon wenn du nur dafür sorgst, dass der eingebaute an ist, bist du seiner Einschätzung nach sicherer. Auf dem Handy oder Tablet brauchst du laut NCSC keinen, solange du Apps nur aus den offiziellen Stores installierst.[^ncsc]
+
+## Reicht der Microsoft Defender aus?
+
+Für die meisten ja, auch wenn er nicht der beste ist. Vielleicht hast du Schlagzeilen gesehen, laut denen Microsoft andere Virenscanner für überflüssig hält. Sie gingen auf einen Artikel zurück, den Microsoft im April 2026 veröffentlicht hatte und der inzwischen nicht mehr online ist.[^avc-blog] Heute schreibt Microsoft, dass Defender „für viele Nutzer“ völlig ausreicht.[^ms-trust]
+
+Die unabhängigen Labore sind sich nicht ganz einig. AV-Comparatives hat von Juli bis Oktober 2026 insgesamt 20 Produkte getestet, und Defender hat 389 der 400 Bedrohungen gestoppt. Von den anderen 19 waren 15 besser, und die kostenlosen Versionen von Avast und AVG haben alle 400 gestoppt.[^avc-autumn] In der Runde davor, von Februar bis Mai, hatte Defender 396 von 400 gestoppt.[^avc-spring] AV-TEST, ein anderes Labor, gab ihm im Oktober beim Schutz die volle Punktzahl.[^avtest]
+
+Laut AV-Comparatives hat Defender zwei Schwächen. Er verlässt sich auf die Server von Microsoft und erkennt deshalb weniger, wenn du offline bist. Außerdem ist seine Prüfung auf gefährliche Websites auf Microsofts eigene Programme Edge und Outlook zugeschnitten, sodass sie dir in einem anderen Browser oder E-Mail-Programm womöglich weniger hilft.[^avc-blog] In einem anderen Browser lohnt sich deshalb ein [Content-Blocker](/de/ratgeber/browser-privacy/#one-blocker). <App name="uBlock Origin" /> funktioniert am besten in Firefox und blockiert neben Werbung auch bekannte Malware-Websites.[^ubo]
+
+## Der Haken an einem anderen Virenscanner
+
+Ein anderer Virenscanner tritt an die Stelle von Defender. Wenn du einen installierst, der mit Windows kompatibel ist, schaltet sich Defender ab.[^ms-virus]
+
+Ein Virenscanner prüft die Dateien, die du öffnest, und die Programme, die du startest, und oft auch die Websites, die du besuchst. Du musst der Firma dahinter also vertrauen. Was dabei schiefgehen kann, zeigt Avast. Laut der US-Verbraucherschutzbehörde FTC hat das Unternehmen über seinen Virenscanner und seine Browsererweiterungen Browserdaten gesammelt und sie zwischen 2014 und 2020 an mehr als 100 andere Firmen verkauft, während es den Leuten erzählte, seine Software würde Tracking blockieren.[^ftc] Avast musste 16,5 Millionen Dollar zahlen und darf keine Browserdaten mehr für Werbung verkaufen.[^ftc-final] Inzwischen gehört es zum selben Konzern wie Norton.[^gen]
+
+<Region place="us">
+Kaspersky darf seinen Virenscanner in den USA nicht mehr verkaufen und dort auch keine Updates mehr dafür liefern. Mit den Updates musste am 29. September 2024 Schluss sein.[^bis] Wenn du in den USA bist und ihn noch hast, ist er also veraltet, und du solltest ihn entfernen.
+</Region>
+
+Ein anderer Virenscanner kann trotzdem sinnvoll sein, wenn du oft Programme aus Quellen installierst, die du nicht gut kennst, oder dir den PC mit einer Person teilst, die auf alles klickt. Vergleich dann die neuesten Ergebnisse beider Labore und lies vor der Installation nach, was in der Datenschutzerklärung des Virenscanners über Browserdaten steht. Seine Browsererweiterung lehnst du besser ab, denn laut der FTC kam Avast unter anderem über die eigenen Erweiterungen an die Browserdaten der Leute.[^ftc]
+
+Wenn du schon für einen bezahlst, findest du Alternativen auf unseren Seiten zu <Swap product="norton-antivirus">Norton</Swap>, <Swap product="mcafee-antivirus">McAfee</Swap>, <Swap product="avast-antivirus">Avast</Swap>, <Swap product="kaspersky-antivirus">Kaspersky</Swap> und <Swap product="bitdefender-antivirus">Bitdefender</Swap>.
+
+## Wovor ein Virenscanner nicht schützt
+
+Microsoft zählt selbst auf, wovor dich ein Virenscanner nicht vollständig schützen kann. Dazu gehören Betrugsmaschen, bei denen man dich überredet, Informationen preiszugeben, Ransomware, die noch zu neu ist, um erkannt zu werden, und Sicherheitslücken, die Angreifer finden, bevor es ein Update dagegen gibt.[^ms-trust]
+
+Um einen Teil musst du dich also selbst kümmern. Installier Updates, sobald sie da sind, denn sie schließen Sicherheitslücken. Lies nach, [wie du Phishing erkennst](/de/ratgeber/phishing/), und mach [Backups auf eine Festplatte, die du danach abziehst](/de/ratgeber/backups/#unplug), damit Ransomware nicht an sie herankommt.
+
+## Was du tun solltest
+
+<Tip id="check-its-on" priority="essential" effort={2} title="Prüf, ob dein Virenscanner an ist">
+Öffne unter Windows die App „Windows-Sicherheit“ und geh zu <Path>Viren- & Bedrohungsschutz --> Einstellungen verwalten</Path>. Dort müssen „Echtzeitschutz“, „Cloudbasierter Schutz“ und „Manipulationsschutz“ eingeschaltet sein.[^ms-virus] Wenn du einen anderen Virenscanner nutzt, sieh stattdessen in dessen App nach. Auf den cloudbasierten Schutz kommt es an, weil Defender ohne ihn mehr übersieht. Der Manipulationsschutz hindert andere Apps daran, diese Einstellungen zu ändern.[^ms-virus] War etwas davon aus, schalte es ein und starte danach eine vollständige Überprüfung. Dazu rät das NCSC, wenn du einen Virenscanner zum ersten Mal einschaltest.[^ncsc]
+
+Die „Automatische Übermittlung von Beispielen“ auf derselben Seite von „Windows-Sicherheit“ schickt verdächtige Dateien an Microsoft. Enthält eine davon persönliche Daten, sagt dir Windows vorher Bescheid, und du kannst entscheiden, ob du sie schickst.[^ms-virus]
+
+XProtect läuft von allein, auf dem Mac musst du also nichts einschalten. Auf Android steht in der Play-Store-App im Bereich „Play Protect“, wann dein Handy zuletzt gescannt wurde.[^play]
+</Tip>
+
+<Tip id="remove-the-trial" priority="essential" effort={10} title="Entferne die vorinstallierte Antivirus-Testversion">
+Auf neuen Computern ist oft eine Testversion vorinstalliert, etwa von McAfee, Norton oder Avast. Wenn sie abläuft, musst du zahlen oder dich registrieren, um sie weiter zu nutzen,[^ncsc] und solange sie da ist, kann sie den eingebauten Virenscanner lahmlegen.[^ncsc]
+
+Geh zu <Path>Einstellungen --> Apps --> Installierte Apps</Path>, such das Programm in der Liste, klick auf die drei Punkte daneben und wähl „Deinstallieren“.[^ms-uninstall] Öffne danach noch einmal „Windows-Sicherheit“ und prüf, ob Defender wieder eingeschaltet ist.
+</Tip>
+
+<Tip id="fake-warnings" priority="essential" effort={1} title="Glaub keiner Viruswarnung auf einer Website">
+In einer echten Fehlermeldung von Microsoft steht nie eine Telefonnummer.[^ms-scams] Gefälschte Warnungen füllen den ganzen Bildschirm, manchmal mit Alarmton, damit du überstürzt eine Nummer anrufst oder ein „Reinigungsprogramm“ herunterlädst. Laut dem Bundesamt für Sicherheit in der Informationstechnik (BSI) tun solche gefälschten Virenschutzprogramme oft nichts, außer dir Geld abzuknöpfen, und manche installieren Malware auf deinem PC.[^bsi]
+
+Schließ den Browser. Wenn das mit der Maus nicht geht, drück Alt+F4, und starte den PC neu, falls es sein muss.[^ms-scams]
+</Tip>
+
+<Tip id="check-a-file" priority="optional" effort={5} title="Hol dir zu einer Datei eine zweite Meinung">
+<App name="VirusTotal" /> prüft eine Datei oder einen Link mit mehr als 70 Virenscannern auf einmal. Was du hochlädst, gibt der Dienst unter Umständen an seine zahlenden Kunden weiter,[^vt] also lad dort nie etwas Privates hoch, zum Beispiel eine Gehaltsabrechnung oder eine Kopie deines Reisepasses.
+
+<App name="ClamAV" /> scannt Dateien auf deinem eigenen Computer, du musst sie also nicht hochladen. Unter Windows und auf dem Mac scannt es nur, wenn du es startest, denn anders als unter Linux kann es Dateien dort nicht automatisch prüfen, wenn du sie öffnest.[^clamav] Es ist also eine zusätzliche Kontrolle und kein Ersatz für den eingebauten Virenscanner.
+</Tip>
+
+<Tip id="if-youre-infected" priority="essential" effort={30} title="Wenn du glaubst, dass du einen Virus hast">
+Speichere unter Windows deine Arbeit und installier alle Windows-Updates. Öffne dann „Windows-Sicherheit“, geh zu <Path>Viren- & Bedrohungsschutz --> Scanoptionen</Path> und starte „Microsoft Defender Antivirus (Offlineüberprüfung)“. Der PC startet dabei neu und wird gescannt, bevor Windows lädt, sodass sich Malware schlechter verstecken kann.[^ms-virus] Hilft das nicht, rät das NCSC, den PC komplett zu löschen, alles neu zu installieren und deine Dateien aus dem letzten Backup zurückzuholen, von dem du weißt, dass es in Ordnung war. Alles, was nicht in einem Backup war, ist dann weg, und vielleicht brauchst du fachkundige Hilfe.[^ncsc-infected]
+
+Auf dem Handy oder Tablet kann ein Virenscanner das Problem meistens nicht beheben. Am sichersten ist es laut NCSC deshalb, das Gerät auf die Werkseinstellungen zurückzusetzen. Dabei wird alles gelöscht, was darauf gespeichert ist.[^ncsc-infected]
+
+Wenn du Passwörter eingetippt hast, während das Gerät infiziert war, ändere sie auf einem anderen Gerät, sonst könnte die Malware auch die neuen abgreifen. Welche zuerst dran sind, steht im [Ratgeber zu Datenlecks](/de/ratgeber/after-a-data-breach/).
+</Tip>
+
+Die Einstellungen wurden im Januar 2027 anhand von Microsofts Windows-11-Hilfe geprüft.
+
+[^ms-app]: [Microsoft Support: Mit der Windows-Sicherheit-App geschützt bleiben](https://support.microsoft.com/de-de/windows/security/windows-security/stay-protected-with-the-windows-security-app)
+[^ms-virus]: [Microsoft Support: Viren- und Bedrohungsschutz in der Windows-Sicherheit-App](https://support.microsoft.com/de-de/windows/security/threat-malware-protection/virus-and-threat-protection-in-the-windows-security-app)
+[^apple-mac]: [Sicherheit der Apple-Plattformen: Schutz vor Malware in macOS](https://support.apple.com/de-de/guide/security/sec469d47bd8/web)
+[^play]: [Google for Developers: Wie Play Protect direkt auf dem Gerät schützt](https://developers.google.com/android/play-protect/client-protections)
+[^apple-ios]: [Sicherheit der Apple-Plattformen: Sicherheit des Laufzeitprozesses in iOS](https://support.apple.com/de-de/guide/security/sec15bfe098e/web)
+[^ncsc]: [NCSC: Was ist ein Virenscanner? Brauche ich einen?](https://www.ncsc.gov.uk/guidance/what-is-an-antivirus-product)
+[^avc-blog]: [AV-Comparatives: Reicht der Microsoft Defender aus?](https://av-comparatives.org/is-microsoft-defender-enough/)
+[^ubo]: [uBlock Origin auf GitHub](https://github.com/gorhill/uBlock)
+[^ms-trust]: [Microsoft: Zuverlässiger Virenschutz für PCs](https://www.microsoft.com/en-us/windows/learning-center/trusted-antivirus-protection-for-pcs)
+[^avc-autumn]: [AV-Comparatives: Real-World Protection Test, Juli bis Oktober 2026](https://av-comparatives.org/tests/real-world-protection-test-july-october-2026/)
+[^avc-spring]: [AV-Comparatives: Real-World Protection Test, Februar bis Mai 2026](https://av-comparatives.org/tests/real-world-protection-test-february-may-2026/)
+[^avtest]: [AV-TEST: Testergebnisse für Microsoft Defender Antivirus](https://www.av-test.org/en/antivirus/home-windows/manufacturer/microsoft/)
+[^ftc]: [FTC: Anordnung soll Avast den Verkauf von Browserdaten zu Werbezwecken verbieten](https://www.ftc.gov/news-events/news/press-releases/2024/02/ftc-order-will-ban-avast-selling-browsing-data-advertising-purposes-require-it-pay-165-million-over)
+[^ftc-final]: [FTC: Anordnung gegen Avast ist endgültig](https://www.ftc.gov/news-events/news/press-releases/2024/06/ftc-finalizes-order-avast-banning-it-selling-or-licensing-web-browsing-data-advertising-requiring-it)
+[^gen]: [Gen-Newsroom: Über Gen](https://newsroom.gendigital.com/)
+[^bis]: [Bureau of Industry and Security der USA: Verbot von Kaspersky Lab, Inc.](https://www.bis.gov/kaspersky)
+[^ms-uninstall]: [Microsoft Support: Apps und Programme in Windows deinstallieren oder entfernen](https://support.microsoft.com/de-de/windows/apps/uninstall-or-remove-apps-and-programs-in-windows)
+[^ms-scams]: [Microsoft Support: Schützen Sie sich vor Online-Betrug und -Angriffen](https://support.microsoft.com/de-de/support/protect-yourself-from-online-scams-and-attacks)
+[^bsi]: [BSI: Virenschutz und falsche Antivirensoftware](https://www.bsi.bund.de/DE/Themen/Verbraucherinnen-und-Verbraucher/Informationen-und-Empfehlungen/Cyber-Sicherheitsempfehlungen/Virenschutz-Firewall/Virenschutzprogramme/virenschutzprogramme_node.html)
+[^vt]: [VirusTotal: So funktioniert es](https://docs.virustotal.com/docs/how-it-works)
+[^clamav]: [ClamAV-Dokumentation: Scannen beim Zugriff](https://docs.clamav.net/manual/OnAccess.html)
+[^ncsc-infected]: [NCSC: Ein infiziertes Gerät wiederherstellen](https://www.ncsc.gov.uk/guidance/hacked-device-action-to-take)

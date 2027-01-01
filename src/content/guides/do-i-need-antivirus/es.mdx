@@ -1,0 +1,111 @@
+---
+title: "¿Necesitas un antivirus? Lo que ya trae tu equipo"
+description: "Windows, Mac y Android ya buscan virus por su cuenta. Mira si basta con Defender, qué desventajas tiene añadir otro y cómo ver si el tuyo está activado."
+source: "c146e4261201dbd5"
+sha: "593db09bfa6e337dacaab81168c2f1f893e6da8b"
+---
+
+<Short>
+En un PC o un Mac sí necesitas un antivirus, pero lo más probable es que ya lo tengas. Windows y los Mac traen un antivirus integrado, y Android revisa tus apps por ti. En Windows, [asegúrate de que esté activado](#check-its-on) y [quita cualquier antivirus de prueba que viniera con el PC](#remove-the-trial), porque el de prueba puede desactivar el integrado. La mayoría de los otros antivirus bloquearon algunas amenazas más que el de Windows [en la última prueba de laboratorio](#basta-con-microsoft-defender), pero tendrías que [confiarle a otra empresa lo que haces en el PC](#las-desventajas-de-añadir-otro), y Avast tuvo que pagar 16,5 millones de dólares por vender los datos de navegación de la gente. Ningún antivirus puede impedir que [escribas tu contraseña en una página falsa](#lo-que-un-antivirus-no-puede-evitar).
+</Short>
+
+## Lo que ya tienes
+
+Windows 10 y 11 traen Microsoft Defender Antivirus. Ya está en marcha desde el momento en que enciendes el PC[^ms-app], y revisa los archivos y los programas cuando los abres o los descargas[^ms-virus].
+
+Los Mac tienen XProtect, que bloquea el malware que reconoce y puede eliminar el que consiga colarse. De forma predeterminada, el Mac busca actualizaciones de XProtect todos los días[^apple-mac].
+
+Los teléfonos Android con Play Store tienen Play Protect, que analiza todas tus apps una vez al día, también las que hayas conseguido en otro sitio[^play].
+
+El iPhone funciona de otra manera. Cada app que instalas está <Term slug="sandboxing">aislada</Term>, así que no puede mirar lo que han guardado las demás[^apple-ios]. Lo mismo vale para una app de antivirus, que por eso no puede analizar el resto del teléfono.
+
+El NCSC, la agencia británica de ciberseguridad, aconseja usar siempre un antivirus en el equipo, y dice que solo con comprobar que el integrado está activado ya ganas en seguridad. En un teléfono o una tableta, según el NCSC, no te hace falta ninguno, siempre que solo instales apps de las tiendas oficiales[^ncsc].
+
+## ¿Basta con Microsoft Defender?
+
+Para la mayoría de la gente, sí, aunque no es el mejor. Quizá hayas visto titulares que decían que, según Microsoft, no necesitas otro antivirus. Salieron de un artículo que la empresa publicó en abril de 2026 y que después se retiró[^avc-blog]. Lo que Microsoft dice ahora es que Defender es más que suficiente «para muchos usuarios»[^ms-trust].
+
+Los laboratorios independientes no coinciden del todo entre sí. AV-Comparatives probó 20 productos entre julio y octubre de 2026, y Defender detuvo 389 de las 400 amenazas. De los otros 19, quince lo hicieron mejor, y las versiones gratuitas de Avast y AVG detuvieron las 400[^avc-autumn]. En la ronda anterior, de febrero a mayo, Defender había detenido 396 de 400[^avc-spring]. AV-TEST, otro laboratorio, le dio la puntuación máxima en protección en octubre[^avtest].
+
+Defender tiene dos puntos débiles, según AV-Comparatives. Depende mucho de los servidores de Microsoft, así que detecta menos cuando no tienes conexión. Además, sus comprobaciones de sitios web peligrosos están pensadas para Edge y Outlook, que son de la propia Microsoft, y puede que te ayuden menos en otro navegador o en otra app de correo[^avc-blog]. En otro navegador viene bien un [bloqueador de contenido](/es/guias/browser-privacy/#one-blocker). <App name="uBlock Origin" /> funciona mejor en Firefox que en ningún otro navegador, y bloquea sitios de malware conocidos, además de los anuncios[^ubo].
+
+## Las desventajas de añadir otro
+
+Otro antivirus ocupa el lugar de Defender. Cuando instalas uno compatible con Windows, Defender se desactiva automáticamente[^ms-virus].
+
+Un antivirus revisa los archivos que abres y los programas que ejecutas, y a menudo también los sitios web que visitas, así que tienes que poder fiarte de la empresa que hay detrás. El caso de Avast muestra lo que puede salir mal. La FTC, la Comisión Federal de Comercio de Estados Unidos, dijo que Avast recopiló los datos de navegación de la gente a través de su antivirus y sus extensiones de navegador, y que los vendió a más de 100 empresas entre 2014 y 2020, mientras aseguraba que su software bloquearía el rastreo[^ftc]. Avast tuvo que pagar 16,5 millones de dólares y tiene prohibido vender datos de navegación con fines publicitarios[^ftc-final]. Ahora pertenece a la misma empresa que Norton[^gen].
+
+<Region place="us">
+Kaspersky tiene prohibido vender su antivirus en Estados Unidos, y también actualizarlo para quienes lo usan allí. Tuvo que dejar de actualizarlo el 29 de septiembre de 2024[^bis], así que, si estás en Estados Unidos y todavía lo tienes, está desactualizado y deberías quitarlo.
+</Region>
+
+Aun así, otro antivirus puede tener sentido si instalas a menudo programas de sitios que no conoces bien, o si compartes el PC con alguien que hace clic en todo. En ese caso, compara los últimos resultados de los dos laboratorios y, antes de instalarlo, lee qué dice la política de privacidad del antivirus sobre los datos de navegación. No aceptes la extensión para el navegador que te ofrezca, porque, según la FTC, las de Avast fueron una de las vías por las que la empresa consiguió los datos de navegación de la gente[^ftc].
+
+Si ya pagas por uno, tienes las alternativas en nuestras páginas sobre <Swap product="norton-antivirus">Norton</Swap>, <Swap product="mcafee-antivirus">McAfee</Swap>, <Swap product="avast-antivirus">Avast</Swap>, <Swap product="kaspersky-antivirus">Kaspersky</Swap> y <Swap product="bitdefender-antivirus">Bitdefender</Swap>.
+
+## Lo que un antivirus no puede evitar
+
+La propia Microsoft tiene una lista de las cosas de las que un antivirus no puede protegerte del todo. En ella están las estafas que te convencen para que des información, el ransomware demasiado nuevo para que el antivirus lo reconozca y los agujeros de seguridad que los atacantes encuentran antes de que haya una corrección[^ms-trust].
+
+Así que una parte depende de ti. Instala las actualizaciones cuando salgan, porque son las que tapan los agujeros de seguridad, aprende [a detectar el phishing](/es/guias/phishing/) y ten [una copia de seguridad en un disco que desconectes](/es/guias/backups/#unplug), para que el ransomware no pueda llegar a ella.
+
+## Qué hacer
+
+<Tip id="check-its-on" priority="essential" effort={2} title="Comprueba que tu antivirus esté activado">
+En Windows, abre la aplicación Seguridad de Windows y ve a <Path>Protección antivirus y contra amenazas --> Administrar la configuración</Path>. Asegúrate de que estén activadas «Protección en tiempo real», «Protección basada en la nube» y «Protección contra alteraciones»[^ms-virus]. Si usas otro antivirus, compruébalo en su propia aplicación. La protección basada en la nube importa porque, sin ella, a Defender se le escapan más amenazas. La protección contra alteraciones impide que otras aplicaciones cambien estos ajustes[^ms-virus]. Si había algo desactivado, actívalo y haz después un examen completo, que es lo que el NCSC aconseja cuando activas un antivirus por primera vez[^ncsc].
+
+En esa misma página de Seguridad de Windows, «Envío de muestras automático» le manda a Microsoft los archivos sospechosos. Si Windows quiere enviar uno que contenga información personal, te avisa antes para que decidas si lo envías[^ms-virus].
+
+XProtect funciona por sí solo, así que en un Mac no hay nada que activar. En Android, la sección Play Protect de la app Play Store te dice cuándo se analizó el teléfono por última vez[^play].
+</Tip>
+
+<Tip id="remove-the-trial" priority="essential" effort={10} title="Quita el antivirus de prueba que venía con tu PC">
+Muchos equipos nuevos traen una versión de prueba de un antivirus como McAfee, Norton o Avast. Cuando caduca, tienes que pagar o registrarte para seguir usándola[^ncsc] y, mientras siga ahí, puede impedir que funcione el antivirus integrado[^ncsc].
+
+Ve a <Path>Configuración --> Aplicaciones --> Aplicaciones instaladas</Path>, busca el antivirus de prueba en la lista, selecciona los tres puntos que tiene al lado y elige «Desinstalar»[^ms-uninstall]. Después, vuelve a Seguridad de Windows y comprueba que Defender se haya activado de nuevo.
+</Tip>
+
+<Tip id="fake-warnings" priority="essential" effort={1} title="No te creas los avisos de virus de las páginas web">
+Un mensaje de error auténtico de Microsoft nunca lleva un número de teléfono[^ms-scams]. Los avisos falsos te llenan la pantalla, a veces con una alarma sonando, para que llames a un número o descargues un «limpiador» sin detenerte a pensar. La BSI, la agencia alemana de ciberseguridad, dice que estos falsos antivirus muchas veces no hacen nada más que quedarse con tu dinero, y que algunos te meten malware en el PC[^bsi].
+
+Cierra el navegador. Si no se deja cerrar con el ratón, pulsa Alt+F4 y, si no queda otra, reinicia el PC[^ms-scams].
+</Tip>
+
+<Tip id="check-a-file" priority="optional" effort={5} title="Pide una segunda opinión sobre un archivo">
+<App name="VirusTotal" /> usa más de 70 antivirus a la vez para revisar un archivo o un enlace. Puede compartir lo que subas con sus clientes de pago[^vt], así que no le des nunca nada privado, como un recibo de sueldo o una copia de tu pasaporte.
+
+<App name="ClamAV" /> analiza los archivos en tu propio equipo, así que no tienes que subirlos a ningún sitio. En Windows y en Mac solo analiza cuando se lo pides, porque ahí no puede vigilar los archivos que abres, como sí puede en Linux[^clamav]. Por eso sirve como comprobación adicional, pero no sustituye al antivirus integrado.
+</Tip>
+
+<Tip id="if-youre-infected" priority="essential" effort={30} title="Si crees que tienes un virus">
+En Windows, guarda lo que tengas abierto e instala las actualizaciones de Windows que haya. Después, abre Seguridad de Windows, ve a <Path>Protección antivirus y contra amenazas --> Opciones de examen</Path> y ejecuta «Antivirus de Microsoft Defender (examen sin conexión)». Ese análisis reinicia el PC y lo revisa antes de que se cargue Windows, con lo que al malware le cuesta más esconderse[^ms-virus]. Si eso no elimina el virus, el NCSC dice que borres el PC por completo, vuelvas a instalarlo todo y recuperes tus archivos de la última copia de seguridad que sepas que está bien. Perderás todo lo que no estuviera en una copia de seguridad, y puede que necesites ayuda profesional[^ncsc-infected].
+
+En un teléfono o una tableta, un antivirus no suele poder arreglarlo, así que el NCSC dice que la opción más segura es restablecer los valores de fábrica, lo que borra todo su contenido[^ncsc-infected].
+
+Si escribiste alguna contraseña mientras el dispositivo estaba infectado, cámbiala desde otro dispositivo, o el malware podría hacerse también con la nueva. La [guía sobre filtraciones de datos](/es/guias/after-a-data-breach/) explica por qué contraseñas empezar.
+</Tip>
+
+Ajustes cotejados en enero de 2027 con las páginas de ayuda de Microsoft para Windows 11.
+
+[^ms-app]: [Soporte técnico de Microsoft: Mantente protegido con la aplicación Seguridad de Windows](https://support.microsoft.com/es-es/windows/security/windows-security/stay-protected-with-the-windows-security-app)
+[^ms-virus]: [Soporte técnico de Microsoft: Protección contra amenazas y virus en la aplicación Seguridad de Windows](https://support.microsoft.com/es-es/windows/security/threat-malware-protection/virus-and-threat-protection-in-the-windows-security-app)
+[^apple-mac]: [Seguridad de las plataformas de Apple: Protección frente al software malicioso en macOS](https://support.apple.com/es-es/guide/security/sec469d47bd8/web)
+[^play]: [Google for Developers: Las protecciones de Play Protect en el dispositivo](https://developers.google.com/android/play-protect/client-protections)
+[^apple-ios]: [Seguridad de las plataformas de Apple: Seguridad del proceso de ejecución en iOS](https://support.apple.com/es-es/guide/security/sec15bfe098e/web)
+[^ncsc]: [NCSC: Qué es un antivirus y si necesitas uno](https://www.ncsc.gov.uk/guidance/what-is-an-antivirus-product)
+[^avc-blog]: [AV-Comparatives: ¿Es suficiente Microsoft Defender?](https://av-comparatives.org/is-microsoft-defender-enough/)
+[^ubo]: [uBlock Origin en GitHub](https://github.com/gorhill/uBlock)
+[^ms-trust]: [Microsoft: Protección antivirus de confianza para PC](https://www.microsoft.com/en-us/windows/learning-center/trusted-antivirus-protection-for-pcs)
+[^avc-autumn]: [AV-Comparatives: Prueba de protección en el mundo real, de julio a octubre de 2026](https://av-comparatives.org/tests/real-world-protection-test-july-october-2026/)
+[^avc-spring]: [AV-Comparatives: Prueba de protección en el mundo real, de febrero a mayo de 2026](https://av-comparatives.org/tests/real-world-protection-test-february-may-2026/)
+[^avtest]: [AV-TEST: Resultados de Microsoft Defender Antivirus](https://www.av-test.org/en/antivirus/home-windows/manufacturer/microsoft/)
+[^ftc]: [FTC: Una orden prohibirá a Avast vender datos de navegación con fines publicitarios](https://www.ftc.gov/news-events/news/press-releases/2024/02/ftc-order-will-ban-avast-selling-browsing-data-advertising-purposes-require-it-pay-165-million-over)
+[^ftc-final]: [FTC: La FTC aprueba la orden definitiva contra Avast](https://www.ftc.gov/news-events/news/press-releases/2024/06/ftc-finalizes-order-avast-banning-it-selling-or-licensing-web-browsing-data-advertising-requiring-it)
+[^gen]: [Sala de prensa de Gen: Acerca de Gen](https://newsroom.gendigital.com/)
+[^bis]: [Oficina de Industria y Seguridad de Estados Unidos (BIS): Prohibición de Kaspersky Lab, Inc.](https://www.bis.gov/kaspersky)
+[^ms-uninstall]: [Soporte técnico de Microsoft: Desinstalar o quitar aplicaciones y programas en Windows](https://support.microsoft.com/es-es/windows/apps/uninstall-or-remove-apps-and-programs-in-windows)
+[^ms-scams]: [Soporte técnico de Microsoft: Protección contra estafas y ataques en línea](https://support.microsoft.com/es-es/support/protect-yourself-from-online-scams-and-attacks)
+[^bsi]: [BSI: Programas de protección antivirus](https://www.bsi.bund.de/EN/Themen/Verbraucherinnen-und-Verbraucher/Informationen-und-Empfehlungen/Cyber-Sicherheitsempfehlungen/Virenschutz-Firewall/Virenschutzprogramme/virenschutzprogramme_node.html)
+[^vt]: [VirusTotal: Cómo funciona](https://docs.virustotal.com/docs/how-it-works)
+[^clamav]: [Documentación de ClamAV: Análisis de los archivos al abrirlos](https://docs.clamav.net/manual/OnAccess.html)
+[^ncsc-infected]: [NCSC: Cómo recuperar un dispositivo infectado](https://www.ncsc.gov.uk/guidance/hacked-device-action-to-take)
