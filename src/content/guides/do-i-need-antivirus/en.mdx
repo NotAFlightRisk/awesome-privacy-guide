@@ -62,10 +62,10 @@ So some of it's up to you. Install updates when they turn up, since they fix sec
 
 ## What to do
 
-<Tip id="check-its-on" priority="essential" effort={2} title="Check that yours is on">
-On Windows, open the Windows Security app and go to <Path>Virus & threat protection --> Manage settings</Path>. Make sure that Real-time protection, Cloud-delivered protection and Tamper protection are on.[^ms-virus] Cloud-delivered protection matters because Defender misses more without it. Tamper protection stops other apps from changing these settings.[^ms-virus] If any of it was off, turn it on and then run a full scan, which the NCSC says to do when you first turn an antivirus on.[^ncsc] If you use a different antivirus, check in its own app instead.
+<Tip id="check-its-on" priority="essential" effort={2} title="Check that your antivirus is on">
+On Windows, open the Windows Security app and go to <Path>Virus & threat protection --> Manage settings</Path>. Make sure that Real-time protection, Cloud-delivered protection and Tamper protection are on.[^ms-virus] If you use a different antivirus, check in its own app instead. Cloud-delivered protection matters because Defender misses more without it. Tamper protection stops other apps from changing these settings.[^ms-virus] If any of it was off, turn it on and then run a full scan, which the NCSC says to do when you first turn an antivirus on.[^ncsc]
 
-Automatic sample submission, on the same page, sends suspicious files to Microsoft. Windows tells you first if a file it wants has personal information in it, so you can decide whether to send it.[^ms-virus]
+Automatic sample submission, on the same page of Windows Security, sends suspicious files to Microsoft. Windows tells you first if a file it wants has personal information in it, so you can decide whether to send it.[^ms-virus]
 
 XProtect runs by itself, so there's nothing to switch on for a Mac. On Android, the Play Protect section of the Play Store app says when your phone was last scanned.[^play]
 </Tip>
@@ -89,7 +89,7 @@ Close the browser. If the mouse won't do it, press Alt+F4, and restart the PC if
 </Tip>
 
 <Tip id="if-youre-infected" priority="essential" effort={30} title="If you think you've got a virus">
-On Windows, save your work and install any updates, then open Windows Security, go to <Path>Virus & threat protection --> Scan options</Path> and run Microsoft Defender Antivirus (offline scan). It restarts the PC and scans it before Windows loads, which makes it harder for malware to hide.[^ms-virus] If that can't clean it up, the NCSC says to wipe the PC, reinstall everything, and get your files back from the last backup you know was good. You'll lose anything that wasn't backed up, and you may need an expert's help.[^ncsc-infected]
+On Windows, save your work and install any Windows updates, then open Windows Security, go to <Path>Virus & threat protection --> Scan options</Path> and run Microsoft Defender Antivirus (offline scan). It restarts the PC and scans it before Windows loads, which makes it harder for malware to hide.[^ms-virus] If that can't clean it up, the NCSC says to wipe the PC, reinstall everything, and get your files back from the last backup you know was good. You'll lose anything that wasn't backed up, and you may need an expert's help.[^ncsc-infected]
 
 On a phone or tablet, antivirus can't usually fix it, so the NCSC says that the safest thing is a factory reset, which wipes what's stored on it.[^ncsc-infected]
 
