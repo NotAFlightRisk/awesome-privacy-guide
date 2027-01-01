@@ -243,6 +243,13 @@ Pick one from the list, move your browser's saved passwords in without leaving a
 <a href="https://awesomeprivacy.peng.ly/guides/lock-a-file/"><b>How to password protect a file or folder</b></a><br>
 Windows can't put a password on a folder, even though some guides say it can. What works on Windows, Macs and phones, and how not to lock yourself out.<br>
 <sub>9 min read · 11 tips · devices · checked 1 Jan 2027</sub><br>
+<a href="https://awesomeprivacy.peng.ly/de/ratgeber/lock-a-file/" title="Deutsch: Ordner oder Datei mit Passwort schützen"><img src="https://flagcdn.com/40x30/de.png" width="20" alt="Deutsch"></a>
+<a href="https://awesomeprivacy.peng.ly/es/guias/lock-a-file/" title="Español: Cómo poner contraseña a una carpeta o a un archivo"><img src="https://flagcdn.com/40x30/es.png" width="20" alt="Español"></a>
+<a href="https://awesomeprivacy.peng.ly/fr/guides/lock-a-file/" title="Français: Comment mettre un mot de passe sur un fichier ou un dossier"><img src="https://flagcdn.com/40x30/fr.png" width="20" alt="Français"></a>
+<a href="https://awesomeprivacy.peng.ly/pt/guias/lock-a-file/" title="Português: Como colocar senha em pastas e arquivos"><img src="https://flagcdn.com/40x30/br.png" width="20" alt="Português"></a>
+<a href="https://awesomeprivacy.peng.ly/it/guide/lock-a-file/" title="Italiano: Come mettere una password a file e cartelle"><img src="https://flagcdn.com/40x30/it.png" width="20" alt="Italiano"></a>
+<a href="https://awesomeprivacy.peng.ly/ru/guides/lock-a-file/" title="Русский: Как поставить пароль на файл или папку"><img src="https://flagcdn.com/40x30/ru.png" width="20" alt="Русский"></a>
+<a href="https://awesomeprivacy.peng.ly/ja/guides/lock-a-file/" title="日本語: ファイルやフォルダにパスワードをかける方法"><img src="https://flagcdn.com/40x30/jp.png" width="20" alt="日本語"></a>
 </td>
 </tr>
 <tr>
