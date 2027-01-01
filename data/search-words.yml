@@ -35,7 +35,7 @@ guides:
   do-i-need-antivirus: virus malware microsoft windows defender
   encrypt-your-devices: disk encryption bitlocker filevault
   leave-gmail: delete google account email switch
-  lock-a-file: encrypt zip hide secret documents pdf word excel
+  lock-a-file: lock files folders encrypted zip hide secret documents pdf word excel
   photo-metadata: exif gps
   router-security: wifi password
   phishing: fake email text sms
@@ -65,7 +65,7 @@ languages:
       after-a-data-breach: konto gehackt passwort gestohlen geleakt
       delete-facebook: abmelden kündigen account
       leave-gmail: löschen kündigen google-konto wechseln email
-      lock-a-file: verschlüsseln sperren verstecken
+      lock-a-file: dateien verschlüsseln sperren verstecken passwortgeschützter
       router-security: wlan-passwort ändern
       two-factor: zwei-faktor-authentifizierung
   es:
@@ -90,7 +90,7 @@ languages:
       after-a-data-breach: cuenta hackeada hackeado robada contraseña filtrada
       delete-facebook: borrar cerrar darse de baja
       leave-gmail: eliminar borrar cerrar cuenta de google
-      lock-a-file: cifrar proteger bloquear ocultar
+      lock-a-file: archivos carpetas cifrar encriptar proteger bloquear ocultar
       router-security: contraseña del wifi
       two-factor: 2 factores verificación en dos pasos
   fr:
@@ -114,7 +114,7 @@ languages:
       after-a-data-breach: compte piraté piratage mot de passe volé
       delete-facebook: fermer désactiver quitter
       leave-gmail: supprimer fermer compte google mail
-      lock-a-file: chiffrer protéger verrouiller cacher
+      lock-a-file: fichiers dossiers chiffrer crypter protéger verrouiller cacher
       router-security: mot de passe wifi
       two-factor: authentification à deux facteurs
   pt:
@@ -139,7 +139,7 @@ languages:
       after-a-data-breach: conta hackeada hackeado invadida senha vazada
       delete-facebook: apagar deletar
       leave-gmail: excluir apagar deletar conta do google trocar de email
-      lock-a-file: criptografar proteger bloquear esconder
+      lock-a-file: criptografar encriptar proteger bloquear esconder
       router-security: senha do wifi
       two-factor: autenticação de dois fatores 2 fatores
   it:
@@ -165,7 +165,7 @@ languages:
       after-a-data-breach: violazione dei dati account hackerato password rubata
       delete-facebook: cancellare cancellarsi chiudere disattivare
       leave-gmail: eliminare cancellare chiudere account google cambiare
-      lock-a-file: crittografare proteggere bloccare nascondere
+      lock-a-file: cartella crittografare criptare proteggere bloccare nascondere
       password-manager: gestore di password
       router-security: password del wifi
       two-factor: 2 fattori verifica in due passaggi
@@ -192,7 +192,7 @@ languages:
       after-a-data-breach: взлом взломали аккаунт украли пароль
       delete-facebook: удаление закрыть страницу
       leave-gmail: удалить удаление закрыть аккаунт google сменить почту
-      lock-a-file: зашифровать запаролить защитить скрыть
+      lock-a-file: файлы файлов папки архив зашифровать шифрование запаролить защитить скрыть
       router-security: пароль wifi вай-фай
       two-factor: двухэтапная 2fa
   ja:
@@ -221,6 +221,6 @@ languages:
       delete-facebook: 削除 アカウント
       leave-gmail: 削除 グーグル
       leave-google-photos: グーグルフォト 写真
-      lock-a-file: 暗号化 保護 ロック 隠す
+      lock-a-file: フォルダー 鍵 暗号化 保護 ロック 隠す
       router-security: wi-fi 無線lan パスワード
       two-factor: 二段階認証 二要素認証
