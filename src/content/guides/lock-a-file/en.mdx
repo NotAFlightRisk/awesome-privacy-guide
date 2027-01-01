@@ -14,7 +14,7 @@ checked: 2027-01-01
 ---
 
 <Short>
-Windows can't put a password on a folder, and its [Encrypt contents box](#encrypt-contents) never asks you for one. For a folder on any computer, [use Cryptomator](#cryptomator), which is free, or on a Mac you can [make a locked disk image](#mac-disk-image) without installing anything. For a single document, [use the password setting in the app you made it with](#document-password). If it's only the people you share a computer with, [give them their own account](#own-account) instead. [Save the password somewhere safe](#save-the-password) before you start, because there's usually no way to reset it. If you end up with two copies of a file, [delete the one that has no password](#delete-the-original).
+Windows can't put a password on a folder, and its [Encrypt contents box](#encrypt-contents) never asks you for one. For a folder on any computer, [use Cryptomator](#cryptomator), which is free, or on a Mac you can [make a locked disk image](#mac-disk-image) without installing anything. For a single document, [use the password setting in the app you made it with](#document-password). If it's only the people you share a computer with, [give them their own account](#own-account) instead. [Save the password somewhere safe](#save-the-password) before you start, because there's usually no way to reset it. If you end up with two copies of a file, check that the protected one opens, then [delete the one that has no password](#delete-the-original).
 </Short>
 
 ## Who are you keeping it from?
@@ -31,7 +31,7 @@ Some guides tell you to right-click a folder, open its Properties, click Advance
 
 Zip files won't help either. Windows 11 can make them, but it can't put a password on one.[^ms-zip]
 
-If you already keep your files in OneDrive, its Personal Vault folder is the closest thing Windows has. It asks for your fingerprint, face, PIN or a code to open it, and locks itself again when you haven't used it for a while.[^ms-vault] Microsoft describes it as protection from somebody who gets into your account or your device, and it doesn't say that it keeps Microsoft out.
+If you already keep your files in OneDrive, its Personal Vault folder is the closest thing Windows has. It asks for your fingerprint, face, PIN or a code to open it, and locks itself again when you haven't used it for a while. Without a Microsoft 365 subscription, you can only keep three files in it.[^ms-vault] Microsoft describes it as protection from somebody who gets into your account or your device, and it doesn't say that it keeps Microsoft out.
 </Tip>
 
 <Tip id="own-account" priority="optional" effort={10} title="Give other people their own account on your computer">
@@ -39,7 +39,7 @@ Then your files aren't in front of them in the first place, and there's no extra
 
 <Platforms>
 <Platform name="windows">
-Go to <Path>Settings --> Accounts --> Other user</Path> and select Add account. Leave it as a standard account, because Microsoft says that administrators can open every file on the PC.[^ms-accounts]
+Go to <Path>Settings --> Accounts --> Other users</Path> and select Add account. Leave it as a standard account, because Microsoft says that administrators can open every file on the PC.[^ms-accounts]
 </Platform>
 <Platform name="macos">
 Go to <Path>Apple menu --> System Settings --> Users & Groups</Path> and click Add User. Choose Standard, so that they can't change other people's settings.[^apple-users] For somebody who only borrows it now and then, the guest user can't see your files.[^apple-users]
@@ -59,7 +59,7 @@ It only works if they don't know your password or PIN, and you lock the screen w
 2. Choose a long password, and say yes to the recovery key. It's the only way back in if you forget the password,[^cr-create] so save them both in your password manager before you carry on.
 3. Unlock the vault, click Reveal Drive, and copy your files in.
 4. Click Lock when you've finished. While the vault's unlocked, anybody at your computer can open the files.
-5. Your original files are still where they were, without a password, so [delete those](#delete-the-original).
+5. Your original files are still where they were, without a password. Once you've checked that the copies in the vault open, [delete the originals](#delete-the-original).
 </Steps>
 
 If other people use your Windows or Mac account, don't tick Remember password, since they'd be able to unlock it too.[^cr-unlock] And it doesn't hide everything. The names of your files are scrambled, but anyone who can see the vault can tell how many files are in it, how big they are and when you changed them.[^cr-target]
@@ -74,9 +74,9 @@ This is a file that opens like a USB stick once you've typed the password, and y
 1. Open Disk Utility and choose <Path>File --> New Image --> Blank Image</Path>.
 2. Name it, and set a size that leaves room for more files. For the format, choose APFS.
 3. Choose an option from the Encryption menu. Any that asks you for a password will do. Set one, and save it in your password manager.
-4. Choose "Single partition - GUID Partition Map" for the partitions and "read/write" for the image format, then click Save.[^apple-image]
+4. Leave the other options as they are, and click Save.[^apple-image]
 5. Copy your files in, and eject it when you've finished. Until you do, anybody at your Mac can open them.
-6. Your original files still have no password, so [delete those](#delete-the-original).
+6. Your original files still have no password. Once you've checked that the copies open, [delete the originals](#delete-the-original).
 </Steps>
 </Tip>
 
@@ -96,13 +96,13 @@ VeraCrypt's own beginner's tutorial goes through it one screen at a time.[^vc-tu
 This encrypts the file itself, so it still needs the password after you've emailed it, copied it to a USB stick or left it in the cloud.
 
 - In <App name="LibreOffice" />, choose <Path>File --> Save As</Path> and tick "Save with password". It works for anything saved in LibreOffice's own formats, like .odt.[^lo-protect]
-- In Word on Windows, choose <Path>File --> Info --> Protect Document --> Encrypt with Password</Path>. On a Mac, it's <Path>Review --> Protect --> Protect Document</Path>, where you fill in the password for opening the document. Word's passwords can't be longer than 15 characters, and Word in a browser can't add one at all.[^ms-word]
-- For a PDF on a Mac, open it in Preview, choose <Path>File --> Export</Path> and click Permissions. Tick "Require Password To Open Document".[^apple-pdf]
+- In Word on Windows, choose <Path>File --> Info --> Protect Document --> Encrypt with Password</Path> and set a password. On a Mac, choose <Path>Review --> Protect --> Protect Document</Path> and set the password for opening the document, not the one for changing it. Either way, save the document afterwards, or it won't have the password. Word's passwords can't be longer than 15 characters, and Word in a browser can't add one at all.[^ms-word]
+- For a PDF on a Mac, open it in Preview, choose <Path>File --> Export</Path> and click Permissions. Tick "Require Password To Open Document", type the password twice, then click Apply and Save.[^apple-pdf]
 - For a PDF on anything else, <App name="BentoPDF" /> has a Protect PDF tool. It runs in your browser, so the file doesn't get uploaded.[^bento]
 </Tip>
 
 <Tip id="open-not-edit" priority="essential" effort={1} title="Set the password for opening it, not for editing it">
-Word, Preview and LibreOffice offer both, and they're easy to mix up. An editing password lets anyone read the file, and only stops them changing or printing it. With a PDF it might not even do that, because LibreOffice warns that older PDF readers ignore it.[^lo-pdf] To check that you've set the right one, close the file and open it again. You should be asked for the password before you see anything.
+Word, Preview and LibreOffice offer both, and they're easy to mix up. An editing password lets anyone read the file, and only stops them changing or printing it. With a PDF it might not even do that, because LibreOffice warns that older PDF readers may ignore it.[^lo-pdf] To check that you've set the right one, close the file and open it again. You should be asked for the password before you see anything.
 </Tip>
 
 <Tip id="sending-it" priority="essential" effort={2} title="If you're sending it, send the password another way">
@@ -133,7 +133,9 @@ A locked file can still be deleted or damaged like any other, so it needs to be 
 </Tip>
 
 <Tip id="delete-the-original" priority="essential" effort={5} title="Delete the file that has no password, and empty the bin">
-Your original can still be sitting in Documents with no password on it. That's always the case with Cryptomator, VeraCrypt and disk images, and it happens with Save As, Export and BentoPDF too, if you gave the new file a different name. First, close the protected one, open it again with the password, and check that your files are in there and that they open. Then delete the original and empty the Recycle Bin or Trash. If you ever kept it in Dropbox, OneDrive or Google Drive, delete it there as well, and empty that bin. Older backups may still have it too.
+Your original can still be sitting in Documents with no password on it. That's always the case with Cryptomator, VeraCrypt and disk images, and it happens with Save As, Export and BentoPDF too, if you gave the new file a different name. If you put the password on the same file, there's only the one, so you've got nothing to delete.
+
+If there are two, close the protected one first, open it again with the password, and check that your files are in there and that they open. Then delete the original and empty the Recycle Bin or Trash. If there's a copy without a password in Dropbox, OneDrive or Google Drive, delete that as well, and empty that bin. Older backups may still have it too.
 
 Emptying the bin doesn't wipe the file off the drive, so someone with the right software might still be able to get it back. And while a protected file's open, Windows and your other apps can save its name, and even parts of what's in it, somewhere else on the drive.[^vc-leaks] Encrypting the whole drive covers both of those if your computer's ever stolen, so [check that yours is](/guides/encrypt-your-devices/#turn-it-on).
 </Tip>
