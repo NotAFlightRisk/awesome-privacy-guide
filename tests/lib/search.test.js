@@ -34,6 +34,28 @@ test('looks past filler words, but not when there is nothing else', () => {
   assert.deepEqual(names('best'), []);
 });
 
+test('puts a topic above the apps in it', () => {
+  const email = [item('v', 'Mailfence', 'encrypted email'), item('s', 'Encrypted Email')];
+  assert.equal(search(email, 'email encrypted')[0].n, 'Encrypted Email');
+});
+
+test('looks past filler words in other languages', () => {
+  const translated = [item('s', 'Navegadores'), item('s', 'Moteurs de recherche'), item('s', 'Антивирусы')];
+  const first = (query) => search(translated, query)[0]?.n;
+  assert.equal(first('mejor navegador'), 'Navegadores');
+  assert.equal(first('meilleur moteur de recherche'), 'Moteurs de recherche');
+  assert.equal(first('бесплатный антивирус'), 'Антивирусы');
+});
+
+test('finds the words in Japanese, which has no spaces', () => {
+  const japanese = [item('s', 'ブラウザ'), item('s', '暗号化メール'), item('p', 'Gmail')];
+  const first = (query) => search(japanese, query)[0]?.n;
+  assert.equal(first('おすすめのブラウザ'), 'ブラウザ');
+  assert.equal(first('メール暗号化'), '暗号化メール');
+  assert.equal(first('Gmailの代わり'), 'Gmail');
+  assert.equal(first('。'), undefined);
+});
+
 test('ignores hyphens and accents', () => {
   assert.equal(names('wifi')[0], 'How to secure your Wi-Fi router, and what to skip');
   assert.deepEqual(names('cafe'), ['Fedora Café']);
