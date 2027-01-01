@@ -1,0 +1,160 @@
+---
+title: "ファイルやフォルダにパスワードをかける方法"
+description: "フォルダにパスワードをかけられると書いた解説もありますが、Windowsの標準機能ではできません。Windows、Mac、スマホで実際に使える方法と、自分まで開けなくなるのを防ぐコツを説明します。"
+source: "19ff03f24606dc26"
+sha: "05f1e4b8a194dad6db0f89e07f255b928f725f3a"
+---
+
+<Short>
+Windowsの標準機能では、フォルダにパスワードをかけられません。[「内容を暗号化」のチェックボックス](#encrypt-contents)はありますが、パスワードを聞かれることは一度もありません。フォルダなら、どのパソコンでも無料で使える[Cryptomatorに入れましょう](#cryptomator)。Macなら、何もインストールせずに[パスワード付きのディスクイメージを作る](#mac-disk-image)こともできます。書類1つだけなら、[それを作ったアプリのパスワード設定](#document-password)を使います。同じパソコンを使う人に見られたくないだけなら、[その人専用のアカウントを作るだけで十分です](#own-account)。パスワードは、忘れてもたいていリセットできないので、始める前に[安全な場所に保存してください](#save-the-password)。同じファイルが2つできたら、パスワード付きのファイルが開けることを確かめてから、[パスワードのないほうを削除します](#delete-the-original)。
+</Short>
+
+## 誰に見られたくないですか？
+
+それによって、必要な方法が変わります。ファイルにパスワードをかけなくても済むかもしれません。
+
+- ノートパソコンを盗まれるのが心配なら、ドライブ全体を<Term slug="encryption-at-rest">暗号化</Term>しましょう。すべてのファイルを一度に守れます。もうオンになっているかもしれないので、[スマホとパソコンの暗号化ガイド](/ja/guides/encrypt-your-devices/#turn-it-on)を見て確かめてください。
+- 同じパソコンを使う人に見られたくないなら、[その人専用のアカウント](#own-account)を作りましょう。
+- ファイルを預けている会社や、そこのアカウントに侵入した人に見られたくないなら、アップロードする前に、フォルダを[Cryptomatorで暗号化](#cryptomator)しておきます。
+- 誰かに送るファイルなら、[書類そのものにパスワードをかけます](#document-password)。
+
+<Tip id="encrypt-contents" priority="essential" effort={1} title="「内容を暗号化」には頼らない">
+Windowsでフォルダを右クリックして「プロパティ」を開き、「詳細設定」をクリックして、「内容を暗号化してデータをセキュリティで保護する」にチェックを入れるよう勧める解説があります。これでファイルは確かに暗号化されますが、パスワードを決める場面はありませんし、Windows Homeでは使えません[^ms-encrypt]。鍵はWindowsのアカウントにひも付いているので、あなたのアカウントでサインインしている人なら、誰でも普通にファイルを開けます。「アクセス許可がない」というメッセージが出て開けないのは、ほかのアカウントを使っている人だけです[^ms-efs]。
+
+Zipファイルも役に立ちません。Windows 11の標準機能で作ることはできますが、パスワードはかけられないからです[^ms-zip]。
+
+すでにOneDriveにファイルを置いているなら、その中の「個人用 Vault」（Personal Vault）が、Microsoftが用意しているものの中では、パスワード付きのフォルダにいちばん近いものです。開くには指紋、顔、PIN、確認コードのどれかが必要で、しばらく使わないと自動でロックされます。Microsoft 365のサブスクリプションがない場合、入れられるファイルは3つまでです[^ms-vault]。Microsoftは、アカウントやデバイスに侵入した人からファイルを守るものだと説明していますが、Microsoft自身には中身が見えない、とは書いていません。
+</Tip>
+
+<Tip id="own-account" priority="optional" effort={10} title="ほかの人には専用のアカウントを作る">
+そうすれば、そもそもあなたのファイルが相手の目に入りませんし、覚えるパスワードも増えません。
+
+<Platforms>
+<Platform name="windows">
+<Path>設定 --> アカウント --> 他のユーザー</Path>を開き、「アカウントの追加」を選びます。アカウントの種類は標準ユーザーのままにしておいてください。Microsoftによると、管理者はPCにあるすべてのファイルを開けるからです[^ms-accounts]。
+</Platform>
+<Platform name="macos">
+<Path>アップルメニュー --> システム設定 --> ユーザとグループ</Path>を開き、「ユーザを追加」をクリックします。追加した人がほかの人の設定を変えられないように、種類は「通常」を選びます[^apple-users]。たまに貸すだけの相手なら、ゲストユーザとして使ってもらえば、あなたのファイルは見られません[^apple-users]。
+</Platform>
+</Platforms>
+
+ただし、効果があるのは、相手があなたのパスワードやPINを知らず、あなたが席を離れるときに画面をロックしている場合だけです。
+</Tip>
+
+## フォルダにパスワードをかける
+
+<Tip id="cryptomator" priority="essential" effort={15} title="Cryptomatorの金庫に入れる">
+<App name="Cryptomator" />は、「金庫」と呼ばれるフォルダを作るアプリです。パスワードで解錠すると、金庫が新しいドライブとして現れ、そこに保存したものはすべて、書き込まれるときに暗号化されます。Windows、Mac、Linuxでは無料で使えます[^cr-pricing]。
+
+<Steps>
+1. Cryptomatorをインストールして開き、「+」ボタンをクリックして「新しい金庫を作成」を選びます。名前を付けて、置き場所を選んでください。DropboxやOneDriveのフォルダの中に置けば、ファイルはアップロードされる前に暗号化されます。
+2. 長いパスワードを決め、回復キー（この画面では「リカバリーキー」）が必要か聞かれたら「はい」を選びます。パスワードを忘れたとき、金庫を開ける方法はこのキーしかないので[^cr-create]、先に進む前に、両方をパスワードマネージャーに保存してください。
+3. 金庫を解錠して「ドライブを表示」をクリックし、ファイルをコピーして入れます。
+4. 使い終わったら「施錠」をクリックします。解錠しているあいだは、あなたのパソコンを使える人なら誰でもファイルを開けます。
+5. 元のファイルは、パスワードのないまま、もとの場所に残っています。金庫に入れたコピーが開けることを確かめてから、[元のファイルを削除しましょう](#delete-the-original)。
+</Steps>
+
+自分のWindowsやMacのアカウントをほかの人も使っているなら、「パスワードを記憶させる」にはチェックを入れないでください。その人も解錠できるようになってしまいます[^cr-unlock]。また、Cryptomatorで何もかも隠せるわけではありません。ファイル名は読めなくなりますが、金庫のフォルダを見ることができる人には、ファイルの数や大きさ、変更した日時がわかります[^cr-target]。
+
+iPhoneとAndroidのアプリもあります。金庫を開くだけなら無料ですが、ファイルを追加したり変更したりするには、別に料金がかかります[^cr-pricing]。
+</Tip>
+
+<Tip id="mac-disk-image" priority="optional" effort={10} title="Macではディスクイメージに入れる">
+ディスクイメージは1つのファイルで、パスワードをかけておくと、そのパスワードを入力したときだけ、USBメモリのように中身を使えます。Macに最初から入っている「ディスクユーティリティ」で作れます。Mac以外でもそのファイルを使うことがありそうなら、Cryptomatorのほうが向いています。
+
+<Steps>
+1. 「ディスクユーティリティ」を開き、<Path>ファイル --> 新規イメージ --> 空のイメージを作成</Path>を選びます。
+2. 名前を付け、あとでファイルが増えても入るように、余裕のあるサイズにします。フォーマットは「APFS」を選びます。
+3. 「暗号化」メニューから1つ選びます。パスワードを求められるものなら、どれでもかまいません。パスワードを設定して、パスワードマネージャーに保存します。
+4. ほかの項目はそのままにして、「保存」をクリックします[^apple-image]。
+5. ファイルをコピーして入れ、使い終わったら、USBメモリと同じようにディスクイメージを取り出します。それまでは、あなたのMacを使える人なら誰でも中のファイルを開けます。
+6. 元のファイルには、まだパスワードがかかっていません。コピーが開けることを確かめてから、[元のファイルを削除してください](#delete-the-original)。
+</Steps>
+</Tip>
+
+<Tip id="veracrypt" priority="advanced" effort={20} title="ファイル数も隠すならVeraCrypt">
+<App name="VeraCrypt" />は、すべてのファイルを「コンテナ」と呼ばれる1つの大きなファイルにまとめます。そのため、中にいくつファイルがあるのかも、その日付も、外からはわかりません[^cr-target]。コンテナの大きさは、作るときに自分で決めます[^vc-tutorial]。
+
+<Note kind="warning">
+コンテナの場所を聞かれたら、新しいファイル名を入力してください。守りたいファイルそのものを選ぶと、VeraCryptがそれを空のコンテナに置き換えてしまい、元のファイルは失われます[^vc-tutorial]。
+</Note>
+
+詳しい手順は、VeraCrypt公式の初心者向けチュートリアル（英語）が、1画面ずつ説明しています[^vc-tutorial]。Macでは、先にmacFUSEかFUSE-Tのどちらかをインストールする必要があります。VeraCrypt本体も、どちらを使うかによってダウンロードするものが違います[^vc-downloads]。
+</Tip>
+
+## 書類1つにパスワードをかける
+
+<Tip id="document-password" priority="essential" effort={3} title="書類を作ったアプリで設定する">
+この方法ではファイルそのものが暗号化されるので、メールで送っても、USBメモリにコピーしても、クラウドに置いたままにしても、開くにはパスワードが必要です。
+
+- <App name="LibreOffice" />では、<Path>ファイル --> 名前を付けて保存</Path>を選び、「パスワード付きで保存する」にチェックを入れます。.odtなど、LibreOffice独自の形式で保存するものなら何にでも使えます[^lo-protect]。
+- Windows版のWordでは、<Path>ファイル --> 情報 --> 文書の保護 --> パスワードを使用して暗号化</Path>を選び、パスワードを設定します。Mac版では<Path>校閲 --> 保護 --> 文書の保護</Path>を選び、変更用ではなく、文書を開くためのパスワードを設定します。Windows版でもMac版でも、そのあとで文書を保存しないと、パスワードはかかりません。Wordのパスワードは15文字までです。ブラウザ版のWordでは、パスワードをかけられません[^ms-word]。
+- MacでPDFにかけるなら、「プレビュー」で開いて<Path>ファイル --> 書き出す</Path>を選び、「アクセス権」をクリックします。そこで「書類を開くときにパスワードを要求」にチェックを入れ、パスワードを2回入力してから、「適用」、「保存」の順にクリックします[^apple-pdf]。
+- Mac以外でPDFにかけるなら、<App name="BentoPDF" />に「PDFの保護」というツールがあります。ブラウザの中で動くので、ファイルはアップロードされません[^bento]。
+</Tip>
+
+<Tip id="open-not-edit" priority="essential" effort={1} title="編集用でなく、開くためのパスワードを">
+Word、「プレビュー」、LibreOfficeではどちらのパスワードも設定できるので、取り違えやすいところです。編集用のパスワードだけだと、ファイルは誰でも読めてしまい、防げるのは変更や印刷だけです。PDFでは、それさえ防げないことがあります。LibreOfficeの説明によると、古いPDFリーダーではこの制限が効かない場合があります[^lo-pdf]。正しいほうを設定できたか確かめるには、ファイルを閉じて、もう一度開いてみてください。中身が表示される前にパスワードを聞かれ、「読み取り専用」のようにパスワードなしで開けるボタンが出なければ、正しく設定できています。
+</Tip>
+
+<Tip id="sending-it" priority="essential" effort={2} title="送るなら、パスワードは別の手段で">
+ファイルとパスワードを同じメールで送ると、あなたか相手のメールアカウントに侵入した人に、両方とも渡ってしまいます。パスワードは電話で伝えるか、[パスワード共有のガイド](/ja/guides/share-a-password/#one-time-link)で紹介している方法で送りましょう。パスワードをかけてもファイル名は隠れないので、名前も見直してください。「内定通知書.docx」なら、それだけで事情がわかってしまいます。
+</Tip>
+
+## スマホのファイルを守る
+
+<Tip id="on-your-phone" priority="optional" effort={5} title="アプリのロックか、専用スペースを使う">
+スマホでは、ファイルが入っているアプリのほうをロックするのが簡単です。
+
+<Platforms>
+<Platform name="ios">
+ホーム画面でアプリを長押しし、「Face IDを必要にする」（機種や設定によっては「Touch IDを必要にする」か「パスコードを必要にする」）をタップします。それからは、アプリの中身が検索結果や通知のプレビューにも出なくなります[^apple-lock]。ただし、パスコードでも開けるので、パスコードを知っている人には効果がありません。
+</Platform>
+<Platform name="android">
+SamsungのGalaxyでは、「セキュリティフォルダ」に入れたものがすべて暗号化され、専用のロックもかかります。ファイルを追加するときは、「コピー」ではなく「移動」を選んでください。コピーだと、元のファイルがもとの場所に残ります[^samsung]。ほかのメーカーのスマホでも、Android 15以降なら「プライベート スペース」が使えるかもしれないので、「設定」で検索してみましょう。アプリとファイルを別に置いておける領域で、スマホ本体とは違うロックも設定できます。今あるアプリをそこへ移すことはできないので、プライベート スペースの中に同じアプリをもう1つインストールして使います[^android-private]。
+</Platform>
+</Platforms>
+</Tip>
+
+## 元のファイルを削除する前に
+
+<Tip id="save-the-password" priority="essential" effort={3} title="パスワードは別の場所に保存しておく">
+パスワードをかけたフォルダの中にそのパスワードをしまうと、自分まで開けなくなります。ここで紹介した方法のほとんどでは、忘れたパスワードは誰にもリセットできません。Microsoftは、パスワードをなくしたWord文書は回復できないとしています[^ms-lost]。Appleも、パスワードを忘れたディスクイメージは開けなくなると注意していて[^apple-image]、VeraCryptは、パスワードを推測して当てるしか開ける方法はないと説明しています[^vc-faq]。Cryptomatorなら自分でリセットできますが、それも回復キーを取ってある場合だけです。何かにパスワードをかける前に、そのパスワードを[パスワードマネージャー](/ja/guides/password-manager/)に保存し、回復キーを作ったらそれも入れておきましょう。
+
+パスワードをかけたファイルも、ほかのファイルと同じように、消えたり壊れたりすることはあります。[バックアップ](/ja/guides/backups/)にも入れておいてください。
+</Tip>
+
+<Tip id="delete-the-original" priority="essential" effort={5} title="元のファイルを消し、ゴミ箱も空に">
+元のファイルが、パスワードのないまま、もとの場所に残っていることがあります。Cryptomator、VeraCrypt、ディスクイメージでは必ず残ります。「名前を付けて保存」や「書き出す」、BentoPDFでも、新しいファイルに別の名前を付けたり、別の場所に保存したりしたなら残っています。パスワードをかけたものを元のファイルに上書き保存した場合は、ファイルは1つだけなので、削除するものはありません。
+
+2つある場合は、まず、パスワードをかけたほうをいったん閉じます（金庫なら施錠し、ディスクイメージなら取り出します）。次に、パスワードを入力して開き直し、ファイルがそろっていて、きちんと開けることを確かめてください。元のファイルを削除して、ゴミ箱を空にするのは、そのあとです。Dropbox、OneDrive、Google Driveにパスワードのないコピーがあれば、それも削除して、そこのゴミ箱も空にします。パスワードのないファイルは、古いバックアップにも残っているかもしれません。
+
+ゴミ箱を空にしても、ファイルがドライブから完全に消えるわけではないので、専用のソフトを使えば、ほかの人に復元されてしまうことがあります。また、保護したファイルを開いているあいだに、Windowsやアプリが、そのファイルの名前や、ときには中身の一部まで、ドライブの別の場所に保存することもあります[^vc-leaks]。ドライブ全体を暗号化しておけば、パソコンを盗まれても、どちらの心配もいりません。[暗号化されているか確かめておきましょう](/ja/guides/encrypt-your-devices/#turn-it-on)。
+</Tip>
+
+手順は、2027年1月に各社のヘルプページで確認しました。
+
+[^ms-encrypt]: [Microsoft サポート：ファイルまたはフォルダーを暗号化する方法](https://support.microsoft.com/ja-jp/windows/security/encryption/how-to-encrypt-a-file-or-folder)
+[^ms-efs]: [Microsoft Learn：暗号化ファイルシステム（EFS）](https://learn.microsoft.com/en-us/previous-versions/tn-archive/cc700811(v=technet.10))
+[^ms-zip]: [Microsoft サポート：ファイルを圧縮および展開する](https://support.microsoft.com/ja-jp/windows/experience/storage-filemanagement/zip-and-unzip-files)
+[^ms-vault]: [Microsoft サポート：Personal Vault で OneDrive ファイルを保護する](https://support.microsoft.com/ja-jp/onedrive/protect-your-onedrive-files-in-personal-vault)
+[^ms-accounts]: [Microsoft サポート：Windows でユーザー アカウントを管理する](https://support.microsoft.com/ja-jp/windows/security/identity-signin/manage-user-accounts-in-windows)
+[^apple-users]: [Apple サポート：Macでユーザまたはグループを追加する](https://support.apple.com/en-gb/guide/mac-help/mchl3e281fc9/mac)
+[^cr-pricing]: [Cryptomator：料金](https://cryptomator.org/pricing/)
+[^cr-create]: [Cryptomatorドキュメント：新しい金庫を作成する](https://docs.cryptomator.org/desktop/adding-vaults/)
+[^cr-unlock]: [Cryptomatorドキュメント：金庫にアクセスする](https://docs.cryptomator.org/desktop/accessing-vaults/)
+[^cr-target]: [Cryptomatorドキュメント：Cryptomatorで守れるものと守れないもの](https://docs.cryptomator.org/security/security-target/)
+[^apple-image]: [Apple サポート：Macのディスクユーティリティでディスクイメージを作成する](https://support.apple.com/en-gb/guide/disk-utility/dskutl11888/mac)
+[^vc-tutorial]: [VeraCrypt：初心者向けチュートリアル](https://veracrypt.io/en/Beginner%27s%20Tutorial.html)
+[^vc-downloads]: [VeraCrypt：ダウンロード](https://veracrypt.io/en/Downloads.html)
+[^lo-protect]: [LibreOffice ヘルプ：LibreOffice の内容の保護](https://help.libreoffice.org/latest/ja/text/shared/guide/protection.html)
+[^ms-word]: [Microsoft サポート：Word 文書をパスワードで保護する](https://support.microsoft.com/ja-jp/word/protect-a-word-document-with-a-password)
+[^apple-pdf]: [Apple サポート：MacのプレビューでPDFをパスワードで保護する](https://support.apple.com/en-gb/guide/preview/prvw587dd90f/mac)
+[^bento]: [BentoPDF：PDFの保護](https://www.bentopdf.com/ja/protect-pdf)
+[^lo-pdf]: [LibreOffice ヘルプ：PDFエクスポートのセキュリティ](https://help.libreoffice.org/latest/ja/text/shared/01/ref_pdf_export_security.html)
+[^apple-lock]: [Apple サポート：iPhoneでアプリをロックする/非表示にする](https://support.apple.com/en-gb/guide/iphone/iph00f208d05/ios)
+[^samsung]: [Samsung：セキュリティフォルダとは？使い方は？](https://www.samsung.com/uk/support/mobile-devices/what-is-the-secure-folder-and-how-do-i-use-it/)
+[^android-private]: [Android Developers：Android 15のプライベート スペース](https://developer.android.com/about/versions/15/features?hl=ja#private-space)
+[^ms-lost]: [Microsoft サポート：Wordでパスワードをなくした文書は回復できない](https://support.microsoft.com/en-us/word/you-cannot-recover-a-document-that-is-protected-with-a-password-if-the-password-is-lost-in-word)
+[^vc-faq]: [VeraCrypt：よくある質問](https://veracrypt.io/en/FAQ.html)
+[^vc-leaks]: [VeraCrypt：データの漏えい](https://veracrypt.io/en/Data%20Leaks.html)

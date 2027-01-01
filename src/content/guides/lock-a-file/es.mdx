@@ -1,0 +1,160 @@
+---
+title: "Cómo poner contraseña a una carpeta o a un archivo"
+description: "Windows no puede por sí solo ponerle contraseña a una carpeta, aunque algunas guías digan que sí. Qué funciona en Windows, Mac y teléfonos, y cómo no quedarte sin acceso."
+source: "19ff03f24606dc26"
+sha: "05f1e4b8a194dad6db0f89e07f255b928f725f3a"
+---
+
+<Short>
+Windows no puede por sí solo ponerle contraseña a una carpeta, y su [casilla para cifrar el contenido](#encrypt-contents) nunca te pide ninguna. Para proteger una carpeta en cualquier equipo, [usa Cryptomator](#cryptomator), que es gratis. En un Mac también puedes [crear una imagen de disco con contraseña](#mac-disk-image) sin instalar nada. Para un solo documento, [usa la opción de contraseña de la app con la que lo creaste](#document-password). Si solo te preocupa la gente con la que compartes el equipo, es mejor que cada persona [tenga su propia cuenta](#own-account). Antes de empezar, [guarda la contraseña en un lugar seguro](#save-the-password), porque normalmente no hay forma de restablecerla. Y si acabas con dos copias de un archivo, comprueba que la protegida se abre y luego [borra la que no tiene contraseña](#delete-the-original).
+</Short>
+
+## ¿De quién quieres protegerlo?
+
+De eso depende cuál de estas opciones necesitas, y puede que el archivo ni siquiera necesite una contraseña.
+
+- Si te preocupa que te roben el portátil, <Term slug="encryption-at-rest">cifra</Term> la unidad entera, lo que protege todos los archivos a la vez. Puede que ya lo esté, y la guía para [cifrar tu teléfono y tu portátil](/es/guias/encrypt-your-devices/#turn-it-on) te explica cómo comprobarlo.
+- Si es de la gente que usa el mismo equipo, dale a cada persona [su propia cuenta](#own-account).
+- Si es de la empresa que almacena tus archivos, o de cualquiera que consiga entrar en tu cuenta de ese servicio, protege la carpeta [con Cryptomator](#cryptomator) antes de que se suba.
+- Si es un archivo que le vas a enviar a alguien, [ponle la contraseña al propio documento](#document-password).
+
+<Tip id="encrypt-contents" priority="essential" effort={1} title="No cuentes con la casilla «Cifrar contenido» de Windows">
+Algunas guías te dicen que hagas clic en una carpeta con el botón derecho, abras sus Propiedades, entres en «Opciones avanzadas» y marques «Cifrar contenido para proteger datos». Es verdad que cifra los archivos, pero en ningún momento eliges una contraseña, y en Windows Home no está disponible[^ms-encrypt]. La clave va ligada a tu cuenta de Windows, así que los archivos se abren con normalidad para quien haya iniciado sesión con ella. Son las demás cuentas las que reciben un mensaje de «Acceso denegado»[^ms-efs].
+
+Los archivos ZIP tampoco sirven. Windows 11 puede crearlos, pero no ponerles contraseña[^ms-zip].
+
+Si ya guardas tus archivos en OneDrive, lo más parecido que tiene Windows es la carpeta «Almacén personal» (Personal Vault). Para abrirla te pide la huella, la cara, el PIN o un código, y se vuelve a bloquear sola cuando llevas un rato sin usarla. Sin una suscripción a Microsoft 365, solo puedes guardar tres archivos en ella[^ms-vault]. Microsoft la describe como una protección frente a quien consiga entrar en tu cuenta o en tu dispositivo, pero no dice que la propia Microsoft no pueda ver lo que hay dentro.
+</Tip>
+
+<Tip id="own-account" priority="optional" effort={10} title="Dale a cada persona su propia cuenta en tu equipo">
+Así nadie tiene tus archivos delante, y tú no tienes que recordar otra contraseña más.
+
+<Platforms>
+<Platform name="windows">
+Ve a <Path>Configuración --> Cuentas --> Otros usuarios</Path> y selecciona «Agregar cuenta». Déjala como cuenta estándar, porque Microsoft dice que los administradores pueden abrir todos los archivos del PC[^ms-accounts].
+</Platform>
+<Platform name="macos">
+Ve a <Path>menú Apple --> Ajustes del Sistema --> Usuarios y grupos</Path> y haz clic en «Añadir usuario». Elige «Estándar», para que esa persona no pueda cambiar los ajustes de las demás[^apple-users]. Si alguien solo usa tu Mac de vez en cuando, el usuario invitado no puede ver tus archivos[^apple-users].
+</Platform>
+</Platforms>
+
+Solo funciona si nadie más sabe tu contraseña ni tu PIN, y si bloqueas la pantalla cada vez que te alejas del equipo.
+</Tip>
+
+## Protege una carpeta
+
+<Tip id="cryptomator" priority="essential" effort={15} title="Guárdala en una bóveda de Cryptomator">
+<App name="Cryptomator" /> crea una carpeta a la que llama «bóveda». Cuando la desbloqueas con tu contraseña, aparece como una unidad más, y todo lo que guardas en ella se cifra al entrar. Es gratis en Windows, Mac y Linux[^cr-pricing].
+
+<Steps>
+1. Instala Cryptomator y ábrelo. Luego haz clic en el botón + y elige la primera opción del menú («Create New Vault», que en español puede aparecer sin texto). Ponle un nombre y elige dónde guardarla. Si es dentro de tu carpeta de Dropbox o de OneDrive, los archivos se cifran antes de subirse.
+2. Elige una contraseña larga y di que sí a la clave de recuperación. Es la única forma de volver a entrar si olvidas la contraseña[^cr-create], así que guarda las dos en tu gestor de contraseñas antes de seguir.
+3. Desbloquea la bóveda, haz clic en «Revelar unidad» y copia dentro tus archivos.
+4. Haz clic en «Bloquear» cuando termines. Mientras la bóveda esté desbloqueada, cualquiera que use tu equipo puede abrir los archivos.
+5. Los archivos originales siguen donde estaban, sin contraseña. Cuando hayas comprobado que las copias que hay en la bóveda se abren, [borra los originales](#delete-the-original).
+</Steps>
+
+Si otras personas usan tu cuenta de Windows o de Mac, no marques «Recordar contraseña», porque también podrían desbloquear la bóveda[^cr-unlock]. Además, Cryptomator no lo oculta todo. Los nombres de tus archivos quedan ilegibles, pero cualquiera que vea la bóveda puede saber cuántos archivos contiene, cuánto ocupan y cuándo los modificaste[^cr-target].
+
+También hay apps para iPhone y Android. Abren tu bóveda gratis, pero para añadir o modificar archivos hay que pagar[^cr-pricing].
+</Tip>
+
+<Tip id="mac-disk-image" priority="optional" effort={10} title="En un Mac, crea una imagen de disco con contraseña">
+Es un archivo que, cuando escribes la contraseña, se abre como si fuera una memoria USB. Se crea con Utilidad de Discos, que ya viene en tu Mac. Si alguna vez vas a necesitar los archivos en un dispositivo que no sea un Mac, es mejor que uses Cryptomator.
+
+<Steps>
+1. Abre Utilidad de Discos y elige <Path>Archivo --> Nueva imagen --> Imagen vacía</Path>.
+2. Ponle un nombre y un tamaño que deje sitio para más archivos. Como formato, elige APFS.
+3. Elige una opción del menú «Encriptación». Sirve cualquiera que te pida una contraseña. Escribe una y guárdala en tu gestor de contraseñas.
+4. Deja las demás opciones como están y haz clic en «Guardar»[^apple-image].
+5. Copia dentro tus archivos y expulsa la imagen de disco cuando termines. Hasta que lo hagas, cualquiera que use tu Mac puede abrirlos.
+6. Los archivos originales siguen sin contraseña. Cuando hayas comprobado que las copias se abren, [borra los originales](#delete-the-original).
+</Steps>
+</Tip>
+
+<Tip id="veracrypt" priority="advanced" effort={20} title="Usa VeraCrypt si tampoco quieres que se sepa cuántos archivos hay">
+<App name="VeraCrypt" /> lo guarda todo en un solo archivo grande, llamado contenedor, así que nadie puede contar lo que hay dentro ni ver sus fechas[^cr-target]. El tamaño del contenedor lo eliges tú al crearlo[^vc-tutorial].
+
+<Note kind="warning">
+Cuando te pida la ubicación del contenedor, escribe un nombre de archivo nuevo. Si eliges el archivo que quieres proteger, VeraCrypt lo sustituye por un contenedor vacío, y tu archivo se pierde[^vc-tutorial].
+</Note>
+
+El tutorial para principiantes de VeraCrypt explica el proceso pantalla por pantalla[^vc-tutorial]. En un Mac, antes tienes que instalar macFUSE o FUSE-T, y VeraCrypt tiene una descarga distinta para cada uno[^vc-downloads].
+</Tip>
+
+## Protege un solo documento
+
+<Tip id="document-password" priority="essential" effort={3} title="Usa la opción de contraseña de la app con la que lo creaste">
+Esto cifra el propio archivo, así que seguirá haciendo falta la contraseña aunque lo envíes por correo, lo copies a una memoria USB o lo dejes en la nube.
+
+- En <App name="LibreOffice" />, elige <Path>Archivo --> Guardar como</Path> y marca «Guardar con contraseña». Funciona con todo lo que guardes en los formatos propios de LibreOffice, como .odt[^lo-protect].
+- En Word para Windows, elige <Path>Archivo --> Información --> Proteger documento --> Cifrar con contraseña</Path> y pon una contraseña. En un Mac, ve a <Path>Revisar --> Proteger --> Proteger documento</Path> y pon la contraseña de apertura del documento, no la de modificación. Tanto en Windows como en el Mac, guarda después el documento, porque, si no, se quedará sin contraseña. Las contraseñas de Word no pueden tener más de 15 caracteres, y desde Word en el navegador no se puede poner ninguna[^ms-word].
+- Si es un PDF y tienes un Mac, ábrelo en Vista Previa, elige <Path>Archivo --> Exportar</Path> y haz clic en «Permisos». Marca «Solicitar contraseña para abrir el documento», escribe la contraseña dos veces y haz clic en «Aplicar» y después en «Guardar»[^apple-pdf].
+- Si es un PDF y usas cualquier otro dispositivo, <App name="BentoPDF" /> tiene una herramienta llamada «Proteger PDF». Funciona en tu navegador, así que el archivo no se sube a ningún sitio[^bento].
+</Tip>
+
+<Tip id="open-not-edit" priority="essential" effort={1} title="Pon una contraseña para abrirlo, no para editarlo">
+Word, Vista Previa y LibreOffice ofrecen las dos, y es fácil confundirlas. Una contraseña de edición deja que cualquiera lea el archivo, y solo impide modificarlo o imprimirlo. En un PDF puede que ni siquiera eso, porque LibreOffice advierte de que los lectores de PDF más antiguos pueden no respetarla[^lo-pdf]. Para comprobar que has puesto la correcta, cierra el archivo y vuelve a abrirlo. Debería pedirte la contraseña antes de mostrarte nada, y no debería haber ningún botón que te deje entrar sin ella, como «Solo lectura».
+</Tip>
+
+<Tip id="sending-it" priority="essential" effort={2} title="Si lo vas a enviar, manda la contraseña por otra vía">
+Si el archivo y su contraseña van en el mismo correo, quien consiga entrar en tu buzón o en el de la otra persona tendrá las dos cosas. Llama por teléfono para dar la contraseña, o usa una de las opciones de [nuestra guía para compartir contraseñas](/es/guias/share-a-password/#one-time-link). Fíjate también en el nombre del archivo, porque la contraseña no lo oculta. «Oferta de trabajo.docx» ya dice bastante por sí solo.
+</Tip>
+
+## Protege los archivos de tu teléfono
+
+<Tip id="on-your-phone" priority="optional" effort={5} title="Bloquea la app o usa el espacio privado del teléfono">
+En un teléfono, es más fácil bloquear la app en la que están tus archivos.
+
+<Platforms>
+<Platform name="ios">
+Mantén pulsada la app en la pantalla de inicio y toca «Requerir Face ID» (o Touch ID o código). A partir de entonces, su contenido tampoco aparece en las búsquedas ni en las previsualizaciones de las notificaciones[^apple-lock]. La app también se abre con tu código, así que esto no detendrá a nadie que lo sepa.
+</Platform>
+<Platform name="android">
+En un Samsung, la Carpeta segura cifra todo lo que metes en ella y tiene su propio bloqueo. Cuando añadas un archivo, elige «Mover» en lugar de «Copiar», o el original se quedará donde estaba[^samsung]. Otros teléfonos con Android 15 o posterior pueden tener un espacio privado, así que busca «Espacio privado» en Ajustes. Es una zona aparte, con sus propias apps y archivos, y puede tener un bloqueo distinto al del resto del teléfono. Las apps que ya tienes no se pueden mover ahí, así que tienes que instalar una segunda copia dentro del espacio privado[^android-private].
+</Platform>
+</Platforms>
+</Tip>
+
+## Antes de borrar el original
+
+<Tip id="save-the-password" priority="essential" effort={3} title="Guarda la contraseña fuera de la carpeta protegida">
+Con la mayoría de estas opciones, si olvidas la contraseña, nadie puede restablecerla. Microsoft dice que no puede recuperar un documento de Word si has perdido la contraseña[^ms-lost], Apple advierte lo mismo sobre las imágenes de disco[^apple-image] y VeraCrypt dice que la única forma de entrar sería adivinarla[^vc-faq]. Con Cryptomator puedes restablecerla tú, pero solo si has conservado la clave de recuperación. Así que, antes de proteger nada, guarda la contraseña en tu [gestor de contraseñas](/es/guias/password-manager/), y también la clave de recuperación, si tienes una.
+
+Un archivo protegido se puede borrar o dañar como cualquier otro, así que también tiene que estar en [tus copias de seguridad](/es/guias/backups/).
+</Tip>
+
+<Tip id="delete-the-original" priority="essential" effort={5} title="Borra el archivo que no tiene contraseña y vacía la papelera">
+Puede que el original siga donde estaba, sin contraseña. Cryptomator, VeraCrypt y las imágenes de disco nunca lo borran, y «Guardar como», «Exportar» y BentoPDF tampoco, si le pusiste otro nombre al archivo nuevo o lo guardaste en otro sitio. Si guardaste la versión protegida encima del archivo antiguo, solo hay uno y no tienes que borrar nada.
+
+Si hay dos, primero cierra la versión protegida (bloquea la bóveda o expulsa la imagen de disco), vuelve a abrirla con la contraseña y comprueba que tus archivos están ahí y que se abren. Después, borra el original y vacía la papelera. Si hay una copia sin contraseña en Dropbox, OneDrive o Google Drive, bórrala también y vacía la papelera de ese servicio. El original también puede seguir en copias de seguridad antiguas.
+
+Vaciar la papelera no borra del todo el archivo de la unidad, así que alguien con el programa adecuado quizá pueda recuperarlo. Y mientras un archivo protegido está abierto, Windows y tus otras apps pueden guardar su nombre, e incluso partes de su contenido, en otro lugar de la unidad[^vc-leaks]. Si algún día te roban el equipo, tener cifrada la unidad entera te protege de ambas cosas, así que [comprueba que la tuya lo está](/es/guias/encrypt-your-devices/#turn-it-on).
+</Tip>
+
+Pasos comprobados en enero de 2027 con las páginas de ayuda de cada empresa.
+
+[^ms-encrypt]: [Soporte técnico de Microsoft: Cómo cifrar un archivo o carpeta](https://support.microsoft.com/es-es/windows/security/encryption/how-to-encrypt-a-file-or-folder)
+[^ms-efs]: [Microsoft Learn: El sistema de cifrado de archivos (EFS)](https://learn.microsoft.com/en-us/previous-versions/tn-archive/cc700811(v=technet.10))
+[^ms-zip]: [Soporte técnico de Microsoft: Comprimir y descomprimir archivos](https://support.microsoft.com/es-es/windows/experience/storage-filemanagement/zip-and-unzip-files)
+[^ms-vault]: [Soporte técnico de Microsoft: Proteja sus archivos de OneDrive en Personal Vault](https://support.microsoft.com/es-es/onedrive/protect-your-onedrive-files-in-personal-vault)
+[^ms-accounts]: [Soporte técnico de Microsoft: Administrar cuentas de usuario en Windows](https://support.microsoft.com/es-es/windows/security/identity-signin/manage-user-accounts-in-windows)
+[^apple-users]: [Manual de uso del Mac: Añadir un usuario o un grupo en el Mac](https://support.apple.com/es-es/guide/mac-help/mchl3e281fc9/mac)
+[^cr-pricing]: [Cryptomator: Precios](https://cryptomator.org/pricing/)
+[^cr-create]: [Documentación de Cryptomator: Crear una bóveda nueva](https://docs.cryptomator.org/desktop/adding-vaults/)
+[^cr-unlock]: [Documentación de Cryptomator: Acceder a una bóveda](https://docs.cryptomator.org/desktop/accessing-vaults/)
+[^cr-target]: [Documentación de Cryptomator: Qué protege Cryptomator y qué no](https://docs.cryptomator.org/security/security-target/)
+[^apple-image]: [Manual de uso de Utilidad de Discos: Crear una imagen de disco con Utilidad de Discos en el Mac](https://support.apple.com/es-es/guide/disk-utility/dskutl11888/mac)
+[^vc-tutorial]: [VeraCrypt: Tutorial para principiantes](https://veracrypt.io/en/Beginner%27s%20Tutorial.html)
+[^vc-downloads]: [VeraCrypt: Descargas](https://veracrypt.io/en/Downloads.html)
+[^lo-protect]: [Ayuda de LibreOffice: Proteger contenido en LibreOffice](https://help.libreoffice.org/latest/es/text/shared/guide/protection.html)
+[^ms-word]: [Soporte técnico de Microsoft: Proteger un documento de Word con una contraseña](https://support.microsoft.com/es-es/word/protect-a-word-document-with-a-password)
+[^apple-pdf]: [Manual de uso de Vista Previa: Proteger un archivo PDF con contraseña en la app Vista Previa del Mac](https://support.apple.com/es-es/guide/preview/prvw587dd90f/mac)
+[^bento]: [BentoPDF: Proteger PDF](https://www.bentopdf.com/es/protect-pdf)
+[^lo-pdf]: [Ayuda de LibreOffice: Seguridad de exportación de PDF](https://help.libreoffice.org/latest/es/text/shared/01/ref_pdf_export_security.html)
+[^apple-lock]: [Manual de uso del iPhone: Bloquear u ocultar una app en el iPhone](https://support.apple.com/es-es/guide/iphone/iph00f208d05/ios)
+[^samsung]: [Samsung: Qué es la Carpeta segura y cómo usarla](https://www.samsung.com/uk/support/mobile-devices/what-is-the-secure-folder-and-how-do-i-use-it/)
+[^android-private]: [Android Developers: Espacio privado en Android 15](https://developer.android.com/about/versions/15/features?hl=es-419#private-space)
+[^ms-lost]: [Soporte técnico de Microsoft: No se puede recuperar un documento de Word si se pierde la contraseña](https://support.microsoft.com/en-us/word/you-cannot-recover-a-document-that-is-protected-with-a-password-if-the-password-is-lost-in-word)
+[^vc-faq]: [VeraCrypt: Preguntas frecuentes](https://veracrypt.io/en/FAQ.html)
+[^vc-leaks]: [VeraCrypt: Fugas de datos](https://veracrypt.io/en/Data%20Leaks.html)
