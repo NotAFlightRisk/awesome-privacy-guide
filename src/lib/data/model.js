@@ -178,6 +178,7 @@ function buildModel(data) {
     pairs: toPairs(sections),
     changes: toChanges(data.changelog, services),
     glossary: data.glossary,
+    searchWords: data.searchWords,
     upstream: data.upstream,
     updated: data.changelog.generatedAt?.slice(0, 10),
   };

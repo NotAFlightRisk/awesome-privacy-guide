@@ -1,0 +1,40 @@
+# What people type into the search box when they don't know our name for something.
+# Each topic or guide is listed by its slug, and single words are enough, in any order.
+topics:
+  2-factor-authentication: 2fa mfa otp totp two-factor
+  ad-blockers: adverts block ads pop-ups
+  anti-malware: virus scanner
+  backup-and-sync: backups syncing
+  cloud-productivity-suites: google docs sheets slides documents excel powerpoint spreadsheets word
+  data-erasers: securely delete files shred wipe
+  desktop-operating-systems: linux distros os
+  digital-notes: note taking
+  document-tools: pdf reader editor
+  encrypted-cloud-storage: file storage
+  encrypted-messaging: chat sms texting
+  file-drop: airdrop send share files transfer
+  image-editors: photo editing
+  mail-forwarding: email aliases disposable
+  maps-navigation: directions gps
+  metadata-removal: exif photo location
+  mobile-operating-systems: android custom roms os
+  office-suites: google docs sheets slides documents excel powerpoint spreadsheets word
+  photo-management: gallery pictures
+  screenshot-tools: screen capture
+  secure-budgeting: finance money
+  secure-conference-calls: video calls chat meetings
+  team-collaboration: irc work chat
+  virtual-phone-numbers: disposable sms
+  virtual-private-networks: vpns
+  wearables-health: fitness trackers smartwatches
+guides:
+  after-a-data-breach: account hacked leaked stolen password
+  backups: external hard drive
+  data-brokers: delete my information personal data address
+  delete-facebook: leave messenger account
+  encrypt-your-devices: disk encryption bitlocker filevault
+  leave-gmail: delete google account email switch
+  photo-metadata: exif gps
+  router-security: wifi password
+  phishing: fake email text sms
+  two-factor: two-factor mfa otp totp authenticator sim swap

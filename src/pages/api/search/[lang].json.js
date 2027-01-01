@@ -4,11 +4,9 @@ import { links } from '../../../lib/routes.js';
 import { translator } from '../../../lib/i18n.js';
 import { getGuides, inLanguage } from '../../../lib/data/guides.js';
 import { clip } from '../../../lib/markdown.js';
+import { normalise } from '../../../lib/search.js';
 
 export const getStaticPaths = () => languages.map(({ code }) => ({ params: { lang: code } }));
-
-const normalise = (text) =>
-  text.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
 
 const entry = (type, name, url, detail, keywords = []) => ({
   t: type,
@@ -20,13 +18,16 @@ const entry = (type, name, url, detail, keywords = []) => ({
 });
 
 export function GET({ params: { lang } }) {
-  const { categories, sections, services, products, glossary } = getModel();
+  const { categories, sections, services, products, glossary, searchWords } = getModel();
   const { t, tr } = translator(lang);
   const to = links(lang);
   const items = [
     ...getGuides().map((guide) => {
       const version = inLanguage(guide, lang);
-      return entry('d', version.title, to.guide(guide), version.fallback ? t('guides.english') : '', [guide.versions.en.title]);
+      return entry('d', version.title, to.guide(guide), version.fallback ? t('guides.english') : '', [
+        guide.versions.en.title,
+        searchWords.guides[guide.slug] ?? '',
+      ]);
     }),
     ...products.map((product) =>
       entry('p', product.name, to.product(product), t('search.count', { count: product.services.length })),
@@ -42,6 +43,7 @@ export function GET({ params: { lang } }) {
       entry('s', tr(section.name), to.section(section), tr(section.category.name), [
         section.name,
         ...section.replaces,
+        searchWords.topics[section.slug] ?? '',
       ]),
     ),
     ...categories.map((category) =>
