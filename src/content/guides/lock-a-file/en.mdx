@@ -96,13 +96,13 @@ VeraCrypt's own beginner's tutorial goes through it one screen at a time.[^vc-tu
 This encrypts the file itself, so it still needs the password after you've emailed it, copied it to a USB stick or left it in the cloud.
 
 - In <App name="LibreOffice" />, choose <Path>File --> Save As</Path> and tick "Save with password". It works for anything saved in LibreOffice's own formats, like .odt.[^lo-protect]
-- In Word on Windows, choose <Path>File --> Info --> Protect Document --> Encrypt with Password</Path> and set a password. On a Mac, choose <Path>Review --> Protect --> Protect Document</Path> and set the password for opening the document, not the one for changing it. Either way, save the document afterwards, or it won't have the password. Word's passwords can't be longer than 15 characters, and Word in a browser can't add one at all.[^ms-word]
+- In Word on Windows, choose <Path>File --> Info --> Protect Document --> Encrypt with Password</Path> and set a password. On a Mac, choose <Path>Review --> Protect --> Protect Document</Path> and set the password for opening the document, not the one for changing it. On both, save the document afterwards, or it won't have the password. Word's passwords can't be longer than 15 characters, and Word in a browser can't add one at all.[^ms-word]
 - For a PDF on a Mac, open it in Preview, choose <Path>File --> Export</Path> and click Permissions. Tick "Require Password To Open Document", type the password twice, then click Apply and Save.[^apple-pdf]
 - For a PDF on anything else, <App name="BentoPDF" /> has a Protect PDF tool. It runs in your browser, so the file doesn't get uploaded.[^bento]
 </Tip>
 
 <Tip id="open-not-edit" priority="essential" effort={1} title="Set the password for opening it, not for editing it">
-Word, Preview and LibreOffice offer both, and they're easy to mix up. An editing password lets anyone read the file, and only stops them changing or printing it. With a PDF it might not even do that, because LibreOffice warns that older PDF readers may ignore it.[^lo-pdf] To check that you've set the right one, close the file and open it again. You should be asked for the password before you see anything.
+Word, Preview and LibreOffice offer both, and they're easy to mix up. An editing password lets anyone read the file, and only stops them changing or printing it. With a PDF it might not even do that, because LibreOffice warns that older PDF readers may ignore it.[^lo-pdf] To check that you've set the right one, close the file and open it again. You should be asked for the password before you see anything, and there shouldn't be a button that lets you in without it, like Read Only.
 </Tip>
 
 <Tip id="sending-it" priority="essential" effort={2} title="If you're sending it, send the password another way">
@@ -133,7 +133,7 @@ A locked file can still be deleted or damaged like any other, so it needs to be 
 </Tip>
 
 <Tip id="delete-the-original" priority="essential" effort={5} title="Delete the file that has no password, and empty the bin">
-Your original can still be sitting in Documents with no password on it. That's always the case with Cryptomator, VeraCrypt and disk images, and it happens with Save As, Export and BentoPDF too, if you gave the new file a different name. If you saved the protected version over the old file, there's only the one, so you've got nothing to delete.
+Your original can still be sitting in Documents with no password on it. Cryptomator, VeraCrypt and disk images always leave it behind, and so do Save As, Export and BentoPDF if you gave the new file a different name or saved it somewhere else. If you saved the protected version over the old file, there's only the one, so you've got nothing to delete.
 
 If there are two, close the protected one first, open it again with the password, and check that your files are in there and that they open. Then delete the original and empty the Recycle Bin or Trash. If there's a copy without a password in Dropbox, OneDrive or Google Drive, delete that as well, and empty that bin. Older backups may still have it too.
 
