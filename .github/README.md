@@ -537,6 +537,13 @@ Start with three changes. What each browser setting actually blocks, where to fi
 <a href="https://awesomeprivacy.peng.ly/guides/do-i-need-antivirus/"><b>Do you need antivirus? What your computer already has</b></a><br>
 Windows, Macs and Android already check for viruses. How good the Windows one is, the catch with adding another, and how to check that yours is on.<br>
 <sub>7 min read · 5 tips · devices · checked 1 Jan 2027</sub><br>
+<a href="https://awesomeprivacy.peng.ly/de/ratgeber/do-i-need-antivirus/" title="Deutsch: Brauchst du einen Virenscanner? Was du schon hast"><img src="https://flagcdn.com/40x30/de.png" width="20" alt="Deutsch"></a>
+<a href="https://awesomeprivacy.peng.ly/es/guias/do-i-need-antivirus/" title="Español: ¿Necesitas un antivirus? Lo que ya trae tu equipo"><img src="https://flagcdn.com/40x30/es.png" width="20" alt="Español"></a>
+<a href="https://awesomeprivacy.peng.ly/fr/guides/do-i-need-antivirus/" title="Français: Faut-il installer un antivirus ? Ce que vous avez déjà"><img src="https://flagcdn.com/40x30/fr.png" width="20" alt="Français"></a>
+<a href="https://awesomeprivacy.peng.ly/pt/guias/do-i-need-antivirus/" title="Português: Precisa de antivírus? Veja o que o computador já tem"><img src="https://flagcdn.com/40x30/br.png" width="20" alt="Português"></a>
+<a href="https://awesomeprivacy.peng.ly/it/guide/do-i-need-antivirus/" title="Italiano: Serve davvero un antivirus? Cosa hai già sul computer"><img src="https://flagcdn.com/40x30/it.png" width="20" alt="Italiano"></a>
+<a href="https://awesomeprivacy.peng.ly/ru/guides/do-i-need-antivirus/" title="Русский: Нужен ли антивирус? Что уже есть на компьютере"><img src="https://flagcdn.com/40x30/ru.png" width="20" alt="Русский"></a>
+<a href="https://awesomeprivacy.peng.ly/ja/guides/do-i-need-antivirus/" title="日本語: ウイルス対策ソフトは必要？標準機能で十分か"><img src="https://flagcdn.com/40x30/jp.png" width="20" alt="日本語"></a>
 </td>
 </tr>
 <tr>
