@@ -14,7 +14,7 @@ checked: 2027-01-01
 ---
 
 <Short>
-Windows can't put a password on a folder, and its [Encrypt contents box](#encrypt-contents) never asks you for one. For a folder on any computer, [use Cryptomator](#cryptomator), which is free, or on a Mac you can [make a locked disk image](#mac-disk-image) without installing anything. For a single document, [use the password setting in the app you made it with](#document-password). If it's only the people you share a computer with, [give them their own account](#own-account) instead. Whichever you pick, [save the password somewhere first](#save-the-password), because nobody can reset it for you, and then [delete the unlocked original](#delete-the-original).
+Windows can't put a password on a folder, and its [Encrypt contents box](#encrypt-contents) never asks you for one. For a folder on any computer, [use Cryptomator](#cryptomator), which is free, or on a Mac you can [make a locked disk image](#mac-disk-image) without installing anything. For a single document, [use the password setting in the app you made it with](#document-password). If it's only the people you share a computer with, [give them their own account](#own-account) instead. [Save the password somewhere safe](#save-the-password) before you start, because there's usually no way to reset it. If you end up with two copies of a file, [delete the one that has no password](#delete-the-original).
 </Short>
 
 ## Who are you keeping it from?
@@ -46,7 +46,7 @@ Go to <Path>Apple menu --> System Settings --> Users & Groups</Path> and click A
 </Platform>
 </Platforms>
 
-It only works if you lock the screen when you walk away.
+It only works if they don't know your password or PIN, and you lock the screen when you walk away.
 </Tip>
 
 ## Lock a folder
@@ -55,10 +55,11 @@ It only works if you lock the screen when you walk away.
 <App name="Cryptomator" /> makes a folder called a vault. When you unlock it with your password it turns up as an extra drive, and anything you save there gets encrypted on the way in. It's free on Windows, Macs and Linux.[^cr-pricing]
 
 <Steps>
-1. In Cryptomator, click the + button and choose Create New Vault. Give it a name, and choose where to keep it. If that's inside your Dropbox or OneDrive folder, what gets uploaded is already locked.
-2. Choose a long password, and say yes to the recovery key. It's the only way back in if you forget the password.[^cr-create]
+1. Install Cryptomator and open it, then click the + button and choose Create New Vault. Give it a name, and choose where to keep it. If that's inside your Dropbox or OneDrive folder, the files are encrypted before they get uploaded.
+2. Choose a long password, and say yes to the recovery key. It's the only way back in if you forget the password,[^cr-create] so save them both in your password manager before you carry on.
 3. Unlock the vault, click Reveal Drive, and copy your files in.
-4. Click Lock when you've finished. While it's unlocked, anybody at your computer can open the files.
+4. Click Lock when you've finished. While the vault's unlocked, anybody at your computer can open the files.
+5. Your original files are still where they were, without a password, so [delete those](#delete-the-original).
 </Steps>
 
 If other people use your Windows or Mac account, don't tick Remember password, since they'd be able to unlock it too.[^cr-unlock] And it doesn't hide everything. The names of your files are scrambled, but anyone who can see the vault can tell how many files are in it, how big they are and when you changed them.[^cr-target]
@@ -67,14 +68,15 @@ There are apps for iPhone and Android as well. They'll open your vault for free,
 </Tip>
 
 <Tip id="mac-disk-image" priority="optional" effort={10} title="On a Mac, make a locked disk image">
-This is a file that opens like a USB stick once you've typed the password, and it's built into every Mac. Cryptomator's the better choice if you'll ever need the files on something else.
+This is a file that opens like a USB stick once you've typed the password, and you make one with Disk Utility, which comes with your Mac. Cryptomator's the better choice if you'll ever need the files on something else.
 
 <Steps>
 1. Open Disk Utility and choose <Path>File --> New Image --> Blank Image</Path>.
 2. Name it, and set a size that leaves room for more files. For the format, choose APFS.
-3. Pick an option from the Encryption menu, and set the password.
+3. Choose an option from the Encryption menu. Any that asks you for a password will do. Set one, and save it in your password manager.
 4. Choose "Single partition - GUID Partition Map" for the partitions and "read/write" for the image format, then click Save.[^apple-image]
-5. Copy your files in, and eject it when you've finished. Until you do, it stays open.
+5. Copy your files in, and eject it when you've finished. Until you do, anybody at your Mac can open them.
+6. Your original files still have no password, so [delete those](#delete-the-original).
 </Steps>
 </Tip>
 
@@ -85,16 +87,16 @@ This is a file that opens like a USB stick once you've typed the password, and i
 When it asks you for the container's location, type a new file name. If you pick the file that you're trying to protect, VeraCrypt replaces it with an empty container, and your file is gone.[^vc-tutorial]
 </Note>
 
-On a Mac, it also needs macFUSE or FUSE-T installed, and there's a different download for each one.[^vc-downloads]
+VeraCrypt's own beginner's tutorial goes through it one screen at a time.[^vc-tutorial] On a Mac, you'll need to install either macFUSE or FUSE-T first, and VeraCrypt has a separate download to go with each.[^vc-downloads]
 </Tip>
 
 ## Lock a single document
 
 <Tip id="document-password" priority="essential" effort={3} title="Use the password setting in the app you made it with">
-The password is part of the file, so it stays locked when you email it, copy it to a USB stick or leave it in the cloud.
+This encrypts the file itself, so it still needs the password after you've emailed it, copied it to a USB stick or left it in the cloud.
 
 - In <App name="LibreOffice" />, choose <Path>File --> Save As</Path> and tick "Save with password". It works for anything saved in LibreOffice's own formats, like .odt.[^lo-protect]
-- In Word on Windows, choose <Path>File --> Info --> Protect Document --> Encrypt with Password</Path>. On a Mac, it's <Path>Review --> Protect --> Protect Document</Path>, and you want the password to open it. The password can't be longer than 15 characters, and Word in a browser can't add one at all.[^ms-word]
+- In Word on Windows, choose <Path>File --> Info --> Protect Document --> Encrypt with Password</Path>. On a Mac, it's <Path>Review --> Protect --> Protect Document</Path>, where you fill in the password for opening the document. Word's passwords can't be longer than 15 characters, and Word in a browser can't add one at all.[^ms-word]
 - For a PDF on a Mac, open it in Preview, choose <Path>File --> Export</Path> and click Permissions. Tick "Require Password To Open Document".[^apple-pdf]
 - For a PDF on anything else, <App name="BentoPDF" /> has a Protect PDF tool. It runs in your browser, so the file doesn't get uploaded.[^bento]
 </Tip>
@@ -104,7 +106,7 @@ Word, Preview and LibreOffice offer both, and they're easy to mix up. An editing
 </Tip>
 
 <Tip id="sending-it" priority="essential" effort={2} title="If you're sending it, send the password another way">
-If they're in the same email, anyone who gets into either inbox has both. Ring them with the password, or use one of the ways in [our guide to sharing a password](/guides/share-a-password/#one-time-link). Look at the name of the file as well, since a password doesn't hide it. "Job offer.docx" says plenty by itself.
+If the file and its password are in the same email, anyone who gets into your inbox or theirs has both. Ring them with the password, or use one of the ways in [our guide to sharing a password](/guides/share-a-password/#one-time-link). Look at the name of the file as well, since a password doesn't hide it. "Job offer.docx" says plenty by itself.
 </Tip>
 
 ## Lock files on your phone
@@ -117,7 +119,7 @@ On a phone, it's easier to lock the app that your files are in.
 Touch and hold the app on your Home Screen, and tap Require Face ID (or Touch ID or Passcode). After that, what's in it stays out of search and notification previews too.[^apple-lock] Your passcode also opens it, so this won't keep out anyone who knows that.
 </Platform>
 <Platform name="android">
-On a Samsung, Secure Folder encrypts whatever you put in it and has its own lock. Choose move rather than copy when you add a file, or the original stays where it was.[^samsung] Other phones with Android 15 or later may have a private space, so search for that in Settings. It's a separate area with apps and files of its own, and it can have a different lock from the rest of the phone. You can't move an app you've already got into it, so you install a second copy there.[^android-private]
+On a Samsung, Secure Folder encrypts whatever you put in it and has its own lock. Choose move rather than copy when you add a file, or the original stays where it was.[^samsung] Other phones with Android 15 or later may have a private space, so search for that in Settings. It's a separate area with apps and files of its own, and it can have a different lock from the rest of the phone. Apps don't move over from the rest of your phone, so you install a second copy inside the private space.[^android-private]
 </Platform>
 </Platforms>
 </Tip>
@@ -125,15 +127,15 @@ On a Samsung, Secure Folder encrypts whatever you put in it and has its own lock
 ## Before you delete the original
 
 <Tip id="save-the-password" priority="essential" effort={3} title="Save the password somewhere that isn't the locked folder">
-If you forget it, there's nobody you can ask to reset it. Microsoft says that it can't recover a Word document if you've lost the password,[^ms-lost] Apple gives the same warning about disk images,[^apple-image] and VeraCrypt says that the only way in would be to guess it.[^vc-faq] Cryptomator is the exception, but only if you've kept the recovery key. So before you lock anything, put the password in your [password manager](/guides/password-manager/), and the recovery key too if you've got one.
+With most of these, nobody can reset it if you forget it. Microsoft says that it can't recover a Word document if you've lost the password,[^ms-lost] Apple gives the same warning about disk images,[^apple-image] and VeraCrypt says that the only way in would be to guess it.[^vc-faq] With Cryptomator you can reset it yourself, but only if you've kept the recovery key. So before you lock anything, put the password in your [password manager](/guides/password-manager/), and the recovery key too if you've got one.
 
 A locked file can still be deleted or damaged like any other, so it needs to be in [your backups](/guides/backups/) too.
 </Tip>
 
-<Tip id="delete-the-original" priority="essential" effort={5} title="Delete the unlocked copy, and empty the bin">
-Cryptomator, VeraCrypt and disk images all work on a copy, so your original can still be sitting in Documents with no password on it. First, lock the new one, open it again, and check that your files are in there and that they open. Then delete the original and empty the Recycle Bin or Trash. If it was ever in Dropbox, OneDrive or Google Drive, empty the bin there as well.
+<Tip id="delete-the-original" priority="essential" effort={5} title="Delete the file that has no password, and empty the bin">
+Your original can still be sitting in Documents with no password on it. That's always the case with Cryptomator, VeraCrypt and disk images, and it happens with Save As, Export and BentoPDF too, if you gave the new file a different name. First, close the protected one, open it again with the password, and check that your files are in there and that they open. Then delete the original and empty the Recycle Bin or Trash. If you ever kept it in Dropbox, OneDrive or Google Drive, delete it there as well, and empty that bin. Older backups may still have it too.
 
-Emptying the bin doesn't wipe the file off the drive, so someone with the right software might still be able to get it back. And while a locked file's open, Windows and your other apps can save its name, and even parts of what's in it, somewhere else on the drive.[^vc-leaks] Encrypting the whole drive covers both of those if your computer's ever stolen, so [check that yours is](/guides/encrypt-your-devices/#turn-it-on).
+Emptying the bin doesn't wipe the file off the drive, so someone with the right software might still be able to get it back. And while a protected file's open, Windows and your other apps can save its name, and even parts of what's in it, somewhere else on the drive.[^vc-leaks] Encrypting the whole drive covers both of those if your computer's ever stolen, so [check that yours is](/guides/encrypt-your-devices/#turn-it-on).
 </Tip>
 
 Steps checked against each company's own help pages in January 2027.
