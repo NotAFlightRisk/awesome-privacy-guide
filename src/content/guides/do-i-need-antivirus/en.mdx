@@ -17,7 +17,7 @@ checked: 2027-01-01
 ---
 
 <Short>
-You need it on a computer, but you've probably already got it. Windows and Macs come with antivirus built in, and Android checks your apps for you. On Windows, [make sure that it's on](#check-its-on), and [remove any trial that came with the PC](#remove-the-trial), since that can switch the built-in one off. Most of the others blocked a few more threats than Windows' own [in the latest lab test](#is-microsoft-defender-good-enough), but you'd have to [trust another company with what you do](#what-adding-another-one-costs), and Avast had to pay $16.5 million over selling people's browsing data. None of them can stop you [typing your password into a fake page](#what-antivirus-cant-stop).
+You need it on a computer, but you've probably already got it. Windows and Macs come with antivirus built in, and Android checks your apps for you. On Windows, [make sure that it's on](#check-its-on), and [remove any trial that came with the PC](#remove-the-trial), since the trial can switch the built-in one off. Most of the others blocked a few more threats than Windows' own [in the latest lab test](#is-microsoft-defender-good-enough), but you'd have to [trust another company with what you do](#what-adding-another-one-costs), and Avast had to pay $16.5 million over selling people's browsing data. None of them can stop you [typing your password into a fake page](#what-antivirus-cant-stop).
 </Short>
 
 ## What you've already got
@@ -36,9 +36,9 @@ The NCSC, the UK government's cyber security agency, says to always use antiviru
 
 For most people, yes, though it isn't the best. You might have seen headlines saying that Microsoft thinks you don't need anything else. Those came from an article that it published in April 2026, and it's been taken down since.[^avc-blog] What Microsoft says now is that Defender is plenty "for many users".[^ms-trust]
 
-The independent labs don't quite agree with each other. AV-Comparatives tested 20 products from July to October 2026, and Defender stopped 389 of the 400 threats. Fifteen of the others did better, and the free versions of Avast and AVG stopped all 400.[^avc-autumn] In the same test that spring, Defender stopped 396.[^avc-spring] AV-TEST, another lab, gave it full marks for protection in October.[^avtest]
+The independent labs don't quite agree with each other. AV-Comparatives tested 20 products from July to October 2026, and Defender stopped 389 of the 400 threats. Fifteen of the other 19 did better, and the free versions of Avast and AVG stopped all 400.[^avc-autumn] In the same test from February to May, Defender stopped 396 of 400.[^avc-spring] AV-TEST, another lab, gave it full marks for protection in October.[^avtest]
 
-Defender has two weak spots, according to AV-Comparatives. It leans on Microsoft's servers, so it catches less when you're offline. Its checks on dangerous websites are also built around Microsoft's own Edge and Outlook, so you may get less help from them in another browser or email app.[^avc-blog] In those, it helps to have a [content blocker](/guides/browser-privacy/#one-blocker). <App name="uBlock Origin" /> works best in Firefox, and it blocks known malware sites as well as ads.[^ubo]
+Defender has two weak spots, according to AV-Comparatives. It leans on Microsoft's servers, so it catches less when you're offline. Its checks on dangerous websites are also built around Microsoft's own Edge and Outlook, so you may get less help from them in another browser or email app.[^avc-blog] In another browser, it helps to have a [content blocker](/guides/browser-privacy/#one-blocker). <App name="uBlock Origin" /> works best in Firefox, and it blocks known malware sites as well as ads.[^ubo]
 
 ## What adding another one costs
 
@@ -50,7 +50,7 @@ Antivirus checks the files you open and the programs you run, and often the webs
 Kaspersky isn't allowed to sell its antivirus in the US, or to update it for people there. The updates had to stop on 29 September 2024,[^bis] so if you're in the US and you've still got it, it's out of date and you should remove it.
 </Region>
 
-Another one can still make sense if you often install things from places you don't know well, or you share the PC with somebody who clicks on everything. In that case, compare both labs' latest results, and read what its privacy policy says about browsing data before you install it. Say no to its browser extension, since that's one of the ways that Avast got people's browsing history.[^ftc]
+Another one can still make sense if you often install things from places you don't know well, or you share the PC with somebody who clicks on everything. In that case, compare both labs' latest results, and read what its privacy policy says about browsing data before you install it. Say no to its browser extension, since the FTC said that's one of the ways Avast got people's browsing data.[^ftc]
 
 If you already pay for one, the pages for <Swap product="norton-antivirus">Norton</Swap>, <Swap product="mcafee-antivirus">McAfee</Swap>, <Swap product="avast-antivirus">Avast</Swap>, <Swap product="kaspersky-antivirus">Kaspersky</Swap> and <Swap product="bitdefender-antivirus">Bitdefender</Swap> have the alternatives.
 
@@ -58,7 +58,7 @@ If you already pay for one, the pages for <Swap product="norton-antivirus">Norto
 
 Microsoft's own list of what antivirus can't fully protect you from has scams that talk you into giving something away, ransomware that's too new to be recognised, and security holes that attackers find before there's a fix.[^ms-trust]
 
-No antivirus covers those, so they're up to you. Install updates when they turn up, since they fix the holes, learn [how to spot phishing](/guides/phishing/), and keep [a backup that you unplug](/guides/backups/#unplug), so that ransomware can't get to it.
+So some of it's up to you. Install updates when they turn up, since they fix the holes, learn [how to spot phishing](/guides/phishing/), and keep [a backup that you unplug](/guides/backups/#unplug), so that ransomware can't get to it.
 
 ## What to do
 
@@ -70,7 +70,7 @@ Automatic sample submission, on the same page, sends suspicious files to Microso
 XProtect runs by itself, so there's nothing to switch on for a Mac. On Android, the Play Protect section of the Play Store app says when your phone was last scanned.[^play]
 </Tip>
 
-<Tip id="remove-the-trial" priority="essential" effort={10} title="Remove the antivirus that came with your PC">
+<Tip id="remove-the-trial" priority="essential" effort={10} title="Remove the antivirus trial that came with your PC">
 New computers often come with a trial of something like McAfee, Norton or Avast. When it runs out, you have to pay or register to carry on using it,[^ncsc] and while it's there, it can stop the built-in antivirus from working.[^ncsc]
 
 Go to <Path>Settings --> Apps --> Installed apps</Path>, find it in the list, select the three dots next to it and choose Uninstall.[^ms-uninstall] Then go back to Windows Security and check that Defender has come back on.
