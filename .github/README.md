@@ -647,6 +647,7 @@ Text codes are the weakest kind of two-factor authentication and passkeys the st
 - `data/enrich/` holds GitHub repo facts, ToS;DR grades and resized icons, from the same script
 - `data/i18n/<lang>.json` caches translations by a hash of the English, so only new or changed text ever gets sent to Azure Translator
 - `data/glossary.yml` and `data/switch-from.yml` are hand-maintained, including the glossary, and the sourced "why you should switch" notes
+- `data/search-words.yml` has the everyday words that should find a topic or a guide in the search box, like "spreadsheets" for office suites
 
 ### Running it
 

@@ -21,6 +21,7 @@ export const loadData = () => ({
   icons: read('enrich/icons.json', {}),
   glossary: readYaml('glossary.yml', []),
   switchFrom: readYaml('switch-from.yml', []),
+  searchWords: readYaml('search-words.yml', { topics: {}, guides: {} }),
 });
 
 export const readCache = (lang) => read(`i18n/${lang}.json`, {});

@@ -1,13 +1,11 @@
 <script>
   import { onMount } from 'svelte';
   import { trackSearch } from '../../scripts/plausible.js';
+  import { normalise, search } from '../../lib/search.js';
 
   let { index, labels, action, big = false, fromUrl = false } = $props();
 
-  const WEIGHT = { p: 6, d: 5, v: 4, s: 3, c: 2, g: 1 };
   const id = `finder-${Math.random().toString(36).slice(2, 8)}`;
-  const normalise = (text) =>
-    text.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
 
   let query = $state('');
   let items = $state();
@@ -26,25 +24,7 @@
         throw error;
       }));
 
-  const squash = (text) => text.replace(/\s+/g, '');
-  const match = (name, q) => (name === q ? 100 : name.startsWith(q) ? 60 : name.includes(q) ? 40 : 0);
-
-  const score = (item, q) => {
-    const base = match(item.s, q) || match(squash(item.s), squash(q)) / 2;
-    const extra = !base && item.k?.includes(q) ? 15 : 0;
-    return base || extra ? base + extra + WEIGHT[item.t] : 0;
-  };
-
-  const results = $derived.by(() => {
-    const q = normalise(query);
-    if (!q || !items) return [];
-    return items
-      .map((item) => ({ item, rank: score(item, q) }))
-      .filter(({ rank }) => rank)
-      .sort((a, b) => b.rank - a.rank || a.item.n.localeCompare(b.item.n))
-      .slice(0, 8)
-      .map(({ item }) => item);
-  });
+  const results = $derived(items ? search(items, query) : []);
 
   onMount(() => {
     const asked = fromUrl && new URLSearchParams(location.search).get('q');
