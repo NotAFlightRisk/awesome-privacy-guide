@@ -39,3 +39,180 @@ guides:
   router-security: wifi password
   phishing: fake email text sms
   two-factor: two-factor mfa otp totp authenticator sim swap
+
+# Words for one language, when the name we've given something in it doesn't have them
+languages:
+  de:
+    topics:
+      2-factor-authentication: bestätigung in zwei schritten
+      ad-blockers: werbung blockieren
+      anti-malware: virenscanner virenschutz antivirenprogramm
+      cloud-productivity-suites: tabellen tabellenkalkulation textverarbeitung dokumente
+      data-erasers: dateien endgültig löschen festplatte
+      digital-notes: notizbuch notiz-app
+      encrypted-email: email anbieter postfach
+      encrypted-messaging: nachrichten
+      file-drop: dateien senden verschicken teilen
+      image-editors: fotos bilder bearbeiten
+      mail-forwarding: wegwerf-mail wegwerfadresse
+      office-suites: tabellen tabellenkalkulation textverarbeitung dokumente
+      photo-management: bilder galerie
+      secure-budgeting: budget finanzen geld ausgaben
+      secure-conference-calls: videoanrufe videochat
+      virtual-phone-numbers: wegwerfnummer
+    guides:
+      after-a-data-breach: konto gehackt passwort gestohlen geleakt
+      delete-facebook: abmelden kündigen account
+      leave-gmail: löschen kündigen google-konto wechseln email
+      router-security: wlan-passwort ändern
+      two-factor: zwei-faktor-authentifizierung
+  es:
+    topics:
+      2-factor-authentication: dos factores verificación en dos pasos
+      ad-blockers: bloquear quitar publicidad
+      cloud-productivity-suites: hojas hoja de cálculo documentos procesador de textos
+      data-erasers: borrar eliminar archivos definitivamente disco
+      digital-notes: bloc apuntes
+      encrypted-email: email proveedor
+      encrypted-messaging: mensajes chats
+      file-drop: compartir enviar transferir
+      image-editors: editar retocar fotos
+      mail-forwarding: alias correo temporal desechable
+      office-suites: hojas hoja de cálculo documentos procesador de textos
+      photo-management: galería
+      search-engines: buscador buscadores
+      secure-budgeting: presupuesto finanzas dinero
+      secure-conference-calls: videollamadas
+      virtual-phone-numbers: número temporal desechable
+    guides:
+      after-a-data-breach: cuenta hackeada hackeado robada contraseña filtrada
+      delete-facebook: borrar cerrar darse de baja
+      leave-gmail: eliminar borrar cerrar cuenta de google
+      router-security: contraseña del wifi
+      two-factor: 2 factores verificación en dos pasos
+  fr:
+    topics:
+      2-factor-authentication: double authentification deux étapes
+      ad-blockers: bloquer pub pubs
+      cloud-productivity-suites: tableur tableurs traitement de texte
+      data-erasers: effacer supprimer définitivement fichiers disque
+      digital-notes: bloc-notes carnet
+      encrypted-email: e-mail mail courriel messagerie fournisseur
+      encrypted-messaging: messages sms discussion messagerie instantanée
+      file-drop: envoyer partager
+      image-editors: retouche retoucher photos
+      mail-forwarding: adresse mail jetable temporaire
+      office-suites: tableur tableurs traitement de texte
+      photo-management: galerie images
+      secure-budgeting: finances argent dépenses comptes
+      secure-conference-calls: appels vidéo visio
+      virtual-phone-numbers: numéro jetable temporaire
+    guides:
+      after-a-data-breach: compte piraté piratage mot de passe volé
+      delete-facebook: fermer désactiver quitter
+      leave-gmail: supprimer fermer compte google mail
+      router-security: mot de passe wifi
+      two-factor: authentification à deux facteurs
+  pt:
+    topics:
+      2-factor-authentication: dois fatores verificação em duas etapas
+      ad-blockers: bloquear propagandas
+      cloud-productivity-suites: planilhas editor de texto documentos
+      data-erasers: apagar excluir definitivamente arquivos disco hd
+      digital-notes: bloco de notas anotações
+      encrypted-email: email provedor
+      encrypted-messaging: mensageiro conversas
+      file-drop: enviar compartilhar transferir
+      image-editors: editar fotos
+      mail-forwarding: alias email temporário descartável
+      office-suites: planilhas editor de texto documentos
+      photo-management: galeria
+      search-engines: buscador buscadores pesquisa
+      secure-budgeting: finanças orçamento gastos dinheiro
+      secure-conference-calls: chamadas de vídeo
+      virtual-phone-numbers: número temporário descartável
+    guides:
+      after-a-data-breach: conta hackeada hackeado invadida senha vazada
+      delete-facebook: apagar deletar
+      leave-gmail: excluir apagar deletar conta do google trocar de email
+      router-security: senha do wifi
+      two-factor: autenticação de dois fatores 2 fatores
+  it:
+    topics:
+      2-factor-authentication: due fattori verifica in due passaggi
+      ad-blockers: bloccare blocco pubblicità annunci
+      cloud-productivity-suites: fogli foglio di calcolo documenti videoscrittura
+      data-erasers: cancellare eliminare file definitivamente disco
+      digital-notes: appunti blocco note
+      encrypted-email: posta elettronica provider
+      encrypted-messaging: messaggi chat
+      file-drop: inviare condividere
+      image-editors: modificare ritoccare foto
+      mail-forwarding: inoltro email temporanea usa e getta
+      office-suites: fogli foglio di calcolo documenti videoscrittura
+      password-managers: gestore
+      photo-management: galleria immagini
+      search-engines: motore
+      secure-budgeting: bilancio spese soldi finanze
+      secure-conference-calls: videochiamate
+      virtual-phone-numbers: numero temporaneo
+    guides:
+      after-a-data-breach: violazione dei dati account hackerato password rubata
+      delete-facebook: cancellare cancellarsi chiudere disattivare
+      leave-gmail: eliminare cancellare chiudere account google cambiare
+      password-manager: gestore di password
+      router-security: password del wifi
+      two-factor: 2 fattori verifica in due passaggi
+  ru:
+    topics:
+      2-factor-authentication: двухэтапная
+      ad-blockers: блокировка убрать рекламу реклама
+      anti-malware: вирус вирусы
+      cloud-productivity-suites: таблицы таблица документы текстовый редактор
+      data-erasers: стереть удалить файлы навсегда диск
+      digital-notes: блокнот
+      encrypted-email: электронная почтовый ящик
+      encrypted-messaging: сообщения чат
+      file-drop: отправить поделиться файлами обмен
+      image-editors: фоторедактор обработка фото
+      mail-forwarding: временная одноразовая почта переадресация
+      office-suites: таблицы таблица документы текстовый редактор
+      photo-management: галерея фото
+      search-engines: поисковик поисковики поиск
+      secure-budgeting: бюджет деньги расходы
+      secure-conference-calls: видеоконференции видеосвязь
+      virtual-phone-numbers: временный номер одноразовый
+    guides:
+      after-a-data-breach: взлом взломали аккаунт украли пароль
+      delete-facebook: удаление закрыть страницу
+      leave-gmail: удалить удаление закрыть аккаунт google сменить почту
+      router-security: пароль wifi вай-фай
+      two-factor: двухэтапная 2fa
+  ja:
+    topics:
+      2-factor-authentication: 二段階認証 二要素認証
+      ad-blockers: 広告ブロック 消す
+      anti-malware: ウイルス対策 セキュリティソフト
+      cloud-productivity-suites: 表計算 スプレッドシート エクセル ワード 文書作成
+      data-erasers: 完全削除 ファイル ハードディスク
+      digital-notes: メモ帳
+      encrypted-email: メールサービス
+      encrypted-messaging: チャット メッセンジャー
+      file-drop: 共有 送る 送信
+      image-editors: 写真編集 加工
+      mail-forwarding: 捨てアド 使い捨て メールアドレス エイリアス
+      office-suites: 表計算 スプレッドシート エクセル ワード 文書作成
+      password-managers: 管理
+      photo-management: 画像 ギャラリー
+      secure-budgeting: お金 予算 支出
+      secure-conference-calls: ビデオ通話 オンライン会議
+      virtual-phone-numbers: 使い捨て
+    guides:
+      after-a-data-breach: データ漏洩 流出 ハッキング 乗っ取り アカウント パスワード
+      block-ads-everywhere: 消す
+      degoogle: グーグル
+      delete-facebook: 削除 アカウント
+      leave-gmail: 削除 グーグル
+      leave-google-photos: グーグルフォト 写真
+      router-security: wi-fi 無線lan パスワード
+      two-factor: 二段階認証 二要素認証

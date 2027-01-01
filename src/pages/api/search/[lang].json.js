@@ -21,12 +21,13 @@ export function GET({ params: { lang } }) {
   const { categories, sections, services, products, glossary, searchWords } = getModel();
   const { t, tr } = translator(lang);
   const to = links(lang);
+  const typed = (kind, slug) => [searchWords[kind][slug] ?? '', searchWords.languages[lang]?.[kind]?.[slug] ?? ''];
   const items = [
     ...getGuides().map((guide) => {
       const version = inLanguage(guide, lang);
       return entry('d', version.title, to.guide(guide), version.fallback ? t('guides.english') : '', [
         guide.versions.en.title,
-        searchWords.guides[guide.slug] ?? '',
+        ...typed('guides', guide.slug),
       ]);
     }),
     ...products.map((product) =>
@@ -43,7 +44,7 @@ export function GET({ params: { lang } }) {
       entry('s', tr(section.name), to.section(section), tr(section.category.name), [
         section.name,
         ...section.replaces,
-        searchWords.topics[section.slug] ?? '',
+        ...typed('topics', section.slug),
       ]),
     ),
     ...categories.map((category) =>
