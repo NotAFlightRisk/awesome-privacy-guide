@@ -1,0 +1,160 @@
+---
+title: "Comment mettre un mot de passe sur un fichier ou un dossier"
+description: "Windows seul ne protège pas un dossier par mot de passe, quoi qu’en disent certains guides. Ce qui marche sur PC, Mac et téléphone, sans perdre l’accès à vos fichiers."
+source: "19ff03f24606dc26"
+sha: "05f1e4b8a194dad6db0f89e07f255b928f725f3a"
+---
+
+<Short>
+À lui seul, Windows ne sait pas mettre un mot de passe sur un dossier, et sa case [« Chiffrer le contenu »](#encrypt-contents) ne vous en demande jamais. Pour un dossier, quel que soit l’ordinateur, [utilisez Cryptomator](#cryptomator), qui est gratuit. Sur un Mac, vous pouvez aussi [créer une image disque protégée par mot de passe](#mac-disk-image) sans rien installer. Pour un seul document, [servez-vous de l’option de mot de passe du logiciel qui l’a créé](#document-password). S’il s’agit seulement des personnes avec qui vous partagez un ordinateur, [donnez-leur plutôt leur propre compte](#own-account). [Enregistrez le mot de passe en lieu sûr](#save-the-password) avant de commencer, car, en général, il n’y a aucun moyen de le réinitialiser. Et si vous vous retrouvez avec deux exemplaires d’un fichier, vérifiez que celui qui est protégé s’ouvre, puis [supprimez celui qui n’a pas de mot de passe](#delete-the-original).
+</Short>
+
+## De qui voulez-vous protéger ce fichier ?
+
+C’est ce qui détermine la solution à choisir, et vous n’aurez peut-être même pas besoin d’un mot de passe sur le fichier.
+
+- Si vous craignez qu’on vous vole votre ordinateur portable, <Term slug="encryption-at-rest">chiffrez</Term> tout le disque, ce qui protège tous les fichiers d’un coup. C’est peut-être déjà fait, et le guide pour [chiffrer votre téléphone et votre ordinateur](/fr/guides/encrypt-your-devices/#turn-it-on) vous explique comment le vérifier.
+- S’il s’agit de personnes qui utilisent le même ordinateur, donnez-leur [un compte à elles](#own-account).
+- S’il s’agit de l’entreprise qui stocke vos fichiers, ou de quelqu’un qui s’introduirait dans votre compte chez elle, chiffrez le dossier [avec Cryptomator](#cryptomator) avant qu’il ne soit envoyé en ligne.
+- S’il s’agit d’un fichier que vous envoyez à quelqu’un, [mettez un mot de passe sur le document lui-même](#document-password).
+
+<Tip id="encrypt-contents" priority="essential" effort={1} title="Ne comptez pas sur la case « Chiffrer le contenu » de Windows">
+Certains guides vous disent de faire un clic droit sur un dossier, d’ouvrir ses Propriétés, de cliquer sur « Avancé » et de cocher « Chiffrer le contenu pour sécuriser les données ». Cette case chiffre bien les fichiers, mais vous ne choisissez jamais de mot de passe, et elle n’est pas disponible sous Windows Famille.[^ms-encrypt] La clé est liée à votre compte Windows, donc les fichiers s’ouvrent sans mot de passe pour quiconque utilise votre session. Ce sont les autres comptes qui se heurtent à un message « Accès refusé ».[^ms-efs]
+
+Les fichiers ZIP ne vous aideront pas non plus. Windows 11 sait en créer, mais pas y mettre un mot de passe.[^ms-zip]
+
+Si vous gardez déjà vos fichiers dans OneDrive, son dossier Coffre-fort personnel (Personal Vault) est ce qui ressemble le plus, sous Windows, à un dossier protégé par mot de passe. Il demande votre empreinte digitale, votre visage, un code PIN ou un code de vérification pour s’ouvrir, et se reverrouille tout seul quand vous ne l’avez pas utilisé depuis un moment. Sans abonnement Microsoft 365, vous ne pouvez y garder que trois fichiers.[^ms-vault] Microsoft le présente comme une protection contre quelqu’un qui accéderait à votre compte ou à votre appareil, mais l’entreprise ne dit pas que cela l’empêche d’y accéder elle-même.
+</Tip>
+
+<Tip id="own-account" priority="optional" effort={10} title="Donnez aux autres leur propre compte sur votre ordinateur">
+Ainsi, vos fichiers ne sont pas sous leurs yeux, et vous n’avez pas de mot de passe de plus à retenir.
+
+<Platforms>
+<Platform name="windows">
+Ouvrez <Path>Paramètres --> Comptes --> Autres utilisateurs</Path> et sélectionnez « Ajouter un compte ». Laissez ce compte en utilisateur standard, car Microsoft précise que les administrateurs peuvent accéder à tous les fichiers du PC.[^ms-accounts]
+</Platform>
+<Platform name="macos">
+Ouvrez <Path>Menu Apple --> Réglages Système --> Utilisateurs et groupes</Path> et cliquez sur « Ajouter un utilisateur ». Choisissez « Standard », pour que la personne ne puisse pas modifier les réglages des autres.[^apple-users] Si quelqu’un ne vous emprunte le Mac que de temps en temps, le compte « Utilisateur invité » ne donne pas accès à vos fichiers.[^apple-users]
+</Platform>
+</Platforms>
+
+Cela ne marche que si les autres ne connaissent ni votre mot de passe ni votre code PIN, et si vous verrouillez l’écran quand vous vous éloignez.
+</Tip>
+
+## Protéger un dossier
+
+<Tip id="cryptomator" priority="essential" effort={15} title="Mettez-le dans un coffre Cryptomator">
+<App name="Cryptomator" /> crée un dossier qu’il appelle un coffre. Quand vous le déverrouillez avec votre mot de passe, il apparaît comme un lecteur supplémentaire, et tout ce que vous y enregistrez est chiffré au passage. Il est gratuit sous Windows, sur Mac et sous Linux.[^cr-pricing]
+
+<Steps>
+1. Installez Cryptomator et ouvrez-le, puis cliquez sur le bouton + et choisissez « Créer un nouveau coffre ». Donnez-lui un nom, et choisissez où le garder. Si c’est dans votre dossier Dropbox ou OneDrive, les fichiers sont chiffrés avant d’être envoyés en ligne.
+2. Choisissez un long mot de passe, et acceptez de créer une clé de récupération (« clé de secours » sur cet écran). C’est le seul moyen de retrouver l’accès si vous oubliez le mot de passe,[^cr-create] alors enregistrez le mot de passe et la clé dans votre gestionnaire de mots de passe avant de continuer.
+3. Déverrouillez le coffre, cliquez sur « Révéler le lecteur », et copiez-y vos fichiers.
+4. Cliquez sur « Verrouiller » quand vous avez terminé. Tant que le coffre est déverrouillé, toute personne devant votre ordinateur peut ouvrir les fichiers.
+5. Vos fichiers d’origine sont toujours au même endroit, sans mot de passe. Une fois que vous avez vérifié que les copies placées dans le coffre s’ouvrent, [supprimez les originaux](#delete-the-original).
+</Steps>
+
+Si d’autres personnes utilisent votre compte Windows ou Mac, ne cochez pas « Mémoriser le mot de passe », car elles pourraient alors déverrouiller le coffre elles aussi.[^cr-unlock] Et Cryptomator ne cache pas tout. Les noms de vos fichiers sont brouillés, mais quiconque a accès au coffre peut voir combien de fichiers il contient, leur taille et quand vous les avez modifiés.[^cr-target]
+
+Il existe aussi des applications pour iPhone et Android. Elles ouvrent votre coffre gratuitement, mais pour ajouter ou modifier des fichiers, il faut payer.[^cr-pricing]
+</Tip>
+
+<Tip id="mac-disk-image" priority="optional" effort={10} title="Sur un Mac, créez une image disque protégée par mot de passe">
+C’est un fichier qui s’ouvre comme une clé USB une fois le mot de passe saisi, et qui se crée avec Utilitaire de disque, fourni avec votre Mac. Cryptomator est le meilleur choix si vous risquez d’avoir besoin des fichiers sur autre chose qu’un Mac.
+
+<Steps>
+1. Ouvrez Utilitaire de disque et choisissez <Path>Fichier --> Nouvelle image --> Image vide</Path>.
+2. Donnez-lui un nom, et une taille qui laisse de la place pour d’autres fichiers. Pour le format, choisissez APFS.
+3. Choisissez une option dans le menu Chiffrement. N’importe laquelle convient, du moment qu’elle vous demande un mot de passe. Créez ce mot de passe, et enregistrez-le dans votre gestionnaire de mots de passe.
+4. Laissez les autres options telles quelles et cliquez sur « Enregistrer ».[^apple-image]
+5. Copiez-y vos fichiers, et éjectez l’image quand vous avez terminé. Tant que vous ne l’avez pas fait, toute personne devant votre Mac peut les ouvrir.
+6. Vos fichiers d’origine n’ont toujours pas de mot de passe. Une fois que vous avez vérifié que les copies s’ouvrent, [supprimez les originaux](#delete-the-original).
+</Steps>
+</Tip>
+
+<Tip id="veracrypt" priority="advanced" effort={20} title="Utilisez VeraCrypt si le nombre de fichiers doit lui aussi rester secret">
+<App name="VeraCrypt" /> garde tout dans un seul gros fichier, appelé conteneur, donc personne ne peut compter ce qu’il y a dedans ni voir les dates des fichiers.[^cr-target] C’est vous qui choisissez la taille du conteneur quand vous le créez.[^vc-tutorial]
+
+<Note kind="warning">
+Quand VeraCrypt vous demande l’emplacement du conteneur, saisissez un nouveau nom de fichier. Si vous sélectionnez le fichier que vous voulez protéger, VeraCrypt le remplace par un conteneur vide, et votre fichier est perdu.[^vc-tutorial]
+</Note>
+
+Le tutoriel pour débutants de VeraCrypt (en anglais) montre la marche à suivre, écran par écran.[^vc-tutorial] Sur un Mac, vous devrez d’abord installer macFUSE ou FUSE-T, et VeraCrypt propose un téléchargement différent pour chacun des deux.[^vc-downloads]
+</Tip>
+
+## Protéger un seul document
+
+<Tip id="document-password" priority="essential" effort={3} title="Servez-vous de l’option de mot de passe du logiciel qui l’a créé">
+C’est le fichier lui-même qui est chiffré, donc il demande toujours le mot de passe une fois que vous l’avez envoyé par e-mail, copié sur une clé USB ou laissé dans le cloud.
+
+- Dans <App name="LibreOffice" />, choisissez <Path>Fichier --> Enregistrer sous</Path> et cochez « Enregistrer avec mot de passe ». Cela marche pour tout ce qui est enregistré dans les formats propres à LibreOffice, comme .odt.[^lo-protect]
+- Dans Word sous Windows, choisissez <Path>Fichier --> Informations --> Protéger le document --> Chiffrer avec mot de passe</Path> et définissez un mot de passe. Sur un Mac, choisissez <Path>Révision --> Protéger --> Protéger le document</Path> et définissez le mot de passe d’ouverture du document, pas celui de modification. Sous Windows comme sur Mac, enregistrez ensuite le document, sinon il n’aura pas de mot de passe. Les mots de passe de Word ne peuvent pas dépasser 15 caractères, et Word dans un navigateur ne permet pas du tout d’ajouter un mot de passe.[^ms-word]
+- Pour un PDF sur un Mac, ouvrez-le dans Aperçu, choisissez <Path>Fichier --> Exporter</Path> et cliquez sur « Autorisations ». Cochez « Exiger un mot de passe pour ouvrir le document », saisissez le mot de passe deux fois, puis cliquez sur « Appliquer » et sur « Enregistrer ».[^apple-pdf]
+- Pour un PDF sur n’importe quel autre appareil, <App name="BentoPDF" /> a un outil « Protéger un PDF ». Il fonctionne dans votre navigateur, donc le fichier n’est envoyé nulle part.[^bento]
+</Tip>
+
+<Tip id="open-not-edit" priority="essential" effort={1} title="Protégez l’ouverture du fichier, et pas seulement sa modification">
+Word, Aperçu et LibreOffice permettent de protéger l’une comme l’autre, et il est facile de confondre les deux mots de passe. Un mot de passe de modification laisse n’importe qui lire le fichier, et empêche seulement de le modifier ou de l’imprimer. Avec un PDF, il n’empêche parfois même pas cela, car LibreOffice prévient que les anciens lecteurs PDF peuvent ne pas en tenir compte.[^lo-pdf] Pour vérifier que vous avez défini le bon, fermez le fichier et rouvrez-le. Le mot de passe doit vous être demandé avant que quoi que ce soit ne s’affiche, et aucun bouton du type « Lecture seule » ne doit vous laisser entrer sans lui.
+</Tip>
+
+<Tip id="sending-it" priority="essential" effort={2} title="Si vous l’envoyez, transmettez le mot de passe autrement">
+Si le fichier et son mot de passe sont dans le même e-mail, quiconque accède à votre boîte mail ou à celle de l’autre personne a les deux. Donnez le mot de passe par téléphone, ou utilisez l’une des solutions de [notre guide sur le partage de mots de passe](/fr/guides/share-a-password/#one-time-link). Regardez aussi le nom du fichier, car un mot de passe ne le cache pas. « Promesse d’embauche.docx » en dit déjà long.
+</Tip>
+
+## Protéger des fichiers sur votre téléphone
+
+<Tip id="on-your-phone" priority="optional" effort={5} title="Verrouillez l’application, ou utilisez l’espace privé du téléphone">
+Sur un téléphone, il est plus simple de verrouiller l’application qui contient vos fichiers.
+
+<Platforms>
+<Platform name="ios">
+Maintenez le doigt sur l’app sur votre écran d’accueil, et touchez « Exiger Face ID » (ou « Exiger Touch ID » ou « Exiger le code »). Son contenu disparaît alors aussi de la recherche et des aperçus des notifications.[^apple-lock] Votre code permet aussi de l’ouvrir, donc cela n’arrêtera pas une personne qui le connaît.
+</Platform>
+<Platform name="android">
+Sur un Samsung, le Dossier sécurisé chiffre tout ce que vous y mettez et a son propre verrouillage. Quand vous ajoutez un fichier, choisissez « Déplacer » plutôt que « Copier », sinon l’original reste où il était.[^samsung] D’autres téléphones sous Android 15 ou une version ultérieure ont parfois un espace privé, alors cherchez « espace privé » dans Paramètres. C’est une zone à part, avec ses propres applications et ses propres fichiers, et son verrouillage peut être différent de celui du reste du téléphone. Les applications que vous avez déjà ne peuvent pas y être déplacées, il faut donc en installer un second exemplaire dans l’espace privé.[^android-private]
+</Platform>
+</Platforms>
+</Tip>
+
+## Avant de supprimer l’original
+
+<Tip id="save-the-password" priority="essential" effort={3} title="Enregistrez le mot de passe ailleurs que dans le dossier protégé">
+Avec la plupart de ces solutions, personne ne peut réinitialiser le mot de passe si vous l’oubliez. Microsoft indique ne pas pouvoir récupérer un document Word dont vous avez perdu le mot de passe,[^ms-lost] Apple donne le même avertissement pour les images disque,[^apple-image] et VeraCrypt explique que le seul moyen d’entrer serait de le deviner.[^vc-faq] Avec Cryptomator, vous pouvez le réinitialiser vous-même, mais seulement si vous avez gardé la clé de récupération. Avant de protéger quoi que ce soit, mettez donc le mot de passe dans votre [gestionnaire de mots de passe](/fr/guides/password-manager/), avec la clé de récupération si vous en avez une.
+
+Un fichier protégé peut être supprimé ou abîmé comme n’importe quel autre, il doit donc lui aussi figurer dans [vos sauvegardes](/fr/guides/backups/).
+</Tip>
+
+<Tip id="delete-the-original" priority="essential" effort={5} title="Supprimez le fichier sans mot de passe, et videz la corbeille">
+Votre original est peut-être encore là où il était, sans mot de passe. Cryptomator, VeraCrypt et les images disque le laissent toujours en place, et « Enregistrer sous », « Exporter » et BentoPDF aussi, si vous avez donné un autre nom au nouveau fichier ou si vous l’avez enregistré ailleurs. Si vous avez enregistré la version protégée à la place de l’ancien fichier, il n’y en a qu’un, et vous n’avez rien à supprimer.
+
+S’il y en a deux, commencez par refermer le coffre, l’image disque, le conteneur ou le document protégé, rouvrez-le avec le mot de passe, et vérifiez que vos fichiers y sont et qu’ils s’ouvrent. Ensuite seulement, supprimez l’original et videz la corbeille de l’ordinateur. S’il en reste une copie sans mot de passe dans Dropbox, OneDrive ou Google Drive, supprimez-la aussi, et videz la corbeille de ce service. D’anciennes sauvegardes peuvent encore contenir l’original.
+
+Vider la corbeille n’efface pas vraiment le fichier du disque, donc quelqu’un qui a le bon logiciel pourrait encore le récupérer. Et tant qu’un fichier protégé est ouvert, Windows et vos autres logiciels peuvent enregistrer son nom, et même des morceaux de son contenu, ailleurs sur le disque.[^vc-leaks] Chiffrer tout le disque règle ces deux problèmes si on vous vole un jour votre ordinateur, alors [vérifiez que le vôtre est chiffré](/fr/guides/encrypt-your-devices/#turn-it-on).
+</Tip>
+
+Étapes vérifiées en janvier 2027 d’après les pages d’aide de chaque entreprise.
+
+[^ms-encrypt]: [Support Microsoft : Comment chiffrer un fichier ou un dossier](https://support.microsoft.com/fr-fr/windows/security/encryption/how-to-encrypt-a-file-or-folder)
+[^ms-efs]: [Microsoft Learn : Le système de fichiers EFS (Encrypting File System)](https://learn.microsoft.com/en-us/previous-versions/tn-archive/cc700811(v=technet.10)) (en anglais)
+[^ms-zip]: [Support Microsoft : Compresser et décompresser des fichiers](https://support.microsoft.com/fr-fr/windows/experience/storage-filemanagement/zip-and-unzip-files)
+[^ms-vault]: [Support Microsoft : Protéger vos fichiers OneDrive dans Personal Vault](https://support.microsoft.com/fr-fr/onedrive/protect-your-onedrive-files-in-personal-vault)
+[^ms-accounts]: [Support Microsoft : Gérer les comptes d’utilisateur dans Windows](https://support.microsoft.com/fr-fr/windows/security/identity-signin/manage-user-accounts-in-windows)
+[^apple-users]: [Assistance Apple : Ajouter un utilisateur ou un groupe sur Mac](https://support.apple.com/fr-fr/guide/mac-help/mchl3e281fc9/mac)
+[^cr-pricing]: [Cryptomator : Tarifs](https://cryptomator.org/pricing/) (en anglais)
+[^cr-create]: [Documentation de Cryptomator : Créer un nouveau coffre](https://docs.cryptomator.org/desktop/adding-vaults/) (en anglais)
+[^cr-unlock]: [Documentation de Cryptomator : Accéder à un coffre](https://docs.cryptomator.org/desktop/accessing-vaults/) (en anglais)
+[^cr-target]: [Documentation de Cryptomator : Ce que Cryptomator protège ou non](https://docs.cryptomator.org/security/security-target/) (en anglais)
+[^apple-image]: [Assistance Apple : Créer une image disque à l’aide d’Utilitaire de disque sur Mac](https://support.apple.com/fr-fr/guide/disk-utility/dskutl11888/mac)
+[^vc-tutorial]: [VeraCrypt : Le tutoriel pour débutants](https://veracrypt.io/en/Beginner%27s%20Tutorial.html) (en anglais)
+[^vc-downloads]: [VeraCrypt : Téléchargements](https://veracrypt.io/en/Downloads.html) (en anglais)
+[^lo-protect]: [Aide LibreOffice : Protection du contenu dans LibreOffice](https://help.libreoffice.org/latest/fr/text/shared/guide/protection.html)
+[^ms-word]: [Support Microsoft : Protéger un document Word avec un mot de passe](https://support.microsoft.com/fr-fr/word/protect-a-word-document-with-a-password)
+[^apple-pdf]: [Assistance Apple : Protéger un fichier PDF par mot de passe dans Aperçu sur Mac](https://support.apple.com/fr-fr/guide/preview/prvw587dd90f/mac)
+[^bento]: [BentoPDF : Protéger un PDF](https://www.bentopdf.com/fr/protect-pdf)
+[^lo-pdf]: [Aide LibreOffice : Sécurité de l’export PDF](https://help.libreoffice.org/latest/fr/text/shared/01/ref_pdf_export_security.html)
+[^apple-lock]: [Assistance Apple : Verrouiller ou masquer une app sur l’iPhone](https://support.apple.com/fr-fr/guide/iphone/iph00f208d05/ios)
+[^samsung]: [Samsung : Qu’est-ce que le Dossier sécurisé et comment l’utiliser ?](https://www.samsung.com/uk/support/mobile-devices/what-is-the-secure-folder-and-how-do-i-use-it/) (en anglais)
+[^android-private]: [Android Developers : L’espace privé dans Android 15](https://developer.android.com/about/versions/15/features?hl=fr#private-space)
+[^ms-lost]: [Support Microsoft : Un document Word ne peut pas être récupéré si le mot de passe est perdu](https://support.microsoft.com/en-us/word/you-cannot-recover-a-document-that-is-protected-with-a-password-if-the-password-is-lost-in-word) (en anglais)
+[^vc-faq]: [VeraCrypt : Questions fréquentes](https://veracrypt.io/en/FAQ.html) (en anglais)
+[^vc-leaks]: [VeraCrypt : Les fuites de données](https://veracrypt.io/en/Data%20Leaks.html) (en anglais)

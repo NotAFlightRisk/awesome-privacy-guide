@@ -1,0 +1,160 @@
+---
+title: "Ordner oder Datei mit Passwort schützen"
+description: "Windows selbst kann keinen Ordner mit einem Passwort schützen, auch wenn das oft behauptet wird. Was am PC, Mac und Handy geht, ohne dass du dich aussperrst."
+source: "19ff03f24606dc26"
+sha: "05f1e4b8a194dad6db0f89e07f255b928f725f3a"
+---
+
+<Short>
+Windows selbst kann einen Ordner nicht mit einem Passwort schützen, und das [Kästchen „Inhalt verschlüsseln“](#encrypt-contents) fragt dich nie nach einem. Für Ordner [nimmst du auf jedem Computer am besten Cryptomator](#cryptomator), das ist kostenlos. Auf dem Mac kannst du auch [eine Image-Datei mit Passwort erstellen](#mac-disk-image), ohne etwas zu installieren. Bei einem einzelnen Dokument [nutzt du den Passwortschutz der App, mit der du es erstellt hast](#document-password). Geht es nur um Leute, die denselben Computer benutzen, [gib ihnen stattdessen ein eigenes Konto](#own-account). [Speichere das Passwort an einem sicheren Ort](#save-the-password), bevor du anfängst, denn meistens lässt es sich nicht zurücksetzen. Und wenn du am Ende zwei Kopien einer Datei hast, prüf erst, ob sich die geschützte öffnen lässt, und [lösch dann die ohne Passwort](#delete-the-original).
+</Short>
+
+## Vor wem willst du die Datei schützen?
+
+Davon hängt ab, was du hier brauchst, und vielleicht muss die Datei selbst gar kein Passwort bekommen.
+
+- Wenn du Angst hast, dass dir der Laptop gestohlen wird, <Term slug="encryption-at-rest">verschlüssle</Term> das ganze Laufwerk, denn damit sind alle Dateien auf einmal geschützt. Vielleicht ist das längst eingeschaltet. Wie du das prüfst, steht im [Ratgeber zur Verschlüsselung von Handy und Laptop](/de/ratgeber/encrypt-your-devices/#turn-it-on).
+- Wenn es um Leute geht, die denselben Computer benutzen, gib ihnen [ein eigenes Konto](#own-account).
+- Wenn es um die Firma geht, bei der deine Dateien gespeichert sind, oder um alle, die in dein Konto dort kommen könnten, verschlüssle den Ordner [mit Cryptomator](#cryptomator), bevor er hochgeladen wird.
+- Wenn du die Datei jemandem schicken willst, [gib dem Dokument selbst ein Passwort](#document-password).
+
+<Tip id="encrypt-contents" priority="essential" effort={1} title="Verlass dich nicht auf „Inhalt verschlüsseln“ in Windows">
+In manchen Anleitungen steht, dass du mit der rechten Maustaste auf einen Ordner klicken, die „Eigenschaften“ öffnen, auf „Erweitert“ klicken und „Inhalt verschlüsseln, um Daten zu schützen“ ankreuzen sollst. Damit werden die Dateien zwar wirklich verschlüsselt, aber ein Passwort legst du dabei nie fest, und unter Windows Home gibt es die Funktion gar nicht.[^ms-encrypt] Der Schlüssel gehört zu deinem Windows-Konto. Wer gerade unter deinem Konto angemeldet ist, kann die Dateien also ganz normal öffnen, und „Zugriff verweigert“ bekommen nur andere Konten zu sehen.[^ms-efs]
+
+ZIP-Dateien helfen dir auch nicht weiter. Windows 11 kann sie erstellen, aber nicht mit einem Passwort schützen.[^ms-zip]
+
+Wenn deine Dateien sowieso schon in OneDrive liegen, kommt dessen Ordner „Persönlicher Tresor“ einem Ordner mit Passwort noch am nächsten. Zum Öffnen brauchst du deinen Fingerabdruck, dein Gesicht, deine PIN oder einen Code, und wenn du den Ordner eine Weile nicht benutzt, sperrt er sich von selbst wieder. Ohne Microsoft-365-Abo kannst du darin höchstens drei Dateien speichern.[^ms-vault] Microsoft beschreibt den Ordner als Schutz für den Fall, dass jemand in dein Konto oder an dein Gerät kommt. Dass Microsoft selbst nicht hineinsehen kann, behauptet die Firma nicht.
+</Tip>
+
+<Tip id="own-account" priority="optional" effort={10} title="Gib anderen ein eigenes Konto auf deinem Computer">
+Dann haben sie deine Dateien gar nicht erst vor sich, und du musst dir kein zusätzliches Passwort merken.
+
+<Platforms>
+<Platform name="windows">
+Öffne <Path>Einstellungen --> Konten --> Andere Benutzer</Path> und wähl „Konto hinzufügen“. Lass es ein Standardkonto bleiben, denn mit einem Administratorkonto kommt man laut Microsoft an alle Dateien auf dem PC.[^ms-accounts]
+</Platform>
+<Platform name="macos">
+Öffne <Path>Apple-Menü --> Systemeinstellungen --> Benutzer:innen & Gruppen</Path> und klick auf „Benutzer:in hinzufügen“. Wähl „Standard“, damit die Person die Einstellungen der anderen nicht ändern kann.[^apple-users] Wer sich den Mac nur ab und zu leiht, kann sich als Gast anmelden und sieht deine Dateien dann nicht.[^apple-users]
+</Platform>
+</Platforms>
+
+Das klappt nur, wenn die anderen dein Passwort und deine PIN nicht kennen und du den Bildschirm sperrst, sobald du weggehst.
+</Tip>
+
+## Einen Ordner schützen
+
+<Tip id="cryptomator" priority="essential" effort={15} title="Leg ihn in einen Tresor von Cryptomator">
+<App name="Cryptomator" /> erstellt einen Ordner, den die App „Tresor“ nennt. Wenn du ihn mit deinem Passwort entsperrst, taucht er als zusätzliches Laufwerk auf, und alles, was du dort speicherst, wird dabei gleich verschlüsselt. Unter Windows und Linux und auf dem Mac ist das kostenlos.[^cr-pricing]
+
+<Steps>
+1. Installier Cryptomator und öffne es, klick dann auf das Plus und wähl „Neuen Tresor erstellen“. Gib dem Tresor einen Namen und such aus, wo er liegen soll. Wenn das in deinem Ordner von Dropbox oder OneDrive ist, werden die Dateien verschlüsselt, bevor sie hochgeladen werden.
+2. Denk dir ein langes Passwort aus und sag Ja zum Wiederherstellungsschlüssel. Nur mit ihm kommst du wieder rein, wenn du das Passwort vergisst.[^cr-create] Speichere also beides in deinem Passwort-Manager, bevor du weitermachst.
+3. Entsperr den Tresor, klick auf „Laufwerk anzeigen“ und kopier deine Dateien hinein.
+4. Klick auf „Sperren“, wenn du fertig bist. Solange der Tresor entsperrt ist, können alle, die an deinem Computer sitzen, die Dateien öffnen.
+5. Deine Originaldateien liegen immer noch da, wo sie vorher waren, und haben kein Passwort. Wenn du geprüft hast, dass sich die Kopien im Tresor öffnen lassen, [lösch die Originale](#delete-the-original).
+</Steps>
+
+Wenn andere dein Konto unter Windows oder auf dem Mac mitbenutzen, hak „Passwort merken“ nicht an, denn sonst können sie den Tresor auch entsperren.[^cr-unlock] Außerdem versteckt der Tresor nicht alles. Die Namen deiner Dateien sind zwar unkenntlich, aber wer den Tresor sieht, kann erkennen, wie viele Dateien darin liegen, wie groß sie sind und wann du sie geändert hast.[^cr-target]
+
+Es gibt auch Apps fürs iPhone und für Android. Damit kannst du deinen Tresor kostenlos öffnen, aber um Dateien hinzuzufügen oder zu ändern, musst du bezahlen.[^cr-pricing]
+</Tip>
+
+<Tip id="mac-disk-image" priority="optional" effort={10} title="Erstell auf dem Mac eine Image-Datei mit Passwort">
+Das ist eine Datei, die sich wie ein USB-Stick öffnet, sobald du das Passwort eingegeben hast. Du erstellst sie mit dem Festplattendienstprogramm, das auf deinem Mac schon drauf ist. Wenn du die Dateien irgendwann auch auf etwas anderem als einem Mac brauchst, ist Cryptomator die bessere Wahl.
+
+<Steps>
+1. Öffne das Festplattendienstprogramm und wähl <Path>Ablage --> Neues Image --> Leeres Image</Path>.
+2. Gib dem Image einen Namen und leg eine Größe fest, bei der noch Platz für weitere Dateien bleibt. Als Format nimmst du APFS.
+3. Such dir im Menü „Verschlüsselung“ eine Option aus. Du kannst jede nehmen, bei der du nach einem Passwort gefragt wirst. Leg eins fest und speichere es in deinem Passwort-Manager.
+4. Lass die übrigen Optionen, wie sie sind, und klick auf „Sichern“.[^apple-image]
+5. Kopier deine Dateien hinein und wirf das Image aus, wenn du fertig bist. Bis dahin können alle, die an deinem Mac sitzen, sie öffnen.
+6. Deine Originaldateien haben immer noch kein Passwort. Wenn du geprüft hast, dass sich die Kopien öffnen lassen, [lösch die Originale](#delete-the-original).
+</Steps>
+</Tip>
+
+<Tip id="veracrypt" priority="advanced" effort={20} title="Nimm VeraCrypt, wenn auch die Zahl der Dateien geheim bleiben soll">
+<App name="VeraCrypt" /> packt alles in eine einzige große Datei, den Container. So kann niemand sehen, wie viele Dateien darin liegen oder von wann sie sind.[^cr-target] Wie groß der Container ist, legst du beim Erstellen fest.[^vc-tutorial]
+
+<Note kind="warning">
+Wenn VeraCrypt dich fragt, wo der Container liegen soll, gib einen neuen Dateinamen ein. Wenn du dort die Datei auswählst, die du schützen willst, ersetzt VeraCrypt sie durch einen leeren Container, und deine Datei ist weg.[^vc-tutorial]
+</Note>
+
+Die Einsteiger-Anleitung von VeraCrypt (auf Englisch) geht alles Fenster für Fenster mit dir durch.[^vc-tutorial] Auf dem Mac musst du vorher entweder macFUSE oder FUSE-T installieren, und für jedes der beiden gibt es einen eigenen Download von VeraCrypt.[^vc-downloads]
+</Tip>
+
+## Ein einzelnes Dokument schützen
+
+<Tip id="document-password" priority="essential" effort={3} title="Nutz den Passwortschutz der App, mit der du es erstellt hast">
+Damit wird die Datei selbst verschlüsselt. Das Passwort ist also auch dann noch nötig, wenn du sie per E-Mail verschickt, auf einen USB-Stick kopiert oder in der Cloud liegen gelassen hast.
+
+- In <App name="LibreOffice" /> wählst du <Path>Datei --> Speichern unter</Path> und hakst „Mit Kennwort speichern“ an. Das klappt mit allem, was du in den eigenen Formaten von LibreOffice speicherst, zum Beispiel als .odt.[^lo-protect]
+- In Word unter Windows wählst du <Path>Datei --> Informationen --> Dokument schützen --> Mit Kennwort verschlüsseln</Path> und legst ein Kennwort fest. Auf dem Mac gehst du auf <Path>Überprüfen --> Schützen --> Dokument schützen</Path> und legst dort das Kennwort zum Öffnen des Dokuments fest, nicht das zum Ändern. Unter Windows wie auf dem Mac musst du das Dokument danach speichern, sonst hat es kein Passwort. Länger als 15 Zeichen darf ein Passwort in Word nicht sein, und mit Word im Browser kannst du gar keins festlegen.[^ms-word]
+- Eine PDF-Datei öffnest du auf dem Mac in der App „Vorschau“. Wähl <Path>Ablage --> Exportieren</Path>, klick auf „Zugriffsrechte“ und hak „Passwort erforderlich zum Öffnen des Dokuments“ an. Gib das Passwort zweimal ein und klick auf „Anwenden“ und dann auf „Sichern“.[^apple-pdf]
+- Für PDF-Dateien auf allen anderen Geräten hat <App name="BentoPDF" /> das Tool „PDF schützen“. Es läuft in deinem Browser, die Datei wird also nicht hochgeladen.[^bento]
+</Tip>
+
+<Tip id="open-not-edit" priority="essential" effort={1} title="Leg das Passwort zum Öffnen fest, nicht das zum Bearbeiten">
+In Word, in der Vorschau und in LibreOffice gibt es beides, und die zwei sind leicht zu verwechseln. Mit einem Passwort zum Bearbeiten können trotzdem alle die Datei lesen, nur ändern oder drucken können sie sie nicht. Bei einer PDF-Datei ist nicht mal das sicher, denn LibreOffice warnt, dass ältere PDF-Programme sich möglicherweise nicht daran halten.[^lo-pdf] Ob du das richtige festgelegt hast, merkst du, wenn du die Datei schließt und wieder öffnest. Du solltest nach dem Passwort gefragt werden, bevor du irgendetwas siehst, und es sollte keinen Knopf wie „Schreibgeschützt“ geben, mit dem du auch ohne hineinkommst.
+</Tip>
+
+<Tip id="sending-it" priority="essential" effort={2} title="Schick das Passwort auf einem anderen Weg als die Datei">
+Stecken die Datei und ihr Passwort in derselben E-Mail, dann hat beides, wer in dein Postfach oder in das der anderen Person kommt. Ruf an und gib das Passwort durch, oder nimm einen der Wege aus [unserem Ratgeber zum Teilen von Passwörtern](/de/ratgeber/share-a-password/#one-time-link). Schau dir auch den Dateinamen an, denn den versteckt ein Passwort nicht. „Jobangebot.docx“ verrät schon für sich genommen eine Menge.
+</Tip>
+
+## Dateien auf dem Handy schützen
+
+<Tip id="on-your-phone" priority="optional" effort={5} title="Sperr die App oder nutz den geschützten Bereich deines Handys">
+Auf dem Handy ist es einfacher, die App zu sperren, in der deine Dateien liegen.
+
+<Platforms>
+<Platform name="ios">
+Leg auf dem Home-Bildschirm den Finger auf die App, bis sich ein Menü öffnet, und tipp auf „Face ID anfordern“ (oder „Touch ID anfordern“ oder „Code anfordern“). Danach taucht ihr Inhalt auch in der Suche und in den Mitteilungsvorschauen nicht mehr auf.[^apple-lock] Mit deinem Code lässt sie sich aber auch öffnen, also hält das niemanden ab, der ihn kennt.
+</Platform>
+<Platform name="android">
+Auf Samsung-Handys gibt es den „Sicheren Ordner“. Er verschlüsselt alles, was du hineinlegst, und hat eine eigene Sperre. Wenn du eine Datei hinzufügst, wähl „Verschieben“ und nicht „Kopieren“, sonst bleibt das Original, wo es war.[^samsung] Auf anderen Handys mit Android 15 oder neuer gibt es vielleicht ein „Vertrauliches Profil“, also such in den Einstellungen danach. Das ist ein getrennter Bereich mit eigenen Apps und Dateien, und er kann eine andere Sperre haben als der Rest des Handys. Die Apps, die du schon hast, lassen sich nicht dorthin verschieben, also installierst du sie im vertraulichen Profil ein zweites Mal.[^android-private]
+</Platform>
+</Platforms>
+</Tip>
+
+## Bevor du das Original löschst
+
+<Tip id="save-the-password" priority="essential" effort={3} title="Speichere das Passwort, aber nicht im geschützten Ordner selbst">
+Bei den meisten dieser Methoden kann es niemand zurücksetzen, wenn du es vergisst. Microsoft kann ein Word-Dokument nach eigenen Angaben nicht wiederherstellen, wenn du das Passwort verloren hast,[^ms-lost] Apple warnt bei Image-Dateien vor demselben Problem,[^apple-image] und laut VeraCrypt bliebe dir nur noch, das Passwort zu erraten.[^vc-faq] Bei Cryptomator kannst du es selbst zurücksetzen, aber nur, wenn du den Wiederherstellungsschlüssel aufgehoben hast. Trag das Passwort also in deinen [Passwort-Manager](/de/ratgeber/password-manager/) ein, bevor du irgendetwas verschlüsselst, und den Wiederherstellungsschlüssel auch, falls du einen hast.
+
+Auch eine geschützte Datei kann gelöscht werden oder kaputtgehen wie jede andere, also gehört sie genauso in [deine Backups](/de/ratgeber/backups/).
+</Tip>
+
+<Tip id="delete-the-original" priority="essential" effort={5} title="Lösch die Datei ohne Passwort und leer den Papierkorb">
+Dein Original liegt vielleicht noch ohne Passwort da, wo es vorher war. Bei Cryptomator, VeraCrypt und Image-Dateien bleibt es immer zurück. Bei „Speichern unter“, „Exportieren“ und BentoPDF ist das genauso, falls du der neuen Datei einen anderen Namen gegeben oder sie woanders gespeichert hast. Hast du die alte Datei mit der geschützten Version überschrieben, gibt es nur die eine, und du musst nichts löschen.
+
+Sind es zwei, mach zuerst die geschützte Version zu (sperr den Tresor oder wirf das Image aus), öffne sie wieder mit dem Passwort und prüf, ob deine Dateien darin sind und sich öffnen lassen. Erst danach löschst du das Original und leerst den Papierkorb. Liegt in Dropbox, OneDrive oder Google Drive noch eine Kopie ohne Passwort, lösch sie ebenfalls und leer den Papierkorb dort auch. In älteren Backups kann es trotzdem noch stecken.
+
+Wenn du den Papierkorb leerst, ist die Datei noch nicht restlos vom Laufwerk verschwunden. Mit der richtigen Software kann sie also vielleicht trotzdem noch jemand zurückholen. Und solange eine geschützte Datei geöffnet ist, können Windows und deine anderen Apps ihren Namen und sogar Teile ihres Inhalts woanders auf dem Laufwerk speichern.[^vc-leaks] Falls dein Computer mal gestohlen wird, hilft gegen beides ein komplett verschlüsseltes Laufwerk, also [prüf, ob deins verschlüsselt ist](/de/ratgeber/encrypt-your-devices/#turn-it-on).
+</Tip>
+
+Die Schritte haben wir im Januar 2027 anhand der Hilfeseiten der einzelnen Anbieter geprüft.
+
+[^ms-encrypt]: [Microsoft Support: So verschlüsseln Sie eine Datei oder einen Ordner](https://support.microsoft.com/de-de/windows/security/encryption/how-to-encrypt-a-file-or-folder)
+[^ms-efs]: [Microsoft Learn: Das verschlüsselnde Dateisystem EFS](https://learn.microsoft.com/en-us/previous-versions/tn-archive/cc700811(v=technet.10))
+[^ms-zip]: [Microsoft Support: Zippen und Entzippen von Dateien](https://support.microsoft.com/de-de/windows/experience/storage-filemanagement/zip-and-unzip-files)
+[^ms-vault]: [Microsoft Support: Schützen Ihrer OneDrive-Dateien im Persönlichen Tresor](https://support.microsoft.com/de-de/onedrive/protect-your-onedrive-files-in-personal-vault)
+[^ms-accounts]: [Microsoft Support: Verwalten von Benutzerkonten in Windows](https://support.microsoft.com/de-de/windows/security/identity-signin/manage-user-accounts-in-windows)
+[^apple-users]: [Mac-Benutzerhandbuch: Benutzer:in oder Gruppe auf dem Mac hinzufügen](https://support.apple.com/de-de/guide/mac-help/mchl3e281fc9/mac)
+[^cr-pricing]: [Cryptomator: Preise](https://cryptomator.org/de/pricing/)
+[^cr-create]: [Cryptomator-Doku: Einen neuen Tresor erstellen](https://docs.cryptomator.org/desktop/adding-vaults/)
+[^cr-unlock]: [Cryptomator-Doku: Auf einen Tresor zugreifen](https://docs.cryptomator.org/desktop/accessing-vaults/)
+[^cr-target]: [Cryptomator-Doku: Was Cryptomator schützt und was nicht](https://docs.cryptomator.org/security/security-target/)
+[^apple-image]: [Apple Support: Image-Datei im Festplattendienstprogramm auf dem Mac erstellen](https://support.apple.com/de-de/guide/disk-utility/dskutl11888/mac)
+[^vc-tutorial]: [VeraCrypt: Anleitung für den Einstieg](https://veracrypt.io/en/Beginner%27s%20Tutorial.html)
+[^vc-downloads]: [VeraCrypt: Downloads](https://veracrypt.io/en/Downloads.html)
+[^lo-protect]: [LibreOffice-Hilfe: Schützen von Inhalten in LibreOffice](https://help.libreoffice.org/latest/de/text/shared/guide/protection.html)
+[^ms-word]: [Microsoft Support: Schützen eines Word-Dokuments mit einem Kennwort](https://support.microsoft.com/de-de/word/protect-a-word-document-with-a-password)
+[^apple-pdf]: [Apple Support: Schützen einer PDF-Datei mit einem Passwort in der Vorschau auf dem Mac](https://support.apple.com/de-de/guide/preview/prvw587dd90f/mac)
+[^bento]: [BentoPDF: PDF schützen](https://www.bentopdf.com/de/protect-pdf)
+[^lo-pdf]: [LibreOffice-Hilfe: Sicherheit beim PDF-Export](https://help.libreoffice.org/latest/de/text/shared/01/ref_pdf_export_security.html)
+[^apple-lock]: [iPhone-Benutzerhandbuch: App auf dem iPhone sperren oder ausblenden](https://support.apple.com/de-de/guide/iphone/iph00f208d05/ios)
+[^samsung]: [Samsung: Was ist der Sichere Ordner und wie verwende ich ihn?](https://www.samsung.com/uk/support/mobile-devices/what-is-the-secure-folder-and-how-do-i-use-it/)
+[^android-private]: [Android Developers: Vertrauliches Profil in Android 15](https://developer.android.com/about/versions/15/features?hl=de#private-space)
+[^ms-lost]: [Microsoft Support: Ein Word-Dokument lässt sich ohne das Passwort nicht wiederherstellen](https://support.microsoft.com/en-us/word/you-cannot-recover-a-document-that-is-protected-with-a-password-if-the-password-is-lost-in-word)
+[^vc-faq]: [VeraCrypt: Häufig gestellte Fragen](https://veracrypt.io/en/FAQ.html)
+[^vc-leaks]: [VeraCrypt: Datenlecks](https://veracrypt.io/en/Data%20Leaks.html)
