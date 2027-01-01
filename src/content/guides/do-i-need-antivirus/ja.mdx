@@ -1,0 +1,111 @@
+---
+title: "ウイルス対策ソフトは必要？標準機能で十分か"
+description: "WindowsとMacにはウイルス対策機能が最初から入っていて、Androidもアプリを自動でチェックしています。標準のDefenderの実力と、別のソフトを追加するデメリット、標準機能がオンになっているかを確かめる方法を説明します。"
+source: "c146e4261201dbd5"
+sha: "593db09bfa6e337dacaab81168c2f1f893e6da8b"
+---
+
+<Short>
+パソコンにウイルス対策は必要ですが、おそらくもう入っています。WindowsとMacにはウイルス対策機能が最初から組み込まれていて、Androidはアプリを自動でチェックしてくれます。Windowsでは、[標準のウイルス対策がオンになっていることを確かめ](#check-its-on)、[PCに付いてきたウイルス対策ソフトの体験版があれば削除しましょう](#remove-the-trial)。体験版が入っていると、標準の機能がオフになることがあるからです。[最新の比較テスト](#defenderだけで十分)では、ほかの製品のほとんどが、Windows標準のものより少し多くの脅威を防ぎました。ただし、別のソフトを入れると、PCで何をしているかを知られることになるので、[信頼しなければならない会社がもう1社増えます](#別のソフトを追加するデメリット)。ウイルス対策ソフトのAvastは、利用者の閲覧データを販売していた問題で、1,650万ドルを支払うことになりました。また、[偽のページにパスワードを入力してしまうこと](#ウイルス対策で防げないもの)は、どのウイルス対策ソフトにも止められません。
+</Short>
+
+## 最初から入っているもの
+
+Windows 10と11に入っているのは、Microsoft Defender ウイルス対策です。PCを起動した瞬間から動いていて[^ms-app]、ファイルやプログラムを開いたりダウンロードしたりするときにチェックします[^ms-virus]。
+
+MacにはXProtectがあります。既知のマルウェアをブロックし、すり抜けて入り込んだものも削除できます。既定では、MacがXProtectのアップデートを毎日確認します[^apple-mac]。
+
+Play ストアが入っているAndroidスマホには、Google Play プロテクトがあります。ほかの場所から入れたものも含めて、すべてのアプリを1日に1回スキャンします[^play]。
+
+iPhoneは仕組みが違います。インストールしたアプリはどれも<Term slug="sandboxing">サンドボックス</Term>の中で動くので、ほかのアプリが保存したデータをのぞくことはできません[^apple-ios]。ウイルス対策アプリも例外ではなく、iPhoneのほかの部分をスキャンすることはできません。
+
+英国政府のサイバーセキュリティ機関であるNCSC（国家サイバーセキュリティセンター）は、パソコンでは必ずウイルス対策ソフトを使うよう勧めていて、標準のものがオンになっているのを確かめるだけでも安全性が高まるとしています。スマホやタブレットについては、公式ストアのアプリだけを入れているかぎり、必要ないとしています[^ncsc]。
+
+## Defenderだけで十分？
+
+たいていの人にとっては十分ですが、いちばん優秀というわけではありません。「ほかのウイルス対策ソフトは不要、とMicrosoft」といった見出しを見かけたことがあるかもしれません。元になったのは、Microsoftが2026年4月に公開した記事で、その後削除されています[^avc-blog]。Microsoftは今、「多くのユーザーにとって」はDefenderで十分だと説明しています[^ms-trust]。
+
+独立したテスト機関の評価は、少し分かれています。AV-Comparativesが2026年7月から10月にかけて20製品をテストしたところ、Defenderは400件の脅威のうち389件を防ぎました。残りの19製品のうち15製品はそれを上回り、AvastとAVGの無料版は400件すべてを防いでいます[^avc-autumn]。その前の、2月から5月にかけて行われたテストでは、Defenderは400件のうち396件を防ぎました[^avc-spring]。別の機関のAV-TESTは、10月のテストで、Defenderの保護性能に満点を付けています[^avtest]。
+
+AV-Comparativesによれば、Defenderには弱点が2つあります。1つは、Microsoftのサーバーに頼っているため、オフラインのときは検出できるものが減ることです。もう1つは、危険なサイトへの対策がMicrosoft自身のEdgeとOutlookを中心に作られていることです。そのため、ほかのブラウザやメールアプリでは、効果が下がるかもしれません[^avc-blog]。ほかのブラウザを使うなら、[コンテンツブロッカー](/ja/guides/browser-privacy/#one-blocker)を入れておくと役に立ちます。<App name="uBlock Origin" />はFirefoxで使うのがいちばん効果的で、広告だけでなく、マルウェアを配布する既知のサイトもブロックします[^ubo]。
+
+## 別のソフトを追加するデメリット
+
+別のソフトを入れると、Defenderと入れ替わる形になります。Windowsに対応したほかのウイルス対策ソフトをインストールすると、Defenderは自動的にオフになります[^ms-virus]。
+
+ウイルス対策ソフトは、開いたファイルや実行したプログラムをチェックします。訪れたサイトまでチェックするものも多いので、作っている会社を信頼できるかどうかが大切です。何が起こりうるかは、Avastの例を見るとわかります。米連邦取引委員会（FTC）によれば、Avastは、ウイルス対策ソフトとブラウザの拡張機能を通じて利用者の閲覧データを集め、2014年から2020年にかけて100社を超える企業に販売していました。その一方で、利用者には、自社のソフトはトラッキングをブロックすると説明していたといいます[^ftc]。Avastは1,650万ドルを支払うことになり、広告目的で閲覧データを販売することも禁じられました[^ftc-final]。現在は、Nortonと同じ会社の傘下にあります[^gen]。
+
+<Region place="us">
+Kasperskyは、米国でウイルス対策ソフトを販売することも、米国の利用者にアップデートを提供することも禁じられています。アップデートの提供は2024年9月29日で打ち切らなければならなかったので[^bis]、米国にいてまだ使っているなら、そのソフトは古いままです。削除してください。
+</Region>
+
+それでも、よく知らない場所からソフトを入れることが多い人や、PCを共有している相手が何でもクリックしてしまうという人なら、別のウイルス対策ソフトを入れる意味はあります。その場合は、AV-ComparativesとAV-TESTの最新の結果で製品を見比べ、そのソフトのプライバシーポリシーで閲覧データの扱いを確かめてから、インストールしてください。そのソフトのブラウザ拡張機能を勧められたら、断りましょう。Avastの拡張機能は、利用者の閲覧データを集める手段の1つになっていたと、FTCが指摘しているからです[^ftc]。
+
+すでに有料のウイルス対策ソフトを使っているなら、当サイトの<Swap product="norton-antivirus">Norton</Swap>、<Swap product="mcafee-antivirus">McAfee</Swap>、<Swap product="avast-antivirus">Avast</Swap>、<Swap product="kaspersky-antivirus">Kaspersky</Swap>、<Swap product="bitdefender-antivirus">Bitdefender</Swap>の各ページで、代わりになるものを紹介しています。
+
+## ウイルス対策で防げないもの
+
+ウイルス対策ソフトでは完全には防げないものを、Microsoft自身が挙げています。言葉巧みに情報を聞き出す詐欺、新しすぎてまだ認識できないランサムウェア、そして修正プログラムが出る前に攻撃者が見つけたセキュリティの穴などです[^ms-trust]。
+
+ですから、自分で備えておくことも必要です。アップデートはセキュリティの穴をふさいでくれるので、公開されたらすぐにインストールしてください。[フィッシング詐欺の見分け方](/ja/guides/phishing/)も知っておきましょう。バックアップも取り、ランサムウェアの被害がバックアップにまで及ばないように、[使わないときはバックアップ用のドライブを外しておきましょう](/ja/guides/backups/#unplug)。
+
+## やっておくこと
+
+<Tip id="check-its-on" priority="essential" effort={2} title="ウイルス対策がオンか確かめる">
+Windowsでは、「Windows セキュリティ」アプリを開いて、<Path>ウイルスと脅威の防止 --> 設定の管理</Path>に進みます。「リアルタイム保護」「クラウド提供の保護」「改ざん防止」がオンになっていることを確かめてください[^ms-virus]。別のウイルス対策ソフトを使っているなら、そのソフトの画面で確かめてください。「クラウド提供の保護」が大事なのは、これがオフだとDefenderの見逃しが増えるからです。「改ざん防止」は、ほかのアプリがこうした設定を変えるのを防ぎます[^ms-virus]。1つでもオフになっていたら、オンにしてからフルスキャンを実行しましょう。NCSCも、ウイルス対策ソフトを初めてオンにしたときはフルスキャンをするよう勧めています[^ncsc]。
+
+「設定の管理」の画面にある「サンプルの自動送信」は、不審なファイルをMicrosoftに送る機能です。送ろうとするファイルに個人情報が含まれている場合は、事前にWindowsが知らせてくれるので、送るかどうかを自分で決められます[^ms-virus]。
+
+XProtectは自動で動くので、Macでオンにするものはありません。Androidでは、Play ストア アプリの「Play プロテクト」の画面で、最後にスキャンした時刻を確かめられます[^play]。
+</Tip>
+
+<Tip id="remove-the-trial" priority="essential" effort={10} title="PC付属のウイルス対策ソフト体験版を削除">
+新しいパソコンには、McAfeeやNorton、Avastといったソフトの体験版が入っていることがよくあります。期限が切れると、使い続けるには料金の支払いか登録が必要になりますし[^ncsc]、入っているあいだは、標準のウイルス対策機能が動かなくなることがあります[^ncsc]。
+
+<Path>設定 --> アプリ --> インストールされているアプリ</Path>を開き、一覧からそのソフトを探して、横にある「…」（3つの点）から「アンインストール」を選びます[^ms-uninstall]。終わったら「Windows セキュリティ」に戻って、Defenderがまたオンになっているか確かめてください。
+</Tip>
+
+<Tip id="fake-warnings" priority="essential" effort={1} title="サイトに出るウイルス警告は信じない">
+Microsoftの本物のエラーメッセージに、電話番号が書かれていることは絶対にありません[^ms-scams]。偽の警告は画面を埋め尽くし、警報音を鳴らすこともあります。慌てさせて、電話をかけさせたり、「クリーナー」と称するソフトをダウンロードさせたりするためです。ドイツのサイバーセキュリティ機関であるBSI（連邦情報セキュリティ庁）によれば、こうした偽のウイルス対策ソフトは、お金を取るだけで何もしないことが多く、なかにはPCにマルウェアを入れるものもあります[^bsi]。
+
+そうした警告が出たら、ブラウザを閉じてください。マウスで閉じられなければAlt+F4キーを押し、必要ならPCを再起動します[^ms-scams]。
+</Tip>
+
+<Tip id="check-a-file" priority="optional" effort={5} title="ファイルを別のツールでも調べる">
+<App name="VirusTotal" />は、ファイルやリンクを70種類以上のウイルススキャナーで一度に調べてくれます。ただし、アップロードしたものはVirusTotalの有料サービスの顧客に共有されることがあるので[^vt]、給与明細やパスポートのコピーなど、人に見られて困るものは絶対に渡さないでください。
+
+<App name="ClamAV" />は自分のパソコンの中でファイルをスキャンするので、アップロードする必要がありません。Linuxでは開いたファイルを常に監視できますが、WindowsとMacではそれができず、自分でスキャンを実行したときしか調べません[^clamav]。ですから、追加のチェックには使えますが、標準のウイルス対策機能の代わりにはなりません。
+</Tip>
+
+<Tip id="if-youre-infected" priority="essential" effort={30} title="ウイルスに感染したと思ったら">
+Windowsでは、作業中のものを保存し、Windowsのアップデートがあればインストールします。それから「Windows セキュリティ」で<Path>ウイルスと脅威の防止 --> スキャンのオプション</Path>を開き、「Microsoft Defender ウイルス対策 (オフライン スキャン)」を実行してください。PCが再起動し、Windowsが読み込まれる前にスキャンするので、マルウェアが隠れにくくなります[^ms-virus]。それでも駆除できない場合、NCSCは、PCを初期化してすべて入れ直し、問題がないとわかっているいちばん新しいバックアップからファイルを戻すよう勧めています。バックアップしていないものはすべて失われます。また、専門家の助けが必要になるかもしれません[^ncsc-infected]。
+
+スマホやタブレットの場合、ウイルス対策アプリではたいてい解決できないので、いちばん安全なのは工場出荷時の状態に戻すことだと、NCSCは説明しています。その場合、中のデータはすべて消えます[^ncsc-infected]。
+
+感染しているあいだにパスワードを入力したなら、別のデバイスを使って変えてください。同じデバイスで変えると、新しいパスワードまでマルウェアに盗まれるおそれがあります。どれから変えればいいかは、[情報漏洩のガイド](/ja/guides/after-a-data-breach/)で説明しています。
+</Tip>
+
+Windowsの設定手順は、2027年1月時点のMicrosoftのWindows 11ヘルプで確認しました。
+
+[^ms-app]: [Microsoft サポート：Windows セキュリティ アプリで常に保護する](https://support.microsoft.com/ja-jp/windows/security/windows-security/stay-protected-with-the-windows-security-app)
+[^ms-virus]: [Microsoft サポート：Windows セキュリティ アプリのウイルスと脅威の防止](https://support.microsoft.com/ja-jp/windows/security/threat-malware-protection/virus-and-threat-protection-in-the-windows-security-app)
+[^apple-mac]: [Appleプラットフォームのセキュリティ：macOSでのマルウェアからの保護](https://support.apple.com/ja-jp/guide/security/sec469d47bd8/web)
+[^play]: [Google for Developers：Play プロテクトのデバイス上の保護機能](https://developers.google.com/android/play-protect/client-protections)
+[^apple-ios]: [Appleプラットフォームのセキュリティ：iOSでのランタイムプロセスのセキュリティ](https://support.apple.com/ja-jp/guide/security/sec15bfe098e/web)
+[^ncsc]: [NCSC：ウイルス対策製品とは何か、必要なのか](https://www.ncsc.gov.uk/guidance/what-is-an-antivirus-product)
+[^avc-blog]: [AV-Comparatives：Microsoft Defenderだけで十分か](https://av-comparatives.org/is-microsoft-defender-enough/)
+[^ubo]: [GitHubのuBlock Origin](https://github.com/gorhill/uBlock)
+[^ms-trust]: [Microsoft：PCのための信頼できるウイルス対策](https://www.microsoft.com/en-us/windows/learning-center/trusted-antivirus-protection-for-pcs)
+[^avc-autumn]: [AV-Comparatives：実環境での保護テスト、2026年7月から10月](https://av-comparatives.org/tests/real-world-protection-test-july-october-2026/)
+[^avc-spring]: [AV-Comparatives：実環境での保護テスト、2026年2月から5月](https://av-comparatives.org/tests/real-world-protection-test-february-may-2026/)
+[^avtest]: [AV-TEST：Microsoft Defender ウイルス対策のテスト結果](https://www.av-test.org/en/antivirus/home-windows/manufacturer/microsoft/)
+[^ftc]: [FTC：Avastによる広告目的での閲覧データ販売を禁じる命令](https://www.ftc.gov/news-events/news/press-releases/2024/02/ftc-order-will-ban-avast-selling-browsing-data-advertising-purposes-require-it-pay-165-million-over)
+[^ftc-final]: [FTC：Avastに対する命令を確定](https://www.ftc.gov/news-events/news/press-releases/2024/06/ftc-finalizes-order-avast-banning-it-selling-or-licensing-web-browsing-data-advertising-requiring-it)
+[^gen]: [Genのニュースルーム：Genについて](https://newsroom.gendigital.com/)
+[^bis]: [米商務省産業安全保障局（BIS）：Kaspersky Lab, Inc.に対する禁止措置](https://www.bis.gov/kaspersky)
+[^ms-uninstall]: [Microsoft サポート：Windows でアプリとプログラムをアンインストールまたは削除する](https://support.microsoft.com/ja-jp/windows/apps/uninstall-or-remove-apps-and-programs-in-windows)
+[^ms-scams]: [Microsoft サポート：オンライン詐欺や攻撃から身を守る](https://support.microsoft.com/ja-jp/support/protect-yourself-from-online-scams-and-attacks)
+[^bsi]: [BSI：ウイルス対策プログラム](https://www.bsi.bund.de/EN/Themen/Verbraucherinnen-und-Verbraucher/Informationen-und-Empfehlungen/Cyber-Sicherheitsempfehlungen/Virenschutz-Firewall/Virenschutzprogramme/virenschutzprogramme_node.html)
+[^vt]: [VirusTotal：仕組み](https://docs.virustotal.com/docs/how-it-works)
+[^clamav]: [ClamAVのドキュメント：オンアクセススキャン](https://docs.clamav.net/manual/OnAccess.html)
+[^ncsc-infected]: [NCSC：感染したデバイスを復旧する方法](https://www.ncsc.gov.uk/guidance/hacked-device-action-to-take)
