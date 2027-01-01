@@ -31,7 +31,7 @@ Some guides tell you to right-click a folder, open its Properties and tick "Encr
 
 Zip files won't help either. Windows 11 can make them, but it can't put a password on one.[^ms-zip]
 
-If you already keep your files in OneDrive, its Personal Vault folder is the closest thing Windows has. It asks for your fingerprint, face, PIN or a code each time, and locks itself again when you stop using it.[^ms-vault] Microsoft describes it as protection from somebody who gets into your account or your device, and it doesn't say that it keeps Microsoft out.
+If you already keep your files in OneDrive, its Personal Vault folder is the closest thing Windows has. It asks for your fingerprint, face, PIN or a code to open it, and locks itself again when you haven't used it for a while.[^ms-vault] Microsoft describes it as protection from somebody who gets into your account or your device, and it doesn't say that it keeps Microsoft out.
 </Tip>
 
 <Tip id="own-account" priority="optional" effort={10} title="Give other people their own account on your computer">
@@ -93,14 +93,14 @@ On a Mac, it also needs macFUSE or FUSE-T installed, and there's a different dow
 <Tip id="document-password" priority="essential" effort={3} title="Use the password setting in the app you made it with">
 The password is part of the file, so it stays locked when you email it, copy it to a USB stick or leave it in the cloud.
 
-- In <App name="LibreOffice" />, choose <Path>File --> Save As</Path> and tick "Save with password".[^lo-protect]
-- In Word on Windows, choose <Path>File --> Info --> Protect Document --> Encrypt with Password</Path>. On a Mac, it's <Path>Review --> Protect --> Protect Document</Path>. The password can't be longer than 15 characters, and Word in a browser can't add one at all.[^ms-word]
+- In <App name="LibreOffice" />, choose <Path>File --> Save As</Path> and tick "Save with password". It works for anything saved in LibreOffice's own formats, like .odt.[^lo-protect]
+- In Word on Windows, choose <Path>File --> Info --> Protect Document --> Encrypt with Password</Path>. On a Mac, it's <Path>Review --> Protect --> Protect Document</Path>, and you want the password to open it. The password can't be longer than 15 characters, and Word in a browser can't add one at all.[^ms-word]
 - For a PDF on a Mac, open it in Preview, choose <Path>File --> Export</Path> and click Permissions. Tick "Require Password To Open Document".[^apple-pdf]
 - For a PDF on anything else, <App name="BentoPDF" /> has a Protect PDF tool. It runs in your browser, so the file doesn't get uploaded.[^bento]
 </Tip>
 
 <Tip id="open-not-edit" priority="essential" effort={1} title="Set the password for opening it, not for editing it">
-Word, Preview and LibreOffice offer both, and they're easy to mix up. An editing password lets anyone read the file, and only asks when they try to change or print it. With PDFs, it's also up to the app they open it in to follow the rules, and LibreOffice warns that older ones may not.[^lo-pdf] To check that you've set the right one, close the file and open it again. You should be asked for the password before you see anything.
+Word, Preview and LibreOffice offer both, and they're easy to mix up. An editing password lets anyone read the file, and only stops them changing or printing it. With a PDF it might not even do that, because LibreOffice warns that older PDF readers ignore it.[^lo-pdf] To check that you've set the right one, close the file and open it again. You should be asked for the password before you see anything.
 </Tip>
 
 <Tip id="sending-it" priority="essential" effort={2} title="If you're sending it, send the password another way">
@@ -125,15 +125,15 @@ On a Samsung, Secure Folder encrypts whatever you put in it and has its own lock
 ## Before you delete the original
 
 <Tip id="save-the-password" priority="essential" effort={3} title="Save the password somewhere that isn't the locked folder">
-Nobody can let you back in. Microsoft says that it can't recover a Word document if you've lost the password,[^ms-lost] Apple gives the same warning about disk images,[^apple-image] and VeraCrypt says that the only way in would be to guess it.[^vc-faq] So put it in your [password manager](/guides/password-manager/) before you lock anything, along with Cryptomator's recovery key.
+If you forget it, there's nobody you can ask to reset it. Microsoft says that it can't recover a Word document if you've lost the password,[^ms-lost] Apple gives the same warning about disk images,[^apple-image] and VeraCrypt says that the only way in would be to guess it.[^vc-faq] Cryptomator is the exception, but only if you've kept the recovery key. So before you lock anything, put the password in your [password manager](/guides/password-manager/), and the recovery key too if you've got one.
 
 A locked file can still be deleted or damaged like any other, so it needs to be in [your backups](/guides/backups/) too.
 </Tip>
 
 <Tip id="delete-the-original" priority="essential" effort={5} title="Delete the unlocked copy, and empty the bin">
-Cryptomator, VeraCrypt and disk images all work on a copy, so your original can still be sitting in Documents with no password on it. First, lock the new one and open it again, to be sure that the password works. Then delete the original and empty the Recycle Bin or Trash. If it was ever in Dropbox, OneDrive or Google Drive, empty the bin there as well.
+Cryptomator, VeraCrypt and disk images all work on a copy, so your original can still be sitting in Documents with no password on it. First, lock the new one, open it again, and check that your files are in there and that they open. Then delete the original and empty the Recycle Bin or Trash. If it was ever in Dropbox, OneDrive or Google Drive, empty the bin there as well.
 
-That might not be the last trace of it. While a file's open, Windows and your other apps can save the names of your files, and even parts of what's in them, outside the locked folder.[^vc-leaks] VeraCrypt's own advice for that is to encrypt the whole drive,[^vc-leaks] so [check that yours is](/guides/encrypt-your-devices/#turn-it-on).
+Emptying the bin doesn't wipe the file off the drive, so someone with the right software might still be able to get it back. And while a locked file's open, Windows and your other apps can save its name, and even parts of what's in it, somewhere else on the drive.[^vc-leaks] Encrypting the whole drive covers both of those if your computer's ever stolen, so [check that yours is](/guides/encrypt-your-devices/#turn-it-on).
 </Tip>
 
 Steps checked against each company's own help pages in January 2027.
