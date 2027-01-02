@@ -1,0 +1,168 @@
+---
+title: "Como controlar os gastos sem conectar a conta do banco"
+description: "Dá para cuidar do orçamento sem conectar nenhum app ao banco. Veja como tirar o acesso dos que você já conectou e usar arquivos baixados do banco."
+source: "d703c82b54a516a9"
+sha: "0a75cc86e965661e83713ad410e9c38a25079251"
+---
+
+<Short>
+O seu banco provavelmente deixa você baixar as suas transações num arquivo, e um app de controle financeiro pode ler esse arquivo em vez de se conectar à sua conta. Comece [cortando o acesso dos apps que você já conectou](#find-links), porque apagar um app do celular não faz isso. Depois, [escolha um app que guarde o orçamento no seu próprio aparelho](#escolha-onde-guardar-o-seu-orçamento) e [importe um arquivo do banco](#import) uma vez por mês. Quando isso estiver funcionando, salve uma cópia do orçamento antigo e [peça ao app antigo que apague os seus dados](#ask-to-delete).
+</Short>
+
+## O que você entrega ao conectar o banco
+
+Quando você conecta o seu banco a um app de controle financeiro, muitas vezes há outra empresa no meio, que busca as suas transações e as repassa. Uma delas é a Plaid. A política de privacidade dela diz que ela pode coletar a data, o valor, o destinatário e o local de cada transação, e que pode fazer isso com todas as contas que você consegue ver com o mesmo login, inclusive as conjuntas.[^plaid-privacy] A Which?, organização britânica de defesa do consumidor, lembra que as transações bancárias podem revelar os seus tratamentos médicos e as suas posições políticas.[^which]
+
+O app guarda uma cópia própria das suas transações, e essa cópia pode ser roubada. Em 14 de dezembro de 2026, alguém invadiu o Linxo, um app francês de controle financeiro que pertence ao banco Crédit Agricole, e levou nomes, códigos IBAN, saldos e históricos de transações. Até 400 mil pessoas foram afetadas. O Linxo informou aos clientes que o vazamento não expôs senhas bancárias e que nenhum pagamento poderia ter saído das contas sem a autorização dos donos.[^linxo]
+
+Você não precisa desconectar tudo. No Reino Unido, um app só pode usar o open banking se for regulado pelas autoridades,[^ob] e um que só mostra as suas contas não pode tirar dinheiro delas.[^chase-uk] Manter a conexão também poupa você do trabalho de importar arquivos. Mas um app que você parou de usar talvez ainda consiga ver o que você gasta, e você não ganha nada com isso.
+
+## Corte o acesso dos apps que você já conectou
+
+<Tip id="find-links" priority="essential" effort={15} title="Encontre todos os apps que ainda podem ver a sua conta bancária">
+Apagar um app do celular não acaba com o acesso dele à sua conta bancária. O CFPB, o órgão que regula os serviços financeiros ao consumidor nos Estados Unidos, cita isso como exemplo do que as pessoas fazem achando que cortaram o acesso de uma empresa, quando na verdade não cortaram.[^cfpb]
+
+<Region place="uk">
+Procure por “open banking” ou “connections” (conexões) no app ou no site do seu banco e cancele o acesso por ali.[^which] Se não encontrar, diga ao banco de qual empresa você quer cortar o acesso.[^ob] Um app de controle financeiro que usa o open banking britânico precisa perguntar a você a cada 90 dias se pode continuar, e parar se você não responder,[^fca-90] então um app que você ignorou por mais tempo do que isso já deveria ter perdido o acesso.
+</Region>
+
+<Region place="us">
+Procure uma lista de apps conectados no app de cada um dos seus bancos. O Chase, por exemplo, está incluindo no app dele uma área chamada Data Security Center, que lista os apps que você conectou e permite desconectá-los,[^chase] mas pode ser que ela ainda não tenha chegado para você.
+
+Depois, cadastre-se no [Plaid Portal](https://my.plaid.com), que lista os apps que usam a Plaid para acessar o seu banco. Ele faz a busca pelo número de telefone,[^plaid-portal] então informe o número que você usou nesses apps. Em cada app que deve perder o acesso, escolha “Disconnect app” (desconectar app), e ele deixa de receber qualquer dado novo.[^plaid-disconnect] Se você não quer que nenhum app veja um banco específico, vá em “Accounts” (contas), clique nesse banco e escolha “Delete from Plaid” (excluir da Plaid). Isso corta o acesso de todos os apps que se conectam a ele pela Plaid e apaga a cópia que ela guarda dos seus dados desse banco.[^plaid-delete] Nenhum dos dois botões cancela os pagamentos que você configurou por um app.[^plaid-disconnect][^plaid-delete] O Plaid Portal não mostra todas as conexões,[^plaid-missing] então não pare por aí.
+</Region>
+
+<Region place="eu">
+Procure uma lista de apps conectados no app do seu banco. Pode ser que ele não tenha uma, porque a lei da UE que vai obrigar todos os bancos a mostrar essa lista só começa a valer, na melhor das hipóteses, no fim de 2028.[^psr] Mesmo assim, as regras da UE já exigem que você faça login no banco de novo a cada 180 dias para manter um app conectado,[^eu-180] então um app que você ignorou por mais tempo do que isso já deveria ter perdido o acesso.
+</Region>
+
+Também pode acontecer de um app não aparecer na lista do seu banco e, mesmo assim, continuar com acesso.[^cr] Por isso, procure no celular e nos e-mails antigos de cadastro todos os apps de finanças que você já usou ou testou, entre em cada um e remova o seu banco por lá também. Se você não consegue mais entrar num app antigo, mande um e-mail para a empresa responsável e peça que ela corte a conexão com o seu banco e exclua a sua conta no app. O Mint, por exemplo, foi encerrado, então o pedido deve ser feito à dona dele, a Intuit.[^mint]
+</Tip>
+
+<Tip id="remove-connection" priority="essential" effort={5} title="No YNAB, remova a conexão em vez de só desvincular a conta">
+O YNAB permite desvincular uma conta (“unlink”) ou remover uma conexão com o banco (“remove”), e as duas opções parecem a mesma coisa. Quando você desvincula a conta, as transações novas deixam de aparecer no seu orçamento, mas a ajuda do YNAB diz que isso não afeta a conexão com o banco.[^ynab-linked] Para encerrar a conexão, abra “Manage Bank Connections” (gerenciar conexões bancárias). No celular, essa opção fica no final da aba “Accounts” (contas). Na versão web, clique no nome do seu “plan”, que é como o YNAB chama um orçamento, e a opção aparece no menu. Se não estiver ali, no celular, toque nos três pontos no topo e depois em “Settings & Privacy” (configurações e privacidade); na versão web, clique no ícone de perfil ao lado do nome do seu “plan”.[^ynab-manage] Escolha o seu banco e depois “Remove Bank Connection” (remover conexão bancária), e faça o mesmo com os outros bancos, se houver. As suas contas e as transações antigas continuam no YNAB.[^ynab-linked]
+
+Você não precisa deixar de usar o YNAB depois disso. Em vez de se conectar ao seu banco, ele pode importar um arquivo baixado de lá, mas só na versão web ou no iPhone.[^ynab-file] O YNAB continua com o seu orçamento, mas não tem mais como buscar nada no seu banco.
+
+Se outro app oferecer a opção de “desvincular” uma conta, confira nas páginas de ajuda dele se isso encerra mesmo a conexão.
+</Tip>
+
+<Tip id="bank-password" priority="optional" effort={5} title="Se você digitou a senha do banco num app, troque-a">
+No caso de muitos bancos, a Plaid leva você ao site do próprio banco para entrar na conta e nunca vê a sua senha. Em outros, você digita a senha na tela da Plaid e, em alguns deles, a Plaid guarda a senha.[^plaid-password] Talvez você não saiba qual foi o seu caso, porque, muitas vezes, as telas de login dos apps financeiros parecem idênticas às do banco.[^cr] Depois de remover as conexões, troque a senha do banco. Assim, se alguém tiver guardado a antiga, ela não vai servir mais para nada.
+</Tip>
+
+## Escolha onde guardar o seu orçamento
+
+Estes são os apps da lista do Awesome Privacy que servem para um orçamento doméstico:
+
+<Picks section="Secure Budgeting" skip={['rotki', 'plain-text-accounting']} />
+
+O <App name="Actual" /> é gratuito[^actual-free] e tem um app para Windows, Mac e Linux que não precisa de servidor,[^actual-desktop] então o seu orçamento fica no seu computador.[^actual-privacy] Testamos a versão web com transações inventadas, e ela não as enviou para lugar nenhum. Mesmo assim, para o seu orçamento de verdade, use o app para computador, porque a versão web guarda tudo no navegador, e você perde o orçamento se os dados do navegador forem apagados.[^actual-install] Para usar o Actual também no celular, você precisa de um servidor, seu ou alugado.[^actual-install] O Actual também pode se conectar ao seu banco, por meio de empresas como a SimpleFIN,[^actual-sync] mas só se você configurar isso.
+
+O <App name="BeeCount" /> serve para anotar os gastos na hora, num iPhone ou num celular Android. Ele é gratuito, não tem anúncios, e tudo fica no celular, a não ser que você ative a sincronização[^bee-faq] ou o chat com IA. O chat envia as suas perguntas, e os gastos que ele consulta para respondê-las, à empresa responsável pelo serviço de IA que você tiver configurado,[^bee-ai] então talvez seja melhor não usar o chat. No celular, o BeeCount consegue importar alguns tipos de arquivo, mas os de banco não estão na lista de formatos aceitos.[^bee-import]
+
+O <App name="GnuCash" /> é um programa de contabilidade completo, para computador. Ele lê arquivos OFX, QIF e CSV de bancos,[^gnc-import] mas você vai levar um tempo para aprender a usá-lo se nunca mexeu com contabilidade. O <App name="Firefly III" /> e o <App name="ezBookkeeping" /> rodam num servidor próprio, então só vale a pena pensar neles se você já tem um.
+
+Uma planilha também resolve. Se o seu banco oferece um arquivo CSV, você pode abri-lo no <App name="LibreOffice" /> e acrescentar uma coluna para anotar a que se refere cada pagamento.
+
+## Importe as transações por conta própria
+
+<Tip id="documents-folder" priority="essential" effort={5} title="Se você usa o Actual, deixe a pasta dele fora do iCloud e do OneDrive">
+O app do Actual para computador guarda o seu orçamento numa pasta chamada Actual, dentro da pasta Documentos.[^actual-folder] Se o seu Mac armazena a pasta Documentos no iCloud Drive,[^apple-documents] ou se o seu PC faz backup dela no OneDrive,[^onedrive-folders] uma cópia do orçamento também vai para lá.
+
+Então mude a pasta do Actual de lugar antes de importar qualquer coisa. Crie o seu orçamento, clique no nome dele no canto superior esquerdo e escolha “Trocar arquivo”, que leva você de volta à lista de orçamentos.[^actual-autobackup] Ali, abra as “Configurações” e clique no lápis ao lado de “Diretório de dados do Actual”. Escolha uma pasta que não seja sincronizada (a Área de Trabalho do Windows ou a Mesa do Mac também pode estar sincronizada) e clique em “Mover arquivos para um novo diretório”.[^actual-folder]
+</Tip>
+
+<Tip id="import" priority="essential" effort={15} title="Importe um arquivo do banco uma vez por mês">
+A primeira vez é a mais demorada, porque você também vai configurar as contas.
+
+<Steps>
+1. Entre no site do seu banco pelo computador, porque o app para celular pode não ter a opção de baixar arquivos. O do U.S. Bank não tem, por exemplo.[^usbank]
+2. Entre na página da sua conta e procure um botão para baixar ou exportar perto das transações. Volte até o dia em que você quer que o orçamento comece, como o dia 1º deste mês. Escolha OFX ou QFX, se puder, porque esses formatos dão a cada transação um código próprio, o que ajuda o Actual a reconhecer as que ele já tem. Se o seu banco não oferecer nenhum dos dois, o Actual também lê arquivos CAMT e CSV.[^actual-import]
+3. No Actual, clique em “Adicionar conta” e, se ele perguntar, escolha “Criar conta”. No saldo, digite quanto havia na conta bancária logo antes da transação mais antiga do arquivo, um valor que você encontra no extrato do banco.[^actual-start] Adicione uma conta no Actual para cada conta bancária.
+4. Abra essa conta no Actual, clique em “Importar” e escolha o arquivo. Antes de confirmar, confira as datas na prévia. Quando importamos um arquivo CSV do Reino Unido, em que o dia vem primeiro, num computador configurado para os Estados Unidos, o Actual leu 2 de janeiro como 1º de fevereiro. Dá para mudar o formato de data na mesma tela, e, se os seus gastos aparecerem como receita, a opção “Inverter sinal” resolve.[^actual-import]
+5. Veja se o saldo no Actual bate com o do banco. Se não bater, confira primeiro o saldo inicial e as datas. Também pode ser que o banco esteja contando pagamentos que ainda estão pendentes.
+6. No mês que vem, importe um arquivo novo na mesma conta. Não tem problema se algumas datas se repetirem. Importamos um arquivo OFX duas vezes, depois fizemos o mesmo com um arquivo CSV e, nos dois casos, o Actual não encontrou nada de novo na segunda importação. Cada arquivo também tinha duas compras idênticas no mesmo dia, e o Actual manteve as duas, em vez de tratar uma como cópia da outra.
+</Steps>
+
+Se você só importa uma vez por mês, pode levar semanas para perceber um pagamento que você não fez. As notificações do próprio banco avisam bem antes, então ative-as.
+</Tip>
+
+<Tip id="save-last-year" priority="optional" effort={10} title="Baixe as transações do ano passado enquanto ainda dá">
+Os bancos só deixam você baixar transações até certo tempo atrás. No U.S. Bank, o limite é de três anos,[^usbank] e um levantamento das páginas de ajuda dos bancos britânicos, publicado em novembro de 2026, mostrou que, no HSBC UK, no Nationwide e no First Direct, as transações antigas só estão disponíveis em PDF.[^itbrief] O Actual não importa PDF,[^actual-import] então, todo mês de janeiro, baixe as transações do ano anterior inteiro num arquivo OFX ou CSV.
+
+Se você só tiver os PDFs, tome cuidado com os sites que se oferecem para convertê-los, porque você estaria enviando o seu extrato completo a uma empresa da qual provavelmente nunca ouviu falar. Outra saída é deixar os anos antigos fora do orçamento e guardar os PDFs para consulta.
+</Tip>
+
+## Depois, arrume a casa
+
+<Tip id="unlocked-files" priority="essential" effort={5} title="Não deixe os arquivos na pasta Downloads">
+O arquivo do banco é uma lista de tudo o que você comprou, e qualquer pessoa que puser as mãos nele consegue abri-lo. Depois de importá-lo e de ver que o saldo bate, exclua o arquivo e esvazie a Lixeira do Windows ou o Lixo do Mac. Se você quiser guardar um ano inteiro, coloque-o [numa pasta protegida por senha](/pt/guias/lock-a-file/#cryptomator).
+
+O orçamento em si também não fica protegido. O Actual diz que os dados no seu próprio aparelho não são criptografados,[^actual-e2ee] e o GnuCash não tem senha e recomenda usar uma unidade criptografada.[^gnc-faq] Então confira se [a criptografia do seu computador está ativada](/pt/guias/encrypt-your-devices/#turn-it-on), para o caso de ele ser roubado um dia.
+</Tip>
+
+<Tip id="back-it-up" priority="essential" effort={5} title="Faça backup, porque ninguém mais tem uma cópia">
+Se o seu orçamento está só no notebook, você o perde quando o notebook quebra ou é roubado. O app do Actual para computador faz backups sozinho, mas os guarda no mesmo computador.[^actual-autobackup] Então, mais ou menos uma vez por mês, abra as “Configurações” do Actual, clique em “Exportar dados”[^actual-backup] e coloque esse arquivo em outro dispositivo, como um pen drive. Quem encontrar o pen drive pode abrir o arquivo, então [proteja o arquivo com senha antes](/pt/guias/lock-a-file/).
+
+Se você já [faz backup do computador num HD externo](/pt/guias/backups/), confira se esse backup inclui a pasta para onde você moveu o orçamento.
+</Tip>
+
+<Tip id="ask-to-delete" priority="essential" effort={15} title="Salve uma cópia do orçamento antigo e peça que apaguem o resto">
+Cortar o acesso de um app só impede que ele receba dados novos. O Barclays avisa que um banco não tem como pegar de volta o que já foi compartilhado,[^barclays] e a Plaid diz que o app talvez ainda guarde esses dados.[^plaid-disconnect]
+
+Se você vai parar de usar um app de vez, exporte primeiro o orçamento antigo e abra o arquivo para conferir se está tudo lá. No YNAB, a opção se chama “Export Plan” (exportar orçamento) e só existe na versão web.[^ynab-export] Para levar um orçamento do YNAB para o Actual, você precisa de outro tipo de arquivo, e a ajuda do Actual explica como obtê-lo.[^actual-ynab] Faça isso enquanto ainda tiver a sua conta no YNAB.
+
+Depois, peça à empresa, por escrito, que encerre a sua conta no app e apague os seus dados. No Reino Unido e na UE, a lei garante a você o direito de pedir isso, e o nosso guia sobre sites de busca de pessoas explica [o que dizer e quanto tempo a empresa tem para responder](/pt/guias/data-brokers/#ask-them-to-delete). Se a lei do seu país não garantir esse direito, peça mesmo assim. Se um dos seus apps antigos já teve um vazamento, siga também o guia sobre [o que fazer depois de um vazamento de dados](/pt/guias/after-a-data-breach/).
+
+<Local>
+No Brasil, o artigo 18 da LGPD (Lei Geral de Proteção de Dados) permite pedir a uma empresa que apague os dados pessoais que ela usa com base no seu consentimento, com algumas exceções.[^lgpd]
+</Local>
+</Tip>
+
+Conferimos estes passos nas páginas de ajuda de cada empresa em janeiro de 2027 e testamos a importação na versão web do Actual 27.1.0.
+
+[^plaid-privacy]: [Plaid: Política de privacidade para o usuário final](https://plaid.com/legal/#end-user-privacy-policy)
+[^which]: [Which?: Como compartilhar os seus dados financeiros com segurança pelo open banking](https://www.which.co.uk/money/banking/switching-your-bank/open-banking-sharing-your-financial-data-a1pUo7y2TnqS)
+[^linxo]: [The Connexion: Vazamento de dados atinge o Linxo, app do Crédit Agricole](https://www.connexionfrance.com/news/credit-agricoles-linxo-app-hit-by-data-breach-affecting-up-to-400000/836737)
+[^ob]: [Open Banking Limited: O que é o open banking?](https://www.openbanking.org.uk/what-is-open-banking/)
+[^chase-uk]: [Chase UK: Open banking](https://www.chase.co.uk/gb/en/support/open-banking/)
+[^cfpb]: [CFPB: Norma sobre o direito aos dados financeiros pessoais, 2024](https://www.federalregister.gov/documents/2024/11/18/2024-25079/required-rulemaking-on-personal-financial-data-rights)
+[^fca-90]: [FCA: Policy statement 21/19, sobre a confirmação do consentimento a cada 90 dias](https://www.fca.org.uk/publication/policy/ps21-19.pdf)
+[^chase]: [Chase: Chase lança o Data Security Center](https://media.chase.com/news/chase-launches-data-security-center)
+[^plaid-portal]: [Ajuda da Plaid: Como criar uma conta no Plaid Portal?](https://support-my.plaid.com/hc/en-us/articles/4420235602327)
+[^plaid-disconnect]: [Ajuda da Plaid: Como desconectar as minhas contas de um app?](https://support-my.plaid.com/hc/en-us/articles/4420193428503-How-do-I-disconnect-my-financial-accounts-from-an-app)
+[^plaid-delete]: [Ajuda da Plaid: Como excluir contas do Plaid Portal?](https://support-my.plaid.com/hc/en-us/articles/4420201097239-How-do-I-delete-financial-accounts-from-the-Plaid-Portal)
+[^plaid-missing]: [Ajuda da Plaid: Vou ver todas as conexões dos meus apps?](https://support-my.plaid.com/hc/en-us/articles/4410324194327)
+[^psr]: [Conselho da UE: Regulamento dos serviços de pagamento, artigos 44 e 124](https://data.consilium.europa.eu/doc/document/PE-73-2026-INIT/pt/pdf)
+[^eu-180]: [UE: Regulamento Delegado 2022/2360, sobre fazer login de novo a cada 180 dias](https://eur-lex.europa.eu/eli/reg_del/2022/2360/oj/eng)
+[^cr]: [Consumer Reports: Mais controle sobre os dados bancários compartilhados com apps financeiros](https://www.consumerreports.org/electronics-computers/privacy/consumers-get-more-control-over-banking-data-shared-with-financial-apps-a7748814041/)
+[^mint]: [CNBC: O app de controle financeiro Mint vai ser encerrado](https://www.cnbc.com/make-it/2023/11/07/budgeting-app-mint-is-shutting-down-users-are-disappointed.html)
+[^ynab-linked]: [Ajuda do YNAB: Contas conectadas no YNAB](https://support.ynab.com/en_us/linked-accounts-in-ynab-B1991f2Cc)
+[^ynab-manage]: [Ajuda do YNAB: Gerenciar conexões bancárias](https://support.ynab.com/en_us/manage-bank-connections-SySQ5lTxbx)
+[^ynab-file]: [Ajuda do YNAB: Importação por arquivo](https://support.ynab.com/en_us/file-based-import-a-guide-Bkj4Sszyo)
+[^plaid-password]: [Ajuda da Plaid: As diferentes formas como os apps se conectam às suas contas](https://support-my.plaid.com/hc/en-us/articles/8117349507095)
+[^actual-free]: [Actual no GitHub](https://github.com/actualbudget/actual)
+[^actual-desktop]: [Actual: App para computador](https://actualbudget.org/docs/install/desktop-app/)
+[^actual-privacy]: [Actual: Política de privacidade](https://actualbudget.org/docs/privacy-policy/)
+[^actual-install]: [Actual: Como instalar o Actual](https://actualbudget.org/docs/install/)
+[^actual-sync]: [Actual: Como conectar o seu banco](https://actualbudget.org/docs/advanced/bank-sync/)
+[^bee-faq]: [BeeCount: Perguntas frequentes](https://count.beejz.com/en/docs/faq/)
+[^bee-ai]: [BeeCount: Chat com IA](https://count.beejz.com/en/docs/ai/chat/)
+[^bee-import]: [BeeCount: Importar e exportar](https://count.beejz.com/en/docs/record/import-export/)
+[^gnc-import]: [Manual do GnuCash: Importar transações de arquivos](https://code.gnucash.org/docs/C/gnucash-manual/trans-import.html)
+[^actual-folder]: [Actual: Acesso à pasta de dados](https://actualbudget.org/docs/troubleshooting/data-folder-access/)
+[^apple-documents]: [Suporte da Apple: Adicionar os arquivos das pastas Mesa e Documentos ao iCloud Drive](https://support.apple.com/pt-br/109344)
+[^onedrive-folders]: [Suporte da Microsoft: Fazer backup das suas pastas com o OneDrive](https://support.microsoft.com/pt-br/office/back-up-your-folders-with-onedrive-d61a7930-a6fb-4b95-b28a-6552e77c3057)
+[^actual-autobackup]: [Actual: Como restaurar um backup](https://actualbudget.org/docs/backup-restore/restore/)
+[^usbank]: [U.S. Bank: Como baixar o meu histórico de transações?](https://www.usbank.com/customer-service/knowledge-base/KB0069323.html)
+[^actual-import]: [Actual: Como importar transações](https://actualbudget.org/docs/transactions/importing/)
+[^actual-start]: [Actual: Começar do zero](https://actualbudget.org/docs/getting-started/starting-fresh/)
+[^itbrief]: [IT Brief UK: Bancos britânicos são criticados pela exportação de dados para o Making Tax Digital](https://itbrief.co.uk/story/uk-banks-criticised-over-making-tax-digital-exports)
+[^actual-e2ee]: [Actual: Sincronização entre dispositivos](https://actualbudget.org/docs/getting-started/sync/)
+[^gnc-faq]: [GnuCash: Perguntas frequentes, sobre senhas e criptografia](https://wiki.gnucash.org/wiki/FAQ)
+[^actual-backup]: [Actual: Como fazer backup do orçamento](https://actualbudget.org/docs/backup-restore/backup/)
+[^barclays]: [Barclays: Por quanto tempo os seus dados são compartilhados pelo open banking](https://www.barclays.co.uk/help/online-banking/open-banking/no-specified-end-date/)
+[^ynab-export]: [Ajuda do YNAB: Como exportar os dados do orçamento](https://support.ynab.com/en_us/how-to-export-plan-data-Sy_CouWA9)
+[^actual-ynab]: [Actual: Migrar do nYNAB](https://actualbudget.org/docs/migration/nynab/)
+[^lgpd]: [Planalto: Lei Geral de Proteção de Dados Pessoais (LGPD), Lei nº 13.709/2018, artigo 18](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm)
