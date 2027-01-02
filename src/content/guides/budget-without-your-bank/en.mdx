@@ -39,18 +39,18 @@ Look for "open banking" or "connections" in your bank's app or on its website, a
 <Region place="us">
 Look for a list of linked apps in each of your banks' apps. Chase, for example, is adding a Data Security Center to its app, which lists the apps you've linked and lets you unlink them,[^chase] though you may not have it yet.
 
-Then sign up for [Plaid Portal](https://my.plaid.com), which lists apps that use Plaid to reach your bank. It searches by phone number,[^plaid-portal] so give it the number you used for those apps. For each app you want to cut off, choose "Disconnect app", which stops that app getting anything new.[^plaid-disconnect] If you don't want any app to see one of your banks, go to Accounts, open that bank and choose "Delete from Plaid" instead. That stops every app that connects through Plaid, and deletes the copy Plaid keeps of your data from that bank.[^plaid-delete] Neither button cancels a payment that you've set up through an app.[^plaid-disconnect][^plaid-delete] Plaid Portal doesn't show every connection,[^plaid-missing] so don't stop there.
+Then sign up for [Plaid Portal](https://my.plaid.com), which lists apps that use Plaid to reach your bank. It searches by phone number,[^plaid-portal] so give it the number you used for those apps. For each app you want to cut off, choose "Disconnect app", which stops that app getting anything new.[^plaid-disconnect] If you don't want any app to see one of your banks, go to Accounts, open that bank and choose "Delete from Plaid" instead. That stops every app that connects to that bank through Plaid, and deletes the copy Plaid keeps of your data from there.[^plaid-delete] Neither button cancels a payment that you've set up through an app.[^plaid-disconnect][^plaid-delete] Plaid Portal doesn't show every connection,[^plaid-missing] so don't stop there.
 </Region>
 
 <Region place="eu">
 Look for a list of linked apps in your bank's app. Your bank may not have one, because the EU law that will make every bank show you a list won't apply until late 2028 at the earliest.[^psr] EU rules already make you sign in with your bank again every 180 days to keep an app connected, though,[^eu-180] so one that you've ignored for longer than that should have lost its access already.
 </Region>
 
-An app can also be missing from your bank's list and still have access.[^cr] So go through your phone and your old sign-up emails for any money app you've ever tried, sign in to each one, and remove your bank there as well. If you can't get into an old app any more, email the company that runs it, and ask it to remove your bank details and delete your account with the app. Mint has closed, for example, so you'd ask its owner, Intuit.[^mint]
+An app can also be missing from your bank's list and still have access.[^cr] So go through your phone and your old sign-up emails for any money app you've ever tried, sign in to each one, and remove your bank there as well. If you can't get into an old app any more, email the company that runs it, and ask it to cut the connection to your bank and delete your account with the app. Mint has closed, for example, so you'd ask its owner, Intuit.[^mint]
 </Tip>
 
 <Tip id="remove-connection" priority="essential" effort={5} title="In YNAB, remove the connection, don't just unlink the account">
-YNAB lets you "unlink" an account or "remove" a bank connection, and they sound like the same thing. Unlinking stops new transactions showing up in your budget, but YNAB's help says that it doesn't affect the connection to your bank.[^ynab-linked] To end the connection, go to Manage Bank Connections. On a phone, it's at the bottom of the Accounts tab. On the web, click the name of your plan, which is what YNAB calls a budget, and it's in the menu. Choose your bank, then Remove Bank Connection, and do the same for any other banks. Your accounts and your old transactions stay in YNAB.[^ynab-linked]
+YNAB lets you "unlink" an account or "remove" a bank connection, and they sound like the same thing. Unlinking stops new transactions showing up in your budget, but YNAB's help says that it doesn't affect the connection to your bank.[^ynab-linked] To end the connection, go to Manage Bank Connections. On a phone, it's at the bottom of the Accounts tab. On the web, click the name of your plan, which is what YNAB calls a budget, and it's in the menu. If you can't see it there, tap the three dots at the top and then Settings & Privacy on a phone, or click the profile icon next to your plan's name on the web.[^ynab-manage] Choose your bank, then Remove Bank Connection, and do the same for any other banks. Your accounts and your old transactions stay in YNAB.[^ynab-linked]
 
 You don't have to leave YNAB after that. It can import a file from your bank instead, though only on the web or an iPhone.[^ynab-file] YNAB would still have your budget, but no way to fetch anything else from your bank.
 
@@ -58,7 +58,7 @@ If a different app offers to "unlink" an account, check its help pages to see wh
 </Tip>
 
 <Tip id="bank-password" priority="optional" effort={5} title="If you typed your bank password into an app, change it">
-With a lot of banks, Plaid sends you to the bank's own site to sign in, and never sees your password. With others, you type it into Plaid's screen, and for some of those banks Plaid stores it.[^plaid-password] You may not know which kind yours was, because the sign-in screens in these apps often look just like the bank's.[^cr] Once you've removed the connections, change your bank password, so that any saved copy of the old one stops working.
+With a lot of banks, Plaid sends you to the bank's own site to sign in, and never sees your password. With others, you type it into Plaid's screen, and for some of those banks Plaid stores it.[^plaid-password] You may not know which kind yours was, because the sign-in screens in money apps often look just like the bank's.[^cr] Once you've removed the connections, change your bank password, so that any saved copy of the old one stops working.
 </Tip>
 
 ## Pick where to keep your budget
@@ -92,7 +92,7 @@ The first time takes the longest, because you're setting up the accounts as well
 3. In Actual, click Add account, and choose "Create a local account" if it asks. For the balance, type what was in the account just before the earliest transaction in the file, which you can get from your bank statement.[^actual-start] Add one account in Actual for each bank account.
 4. Open the account in Actual, click Import and choose the file. Before you confirm, check the dates in the preview. When we gave Actual a CSV file from Britain, where the day comes first, on a computer set up for the US, it read 2 January as 1 February. You can change the date format on the same screen, and there's a "Flip amount" option if your spending shows up as income.[^actual-import]
 5. Check that the balance in Actual matches your bank's. If it doesn't, look at the starting balance and the dates first. Your bank may also be counting payments that haven't gone through yet.
-6. Next month, import a new file into the same account. It's fine if the dates overlap. We imported an OFX file twice, then did the same with a CSV file, and each time Actual found nothing new in the second import. Both files also had two identical purchases on the same day, and Actual kept them both, rather than treating one as a copy of the other.
+6. Next month, import a new file into the same account. It's fine if the dates overlap. We imported an OFX file twice, then did the same with a CSV file, and each time Actual found nothing new in the second import. Each file also had two identical purchases on the same day, and Actual kept them both, rather than treating one as a copy of the other.
 </Steps>
 
 If you only import once a month, it could be weeks before you notice a payment that you didn't make. Your bank's own notifications will tell you sooner, so turn those on.
@@ -145,6 +145,7 @@ We checked these steps against each company's own help pages in January 2027, an
 [^cr]: [Consumer Reports: More control over the banking data shared with financial apps](https://www.consumerreports.org/electronics-computers/privacy/consumers-get-more-control-over-banking-data-shared-with-financial-apps-a7748814041/)
 [^mint]: [CNBC: Budgeting app Mint is shutting down](https://www.cnbc.com/make-it/2023/11/07/budgeting-app-mint-is-shutting-down-users-are-disappointed.html)
 [^ynab-linked]: [YNAB Help: Linked accounts in YNAB](https://support.ynab.com/en_us/linked-accounts-in-ynab-B1991f2Cc)
+[^ynab-manage]: [YNAB Help: Manage Bank Connections](https://support.ynab.com/en_us/manage-bank-connections-SySQ5lTxbx)
 [^ynab-file]: [YNAB Help: File-based import](https://support.ynab.com/en_us/file-based-import-a-guide-Bkj4Sszyo)
 [^plaid-password]: [Plaid Help: The different ways apps connect to your accounts](https://support-my.plaid.com/hc/en-us/articles/8117349507095)
 [^actual-free]: [Actual on GitHub](https://github.com/actualbudget/actual)
