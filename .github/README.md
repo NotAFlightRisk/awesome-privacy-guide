@@ -62,6 +62,16 @@ Find out what leaked, change any password you reused, and watch for the scam tha
 <table>
 <tr>
 <td width="260" valign="top">
+<a href="https://awesomeprivacy.peng.ly/guides/budget-without-your-bank/"><img src="https://awesomeprivacy.peng.ly/og/d/budget-without-your-bank.jpg" width="260" alt="How to budget without linking your bank account"></a>
+</td>
+<td valign="top">
+<a href="https://awesomeprivacy.peng.ly/guides/budget-without-your-bank/"><b>How to budget without linking your bank account</b></a><br>
+You can keep a budget without giving an app a way into your bank. How to cut off the ones you've linked, and work from files you download yourself.<br>
+<sub>10 min read · 9 tips · accounts · checked 2 Jan 2027</sub><br>
+</td>
+</tr>
+<tr>
+<td width="260" valign="top">
 <a href="https://awesomeprivacy.peng.ly/guides/leave-evernote/"><img src="https://awesomeprivacy.peng.ly/og/d/leave-evernote.jpg" width="260" alt="How to leave Evernote without losing any notes"></a>
 </td>
 <td valign="top">
