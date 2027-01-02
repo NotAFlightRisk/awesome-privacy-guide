@@ -1,0 +1,163 @@
+---
+title: "Haushaltsbuch führen, ohne dein Bankkonto zu verknüpfen"
+description: "Für ein Haushaltsbuch braucht keine App Zugriff auf dein Bankkonto. So sperrst du verknüpfte Apps aus und importierst deine Umsätze selbst als Datei."
+source: "d703c82b54a516a9"
+sha: "0a75cc86e965661e83713ad410e9c38a25079251"
+---
+
+<Short>
+Bei deiner Bank kannst du deine Umsätze wahrscheinlich als Datei herunterladen, und eine Haushaltsbuch-App kann diese Datei einlesen, statt sich mit deinem Bankkonto zu verbinden. Fang damit an, [den Apps den Zugriff zu entziehen, die du schon verknüpft hast](#find-links), denn es reicht nicht, sie vom Handy zu löschen. [Such dir dann eine App aus, die dein Haushaltsbuch auf deinem eigenen Gerät speichert](#wo-soll-dein-haushaltsbuch-liegen), und [importier einmal im Monat eine Datei von deiner Bank](#import). Wenn das klappt, speichere eine Kopie deines alten Haushaltsbuchs und [fordere den Anbieter der alten App auf, deine Daten zu löschen](#ask-to-delete).
+</Short>
+
+## Was die Verknüpfung mit deiner Bank verrät
+
+Wenn du dein Bankkonto mit einer Haushaltsbuch-App verknüpfst, sitzt dazwischen oft noch eine andere Firma, die deine Umsätze abruft und weitergibt. Plaid zum Beispiel macht das. In der Datenschutzerklärung von Plaid steht, dass die Firma zu jedem Umsatz das Datum, den Betrag, den Empfänger und den Ort erfassen kann, und das womöglich für alle Bankkonten, die du mit demselben Login siehst, auch für Gemeinschaftskonten.[^plaid-privacy] Die britische Verbraucherorganisation Which? weist darauf hin, dass deine Umsätze verraten können, welche medizinischen Behandlungen du bekommst und wo du politisch stehst.[^which]
+
+Die Haushaltsbuch-App speichert außerdem eine eigene Kopie deiner Umsätze, und die kann gestohlen werden. Am 14. Dezember 2026 ist jemand in die Systeme von Linxo eingedrungen, einer französischen Haushaltsbuch-App, die der Bank Crédit Agricole gehört, und hat Namen, IBANs, Kontostände und die bisherigen Umsätze erbeutet. Bis zu 400.000 Menschen sind betroffen. Linxo hat seiner Kundschaft mitgeteilt, dass ihre Bankpasswörter von dem Datenleck nicht betroffen waren und dass ohne ihre Zustimmung keine Zahlungen von ihren Bankkonten möglich waren.[^linxo]
+
+Du musst nicht jede Verknüpfung auflösen. Im Vereinigten Königreich muss eine App der Finanzaufsicht unterstehen, bevor sie über „open banking“ auf Bankkonten zugreifen darf,[^ob] und eine, die dir bloß deine Bankkonten anzeigt, kann keine Zahlung auslösen.[^chase-uk] Solange die Verknüpfung besteht, musst du auch nichts selbst importieren. Aber eine App, die du gar nicht mehr benutzt, kann vielleicht immer noch sehen, wofür du Geld ausgibst, und du hast nichts davon.
+
+## Entzieh verknüpften Apps den Zugriff
+
+<Tip id="find-links" priority="essential" effort={15} title="Finde alle Apps, die dein Bankkonto noch sehen können">
+Wenn du eine App vom Handy löschst, endet damit ihr Zugriff auf dein Bankkonto noch nicht. Die CFPB, die in den USA für den Verbraucherschutz bei Finanzprodukten zuständig ist, nennt genau das als Beispiel dafür, wie Leute versuchen, eine Firma auszusperren, ohne dass es wirklich klappt.[^cfpb]
+
+<Region place="uk">
+Such in der App oder auf der Website deiner Bank nach „open banking“ oder „connections“ (Verbindungen) und entzieh den Zugriff dort.[^which] Wenn du nichts findest, sag deiner Bank, welcher Firma du den Zugriff entziehen willst.[^ob] Eine Haushaltsbuch-App, die „open banking“ nutzt, muss dich alle 90 Tage fragen, ob sie weitermachen darf, und aufhören, wenn du nicht antwortest.[^fca-90] Wenn du eine App schon länger als 90 Tage ignorierst, müsste sie ihren Zugriff also inzwischen verloren haben.
+</Region>
+
+<Region place="us">
+Such in den Apps all deiner Banken nach einer Liste der verknüpften Apps. Chase zum Beispiel baut gerade ein „Data Security Center“ in seine App ein, das dir die verknüpften Apps zeigt und in dem du die Verknüpfungen aufheben kannst,[^chase] aber vielleicht hast du es noch nicht.
+
+Registrier dich danach beim [Plaid Portal](https://my.plaid.com). Dort sind Apps aufgelistet, die über Plaid auf deine Bank zugreifen. Das Portal sucht anhand der Telefonnummer,[^plaid-portal] also gib die an, die du auch bei diesen Apps benutzt hast. Wähl bei jeder App, der du den Zugriff entziehen willst, „Disconnect app“ (App trennen), dann bekommt sie nichts Neues mehr.[^plaid-disconnect] Wenn gar keine App mehr auf eine bestimmte Bank zugreifen soll, geh stattdessen zu „Accounts“ (Konten), öffne diese Bank und wähl „Delete from Plaid“ (aus Plaid löschen). Dann hat keine App mehr über Plaid Zugriff auf diese Bank, und Plaid löscht seine Kopie der Daten, die von dort kamen.[^plaid-delete] Zahlungen, die du über eine App eingerichtet hast, stoppt keiner der beiden Buttons.[^plaid-disconnect][^plaid-delete] Das Plaid Portal zeigt nicht alle Verbindungen an,[^plaid-missing] also hör danach noch nicht auf.
+</Region>
+
+<Region place="eu">
+Such in der App deiner Bank nach einer Liste der verknüpften Apps. Vielleicht hat deine Bank keine, denn die EU-Verordnung, die allen Banken so eine Liste vorschreibt, gilt frühestens ab Ende 2028.[^psr] Nach EU-Recht musst du dich aber schon jetzt alle 180 Tage neu bei deiner Bank anmelden, damit eine App verbunden bleibt.[^eu-180] Wenn du eine App schon länger als 180 Tage ignorierst, müsste sie ihren Zugriff also inzwischen verloren haben.
+</Region>
+
+Eine App kann auch dann noch Zugriff haben, wenn sie in der Liste deiner Bank fehlt.[^cr] Geh deshalb dein Handy und deine alten Registrierungsmails durch und such nach allen Finanz-Apps, die du jemals ausprobiert hast. Melde dich bei jeder an und entfern deine Bank auch dort. Wenn du in eine alte App nicht mehr reinkommst, schreib der Firma dahinter eine E-Mail und bitte sie, die Verbindung zu deiner Bank zu trennen und dein Konto bei der App zu löschen. Mint zum Beispiel gibt es nicht mehr, in dem Fall wendest du dich also an Intuit, die Firma, der Mint gehörte.[^mint]
+</Tip>
+
+<Tip id="remove-connection" priority="essential" effort={5} title="Entfern in YNAB die Verbindung zur Bank, „unlink“ reicht nicht">
+In YNAB kannst du die Verknüpfung eines Bankkontos aufheben („unlink“) oder die Verbindung zu einer Bank entfernen („remove“), und beides klingt nach demselben. Wenn du nur die Verknüpfung aufhebst, tauchen in deinem Haushaltsbuch zwar keine neuen Umsätze mehr auf, aber laut der Hilfe von YNAB ändert das nichts an der Verbindung zu deiner Bank.[^ynab-linked] Um die Verbindung zu beenden, öffne „Manage Bank Connections“ (Verbindungen zu Banken verwalten). Auf dem Handy steht das ganz unten im Tab „Accounts“ (Konten). Im Web klickst du auf den Namen deines Plans (so nennt YNAB ein Haushaltsbuch) und findest es dann im Menü. Falls es dort nicht steht, tippst du auf dem Handy oben auf die drei Punkte und dann auf „Settings & Privacy“ (Einstellungen und Datenschutz), und im Web klickst du auf das Profilsymbol neben dem Namen deines Plans.[^ynab-manage] Wähl deine Bank und dann „Remove Bank Connection“ (Verbindung zur Bank entfernen), und mach dasselbe bei allen anderen Banken. Deine Konten und deine alten Umsätze bleiben in YNAB erhalten.[^ynab-linked]
+
+Du musst YNAB danach nicht aufgeben. Es kann stattdessen eine Datei von deiner Bank importieren, allerdings nur im Web oder auf dem iPhone.[^ynab-file] YNAB hätte dann immer noch dein Haushaltsbuch, könnte aber nichts mehr bei deiner Bank abrufen.
+
+Wenn dir eine andere App anbietet, die Verknüpfung mit einem Bankkonto aufzuheben, schau in ihrer Hilfe nach, ob damit auch die Verbindung zur Bank endet.
+</Tip>
+
+<Tip id="bank-password" priority="optional" effort={5} title="Ändere dein Bankpasswort, falls du es in eine App getippt hast">
+Bei vielen Banken schickt Plaid dich zum Anmelden auf die Website der Bank und bekommt dein Passwort nie zu sehen. Bei anderen tippst du es direkt bei Plaid ein, und bei einigen dieser Banken speichert Plaid es auch.[^plaid-password] Vielleicht weißt du gar nicht, wie es bei deiner war, denn die Anmeldeseiten in Finanz-Apps sehen oft genauso aus wie die der Bank.[^cr] Wenn du die Verbindungen entfernt hast, ändere dein Bankpasswort, damit niemand mehr etwas mit einer gespeicherten Kopie des alten anfangen kann.
+</Tip>
+
+## Wo soll dein Haushaltsbuch liegen?
+
+Das sind die Apps auf der Liste von Awesome Privacy, die sich für ein privates Haushaltsbuch eignen:
+
+<Picks section="Secure Budgeting" skip={['rotki', 'plain-text-accounting']} />
+
+<App name="Actual" /> ist kostenlos,[^actual-free] und die App für Windows, Mac und Linux kommt ohne Server aus,[^actual-desktop] dein Haushaltsbuch bleibt also auf deinem Computer.[^actual-privacy] Wir haben die Webversion mit erfundenen Umsätzen ausprobiert, und sie hat nichts davon irgendwohin geschickt. Nimm für dein echtes Haushaltsbuch trotzdem die Desktop-App, denn die Webversion speichert alles in deinem Browser, und wenn dessen Speicher geleert wird, ist alles weg.[^actual-install] Wenn du Actual auch auf dem Handy nutzen willst, brauchst du einen Server, den du selbst betreibst oder mietest.[^actual-install] Auch Actual kann sich mit deiner Bank verbinden, und zwar über Firmen wie SimpleFIN,[^actual-sync] aber nur, wenn du das selbst einrichtest.
+
+<App name="BeeCount" /> ist dafür gedacht, dass du jede Ausgabe sofort auf dem iPhone oder Android-Handy eintippst. Die App ist kostenlos und hat keine Werbung, und alles bleibt auf dem Handy, solange du weder die Synchronisierung[^bee-faq] noch den KI-Chat einschaltest. Der Chat schickt deine Fragen und die Ausgaben, die er für die Antwort heraussucht, an den KI-Anbieter, den du dafür eingerichtet hast,[^bee-ai] also lässt du den Chat vielleicht lieber ausgeschaltet. Auf dem Handy kann BeeCount einige Arten von Dateien importieren, aber Dateien von Banken stehen nicht auf der Liste der unterstützten Formate.[^bee-import]
+
+<App name="GnuCash" /> ist eine vollwertige Buchhaltungssoftware für den Computer. Sie kann OFX-, QIF- und CSV-Dateien von einer Bank einlesen,[^gnc-import] aber wenn du noch nie etwas mit Buchhaltung zu tun hattest, dauert es eine Weile, bis du damit zurechtkommst. <App name="Firefly III" /> und <App name="ezBookkeeping" /> laufen auf deinem eigenen Server, sie sind also nur interessant, wenn du schon einen hast.
+
+Eine Tabelle tut es auch. Wenn du von deiner Bank eine CSV-Datei bekommst, kannst du sie in <App name="LibreOffice" /> öffnen und eine Spalte ergänzen, in der steht, wofür die jeweilige Zahlung war.
+
+## Hol dir deine Umsätze selbst
+
+<Tip id="documents-folder" priority="essential" effort={5} title="Wenn du Actual nutzt, halt seinen Ordner aus iCloud und OneDrive raus">
+Die Desktop-App von Actual speichert dein Haushaltsbuch in einem Ordner namens „Actual“, und der liegt im Ordner „Dokumente“.[^actual-folder] Wenn dein Mac „Dokumente“ in iCloud Drive speichert[^apple-documents] oder dein PC den Ordner mit OneDrive sichert,[^onedrive-folders] landet auch dort eine Kopie deines Haushaltsbuchs.
+
+Verschieb deshalb den Ordner von Actual, bevor du irgendetwas importierst. Erstell dein Haushaltsbuch (Actual nennt es „Budget“), klick dann oben links auf seinen Namen und wähl „Datei wechseln“. Damit kommst du zurück zur Liste der Budgets.[^actual-autobackup] Öffne dort die „Einstellungen“ und klick auf den Stift neben „Actual's Datenverzeichnis“. Such einen Ordner aus, der nicht synchronisiert wird (auch der Schreibtisch auf dem Mac und der Desktop unter Windows werden vielleicht synchronisiert), und wähl „Dateien in das neue Verzeichnis verschieben“.[^actual-folder]
+</Tip>
+
+<Tip id="import" priority="essential" effort={15} title="Importier einmal im Monat eine Datei von deiner Bank">
+Beim ersten Mal dauert es am längsten, weil du auch noch die Konten in Actual anlegen musst.
+
+<Steps>
+1. Melde dich am Computer auf der Website deiner Bank an, denn in der Handy-App kannst du vielleicht nichts herunterladen. Bei der U.S. Bank zum Beispiel geht das nicht.[^usbank]
+2. Öffne dein Bankkonto und such in der Nähe der Umsätze nach einem Button zum Herunterladen oder Exportieren. Geh bis zu dem Tag zurück, an dem dein Haushaltsbuch anfangen soll, zum Beispiel bis zum Ersten dieses Monats. Nimm OFX oder QFX, wenn du kannst, denn darin hat jeder Umsatz eine eigene ID, und daran erkennt Actual leichter, welche Umsätze es schon hat. Wenn deine Bank keins von beiden anbietet, kann Actual auch CAMT- und CSV-Dateien einlesen.[^actual-import]
+3. Klick in Actual auf „Konto hinzufügen“ und wähl „Ein lokales Konto erstellen“, falls du danach gefragt wirst. Als „Saldo“ gibst du ein, wie viel Geld direkt vor dem ältesten Umsatz in der Datei auf deinem Bankkonto war. Das steht auf deinem Kontoauszug.[^actual-start] Leg in Actual für jedes Bankkonto ein eigenes Konto an.
+4. Öffne das Konto in Actual, klick auf „Import“ und wähl die Datei aus. Bevor du bestätigst, prüf in der Vorschau die Datumsangaben. Wir haben Actual auf einem Computer mit US-Einstellungen eine CSV-Datei aus Großbritannien gegeben, wo der Tag vor dem Monat steht, und aus dem 2. Januar wurde der 1. Februar. Das „Datumsformat“ kannst du im selben Fenster ändern, und falls deine Ausgaben als Einnahmen auftauchen, gibt es dort auch die Option „Vorzeichen umkehren“.[^actual-import]
+5. Prüf, ob der Saldo in Actual mit dem Kontostand bei deiner Bank übereinstimmt. Wenn nicht, schau dir zuerst den Anfangssaldo und die Datumsangaben an. Vielleicht rechnet deine Bank auch Zahlungen mit, die noch gar nicht gebucht sind.
+6. Im nächsten Monat importierst du eine neue Datei in dasselbe Konto. Es macht nichts, wenn sich die Zeiträume überschneiden. Wir haben eine OFX-Datei zweimal importiert und dann dasselbe mit einer CSV-Datei gemacht, und in beiden Fällen hat Actual beim zweiten Import nichts Neues gefunden. In jeder der beiden Dateien standen außerdem zwei identische Einkäufe vom selben Tag, und Actual hat jeweils beide behalten, statt einen davon für eine Kopie des anderen zu halten.
+</Steps>
+
+Wenn du nur einmal im Monat importierst, bemerkst du eine Zahlung, die nicht von dir stammt, vielleicht erst nach Wochen. Durch die Benachrichtigungen deiner Bank erfährst du früher davon, also schalte sie ein.
+</Tip>
+
+<Tip id="save-last-year" priority="optional" effort={10} title="Lade die Umsätze vom letzten Jahr herunter, solange es noch geht">
+Banken bieten deine Umsätze nur für eine begrenzte Zeit zum Download an. Bei der U.S. Bank ist nach drei Jahren Schluss,[^usbank] und eine Auswertung der Hilfeseiten britischer Banken, die im November 2026 erschienen ist, hat ergeben, dass es ältere Umsätze bei HSBC UK, Nationwide und First Direct nur als PDF gibt.[^itbrief] Actual kann keine PDF-Dateien importieren,[^actual-import] also lade jeden Januar das ganze letzte Jahr als OFX- oder CSV-Datei herunter.
+
+Wenn du nur noch PDF-Dateien bekommst, sei vorsichtig mit Websites, die sie für dich umwandeln wollen, denn dafür müsstest du deinen kompletten Kontoauszug bei einer Firma hochladen, von der du wahrscheinlich noch nie gehört hast. Du kannst die alten Jahre in deinem Haushaltsbuch auch einfach weglassen und die PDF-Dateien für deine Unterlagen aufheben.
+</Tip>
+
+## Räum hinterher auf
+
+<Tip id="unlocked-files" priority="essential" effort={5} title="Lass die Dateien nicht im Downloads-Ordner liegen">
+In einer Datei von deiner Bank steht alles, was du gekauft hast, und wer sie in die Finger bekommt, kann sie auch öffnen. Wenn du sie importiert hast und der Saldo stimmt, lösch sie und leere den Papierkorb. Wenn du die Umsätze eines ganzen Jahres aufheben willst, leg die Datei [in einen geschützten Ordner](/de/ratgeber/lock-a-file/#cryptomator).
+
+Das Haushaltsbuch selbst ist auch nicht geschützt. Laut Actual sind die Daten auf deinem eigenen Gerät nicht verschlüsselt,[^actual-e2ee] und GnuCash hat keinen Passwortschutz und rät dir zu einem verschlüsselten Laufwerk.[^gnc-faq] Prüf also, ob [die Verschlüsselung deines Computers eingeschaltet ist](/de/ratgeber/encrypt-your-devices/#turn-it-on), für den Fall, dass er mal gestohlen wird.
+</Tip>
+
+<Tip id="back-it-up" priority="essential" effort={5} title="Mach ein Backup, denn außer dir hat niemand eine Kopie">
+Wenn dein Haushaltsbuch nur auf deinem Laptop liegt, ist es weg, sobald der Laptop kaputtgeht oder gestohlen wird. Die Desktop-App von Actual macht zwar von selbst Backups, speichert sie aber auf demselben Computer.[^actual-autobackup] Geh deshalb ungefähr einmal im Monat in Actual zu „Einstellungen“, klick auf „Daten exportieren“[^actual-backup] und kopier die Datei auf ein anderes Gerät, zum Beispiel auf einen USB-Stick. Wer den Stick findet, könnte die Datei öffnen, also [schütze sie vorher mit einem Passwort](/de/ratgeber/lock-a-file/).
+
+Wenn du [deinen Computer schon auf eine externe Festplatte sicherst](/de/ratgeber/backups/), prüf, ob der Ordner dabei ist, in den du dein Haushaltsbuch verschoben hast.
+</Tip>
+
+<Tip id="ask-to-delete" priority="essential" effort={15} title="Exportier dein altes Haushaltsbuch und lass dann deine Daten löschen">
+Wenn du einer App den Zugriff entziehst, heißt das nur, dass sie nichts Neues mehr bekommt. Barclays warnt, dass eine Bank nicht zurückholen kann, was sie schon weitergegeben hat,[^barclays] und laut Plaid kann es sein, dass die App die alten Daten behält.[^plaid-disconnect]
+
+Wenn du eine App ganz aufgibst, exportier zuerst dein altes Haushaltsbuch und öffne die Datei, um zu prüfen, ob alles drin ist. In YNAB heißt das „Export Plan“ (Plan exportieren) und geht nur auf der Website.[^ynab-export] Für den Umzug von YNAB zu Actual brauchst du eine andere Art von Datei, und in der Hilfe von Actual steht, wie du sie bekommst.[^actual-ynab] Mach das also, solange du dein Konto bei YNAB noch hast.
+
+Fordere die Firma danach schriftlich auf, dein Konto bei der App zu schließen und deine Daten zu löschen. Im Vereinigten Königreich und in der EU hast du das Recht, das zu verlangen, und in unserem Ratgeber zu Personensuchmaschinen steht, [was du schreiben solltest und wie viel Zeit die Firma für die Antwort hat](/de/ratgeber/data-brokers/#ask-them-to-delete). Wenn du woanders wohnst, versuch es trotzdem. Falls es bei einer deiner alten Apps ein Datenleck gab, lies auch nach, [was du nach einem Datenleck tun solltest](/de/ratgeber/after-a-data-breach/).
+</Tip>
+
+Die Schritte haben wir im Januar 2027 anhand der Hilfeseiten der einzelnen Anbieter geprüft, und den Import haben wir mit der Webversion von Actual 27.1.0 ausprobiert.
+
+[^plaid-privacy]: [Plaid: Datenschutzerklärung für Endnutzer](https://plaid.com/legal/#end-user-privacy-policy)
+[^which]: [Which?: Deine Finanzdaten mit Open Banking sicher teilen](https://www.which.co.uk/money/banking/switching-your-bank/open-banking-sharing-your-financial-data-a1pUo7y2TnqS)
+[^linxo]: [The Connexion: Datenleck bei Linxo, der App von Crédit Agricole](https://www.connexionfrance.com/news/credit-agricoles-linxo-app-hit-by-data-breach-affecting-up-to-400000/836737)
+[^ob]: [Open Banking Limited: Was ist Open Banking?](https://www.openbanking.org.uk/what-is-open-banking/)
+[^chase-uk]: [Chase UK: Open Banking](https://www.chase.co.uk/gb/en/support/open-banking/)
+[^cfpb]: [CFPB: Vorschrift zu Rechten an persönlichen Finanzdaten, 2024](https://www.federalregister.gov/documents/2024/11/18/2024-25079/required-rulemaking-on-personal-financial-data-rights)
+[^fca-90]: [FCA: Grundsatzerklärung 21/19 zur erneuten Zustimmung alle 90 Tage (PDF)](https://www.fca.org.uk/publication/policy/ps21-19.pdf)
+[^chase]: [Chase: Chase führt das Data Security Center ein](https://media.chase.com/news/chase-launches-data-security-center)
+[^plaid-portal]: [Plaid-Hilfe: Wie erstelle ich ein Konto beim Plaid Portal?](https://support-my.plaid.com/hc/en-us/articles/4420235602327)
+[^plaid-disconnect]: [Plaid-Hilfe: Wie trenne ich meine Bankkonten von einer App?](https://support-my.plaid.com/hc/en-us/articles/4420193428503-How-do-I-disconnect-my-financial-accounts-from-an-app)
+[^plaid-delete]: [Plaid-Hilfe: Wie lösche ich Bankkonten aus dem Plaid Portal?](https://support-my.plaid.com/hc/en-us/articles/4420201097239-How-do-I-delete-financial-accounts-from-the-Plaid-Portal)
+[^plaid-missing]: [Plaid-Hilfe: Sehe ich alle meine Verbindungen zu Apps?](https://support-my.plaid.com/hc/en-us/articles/4410324194327)
+[^psr]: [Rat der EU: Verordnung über Zahlungsdienste, Artikel 44 und 124 (PDF)](https://data.consilium.europa.eu/doc/document/PE-73-2026-INIT/de/pdf)
+[^eu-180]: [EU: Delegierte Verordnung 2022/2360 zur erneuten Anmeldung alle 180 Tage](https://eur-lex.europa.eu/eli/reg_del/2022/2360/oj/eng)
+[^cr]: [Consumer Reports: Mehr Kontrolle über Bankdaten, die Finanz-Apps bekommen](https://www.consumerreports.org/electronics-computers/privacy/consumers-get-more-control-over-banking-data-shared-with-financial-apps-a7748814041/)
+[^mint]: [CNBC: Die Haushaltsbuch-App Mint wird eingestellt](https://www.cnbc.com/make-it/2023/11/07/budgeting-app-mint-is-shutting-down-users-are-disappointed.html)
+[^ynab-linked]: [YNAB-Hilfe: Verknüpfte Konten in YNAB](https://support.ynab.com/en_us/linked-accounts-in-ynab-B1991f2Cc)
+[^ynab-manage]: [YNAB-Hilfe: Verbindungen zu Banken verwalten](https://support.ynab.com/en_us/manage-bank-connections-SySQ5lTxbx)
+[^ynab-file]: [YNAB-Hilfe: Import aus einer Datei](https://support.ynab.com/en_us/file-based-import-a-guide-Bkj4Sszyo)
+[^plaid-password]: [Plaid-Hilfe: Wie sich Apps mit deinen Bankkonten verbinden](https://support-my.plaid.com/hc/en-us/articles/8117349507095)
+[^actual-free]: [Actual auf GitHub](https://github.com/actualbudget/actual)
+[^actual-desktop]: [Actual: Desktop-App](https://actualbudget.org/docs/install/desktop-app/)
+[^actual-privacy]: [Actual: Datenschutzerklärung](https://actualbudget.org/docs/privacy-policy/)
+[^actual-install]: [Actual: Actual installieren](https://actualbudget.org/docs/install/)
+[^actual-sync]: [Actual: Mit deiner Bank verbinden](https://actualbudget.org/docs/advanced/bank-sync/)
+[^bee-faq]: [BeeCount: Häufige Fragen](https://count.beejz.com/en/docs/faq/)
+[^bee-ai]: [BeeCount: KI-Chat](https://count.beejz.com/en/docs/ai/chat/)
+[^bee-import]: [BeeCount: Import und Export](https://count.beejz.com/en/docs/record/import-export/)
+[^gnc-import]: [GnuCash-Handbuch: Importieren von Buchungen](https://code.gnucash.org/docs/de/gnucash-manual/trans-import.html)
+[^actual-folder]: [Actual: Zugriff auf den Datenordner](https://actualbudget.org/docs/troubleshooting/data-folder-access/)
+[^apple-documents]: [Apple Support: Dateien aus „Schreibtisch“ und „Dokumente“ zu iCloud Drive hinzufügen](https://support.apple.com/de-de/109344)
+[^onedrive-folders]: [Microsoft Support: Ordner mit OneDrive sichern](https://support.microsoft.com/de-de/office/back-up-your-folders-with-onedrive-d61a7930-a6fb-4b95-b28a-6552e77c3057)
+[^actual-autobackup]: [Actual: Aus einem Backup wiederherstellen](https://actualbudget.org/docs/backup-restore/restore/)
+[^usbank]: [U.S. Bank: Wie lade ich meine Umsätze herunter?](https://www.usbank.com/customer-service/knowledge-base/KB0069323.html)
+[^actual-import]: [Actual: Umsätze importieren](https://actualbudget.org/docs/transactions/importing/)
+[^actual-start]: [Actual: Neu anfangen](https://actualbudget.org/docs/getting-started/starting-fresh/)
+[^itbrief]: [IT Brief UK: Kritik an britischen Banken wegen Exporten für Making Tax Digital](https://itbrief.co.uk/story/uk-banks-criticised-over-making-tax-digital-exports)
+[^actual-e2ee]: [Actual: Zwischen Geräten synchronisieren](https://actualbudget.org/docs/getting-started/sync/)
+[^gnc-faq]: [GnuCash: Häufige Fragen, zu Passwörtern und Verschlüsselung](https://wiki.gnucash.org/wiki/FAQ)
+[^actual-backup]: [Actual: Dein Budget sichern](https://actualbudget.org/docs/backup-restore/backup/)
+[^barclays]: [Barclays: Wie lange deine Daten über Open Banking geteilt werden](https://www.barclays.co.uk/help/online-banking/open-banking/no-specified-end-date/)
+[^ynab-export]: [YNAB-Hilfe: So exportierst du die Daten deines Plans](https://support.ynab.com/en_us/how-to-export-plan-data-Sy_CouWA9)
+[^actual-ynab]: [Actual: Umzug von nYNAB](https://actualbudget.org/docs/migration/nynab/)
