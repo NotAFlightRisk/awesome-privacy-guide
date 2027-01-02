@@ -68,6 +68,13 @@ Find out what leaked, change any password you reused, and watch for the scam tha
 <a href="https://awesomeprivacy.peng.ly/guides/budget-without-your-bank/"><b>How to budget without linking your bank account</b></a><br>
 You can keep a budget without giving an app a way into your bank. How to cut off the ones you've linked, and work from files you download yourself.<br>
 <sub>11 min read · 9 tips · accounts · checked 2 Jan 2027</sub><br>
+<a href="https://awesomeprivacy.peng.ly/de/ratgeber/budget-without-your-bank/" title="Deutsch: Haushaltsbuch führen, ohne dein Bankkonto zu verknüpfen"><img src="https://flagcdn.com/40x30/de.png" width="20" alt="Deutsch"></a>
+<a href="https://awesomeprivacy.peng.ly/es/guias/budget-without-your-bank/" title="Español: Cómo controlar tus gastos sin conectar tu banco a una app"><img src="https://flagcdn.com/40x30/es.png" width="20" alt="Español"></a>
+<a href="https://awesomeprivacy.peng.ly/fr/guides/budget-without-your-bank/" title="Français: Gérer son budget sans connecter son compte bancaire"><img src="https://flagcdn.com/40x30/fr.png" width="20" alt="Français"></a>
+<a href="https://awesomeprivacy.peng.ly/pt/guias/budget-without-your-bank/" title="Português: Como controlar os gastos sem conectar a conta do banco"><img src="https://flagcdn.com/40x30/br.png" width="20" alt="Português"></a>
+<a href="https://awesomeprivacy.peng.ly/it/guide/budget-without-your-bank/" title="Italiano: Come gestire le spese senza collegare il conto in banca"><img src="https://flagcdn.com/40x30/it.png" width="20" alt="Italiano"></a>
+<a href="https://awesomeprivacy.peng.ly/ru/guides/budget-without-your-bank/" title="Русский: Как вести бюджет, не привязывая банковский счёт"><img src="https://flagcdn.com/40x30/ru.png" width="20" alt="Русский"></a>
+<a href="https://awesomeprivacy.peng.ly/ja/guides/budget-without-your-bank/" title="日本語: 銀行口座を連携せずに家計簿をつける方法"><img src="https://flagcdn.com/40x30/jp.png" width="20" alt="日本語"></a>
 </td>
 </tr>
 <tr>
